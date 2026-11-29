@@ -1,0 +1,101 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import {
+  calLinkReserva,
+  getClase,
+  pathReserva,
+  urlReserva,
+} from "../../../lib/clases";
+import { buildPageMetadata } from "../../../lib/seo";
+import { CalBooker } from "../components/CalBooker";
+import { DiasLibresAviso } from "../components/DiasLibresAviso";
+
+type Props = {
+  searchParams: Promise<{ asignatura?: string }>;
+};
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Reservar clase",
+  description:
+    "Reserva una clase particular online: elige día y hora en el calendario (vista mensual con los días que tienen hueco).",
+  path: "/clases/reservar",
+});
+
+export default async function ReservarPage({ searchParams }: Props) {
+  const { asignatura: slug } = await searchParams;
+  const clase = slug ? getClase(slug) : undefined;
+  const materia = clase?.nombre ?? "programación";
+  const calLink = calLinkReserva(clase);
+  const fallback = urlReserva(clase);
+
+  return (
+    <div className="s-clases-home">
+      <section aria-labelledby="titulo-reservar" className="s-band">
+        <div className="s-band-inner max-w-3xl">
+          <p className="s-muted s-mono text-sm">
+            <Link href="/clases" className="s-link">
+              Clases
+            </Link>
+            {clase && (
+              <>
+                <span aria-hidden="true"> / </span>
+                <Link href={`/clases/${clase.slug}`} className="s-link">
+                  {clase.nombre}
+                </Link>
+              </>
+            )}
+          </p>
+          <h1
+            id="titulo-reservar"
+            className="mt-4 text-4xl font-semibold leading-tight tracking-tight md:text-5xl"
+          >
+            Reservar clase
+            {clase ? ` de ${clase.nombre}` : ""}
+          </h1>
+          <p className="s-muted mt-6 text-lg leading-relaxed">
+            El calendario muestra el mes: los días sin hueco no se pueden
+            pulsar. Completa la reserva aquí, sin salir de esta web.
+          </p>
+          {!clase && slug && (
+            <p role="status" className="s-muted mt-4 text-base">
+              No hay una materia con el código «{slug}». Se usa la reserva
+              general.{" "}
+              <Link href={pathReserva()} className="s-link">
+                Quitar el parámetro
+              </Link>{" "}
+              o vuelve al{" "}
+              <Link href="/clases" className="s-link">
+                catálogo
+              </Link>
+              .
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="titulo-calendario"
+        className="s-band s-band-dark"
+      >
+        <div className="s-band-inner max-w-3xl">
+          <h2
+            id="titulo-calendario"
+            className="s-muted s-mono text-sm uppercase tracking-wider"
+          >
+            Calendario
+          </h2>
+          <div className="mt-4">
+            <DiasLibresAviso />
+            <CalBooker
+              calLink={calLink}
+              urlFallback={fallback}
+              materia={materia}
+              asignaturaPrefill={clase?.nombre}
+              autoStart
+            />
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

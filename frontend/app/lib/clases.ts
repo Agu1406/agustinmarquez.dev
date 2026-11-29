@@ -46,7 +46,7 @@ export const CLASES_FAQ = [
   },
   {
     q: "¿Cómo reservo una hora?",
-    a: "Con el botón Reservar (Cal.com) en esta web o en la barra inferior del móvil. También puedes escribir por WhatsApp.",
+    a: "Con el botón Reservar en esta web (calendario embebido, vista mensual) o en la barra inferior del móvil. También puedes escribir por WhatsApp.",
   },
   {
     q: "¿Qué incluye?",
@@ -220,9 +220,21 @@ export function getClase(slug: string): Clase | undefined {
   return CLASES.find((clase) => clase.slug === slug);
 }
 
-/** URL de reserva en Cal.com con la materia ya rellenada (campo `asignatura`). */
-export function urlReserva(clase: Clase): string {
-  const evento = clase.evento ?? CAL.eventoGeneral;
-  const materia = encodeURIComponent(clase.nombre);
-  return `${CAL.baseUrl}/${CAL.usuario}/${evento}?asignatura=${materia}`;
+/** Ruta interna de reserva (misma pestaña). Sin clase = evento general. */
+export function pathReserva(clase?: Pick<Clase, "slug">): string {
+  if (!clase) return "/clases/reservar";
+  return `/clases/reservar?asignatura=${encodeURIComponent(clase.slug)}`;
+}
+
+/** calLink del embed (usuario/evento), sin dominio. */
+export function calLinkReserva(clase?: Pick<Clase, "evento" | "nombre">): string {
+  const evento = clase?.evento ?? CAL.eventoGeneral;
+  return `${CAL.usuario}/${evento}`;
+}
+
+/** URL absoluta de Cal.com (fallback / sin JS). */
+export function urlReserva(clase?: Pick<Clase, "evento" | "nombre">): string {
+  const link = calLinkReserva(clase);
+  if (!clase?.nombre) return `${CAL.baseUrl}/${link}`;
+  return `${CAL.baseUrl}/${link}?asignatura=${encodeURIComponent(clase.nombre)}`;
 }

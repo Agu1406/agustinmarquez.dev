@@ -627,6 +627,55 @@
   font-weight: 600;
 }
 
+/* Aviso destacado (p. ej. días libres en reserva): callout con acento, no muted. */
+.site-theme .s-aviso {
+  margin-bottom: 1.5rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--s-accent);
+  border-radius: 4px;
+  background: var(--s-surface);
+  color: var(--s-text);
+  max-width: 40rem;
+}
+
+.site-theme .s-aviso-titulo {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--s-accent);
+}
+
+.site-theme .s-aviso p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--s-text);
+}
+
+.site-theme .s-aviso ul {
+  margin: 0.65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-theme .s-aviso li {
+  margin: 0.35rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--s-text);
+}
+
+.site-theme .s-aviso-pie {
+  margin-top: 0.75rem !important;
+  font-size: 0.95rem !important;
+  color: var(--s-muted) !important;
+  font-weight: 400;
+}
+
 .site-theme .s-tabla-wrap {
   margin-top: 1rem;
   overflow-x: auto;
@@ -680,6 +729,15 @@
   min-height: 44px;
   cursor: pointer;
   font-weight: 600;
+}
+
+.site-theme .s-cal-booker {
+  min-height: 720px;
+  background: var(--s-bg);
+}
+
+.site-theme .s-cal-booker iframe {
+  min-height: 720px;
 }
 
 .site-theme .s-faq {

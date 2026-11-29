@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "../../../components/JsonLd";
+import { DiasLibresAviso } from "../components/DiasLibresAviso";
 import { ReservaClase } from "../components/ReservaClase";
 import { TestForm } from "../components/TestForm";
-import { CLASES, getClase, urlReserva } from "../../../lib/clases";
+import { CLASES, getClase } from "../../../lib/clases";
 import {
   buildPageMetadata,
   claseJsonLd,
@@ -84,7 +85,8 @@ export default async function ClasePage({ params }: Props) {
           Reservar clase
         </h2>
         <div className="mt-3">
-          <ReservaClase url={urlReserva(clase)} materia={clase.nombre} />
+          <DiasLibresAviso />
+          <ReservaClase clase={clase} />
         </div>
       </section>
 

@@ -34,12 +34,15 @@ export default function Cookies() {
 
       <h2>Reserva de clases (Cal.com)</h2>
       <p>
-        La única excepción es el calendario de reservas. En la ficha de cada
-        materia, el botón «Reservar clase» no carga nada de Cal.com hasta que
-        lo pulsas. Al pulsarlo se incrusta la página de reservas de Cal.com,
-        que es un servicio de terceros. Esa página puede guardar cookies en el
-        dominio cal.com; este sitio no escribe ninguna cookie propia al
-        incrustarla.
+        La única excepción es el calendario de reservas. En{" "}
+        <Link href="/clases/reservar" className="s-link">
+          /clases/reservar
+        </Link>
+        , en la ficha de cada materia o al pulsar «Mostrar calendario», se
+        carga el booker de Cal.com embebido en esta web (vista mensual). Hasta
+        entonces no se pide nada a Cal.com. El calendario puede guardar cookies
+        en el dominio cal.com; este sitio no escribe ninguna cookie propia al
+        incrustarlo.
       </p>
       <p>
         En una carga real del calendario, Cloudflare (el CDN de Cal.com)
@@ -51,7 +54,7 @@ export default function Cookies() {
         medición de anuncios solo están en su web de marketing.
       </p>
       <p>
-        Si prefieres no cargarlo aquí, la ficha ofrece un enlace para abrir
+        Si prefieres no cargarlo aquí, hay un enlace de respaldo para abrir
         Cal.com en una pestaña nueva. Más datos en la{" "}
         <a
           href="https://cal.com/privacy"

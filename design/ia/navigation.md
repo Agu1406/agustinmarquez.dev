@@ -33,6 +33,7 @@ Móvil: WhatsApp + botón texto «Menú» (drawer solo con esos enlaces). Sticky
 | Ruta | Rol |
 |---|---|
 | `/clases` | Hub de asignaturas |
+| `/clases/reservar` | Reserva inline Cal.com (vista mensual; aviso de días libres; `?asignatura=` opcional) |
 | `/clases#faq` | Preguntas frecuentes (sin tarifas inventadas) |
 | `/clases/<slug>` | Ficha |
 | `/clases/<slug>/teoria` | Índice de teoría |

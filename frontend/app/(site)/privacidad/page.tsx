@@ -43,11 +43,14 @@ export default function Privacidad() {
           <Link href="/clases" className="s-link">
             clases
           </Link>{" "}
-          puedes reservar con el calendario de Cal.com. Al pulsar «Reservar
-          clase» se carga ese calendario, que es un servicio de terceros, y los
+          puedes reservar con el calendario de Cal.com embebido en esta web (
+          <Link href="/clases/reservar" className="s-link">
+            /clases/reservar
+          </Link>
+          ). Al mostrar el calendario se carga ese servicio de terceros, y los
           datos que escribes (nombre, correo, materia, notas y la hora elegida)
-          se guardan en mi cuenta de Cal.com. Hasta que pulsas, no se
-          carga nada de Cal.com.
+          se guardan en mi cuenta de Cal.com. Hasta entonces no se carga nada
+          de Cal.com.
         </li>
         <li>
           <strong>Correos electrónicos.</strong> Si escribes a {mail}, se

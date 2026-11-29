@@ -101,3 +101,14 @@ Detalle: `design/ia/navigation.md`.
 | Remoto histórico | github.com/Agu1406/ClasesParticulares | Archivo; trabajo diario aquí |
 
 Detalle: `material/README.md`.
+
+## 11. Cal.com (reservas)
+
+| Campo | Valor |
+|-------|--------|
+| Usuario | `agustin-antonio-marquez-pina-pgqu0f` |
+| Evento clases | slug `clase` (`CAL.eventTypeId`) |
+| Horario | schedule «Horas laborables» (`CAL.scheduleId`): base 10:00–14:00; días libres = overrides más largos |
+| Reserva en web | `/clases/reservar` (embed) |
+| Aviso días libres | `DiasLibresAviso` + `lib/cal/diasLibres.ts` (overrides &gt; 6 h y/o top huecos) |
+| Secret | `CAL_API_KEY` solo servidor (`frontend/.env.example`); sin clave el booker sigue y el aviso es genérico |

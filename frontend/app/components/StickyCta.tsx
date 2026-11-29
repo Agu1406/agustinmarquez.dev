@@ -1,6 +1,5 @@
-import { CAL, SITE } from "../lib/site";
-
-const urlReservar = `${CAL.baseUrl}/${CAL.usuario}/${CAL.eventoGeneral}`;
+import { pathReserva } from "../lib/clases";
+import { SITE } from "../lib/site";
 
 /** Iconos SVG propios 32 px (estándar Cerrajería/Getafe; no Lucide). */
 function IconCalendar() {
@@ -46,18 +45,10 @@ export function StickyCta() {
       role="navigation"
       aria-label="Acciones rápidas"
     >
-      <a
-        href={urlReservar}
-        className="s-sticky-cta-btn"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <a href={pathReserva()} className="s-sticky-cta-btn">
         <IconCalendar />
         <span>Reservar</span>
-        <span className="sr-only">
-          {" "}
-          clase (se abre en una pestaña nueva)
-        </span>
+        <span className="sr-only"> clase en esta web</span>
       </a>
       <a
         href={SITE.whatsappUrl}

@@ -17,11 +17,19 @@ export const SITE = {
 /**
  * Reservas de clases en Cal.com. `eventoGeneral` es el tipo de evento que
  * usan todas las materias salvo las que declaren `evento` en lib/clases.ts.
+ * `scheduleId` / `eventTypeId` alimentan el aviso de días libres (API v2).
+ * La clave va en `CAL_API_KEY` (solo servidor).
  */
 export const CAL = {
   usuario: "agustin-antonio-marquez-pina-pgqu0f",
   eventoGeneral: "clase",
   baseUrl: "https://cal.com",
+  apiBaseUrl: "https://api.cal.com/v2",
+  /** Horario «Horas laborables» ligado al evento clase. */
+  scheduleId: 2694233,
+  /** Evento «Clase particular» (slug clase). */
+  eventTypeId: 8085857,
+  timeZone: "Europe/Madrid",
 } as const;
 
 export const LEGAL = {

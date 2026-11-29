@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HomePanel } from "../../components/HomePanel";
-import { CLASES, CLASES_FAQ, CLASES_HUB, urlReserva } from "../../lib/clases";
+import { CLASES, CLASES_FAQ, CLASES_HUB, pathReserva } from "../../lib/clases";
 import { buildPageMetadata } from "../../lib/seo";
 import { getTemario } from "../../lib/teoria";
 import { getBanco } from "../../lib/tests/bancos";
@@ -72,16 +72,11 @@ export default function ClasesIndex() {
               {clase.descripcion}
             </p>
             <div className="s-cta-row mt-6">
-              <a
-                href={urlReserva(clase)}
-                className="s-btn"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href={pathReserva(clase)} className="s-btn">
                 Reservar
                 <span className="sr-only">
                   {" "}
-                  clase de {clase.nombre} (se abre en una pestaña nueva)
+                  clase de {clase.nombre} en esta web
                 </span>
               </a>
               <Link href={`/clases/${clase.slug}`} className="s-btn">
