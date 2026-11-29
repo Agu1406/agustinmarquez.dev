@@ -47,7 +47,7 @@ Por favor, aplícalos siempre: SOLID, DRY, Singleton (solo donde haga falta una 
 - O: ampliar con código nuevo, no reescribiendo lo que ya cumple.
 - L: una implementación sustituye a su contrato sin romper a quien la usa.
 - I: interfaces o tipos estrechos; no mezclar reservas, legal y analítica en el mismo contrato.
-- D: depender de datos y contratos (la fuente de verdad del negocio y las APIs), no de detalles internos.
+- D: depender de datos y contratos (la fuente de verdad del negocio, p. ej. `site.ts` / `clases.ts`, y las APIs), no de detalles internos.
 
 ### DRY
 
@@ -124,7 +124,7 @@ Por favor, evita todos estos patrones. Si ya están, quítalos. **Colores, tipog
 4. La fuente Inter en todas partes.
 5. Tarjetas con borde de color.
 6. Tarjetas con glassmorphism.
-7. Modo oscuro de bajo contraste.
+7. Modo oscuro de bajo contraste (el dark-only AA de este `DESIGN.md` sí está autorizado).
 8. Tres cajas con icono en fila.
 9. Badge encima del titular.
 10. Iconos Lucide en todas partes.

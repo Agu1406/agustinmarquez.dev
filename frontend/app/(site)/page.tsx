@@ -107,6 +107,33 @@ export default function Home() {
               <p className="s-muted mt-4 text-lg leading-relaxed">
                 {project.description}
               </p>
+              {project.stack.length > 0 ? (
+                <div className="s-stack-marquee mt-3">
+                  <p className="sr-only">
+                    Stack: {project.stack.join(", ")}
+                  </p>
+                  <p className="s-muted s-mono s-stack-marquee-static text-sm tracking-wide">
+                    {project.stack.join(" · ")}
+                  </p>
+                  <div className="s-stack-marquee-track" aria-hidden="true">
+                    {[0, 1].map((copy) => {
+                      const unit = `${project.stack.join(" · ")} · `;
+                      const repeats = Math.max(
+                        3,
+                        Math.ceil(12 / project.stack.length),
+                      );
+                      return (
+                        <p
+                          key={copy}
+                          className="s-muted s-mono s-stack-marquee-chunk text-sm tracking-wide"
+                        >
+                          {unit.repeat(repeats)}
+                        </p>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : null}
               <p className="mt-6">
                 <a
                   href={project.url}

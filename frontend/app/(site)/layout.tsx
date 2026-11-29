@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { JsonLd } from "../components/JsonLd";
+import { StickyCta } from "../components/StickyCta";
 import { HOME_SEO, siteJsonLd } from "../lib/seo";
 import { SITE } from "../lib/site";
 import "./site.css";
@@ -13,6 +14,9 @@ export const metadata: Metadata = {
     template: "%s | agustinmarquez.dev",
   },
   description: HOME_SEO.description,
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+  },
   openGraph: {
     type: "website",
     locale: "es_ES",
@@ -47,6 +51,7 @@ export default function SiteLayout({
         {children}
       </main>
       <Footer />
+      <StickyCta />
     </div>
   );
 }

@@ -7,13 +7,16 @@ alwaysApply: true
 
 Antes de inventar un dato, un precio, un horario o una afirmación, leer por este orden lo que exista:
 
-1. `DOC.md` / `STACK-Y-DECISIONES.md` / `CONTEXT.md` (o `CONTEXT.plantilla.md` rellenada)
-2. `DESIGN.md` (look y copy visual de este sitio)
-3. `IGNORAR.md` y estas rules
+1. \DOC.md\ / \STACK-Y-DECISIONES.md\ / \CONTEXT.md\ (o \CONTEXT.plantilla.md\ rellenada)
+2. \DESIGN.md\ (look y copy visual de este sitio; ahora dark-only)
+3. \IGNORAR.md\ y estas rules
 
-Si hay conflicto, gana la ley española, luego `IGNORAR.md` y `DESIGN.md`, luego el código.
+Si hay conflicto, gana la ley española, luego \IGNORAR.md\ y \DESIGN.md\, luego el código.
 
-- Datos de negocio: una sola fuente de verdad (p. ej. `data.ts`, CMS o API).
-- Titular, NIF, email: la fuente legal **de este** proyecto.
+- Datos de negocio: una sola fuente de verdad (\rontend/app/lib/site.ts\, \clases.ts\, CMS o API).
+- Titular, NIF, email: \LEGAL\ en \site.ts\.
+- Reservas: \CAL\ + \ReservaClase\; no inventar otro proveedor.
+- Marca: favicon y monograma de **este** \DESIGN.md\ (no copiar otra web).
+- CTAs móviles: bloque «CTAs móviles (estándar)» en DESIGN.md (5.5 rem / 32 px / 16 px; Reservar / WhatsApp; oculta desde 640 px; sin Booksy ni barbería).
 - No reseñas, cifras ni fotos de IA presentadas como reales del cliente.
 - No copiar paleta, tipografía ni marca de otro repo o cliente.

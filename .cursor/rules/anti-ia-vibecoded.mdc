@@ -7,6 +7,8 @@ alwaysApply: true
 
 No usar estos patrones. Fuente: `IGNORAR.md`. **Colores, tipografía, radio, espaciado y movimiento: solo los de `DESIGN.md` de este proyecto.** No copies el look de otro cliente o repo.
 
+Excepción de este repo: UI **solo oscura** con contraste AA (autorizada en `DESIGN.md`). Eso no es «modo oscuro de bajo contraste».
+
 1. Degradado de morado a azul.
 2. Texto del hero con degradado.
 3. Emojis en los titulares.
@@ -29,7 +31,7 @@ No usar estos patrones. Fuente: `IGNORAR.md`. **Colores, tipografía, radio, esp
 20. Grano sobre un degradado.
 21. Degradados duros (salvo excepción en este `DESIGN.md`).
 22. Iconos Lucide.
-23. Fondo blanco puro (salvo que este `DESIGN.md` lo pida).
+23. Fondo blanco puro (salvo pozo de logos u excepción en este `DESIGN.md`).
 24. Coloreado arcoíris.
 25. Sombras proyectadas (salvo que este `DESIGN.md` las permita).
 26. Tres tarjetas de características en fila.

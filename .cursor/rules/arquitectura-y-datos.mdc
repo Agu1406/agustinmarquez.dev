@@ -1,5 +1,5 @@
 ---
-description: SOLID, DRY, Singleton y CRUD. Delete inactiva; solo suprime si no hay base para conservar, y si la hay avisa del plazo.
+description: SOLID, DRY, Singleton solo si hace falta, CRUD con D = inactivar. Fuente IGNORAR.md.
 alwaysApply: true
 ---
 

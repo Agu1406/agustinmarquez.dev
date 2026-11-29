@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "../lib/site";
@@ -11,8 +12,7 @@ const NAV = [
 ] as const;
 
 /**
- * Cabecera sticky negra: dominio en blanco y navegación en chips rojos.
- * En móvil el menú se abre con un botón accesible (aria-expanded, Escape).
+ * Cabecera sticky dark: marca + nav en texto. Móvil: WhatsApp + Menú.
  */
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -32,8 +32,19 @@ export default function Header() {
 
   return (
     <header className="s-header">
-      <div className="s-header-inner mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-3">
-        <Link href="/" className="s-header-brand s-mono text-base font-bold tracking-tight">
+      <div className="s-header-inner mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-6 py-3">
+        <Link
+          href="/"
+          className="s-header-brand s-mono text-base font-bold tracking-tight"
+        >
+          <Image
+            src="/favicon.svg"
+            alt=""
+            width={24}
+            height={24}
+            className="s-header-mark"
+            unoptimized
+          />
           {SITE.domain}
         </Link>
 
@@ -45,29 +56,30 @@ export default function Header() {
           ))}
         </nav>
 
-        <button
-          ref={buttonRef}
-          type="button"
-          className="s-header-menu -mr-1"
-          aria-expanded={open}
-          aria-controls="menu-movil"
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <svg
-            className="h-6 w-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
+        <div className="flex items-center gap-2 md:hidden">
+          <a
+            href={SITE.whatsappUrl}
+            className="s-btn text-sm"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            {open ? (
-              <path strokeLinecap="round" strokeWidth="2" d="M6 6l12 12M18 6L6 18" />
-            ) : (
-              <path strokeLinecap="round" strokeWidth="2" d="M3 6h18M3 12h18M3 18h18" />
-            )}
-          </svg>
-        </button>
+            WhatsApp
+            <span className="sr-only">
+              {" "}
+              ({SITE.phoneDisplay}, se abre en una pestaña nueva)
+            </span>
+          </a>
+          <button
+            ref={buttonRef}
+            type="button"
+            className="s-header-menu"
+            aria-expanded={open}
+            aria-controls="menu-movil"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? "Cerrar" : "Menú"}
+          </button>
+        </div>
       </div>
 
       {open && (

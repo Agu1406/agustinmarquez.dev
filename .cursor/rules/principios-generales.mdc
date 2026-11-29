@@ -1,5 +1,5 @@
 ---
-description: KISS, YAGNI, minimización, privilegio mínimo, auditoría, secretos, backups, mejora progresiva y URLs estables.
+description: KISS, YAGNI, separación datos/UI, fallar en voz alta, accesibilidad de base. Fuente IGNORAR.md.
 alwaysApply: true
 ---
 

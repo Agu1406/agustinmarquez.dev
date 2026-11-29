@@ -61,45 +61,71 @@ export const HOME_HERO_IMAGE = {
   alt: "Pantalla de ordenador con código de programación",
 } as const;
 
+/** Orden: stack custom más fuerte primero; CMS/SaaS al final. */
 export const PROJECTS = [
   {
     name: "Los Cerrajeros Madrid",
     url: "https://www.loscerrajerosmadrid.es",
-    description: "Web de un servicio de cerrajería de urgencias en Madrid.",
+    description:
+      "Cerrajería urgente 24h en Madrid y sur: landings por barrio y servicio, blog, contacto y páginas legales. SSG Astro con Content Collections; formularios de contacto y derechos en API Vercel; GTM solo tras consentimiento; i18n español y /en.",
+    stack: [
+      "Astro 5",
+      "Tailwind 4",
+      "TypeScript",
+      "Vercel",
+      "Content Collections",
+      "i18n",
+    ] as const,
     nofollow: false,
     image: {
-      src: "/home/proyecto-cerrajeros.webp",
-      alt: "Cerradura y llave en una puerta (foto de ambiente, no es captura del sitio)",
-    },
-  },
-  {
-    name: "Reparamos tu tejado",
-    url: "https://reparamostutejado.com",
-    description: "Web de una empresa de reparación de tejados.",
-    nofollow: true,
-    image: {
-      src: "/home/proyecto-tejado.webp",
-      alt: "Casa con tejado a dos aguas (foto de ambiente, no es captura del sitio)",
-    },
-  },
-  {
-    name: "Motorwears",
-    url: "https://www.motorwears.es/",
-    description: "Tienda online de ropa y accesorios para motoristas.",
-    nofollow: false,
-    image: {
-      src: "/home/proyecto-motorwears.webp",
-      alt: "Motocicleta en carretera (foto de ambiente, no es captura del sitio)",
+      src: "/home/proyecto-cerrajeros-shot.webp",
+      alt: "Captura de la portada de loscerrajerosmadrid.es",
+      kind: "shot" as const,
     },
   },
   {
     name: "Ikaro Men's Barber",
     url: "https://ikaromenbarbershop.es",
-    description: "Web de una barbería en Las Rozas de Madrid.",
+    description:
+      "Landing one-page de barbería en Las Rozas: servicios, equipo, reseñas y reserva online con Booksy. Astro SSG, datos en una sola fuente, chequeo legal en el build y deploy en Cloudflare Pages; barra sticky móvil Reservar/Llamar.",
+    stack: [
+      "Astro 7",
+      "TypeScript",
+      "Booksy",
+      "Cloudflare Pages",
+      "Playwright",
+    ] as const,
     nofollow: false,
     image: {
-      src: "/home/proyecto-ikaro.webp",
-      alt: "Interior de barbería con sillas (foto de ambiente, no es captura del sitio)",
+      src: "/home/proyecto-ikaro-shot.webp",
+      alt: "Captura de la portada de ikaromenbarbershop.es",
+      kind: "shot" as const,
+    },
+  },
+  {
+    name: "Motorwears",
+    url: "https://www.motorwears.es/",
+    description:
+      "Tienda online de merchandising y ropa de F1 y motorsport: catálogo, carrito y pedidos.",
+    stack: ["Palbin", "HTML", "CSS", "JavaScript"] as const,
+    nofollow: false,
+    image: {
+      src: "/home/proyecto-motorwears-shot.webp",
+      alt: "Captura de la portada de motorwears.es",
+      kind: "shot" as const,
+    },
+  },
+  {
+    name: "Reparación de Tejados Madrid",
+    url: "https://reparacionentejadosmadrid.es",
+    description:
+      "Web de reparación de tejados y cubiertas en Madrid orientada a SEO local (servicios y zonas) y contacto. WordPress con tema Divi.",
+    stack: ["WordPress", "Divi", "HTML", "CSS", "JavaScript"] as const,
+    nofollow: true,
+    image: {
+      src: "/home/proyecto-tejado-shot.webp",
+      alt: "Captura de la portada de reparacionentejadosmadrid.es",
+      kind: "shot" as const,
     },
   },
 ] as const;

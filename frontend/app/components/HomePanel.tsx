@@ -10,8 +10,8 @@ type HomePanelProps = {
   image: {
     src: string;
     alt: string;
-    /** Logo o marca tipográfica: contain sobre fondo claro. */
-    kind?: "photo" | "logo" | "type";
+    /** Logo/type: contain. shot: captura 16:10. photo: 4:3 cover. */
+    kind?: "photo" | "logo" | "type" | "shot";
   };
   className?: string;
   children: ReactNode;
@@ -31,6 +31,7 @@ export function HomePanel({
   children,
 }: HomePanelProps) {
   const isLogo = image.kind === "logo" || image.kind === "type";
+  const isShot = image.kind === "shot";
   const bandClass = [
     dark ? "s-band s-band-dark" : "s-band",
     className,
@@ -40,7 +41,11 @@ export function HomePanel({
   const splitClass = reverse
     ? "s-panel-split s-panel-split-reverse"
     : "s-panel-split";
-  const mediaClass = isLogo ? "s-panel-media s-panel-logo" : "s-panel-media";
+  const mediaClass = isLogo
+    ? "s-panel-media s-panel-logo"
+    : isShot
+      ? "s-panel-media s-panel-shot"
+      : "s-panel-media";
 
   return (
     <section
@@ -62,7 +67,7 @@ export function HomePanel({
               alt={image.alt}
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
+              className="object-cover object-top"
             />
           )}
         </div>
