@@ -1,9 +1,8 @@
 import type { Pregunta } from "./types";
 
 /**
- * Banco de Java de la EV1 hasta u01operadoresybasicos de la UT2:
- * entorno JVM/JDK, tipos y casteo, comentarios, operadores y Math.
- * No entran Scanner, condicionales ni bucles.
+ * Banco de Java alineado con material/java (EV1–EV3).
+ * Temas: fundamentos, control de flujo, colecciones, POO, persistencia, funcional.
  */
 export const java: readonly Pregunta[] = [
   {
@@ -247,5 +246,320 @@ export const java: readonly Pregunta[] = [
     correcta: "b",
     explicacion:
       "Esas tres funciones usan radianes. Math está en java.lang y no se importa. Aceptan double; el rango 0..360 en grados no es su entrada.",
+  },
+  {
+    id: "java-ut2-t-if",
+    tema: "Condicionales",
+    tipo: "teoria",
+    enunciado: "En un if (condicion), ¿qué tipo debe tener condicion?",
+    opciones: [
+      { id: "a", texto: "int: 0 es falso y cualquier otro valor es verdadero." },
+      { id: "b", texto: "boolean (o una expresión que dé boolean)." },
+      { id: "c", texto: "String: la cadena vacía es falsa." },
+      { id: "d", texto: "Object: null es falso." },
+    ],
+    correcta: "b",
+    explicacion:
+      "En Java la condición de un if es boolean. No hay truthiness de enteros, cadenas ni null como en C o JavaScript.",
+  },
+  {
+    id: "java-ut2-t-equals",
+    tema: "Condicionales",
+    tipo: "teoria",
+    enunciado: "Para comparar el contenido de dos String, ¿qué usas?",
+    opciones: [
+      { id: "a", texto: "==, porque compara el texto." },
+      { id: "b", texto: "equals, porque compara el contenido; == compara referencias." },
+      { id: "c", texto: "compare, método estático de String." },
+      { id: "d", texto: "===, como en JavaScript." },
+    ],
+    correcta: "b",
+    explicacion:
+      "equals compara el texto. == mira si es el mismo objeto en memoria. Java no tiene ===.",
+  },
+  {
+    id: "java-ut2-p-switch",
+    tema: "Condicionales",
+    tipo: "practica",
+    enunciado: "Un switch clásico sobre un int sin break en un case, ¿qué ocurre?",
+    opciones: [
+      { id: "a", texto: "Solo se ejecuta ese case y el programa termina." },
+      { id: "b", texto: "Sigue ejecutando los case siguientes hasta un break o el final (fall-through)." },
+      { id: "c", texto: "No compila: break es obligatorio." },
+      { id: "d", texto: "Salta al default siempre." },
+    ],
+    correcta: "b",
+    explicacion:
+      "Sin break hay fall-through. break no es obligatorio para compilar. default solo corre si encaja o se cae hasta él.",
+  },
+  {
+    id: "java-ut2-t-while",
+    tema: "Bucles",
+    tipo: "teoria",
+    enunciado: "¿Cuándo se evalúa la condición de un while?",
+    opciones: [
+      { id: "a", texto: "Solo una vez, al entrar." },
+      { id: "b", texto: "Antes de cada vuelta; si es falsa, no entra o no continúa." },
+      { id: "c", texto: "Después de cada vuelta, como do-while." },
+      { id: "d", texto: "Al final del método main." },
+    ],
+    correcta: "b",
+    explicacion:
+      "while comprueba antes de cada iteración. do-while comprueba después. No es una sola evaluación al entrar.",
+  },
+  {
+    id: "java-ut2-t-for",
+    tema: "Bucles",
+    tipo: "teoria",
+    enunciado: "En for (int i = 0; i < n; i++), ¿dónde vive la variable i?",
+    opciones: [
+      { id: "a", texto: "En todo el método, después del for también." },
+      { id: "b", texto: "Solo dentro del for (ámbito del bucle)." },
+      { id: "c", texto: "En toda la clase." },
+      { id: "d", texto: "Solo en la condición, no en el cuerpo." },
+    ],
+    correcta: "b",
+    explicacion:
+      "Si declaras i en la cabecera del for, su ámbito es el bucle. Fuera no existe.",
+  },
+  {
+    id: "java-ut2-p-break",
+    tema: "Bucles",
+    tipo: "practica",
+    enunciado: "¿Qué hace break dentro de un for?",
+    opciones: [
+      { id: "a", texto: "Salta a la siguiente vuelta del for." },
+      { id: "b", texto: "Termina el bucle más interno y sigue después de él." },
+      { id: "c", texto: "Termina el método main." },
+      { id: "d", texto: "Borra la variable del contador." },
+    ],
+    correcta: "b",
+    explicacion:
+      "break sale del bucle. continue salta a la siguiente vuelta. No acaba main por sí solo.",
+  },
+  {
+    id: "java-ut2-t-metodo",
+    tema: "Métodos",
+    tipo: "teoria",
+    enunciado: "Un método static, ¿necesita una instancia de la clase para llamarlo?",
+    opciones: [
+      { id: "a", texto: "Sí: siempre new AntesDeLlamar()." },
+      { id: "b", texto: "No: se llama con el nombre de la clase (o desde el mismo ámbito estático)." },
+      { id: "c", texto: "Solo si devuelve void." },
+      { id: "d", texto: "Solo si está en main." },
+    ],
+    correcta: "b",
+    explicacion:
+      "static pertenece a la clase. No hace falta instancia. El tipo de retorno no cambia eso.",
+  },
+  {
+    id: "java-ut2-p-return",
+    tema: "Métodos",
+    tipo: "practica",
+    enunciado: "Si un método declara int como tipo de retorno, ¿qué debe hacer?",
+    opciones: [
+      { id: "a", texto: "Puede no devolver nada si el cuerpo está vacío." },
+      { id: "b", texto: "Devolver un int en todos los caminos posibles (o lanzar excepción)." },
+      { id: "c", texto: "Solo imprimir el número con println." },
+      { id: "d", texto: "Devolver un String con el número." },
+    ],
+    correcta: "b",
+    explicacion:
+      "Hay que return un int (o abortar con excepción). println no sustituye al return. El tipo debe coincidir.",
+  },
+  {
+    id: "java-ut3-t-string-inmutable",
+    tema: "Strings y envolventes",
+    tipo: "teoria",
+    enunciado: "¿Qué implica que String sea inmutable?",
+    opciones: [
+      { id: "a", texto: "No puedes crear más de un String en el programa." },
+      { id: "b", texto: "Los métodos como toUpperCase no cambian el original: devuelven otro String." },
+      { id: "c", texto: "Solo se puede concatenar con +." },
+      { id: "d", texto: "equals no funciona con String." },
+    ],
+    correcta: "b",
+    explicacion:
+      "Inmutable: el objeto no cambia por dentro. Operaciones tipicas devuelven una cadena nueva.",
+  },
+  {
+    id: "java-ut4-t-array-length",
+    tema: "Arrays",
+    tipo: "teoria",
+    enunciado: "En un array int[] a, ¿cómo obtienes el número de elementos?",
+    opciones: [
+      { id: "a", texto: "a.length()" },
+      { id: "b", texto: "a.length (campo, sin paréntesis)" },
+      { id: "c", texto: "a.size()" },
+      { id: "d", texto: "Arrays.count(a)" },
+    ],
+    correcta: "b",
+    explicacion:
+      "En arrays length es un campo. length() es de String. size() es de colecciones como ArrayList.",
+  },
+  {
+    id: "java-ut4-t-arraylist",
+    tema: "ArrayList y mapas",
+    tipo: "teoria",
+    enunciado: "¿Qué ventaja principal tiene ArrayList frente a un array clásico?",
+    opciones: [
+      { id: "a", texto: "Ocupa siempre menos memoria que un array." },
+      { id: "b", texto: "Crece (y puedes insertar/borrar) sin fijar el tamaño al crear." },
+      { id: "c", texto: "Solo admite int." },
+      { id: "d", texto: "No permite get por índice." },
+    ],
+    correcta: "b",
+    explicacion:
+      "ArrayList es redimensionable y tipado con genéricos. Sí tiene get por índice. No es solo int.",
+  },
+  {
+    id: "java-ut4-p-map",
+    tema: "ArrayList y mapas",
+    tipo: "practica",
+    enunciado: "En un Map<String, Integer>, ¿qué identifica de forma única cada valor?",
+    opciones: [
+      { id: "a", texto: "El orden de inserción siempre." },
+      { id: "b", texto: "La clave (key)." },
+      { id: "c", texto: "El valor (value), que no puede repetirse." },
+      { id: "d", texto: "El índice numérico 0, 1, 2…" },
+    ],
+    correcta: "b",
+    explicacion:
+      "La clave identifica la entrada. Los valores sí pueden repetirse. HashMap no usa índice como un array.",
+  },
+  {
+    id: "java-ut5-t-clase",
+    tema: "POO básica",
+    tipo: "teoria",
+    enunciado: "¿Qué es una clase en Java?",
+    opciones: [
+      { id: "a", texto: "Solo un archivo .class en disco." },
+      { id: "b", texto: "La plantilla de atributos y métodos a partir de la cual se crean objetos." },
+      { id: "c", texto: "Sinónimo de método main." },
+      { id: "d", texto: "Un tipo primitivo como int." },
+    ],
+    correcta: "b",
+    explicacion:
+      "La clase define el molde; new crea instancias. No es un primitivo ni solo main.",
+  },
+  {
+    id: "java-ut5-t-encapsulacion",
+    tema: "POO básica",
+    tipo: "teoria",
+    enunciado: "Encapsular un campo private y exponerlo con get/set, ¿para qué sirve?",
+    opciones: [
+      { id: "a", texto: "Para que el campo sea más rápido." },
+      { id: "b", texto: "Para controlar el acceso y poder validar al leer o escribir." },
+      { id: "c", texto: "Es obligatorio en todo campo de Java." },
+      { id: "d", texto: "Solo sirve en interfaces." },
+    ],
+    correcta: "b",
+    explicacion:
+      "La encapsulación protege el estado y centraliza reglas. No es un requisito del compilador en cada campo.",
+  },
+  {
+    id: "java-ut5-t-try",
+    tema: "Excepciones",
+    tipo: "teoria",
+    enunciado: "¿Qué bloque se ejecuta casi siempre al salir de un try, haya o no excepción?",
+    opciones: [
+      { id: "a", texto: "catch" },
+      { id: "b", texto: "finally" },
+      { id: "c", texto: "throws" },
+      { id: "d", texto: "default" },
+    ],
+    correcta: "b",
+    explicacion:
+      "finally corre al salir del try (salvo casos extremos como System.exit). catch solo si hay excepción del tipo adecuado.",
+  },
+  {
+    id: "java-ut5-p-checked",
+    tema: "Excepciones",
+    tipo: "practica",
+    enunciado: "Una checked exception en un método, ¿qué obliga a hacer?",
+    opciones: [
+      { id: "a", texto: "Nada: Java las ignora." },
+      { id: "b", texto: "Capturarla (try/catch) o declararla con throws." },
+      { id: "c", texto: "Convertirla siempre en Error." },
+      { id: "d", texto: "Usar solo RuntimeException." },
+    ],
+    correcta: "b",
+    explicacion:
+      "Las checked hay que manejarlas o propagarlas con throws. No se ignoran.",
+  },
+  {
+    id: "java-ut6-t-herencia",
+    tema: "Herencia",
+    tipo: "teoria",
+    enunciado: "La palabra extends en class B extends A indica…",
+    opciones: [
+      { id: "a", texto: "Que B es interfaz de A." },
+      { id: "b", texto: "Que B hereda de A (A es la superclase)." },
+      { id: "c", texto: "Que A y B son el mismo tipo." },
+      { id: "d", texto: "Que B no puede tener métodos." },
+    ],
+    correcta: "b",
+    explicacion:
+      "extends enlaza herencia de clase. Las interfaces usan implements.",
+  },
+  {
+    id: "java-ut7-t-jdbc",
+    tema: "JDBC",
+    tipo: "teoria",
+    enunciado: "¿Para qué sirve JDBC en un programa Java?",
+    opciones: [
+      { id: "a", texto: "Para dibujar interfaces gráficas." },
+      { id: "b", texto: "Para conectar y consultar bases de datos relacionales desde Java." },
+      { id: "c", texto: "Para compilar el código a bytecode." },
+      { id: "d", texto: "Para sustituir al recolector de basura." },
+    ],
+    correcta: "b",
+    explicacion:
+      "JDBC es la API de acceso a BD relacionales. No es GUI ni el compilador.",
+  },
+  {
+    id: "java-ut9-t-lambda",
+    tema: "Lambdas",
+    tipo: "teoria",
+    enunciado: "Una expresión lambda en Java representa sobre todo…",
+    opciones: [
+      { id: "a", texto: "Una clase abstracta con estado mutable obligatorio." },
+      { id: "b", texto: "Una implementación breve de un método de una interfaz funcional." },
+      { id: "c", texto: "Un sustituto de public static void main." },
+      { id: "d", texto: "Un tipo primitivo nuevo." },
+    ],
+    correcta: "b",
+    explicacion:
+      "Las lambdas implementan interfaces funcionales (un método abstracto). No sustituyen a main ni son primitivos.",
+  },
+  {
+    id: "java-ut9-t-stream",
+    tema: "Streams",
+    tipo: "teoria",
+    enunciado: "En la API Stream, operaciones como map o filter son…",
+    opciones: [
+      { id: "a", texto: "Terminales: siempre cierran el stream al instante." },
+      { id: "b", texto: "Intermedias: se encadenan y no se ejecutan del todo hasta una operación terminal." },
+      { id: "c", texto: "Solo válidas sobre arrays de int." },
+      { id: "d", texto: "Prohibidas junto a collect." },
+    ],
+    correcta: "b",
+    explicacion:
+      "map/filter son intermedias y perezosas; collect/forEach/count son terminales. Sirven con colecciones y más, no solo int[].",
+  },
+  {
+    id: "java-ut9-p-optional",
+    tema: "Optional",
+    tipo: "practica",
+    enunciado: "¿Para qué se usa Optional en la API moderna de Java?",
+    opciones: [
+      { id: "a", texto: "Para sustituir todos los int por objetos." },
+      { id: "b", texto: "Para expresar de forma explícita que un valor puede estar ausente, sin abusar de null." },
+      { id: "c", texto: "Para crear hilos." },
+      { id: "d", texto: "Para leer ficheros binarios." },
+    ],
+    correcta: "b",
+    explicacion:
+      "Optional comunica ausencia de valor. No es para hilos ni I/O binario genérico.",
   },
 ];

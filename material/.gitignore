@@ -1,0 +1,16 @@
+# Basura de IDE / build (no material pedagógico)
+.vs/
+.idea/
+**/out/
+**/target/
+**/build/
+**/node_modules/
+*.zip
+*.mp4
+*.db
+*.dll
+*.vsidx
+*.ilk
+*.obj
+*.pdb
+*.class

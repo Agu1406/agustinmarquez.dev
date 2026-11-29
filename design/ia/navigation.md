@@ -36,8 +36,10 @@ Móvil: WhatsApp + botón texto «Menú» (drawer solo con esos enlaces). Sticky
 | `/clases#faq` | Preguntas frecuentes (sin tarifas inventadas) |
 | `/clases/<slug>` | Ficha |
 | `/clases/<slug>/teoria` | Índice de teoría |
-| `/clases/<slug>/teoria/<tema>` | Tema |
+| `/clases/<slug>/teoria/<tema>` | Tema (Java: EV1–EV3 desde `material/java`) |
 | `/clases/<slug>/test` | Test (`noindex`) |
+
+Trabajo docente (no es ruta web): `material/java/src/ev1|ev2|ev3` — editar código ahí; la web no sirve esa carpeta.
 
 ### Animación (material de módulo)
 

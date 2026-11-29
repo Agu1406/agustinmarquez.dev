@@ -89,3 +89,15 @@ Detalle: `design/ia/navigation.md`.
 |-----|--------|----------|
 | Hero `hero-dev.webp` | Captura real (portada Los Cerrajeros Madrid) | Uso en portfolio propio; regenerar con `node scripts/capture-hero.mjs` |
 | Capturas `proyecto-*-shot.webp` | Capturas de portadas de clientes | Uso en portfolio propio |
+
+## 10. Material de clases (repo)
+
+| Qué | Dónde | Notas |
+|-----|--------|--------|
+| Trabajo docente Java (EV1–EV3) | `material/java/` | Misma jerarquía que ClasesParticulares; código + PDF de prácticas; sin zip/mp4 |
+| Teoría publicada | `frontend/app/lib/teoria/temarios/java.ts` | Destilado; regenerar con `node scripts/material-to-teoria-java.mjs` desde `frontend/` |
+| Tests Java | `frontend/app/lib/tests/java.ts` | `noindex` en `/clases/java/test` |
+| PDF de centros | Solo en `material/` | No se sirven en bloque en la web (copyright); uso aula |
+| Remoto histórico | github.com/Agu1406/ClasesParticulares | Archivo; trabajo diario aquí |
+
+Detalle: `material/README.md`.

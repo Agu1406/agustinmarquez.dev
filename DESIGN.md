@@ -93,6 +93,8 @@ Aviso legal, privacidad, cookies y `/derechos` ya existen. Datos en `LEGAL` (`fr
 
 Hub `/clases`. Ficha `/clases/<slug>`. Teoría `/clases/<slug>/teoria/<tema>`. Test `/clases/<slug>/test` (`noindex`). Catálogo en `clases.ts`. Reserva con `CAL` en `site.ts`.
 
+Fuente de aula: `material/<lang>/` (Java en oleada 1). La web publica destilados en `lib/teoria` y `lib/tests`, no el árbol IDE ni PDF de centros en `/public`.
+
 ## Tests
 
 Tipo, modo examen/ayuda, orden, cronómetro opcional. PDF de simulacro en `public/clases/<slug>/` si existe.
