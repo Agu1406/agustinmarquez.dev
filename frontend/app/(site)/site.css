@@ -682,6 +682,41 @@
   font-weight: 600;
 }
 
+.site-theme .s-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--s-line);
+}
+
+.site-theme .s-faq-item {
+  border-bottom: 1px solid var(--s-line);
+}
+
+.site-theme .s-faq-item summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.85rem 0;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+.site-theme .s-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-theme .s-faq-item[open] summary {
+  color: var(--s-fg);
+}
+
+.site-theme .s-faq-item p {
+  margin: 0 0 1rem;
+  max-width: 40rem;
+  line-height: 1.7;
+}
+
 .site-theme .s-ok {
   color: var(--s-ok);
   line-height: 1.7;

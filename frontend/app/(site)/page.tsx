@@ -3,7 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProjectPanel } from "../components/ProjectPanel";
 import { HOME_SEO, buildPageMetadata } from "../lib/seo";
-import { HOME_HERO_IMAGE, LEGAL, PROJECTS, SITE } from "../lib/site";
+import {
+  HOME_HERO_IMAGE,
+  HOME_PROCESO,
+  HOME_SERVICIOS,
+  HOME_SOBRE,
+  LEGAL,
+  PROJECTS,
+  SITE,
+} from "../lib/site";
 import { HomeMotion } from "./HomeMotion";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -77,9 +85,100 @@ export default function Home() {
           </div>
         </section>
 
+        <section
+          id="servicios"
+          aria-labelledby="titulo-servicios"
+          data-home="panel"
+          className="s-band scroll-mt-16"
+        >
+          <div className="s-band-inner max-w-3xl">
+            <h2
+              id="titulo-servicios"
+              className="text-3xl font-bold tracking-tight md:text-4xl"
+            >
+              {HOME_SERVICIOS.title}
+            </h2>
+            <p className="s-muted mt-4 text-lg leading-relaxed">
+              {HOME_SERVICIOS.body}
+            </p>
+            <div className="s-cta-row mt-8">
+              <a href={`mailto:${SITE.email}`} className="s-btn">
+                ¡Enviar un correo!
+              </a>
+              <Link href="/clases" className="s-btn">
+                Ver clases
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="proceso"
+          aria-labelledby="titulo-proceso"
+          data-home="panel"
+          className="s-band s-band-dark scroll-mt-16"
+        >
+          <div className="s-band-inner max-w-3xl">
+            <h2
+              id="titulo-proceso"
+              className="text-3xl font-bold tracking-tight md:text-4xl"
+            >
+              {HOME_PROCESO.title}
+            </h2>
+            <ol className="mt-6 flex flex-col gap-6">
+              {HOME_PROCESO.steps.map((step, index) => (
+                <li key={step.name}>
+                  <p className="s-muted s-mono text-sm tracking-wider">
+                    {String(index + 1).padStart(2, "0")} · {step.name}
+                  </p>
+                  <p className="s-muted mt-2 text-lg leading-relaxed">
+                    {step.text}
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <div className="s-cta-row mt-8">
+              <a href={`mailto:${SITE.email}`} className="s-btn">
+                ¡Enviar un correo!
+              </a>
+              <a
+                href={SITE.whatsappUrl}
+                className="s-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp
+                <span className="sr-only">
+                  {" "}
+                  ({SITE.phoneDisplay}, se abre en una pestaña nueva)
+                </span>
+              </a>
+            </div>
+          </div>
+        </section>
+
         {PROJECTS.map((project, index) => (
           <ProjectPanel key={project.url} project={project} index={index} />
         ))}
+
+        <section
+          id="sobre"
+          aria-labelledby="titulo-sobre"
+          data-home="panel"
+          className="s-band s-band-dark scroll-mt-16"
+        >
+          <div className="s-band-inner max-w-3xl">
+            <h2
+              id="titulo-sobre"
+              className="text-3xl font-bold tracking-tight md:text-4xl"
+            >
+              {HOME_SOBRE.title}
+            </h2>
+            <p className="s-muted mt-4 text-lg leading-relaxed">
+              {HOME_SOBRE.body}
+            </p>
+          </div>
+        </section>
 
         <section
           id="contacto"

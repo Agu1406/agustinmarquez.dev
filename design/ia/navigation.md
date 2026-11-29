@@ -1,6 +1,6 @@
 # Navegación e IA — agustinmarquez.dev
 
-Fuente de verdad del mapa de rutas de este portfolio (clases + webs). Look y CTAs: `DESIGN.md`. Legal: `IGNORAR.md` + páginas legales.
+Fuente de verdad del mapa de rutas de este portfolio (clases + webs). Look y CTAs: `DESIGN.md`. Legal: `IGNORAR.md` + páginas legales. Contexto de negocio: `CONTEXT.md`.
 
 ## Navegación global (cabecera)
 
@@ -8,6 +8,8 @@ Fuente de verdad del mapa de rutas de este portfolio (clases + webs). Look y CTA
 |---|---|
 | Marca (dominio) | `/` |
 | Proyectos | `/#proyectos` |
+| Servicios | `/#servicios` |
+| Sobre | `/#sobre` |
 | Clases | `/clases` |
 | Contacto | `/#contacto` |
 
@@ -19,17 +21,19 @@ Móvil: WhatsApp + botón texto «Menú» (drawer solo con esos enlaces). Sticky
 
 | Ruta | Rol | Prioridad |
 |---|---|---|
-| `/` | Hero, proyectos publicados, contacto | Alta (existe) |
-| `/#proyectos` | Ancla a franjas de proyectos | Alta (existe) |
+| `/` | Hero, servicios, proceso, proyectos, sobre, contacto | Alta (existe) |
+| `/#proyectos` | Franjas de proyectos | Alta (existe) |
+| `/#servicios` | Oferta: webs locales + clases | Alta (existe) |
+| `/#proceso` | Cómo encargar una web (briefing → diseño → publicación) | Alta (existe) |
+| `/#sobre` | Bio breve (formación, Las Rozas) | Alta (existe) |
 | `/#contacto` | Email, WhatsApp, LinkedIn, GitHub | Alta (existe) |
-| `/#servicios` o franja Servicios | Oferta: webs para negocios locales | Alta (pendiente de copy/UI) |
-| `/#sobre` o `/sobre` | Credibilidad: DAW/DAM, Las Rozas | Alta (pendiente) |
 
 ### Clases
 
 | Ruta | Rol |
 |---|---|
 | `/clases` | Hub de asignaturas |
+| `/clases#faq` | Preguntas frecuentes (sin tarifas inventadas) |
 | `/clases/<slug>` | Ficha |
 | `/clases/<slug>/teoria` | Índice de teoría |
 | `/clases/<slug>/teoria/<tema>` | Tema |
@@ -54,8 +58,6 @@ Móvil: WhatsApp + botón texto «Menú» (drawer solo con esos enlaces). Sticky
 
 ## Prioridad media (cuando el copy esté listo)
 
-- FAQ de clases (`/clases#faq` o `/clases/faq`): precios solo si son reales.
-- Proceso breve de encargo web (briefing → diseño → publicación).
 - `/proyectos` como página propia solo si la home se satura.
 
 ## YAGNI (no añadir por defecto)

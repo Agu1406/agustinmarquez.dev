@@ -55,10 +55,41 @@ export function assertLegalIdentity(): void {
   }
 }
 
-/** Imagen del hero de portada (stock temporal; ver DESIGN.md). */
+/** Imagen del hero de portada: captura real de un proyecto publicado. */
 export const HOME_HERO_IMAGE = {
   src: "/home/hero-dev.webp",
-  alt: "Pantalla de ordenador con código de programación",
+  alt: "Captura de la portada de Los Cerrajeros Madrid",
+} as const;
+
+/** Copy de la franja Servicios (home). Solo afirmaciones de CONTEXT.md / LEGAL. */
+export const HOME_SERVICIOS = {
+  title: "Servicios",
+  body: `${LEGAL.actividad} para negocios locales en Madrid y Las Rozas: sitios claros, con datos legales y contacto usable. También doy clases de programación online (apuntes, tests y reserva).`,
+} as const;
+
+/** Proceso de encargo (home). Sin tarifas. */
+export const HOME_PROCESO = {
+  title: "Cómo encargar una web",
+  steps: [
+    {
+      name: "Briefing",
+      text: "Me escribes por correo o WhatsApp: qué necesitas, para quién es el sitio y plazos.",
+    },
+    {
+      name: "Diseño y desarrollo",
+      text: "Montamos la web con tu contenido real, contacto usable y páginas legales.",
+    },
+    {
+      name: "Publicación",
+      text: "Publicamos en tu dominio y dejamos el sitio listo para que te encuentren.",
+    },
+  ],
+} as const;
+
+/** Copy de la franja Sobre (home). Formación ya publicada en CLASES_HUB. */
+export const HOME_SOBRE = {
+  title: "Sobre mí",
+  body: `Me llamo ${LEGAL.titular}. Cursé DAW, DAM e Ingeniería Industrial y trabajo desde Las Rozas de Madrid. Diseño y programo webs de cliente y doy clases particulares online.`,
 } as const;
 
 /** Orden: stack custom más fuerte primero; CMS/SaaS al final. */

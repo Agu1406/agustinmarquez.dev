@@ -67,7 +67,7 @@ Patrón compartido entre webs (mismas medidas que Cerrajería/Getafe). Aquí el 
 
 ## Imágenes de la portada (proyectos)
 
-Cada proyecto en `PROJECTS` usa una captura del viewport de su URL principal (`frontend/public/home/proyecto-*-shot.webp`). El `alt` indica que es captura de esa portada. Regenerar con `node scripts/capture-project-homes.mjs` desde `frontend/`. El hero del portfolio (`hero-dev.webp`) puede seguir siendo stock.
+Cada proyecto en `PROJECTS` usa una captura del viewport de su URL principal (`frontend/public/home/proyecto-*-shot.webp`). El `alt` indica que es captura de esa portada. Regenerar con `node scripts/capture-project-homes.mjs` desde `frontend/`. El hero del portfolio (`hero-dev.webp`) es captura real de un proyecto publicado (regenerar con `node scripts/capture-hero.mjs`); el `alt` es factual, no stock ni foto de IA.
 
 ## Covers del hub `/clases` (logos / marcas)
 

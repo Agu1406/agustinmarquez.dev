@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HomePanel } from "../../components/HomePanel";
-import { CLASES, CLASES_HUB, urlReserva } from "../../lib/clases";
+import { CLASES, CLASES_FAQ, CLASES_HUB, urlReserva } from "../../lib/clases";
 import { buildPageMetadata } from "../../lib/seo";
 import { getTemario } from "../../lib/teoria";
 import { getBanco } from "../../lib/tests/bancos";
@@ -26,6 +26,11 @@ export default function ClasesIndex() {
           </h1>
           <p className="s-muted mt-6 text-lg leading-relaxed">
             {CLASES_HUB.description}
+          </p>
+          <p className="s-muted mt-4 text-base">
+            <a href="#faq" className="s-link">
+              Preguntas frecuentes
+            </a>
           </p>
         </div>
       </section>
@@ -86,6 +91,29 @@ export default function ClasesIndex() {
           </HomePanel>
         );
       })}
+
+      <section
+        id="faq"
+        aria-labelledby="titulo-faq"
+        className="s-band s-band-dark scroll-mt-16"
+      >
+        <div className="s-band-inner max-w-3xl">
+          <h2
+            id="titulo-faq"
+            className="text-3xl font-bold tracking-tight md:text-4xl"
+          >
+            Preguntas frecuentes
+          </h2>
+          <div className="s-faq mt-6">
+            {CLASES_FAQ.map((item) => (
+              <details key={item.q} className="s-faq-item">
+                <summary>{item.q}</summary>
+                <p className="s-muted">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="s-band" aria-label="Créditos de marcas">
         <div className="s-band-inner max-w-3xl">

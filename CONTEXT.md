@@ -1,0 +1,91 @@
+# Contexto del negocio — agustinmarquez.dev
+
+Datos reales del titular. Fuente de código: `frontend/app/lib/site.ts` (`SITE`, `LEGAL`, `CAL`). No inventar fuera de esta ficha.
+
+---
+
+## 1. Identidad
+
+| Campo | Valor |
+|-------|--------|
+| Nombre comercial | Agustín Márquez |
+| Nombre corto | Agustín |
+| Tagline | Desarrollo web para negocios en Madrid |
+| Descripción (SEO) | Portfolio y clases de programación online |
+| Claim / frase hero | Diseño y programo sitios web para negocios locales en Madrid y Las Rozas |
+| Locale | es_ES |
+| Dominio | agustinmarquez.dev |
+| URL | https://agustinmarquez.dev |
+
+## 2. Contacto
+
+| Campo | Valor |
+|-------|--------|
+| Teléfono (mostrar) | 691 64 36 61 |
+| Teléfono (E.164 / tel:) | +34691643661 |
+| Email | agustin6041@outlook.es |
+| Reserva / cita (URL) | https://cal.com/agustin-antonio-marquez-pina-pgqu0f/clase |
+| WhatsApp | https://wa.me/34691643661 |
+| LinkedIn | https://www.linkedin.com/in/agustin6041/ |
+| GitHub | https://github.com/Agu1406 |
+
+## 3. Dirección
+
+| Campo | Valor |
+|-------|--------|
+| Ciudad | Las Rozas de Madrid |
+| Región | Madrid |
+| País | España |
+| Domicilio (legal) | Las Rozas de Madrid, Madrid, España |
+
+## 4. Horario
+
+No publicado en la web (clases y encargos bajo cita / Cal.com).
+
+## 5. Legal (LSSI)
+
+| Campo | Valor |
+|-------|--------|
+| Titular | Agustín Antonio Marquéz Piña |
+| NIF/CIF | 54951141R |
+| Email | agustin6041@outlook.es |
+| Domicilio | Las Rozas de Madrid, Madrid, España |
+| Actividad | Diseño y desarrollo de sitios web |
+| Última actualización legal | 27 de noviembre de 2026 |
+
+## 6. Servicios / oferta (resumen)
+
+| Nombre | Precio | Notas |
+|--------|--------|-------|
+| Sitios web para negocios locales | No publicado | Sin tarifas inventadas en la web |
+| Clases particulares de programación online | Bajo reserva Cal.com | Hub `/clases` |
+
+## 7. Navegación prevista
+
+| Href | Etiqueta |
+|------|----------|
+| `/` | Inicio |
+| `/#proyectos` | Proyectos |
+| `/#servicios` | Servicios |
+| `/#sobre` | Sobre |
+| `/clases` | Clases |
+| `/#contacto` | Contacto |
+
+Detalle: `design/ia/navigation.md`.
+
+## 8. Afirmaciones permitidas
+
+| Afirmación | Fuente / prueba |
+|------------|-----------------|
+| Diseño y desarrollo de sitios web | `LEGAL.actividad` |
+| Webs para negocios locales en Madrid y Las Rozas | Hero de portada |
+| Cursó DAW, DAM e Ingeniería Industrial | `CLASES_HUB` en `clases.ts` |
+| Clases particulares online desde Madrid | `CLASES_HUB` |
+| Proyectos enlazados (Cerrajeros, Ikaro, Motorwears, Tejados) | `PROJECTS` + URLs públicas |
+
+## 9. Medios
+
+| Qué | Estado | Permisos |
+|-----|--------|----------|
+| Hero `hero-dev.webp` | Captura real (portada Los Cerrajeros Madrid) | Uso en portfolio propio; regenerar con `node scripts/capture-hero.mjs` |
+| Capturas `proyecto-*-shot.webp` | Capturas de portadas de clientes | Uso en portfolio propio |

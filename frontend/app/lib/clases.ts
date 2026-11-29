@@ -38,6 +38,30 @@ export const CLASES_HUB = {
     "Clases de programación online en Madrid: Grado Superior y universitario. Apuntes, tests y reserva con Agustín Antonio Marquéz Piña.",
 } as const;
 
+/** FAQ del hub /clases. Sin tarifas numéricas. */
+export const CLASES_FAQ = [
+  {
+    q: "¿Las clases son online?",
+    a: "Sí. Son clases particulares online desde Madrid.",
+  },
+  {
+    q: "¿Cómo reservo una hora?",
+    a: "Con el botón Reservar (Cal.com) en esta web o en la barra inferior del móvil. También puedes escribir por WhatsApp.",
+  },
+  {
+    q: "¿Qué incluye?",
+    a: "Apuntes, tests y reserva de hora según la asignatura. En cada ficha ves qué hay listo.",
+  },
+  {
+    q: "¿Qué materias das?",
+    a: "Las del catálogo de esta página: lenguajes, móvil, bases de datos y materias de apoyo de Grado Superior y universidad.",
+  },
+  {
+    q: "¿Cuánto cuesta?",
+    a: "El precio se concreta al reservar o por WhatsApp.",
+  },
+] as const;
+
 function logo(slug: string, alt: string): ClaseCover {
   return { src: `/clases/covers/${slug}.svg`, alt, kind: "logo" };
 }
