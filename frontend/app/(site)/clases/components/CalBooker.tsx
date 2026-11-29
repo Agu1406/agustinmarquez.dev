@@ -2,7 +2,7 @@
 
 import Cal, { getCalApi } from "@calcom/embed-react";
 import Link from "next/link";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 
 type Props = {
   /** Ruta Cal.com sin dominio, p. ej. usuario/clase. */
@@ -18,6 +18,8 @@ type Props = {
    * Si false, espera un clic (fichas).
    */
   autoStart?: boolean;
+  /** Día preseleccionado YYYY-MM-DD (días libres accionables). */
+  selectedDate?: string;
 };
 
 /**
@@ -30,9 +32,14 @@ export function CalBooker({
   materia,
   asignaturaPrefill,
   autoStart = false,
+  selectedDate,
 }: Props) {
   const ns = useId().replace(/:/g, "");
-  const [mostrar, setMostrar] = useState(autoStart);
+  const [mostrar, setMostrar] = useState(autoStart || Boolean(selectedDate));
+
+  useEffect(() => {
+    if (selectedDate) setMostrar(true);
+  }, [selectedDate]);
 
   useEffect(() => {
     if (!mostrar) return;
@@ -49,7 +56,12 @@ export function CalBooker({
     return () => {
       cancelled = true;
     };
-  }, [mostrar, ns]);
+  }, [mostrar, ns, selectedDate]);
+
+  const month = useMemo(() => {
+    if (!selectedDate || !/^\d{4}-\d{2}-\d{2}$/.test(selectedDate)) return undefined;
+    return selectedDate.slice(0, 7);
+  }, [selectedDate]);
 
   const config: Record<string, string> = {
     layout: "month_view",
@@ -58,23 +70,41 @@ export function CalBooker({
   if (asignaturaPrefill) {
     config.asignatura = asignaturaPrefill;
   }
+  if (selectedDate) {
+    config.date = selectedDate;
+  }
+  if (month) {
+    config.month = month;
+  }
+
+  const calLinkWithDate = useMemo(() => {
+    if (!selectedDate) return calLink;
+    const sep = calLink.includes("?") ? "&" : "?";
+    let link = `${calLink}${sep}date=${encodeURIComponent(selectedDate)}`;
+    if (month) link += `&month=${encodeURIComponent(month)}`;
+    return link;
+  }, [calLink, selectedDate, month]);
+
+  const fallbackWithDate = useMemo(() => {
+    if (!selectedDate) return urlFallback;
+    const sep = urlFallback.includes("?") ? "&" : "?";
+    return `${urlFallback}${sep}date=${encodeURIComponent(selectedDate)}`;
+  }, [urlFallback, selectedDate]);
 
   return (
-    <div>
+    <div id="calendario">
       <p className="s-muted max-w-xl">
-        Elige día y hora en el calendario (vista mensual: solo puedes pulsar
-        los días con hueco). Al mostrar el calendario se carga Cal.com, un
-        servicio de terceros que recibe tu nombre, tu correo y las notas de la
-        reserva. Consulta la{" "}
+        Marca un día libre en el calendario, elige la hora y deja tu nombre y
+        correo. El calendario lo gestiona Cal.com; al usarlo se aplican su
+        tratamiento de datos y las{" "}
         <Link href="/privacidad" className="s-link">
-          política de privacidad
+          políticas de privacidad
         </Link>{" "}
-        y la{" "}
+        y{" "}
         <Link href="/cookies" className="s-link">
-          de cookies
-        </Link>
-        . Si eres menor de edad, la reserva la hace tu madre, tu padre o tu
-        tutor.
+          cookies
+        </Link>{" "}
+        de esta web. Si eres menor, reserva tu madre, tu padre o tu tutor.
       </p>
 
       {!mostrar && (
@@ -97,15 +127,16 @@ export function CalBooker({
             title={`Calendario de reservas de ${materia}`}
           >
             <Cal
+              key={`${calLinkWithDate}-${selectedDate ?? "none"}`}
               namespace={ns}
-              calLink={calLink}
+              calLink={calLinkWithDate}
               config={config}
               style={{ width: "100%", height: "100%", overflow: "scroll" }}
             />
           </div>
           <p className="mt-4">
             <a
-              href={urlFallback}
+              href={fallbackWithDate}
               className="s-link"
               target="_blank"
               rel="noopener noreferrer"
@@ -119,7 +150,7 @@ export function CalBooker({
 
       <noscript>
         <p className="mt-6">
-          <a href={urlFallback} className="s-btn">
+          <a href={fallbackWithDate} className="s-btn">
             Reservar en Cal.com
           </a>
         </p>

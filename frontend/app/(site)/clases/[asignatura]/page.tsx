@@ -85,7 +85,7 @@ export default async function ClasePage({ params }: Props) {
           Reservar clase
         </h2>
         <div className="mt-3">
-          <DiasLibresAviso />
+          <DiasLibresAviso asignaturaSlug={clase.slug} />
           <ReservaClase clase={clase} />
         </div>
       </section>

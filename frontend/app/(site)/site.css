@@ -669,6 +669,61 @@
   color: var(--s-text);
 }
 
+.site-theme .s-aviso-dias {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.site-theme .s-aviso-dias li {
+  margin: 0;
+}
+
+.site-theme .s-aviso-dia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--s-line);
+  border-radius: 4px;
+  background: var(--s-bg);
+  color: var(--s-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 150ms, color 150ms;
+}
+
+.site-theme .s-aviso-dia:hover {
+  border-color: var(--s-accent);
+  color: var(--s-accent);
+}
+
+.site-theme .s-aviso-dia:focus-visible {
+  outline: 2px solid var(--s-accent);
+  outline-offset: 2px;
+}
+
+.site-theme .s-aviso-dia-label {
+  flex: 1 1 auto;
+}
+
+.site-theme .s-aviso-dia-meta {
+  flex: 0 0 auto;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--s-muted);
+}
+
+.site-theme .s-aviso-dia:hover .s-aviso-dia-meta {
+  color: var(--s-accent);
+}
+
 .site-theme .s-aviso-pie {
   margin-top: 0.75rem !important;
   font-size: 0.95rem !important;

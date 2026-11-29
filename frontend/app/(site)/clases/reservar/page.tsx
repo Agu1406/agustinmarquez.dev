@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   calLinkReserva,
   getClase,
+  isFechaReserva,
   pathReserva,
   urlReserva,
 } from "../../../lib/clases";
@@ -11,22 +12,23 @@ import { CalBooker } from "../components/CalBooker";
 import { DiasLibresAviso } from "../components/DiasLibresAviso";
 
 type Props = {
-  searchParams: Promise<{ asignatura?: string }>;
+  searchParams: Promise<{ asignatura?: string; date?: string }>;
 };
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Reservar clase",
   description:
-    "Reserva una clase particular online: elige día y hora en el calendario (vista mensual con los días que tienen hueco).",
+    "Reserva una clase particular online con Agustín Márquez. Elige día y hora desde Madrid.",
   path: "/clases/reservar",
 });
 
 export default async function ReservarPage({ searchParams }: Props) {
-  const { asignatura: slug } = await searchParams;
+  const { asignatura: slug, date: dateRaw } = await searchParams;
   const clase = slug ? getClase(slug) : undefined;
   const materia = clase?.nombre ?? "programación";
   const calLink = calLinkReserva(clase);
   const fallback = urlReserva(clase);
+  const selectedDate = isFechaReserva(dateRaw) ? dateRaw : undefined;
 
   return (
     <div className="s-clases-home">
@@ -53,8 +55,9 @@ export default async function ReservarPage({ searchParams }: Props) {
             {clase ? ` de ${clase.nombre}` : ""}
           </h1>
           <p className="s-muted mt-6 text-lg leading-relaxed">
-            El calendario muestra el mes: los días sin hueco no se pueden
-            pulsar. Completa la reserva aquí, sin salir de esta web.
+            Elige día y hora para tu clase
+            {clase ? ` de ${clase.nombre}` : ""}. La reserva se confirma al
+            terminar el formulario.
           </p>
           {!clase && slug && (
             <p role="status" className="s-muted mt-4 text-base">
@@ -85,12 +88,13 @@ export default async function ReservarPage({ searchParams }: Props) {
             Calendario
           </h2>
           <div className="mt-4">
-            <DiasLibresAviso />
+            <DiasLibresAviso asignaturaSlug={clase?.slug} />
             <CalBooker
               calLink={calLink}
               urlFallback={fallback}
               materia={materia}
               asignaturaPrefill={clase?.nombre}
+              selectedDate={selectedDate}
               autoStart
             />
           </div>

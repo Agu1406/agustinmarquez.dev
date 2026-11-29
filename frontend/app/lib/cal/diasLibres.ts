@@ -74,7 +74,7 @@ function labelFecha(ymd: string): string {
   return new Intl.DateTimeFormat("es-ES", {
     timeZone: "UTC",
     weekday: "long",
-    day: "numeric",
+    day: "2-digit",
     month: "long",
   }).format(dt);
 }

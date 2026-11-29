@@ -220,10 +220,26 @@ export function getClase(slug: string): Clase | undefined {
   return CLASES.find((clase) => clase.slug === slug);
 }
 
+/** YYYY-MM-DD válido para Cal.com / query. */
+export function isFechaReserva(value: string | undefined | null): value is string {
+  if (!value) return false;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const t = Date.parse(`${value}T12:00:00Z`);
+  return Number.isFinite(t);
+}
+
 /** Ruta interna de reserva (misma pestaña). Sin clase = evento general. */
-export function pathReserva(clase?: Pick<Clase, "slug">): string {
-  if (!clase) return "/clases/reservar";
-  return `/clases/reservar?asignatura=${encodeURIComponent(clase.slug)}`;
+export function pathReserva(
+  clase?: Pick<Clase, "slug">,
+  opts?: { date?: string },
+): string {
+  const params = new URLSearchParams();
+  if (clase) params.set("asignatura", clase.slug);
+  if (opts?.date && isFechaReserva(opts.date)) {
+    params.set("date", opts.date);
+  }
+  const q = params.toString();
+  return q ? `/clases/reservar?${q}#calendario` : "/clases/reservar#calendario";
 }
 
 /** calLink del embed (usuario/evento), sin dominio. */

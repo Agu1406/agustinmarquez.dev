@@ -1,4 +1,5 @@
 import { getDiasLibres } from "../../../lib/cal/diasLibres";
+import { pathReserva } from "../../../lib/clases";
 
 function formatHoras(horas: number): string {
   return horas % 1 === 0
@@ -6,22 +7,28 @@ function formatHoras(horas: number): string {
     : horas.toFixed(1).replace(".", ",");
 }
 
+type Props = {
+  /** Slug de materia para el enlace a /clases/reservar. */
+  asignaturaSlug?: string;
+};
+
 /**
- * Aviso destacado de próximos días libres / con más horas (Cal.com).
- * Sin CAL_API_KEY o sin datos: mismo bloque, pista genérica (sigue visible).
+ * Aviso de próximos días con más huecos.
+ * Cada fecha enlaza a /clases/reservar con esa fecha en el calendario.
  */
-export async function DiasLibresAviso() {
+export async function DiasLibresAviso({ asignaturaSlug }: Props) {
   const dias = await getDiasLibres();
+  const claseRef = asignaturaSlug ? { slug: asignaturaSlug } : undefined;
 
   if (dias.length === 0) {
     return (
       <aside className="s-aviso" role="status" aria-labelledby="aviso-dias-libres">
         <p id="aviso-dias-libres" className="s-aviso-titulo">
-          Días libres (más horas)
+          Días con más huecos
         </p>
         <p>
-          En el calendario (vista mensual) solo se pueden pulsar los días con
-          hueco. Los días libres suelen concentrar más horas: elígelos ahí.
+          Algunos días tengo más horas libres (suelen ser mis días de
+          descanso). Cuando haya fechas próximas, aparecerán aquí.
         </p>
       </aside>
     );
@@ -30,18 +37,30 @@ export async function DiasLibresAviso() {
   return (
     <aside className="s-aviso" role="status" aria-labelledby="aviso-dias-libres">
       <p id="aviso-dias-libres" className="s-aviso-titulo">
-        Días libres (más horas)
+        Días con más huecos
       </p>
-      <p>Próximas fechas con más huecos disponibles:</p>
-      <ul>
+      <p>
+        Estos días tengo más horas disponibles. Si te viene bien uno, ábrelo
+        y elige la hora:
+      </p>
+      <ul className="s-aviso-dias">
         {dias.map((d) => (
           <li key={d.date}>
-            {d.label}
-            <span className="s-muted"> (~{formatHoras(d.horasAprox)} h)</span>
+            <a
+              href={pathReserva(claseRef, { date: d.date })}
+              className="s-aviso-dia"
+            >
+              <span className="s-aviso-dia-label">{d.label}</span>
+              <span className="s-aviso-dia-meta">
+                ~{formatHoras(d.horasAprox)} h
+              </span>
+            </a>
           </li>
         ))}
       </ul>
-      <p className="s-aviso-pie">Elígelos en el calendario de abajo.</p>
+      <p className="s-aviso-pie">
+        Si no te encajan, mira el resto de días en el calendario.
+      </p>
     </aside>
   );
 }
