@@ -1,11 +1,11 @@
 ---
-description: Referencias visuales, skills de diseño/movimiento y herramientas. Design DNA primero; no copiar colores ni efectos de terceros.
+description: Referencias visuales, skills de diseño/movimiento, catálogos de rules y herramientas. Design DNA primero; no copiar colores ni efectos de terceros.
 alwaysApply: true
 ---
 
 # Inspiración, skills y herramientas
 
-Fuente: \IGNORAR.md\. Inspiran estructura y movimiento. No copiar código, fotos ni paleta de terceros. **El look lo define \DESIGN.md\ de este repo** (dark-only).
+Fuente: `IGNORAR.md`. Inspiran estructura y movimiento. No copiar código, fotos ni paleta de terceros. **El look lo define `DESIGN.md` de este repo** (dark-only).
 
 ## Webs
 
@@ -14,17 +14,31 @@ Fuente: \IGNORAR.md\. Inspiran estructura y movimiento. No copiar código, fotos
 - [shadergradient.co](https://shadergradient.co) — fondos 3D animados.
 - [unicorn.studio](https://unicorn.studio) — sitios de inspiración.
 
-Lenis, GSAP, Three.js o Lottie no se añaden salvo que se pida o que este \DESIGN.md\ lo autorice.
+Lenis, GSAP, Three.js o Lottie no se añaden salvo que se pida o que este `DESIGN.md` lo autorice.
 
-## Skills (repos públicos, sin pago)
+## Skills de diseño (repos públicos, sin pago)
 
 Las skills no son prompts: se instalan una vez. Empieza por Design DNA. Se apilan: Design DNA marca dirección (**descartar colores y efectos** de la referencia), GSAP y Motion el movimiento, Three.js la profundidad, Genjutsu el pase final.
 
-1. Three.js (\CloudAl-X/threejs-skills\)
-2. GSAP (\greensock/gsap-skills\ / \GreenSock/gsap-skills\)
-3. Design DNA (\zanwei/design-dna\)
-4. Motion Design (\lottiefiles/motion-design-skill\ / \LottieFiles/motion-design-skill\)
-5. Genjutsu (\AThevon/genjutsu\ / \Athevon/genjutsu\)
+1. Three.js (`CloudAl-X/threejs-skills`)
+2. GSAP (`greensock/gsap-skills` / `GreenSock/gsap-skills`)
+3. Design DNA (`zanwei/design-dna`)
+4. Motion Design (`lottiefiles/motion-design-skill` / `LottieFiles/motion-design-skill`)
+5. Genjutsu (`AThevon/genjutsu` / `Athevon/genjutsu`)
+
+**No instalar** el catálogo entero de motion/3D si `DESIGN.md` no lo pide.
+
+## Catálogos de rules / skills (consultar, no volcar)
+
+Usar como **referencia** para destilar 1–2 ideas; nunca copiar el repo entero a `.cursor/rules/`.
+
+| Catálogo | Uso aquí |
+|----------|----------|
+| [PatrickJS/awesome-cursorrules](https://github.com/PatrickJS/awesome-cursorrules) | Ideas Next/App Router → ya destiladas en `nextjs-app-router.mdc` (sin shadcn/Lucide/Zod). |
+| [spencerpauly/awesome-cursor-skills](https://github.com/spencerpauly/awesome-cursor-skills) | Skills opcionales si el usuario pide instalarlas: p. ej. `verifying-in-browser`, `accessibility-auditing`. |
+| Colecciones enterprise (SOC2, DDD completo, 4k+ líneas) | **No** en este portfolio (YAGNI). |
+
+Precedencia al absorber: ley ES → `IGNORAR.md` / `DESIGN.md` → rules de este repo.
 
 ## Cinco herramientas para que parezca de 10.000 €
 
@@ -36,4 +50,4 @@ Las skills no son prompts: se instalan una vez. Empieza por Design DNA. Se apila
 
 ## Rules UX (Spencer Goldade / cursor-designer)
 
-Perfil lean + IA + microcopy en \.cursor/rules/design/\ (origen: [spencergoldade/cursor-designer](https://github.com/spencergoldade/cursor-designer)). **Subordinadas** a la ley española, \IGNORAR.md\, \DESIGN.md\ y al resto de rules de este repo. Sitemap: \design/ia/navigation.md\. No binders enterprise/métricas.
+Perfil lean + IA + microcopy en `.cursor/rules/design/` (origen: [spencergoldade/cursor-designer](https://github.com/spencergoldade/cursor-designer)). **Subordinadas** a la ley española, `IGNORAR.md`, `DESIGN.md` y al resto de rules de este repo. Sitemap: `design/ia/navigation.md`. No binders enterprise/métricas.

@@ -1,0 +1,40 @@
+---
+description: Seguridad web mínima del monorepo (secretos, Cal API, XSS, comandos). Subordinada a ley ES e IGNORAR.md.
+alwaysApply: true
+---
+
+# Seguridad web (lean)
+
+Precedencia: ley española / RGPD / LOPDGDD → `IGNORAR.md` → esta rule. No sustituye `legal-no-demandas.mdc`.
+
+Destilado de buenas prácticas (p. ej. ideas tipo matank001/cursor-security-rules); **corto** y específico de este sitio. No binders SOC2/OWASP enterprise.
+
+## Secretos
+
+- Solo en `.env.local` / variables del hosting. Nunca en git, issues ni chat.
+- Si un secreto se pega en el chat: avisar de rotar; no repetir la clave en la respuesta.
+- `CAL_API_KEY`: solo módulos server bajo `frontend/app/lib/cal/`. No importar desde Client Components.
+- Plantilla: `frontend/.env.example` (sin valores reales).
+
+## Contenido y XSS
+
+- Teoría/tests: bloques tipados (`TeoriaBloque`, etc.) renderizados por componentes; **no** `dangerouslySetInnerHTML` sin revisión explícita.
+- No ejecutar HTML crudo de strings de temario o enunciados.
+
+## Terceros (Cal.com)
+
+- Embed bajo demanda (`CalBooker`); copy legal/cookies ya en páginas.
+- No inventar `eventTypeId`, `scheduleId`, usernames o booking UIDs: leer `CAL` en `site.ts` o MCP Cal / API.
+- Reserva pública: `pathReserva` + `/clases/reservar`; fallback Cal.com solo como enlace secundario.
+
+## Agente / terminal
+
+- No comandos destructivos (`rm -rf`, force push, reset hard) sin petición explícita del usuario.
+- No `--no-verify` en commits salvo petición explícita.
+- No exfiltrar `.env*` ni volcar su contenido en la conversación.
+
+## Anti-patrones
+
+- Hardcodear API keys en `site.ts` o componentes.
+- «Arreglar» pegando la clave otra vez en el chat.
+- Añadir SDKs de analítica/auth sin minimización RGPD y sin pedirlo.

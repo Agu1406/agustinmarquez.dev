@@ -1,0 +1,45 @@
+---
+description: Next.js App Router (RSC, metadata, Image, cache) adaptado a este monorepo. Sin shadcn, Zod obligatorio ni Lucide.
+globs:
+  - frontend/app/**/*.ts
+  - frontend/app/**/*.tsx
+  - frontend/next.config.*
+alwaysApply: false
+---
+
+# Next.js App Router (este repo)
+
+Precedencia: ley española → `IGNORAR.md` / `DESIGN.md` → resto de rules → esta. Look solo con `--s-*` en `frontend/app/(site)/site.css`.
+
+Ideas destiladas de catálogos públicos (p. ej. PatrickJS/awesome-cursorrules); **reescritas** para agustinmarquez.dev. No copiar reglas que impongan shadcn, Lucide, Inter/Geist o Zod obligatorio.
+
+## Componentes
+
+- **Server Components por defecto.** `'use client'` solo con estado, efectos, eventos de usuario o embeds (p. ej. `CalBooker`).
+- No convertir páginas enteras en client solo por un widget: extrae el cliente al componente mínimo.
+- Estados de carga/error reales cuando haya async; sin skeleton de adorno si no hay carga.
+
+## Datos y cache
+
+- Fetch en servidor cuando baste (p. ej. `lib/cal/diasLibres.ts`).
+- Usa `revalidate` / `unstable_cache` con sentido (Cal ~1 h); no inventar capas de estado global.
+- Fuentes de verdad: `lib/site.ts`, `lib/clases.ts`, `lib/teoria`, `lib/tests`. No duplicar.
+
+## Routing y SEO
+
+- App Router bajo `frontend/app/(site)/`.
+- Metadata con `buildPageMetadata` / `lib/seo.ts`; sitemap y robots existentes.
+- Tests de clase: `noindex` (ya en convención).
+- URLs legales estables (`/privacidad`, `/aviso-legal`); si se mueven, redirección.
+
+## Media y tipografía
+
+- `next/image` para capturas/hero; `alt` factual.
+- Fuentes del layout (Schibsted / JetBrains). **No** Inter, Geist, Space Grotesk.
+
+## Anti-patrones
+
+- Instalar shadcn/MUI/Chakra o Lucide «porque es Next».
+- Imponer Zod en todo formulario (no hay stack de forms Zod aquí).
+- Parallel routes / intercepting routes / micro-arquitectura sin necesidad (YAGNI).
+- Inventar design tokens Tailwind aparte de `--s-*`.

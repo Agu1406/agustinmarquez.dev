@@ -36,7 +36,7 @@ Use this when designing or updating forms, wizards, and input-heavy flows.
   - **Contextual** – attach errors to fields or regions rather than only showing a global message.
 - Where possible, **preserve user input** and pre-fill fields when retrying to prevent rework.
 
-For tone and phrasing of errors and general microcopy patterns, see `.cursor/rules/frontend/ux-writing-and-microcopy.mdc` and `DESIGN.md` (prohibido / tono) + `IGNORAR.md`.
+For tone and phrasing of errors and general microcopy patterns, see `.cursor/rules/design/ux-writing-and-microcopy.mdc` and `DESIGN.md` (prohibido / tono) + `IGNORAR.md`.
 
 ## Form Layout and Flow
 
@@ -49,6 +49,6 @@ For tone and phrasing of errors and general microcopy patterns, see `.cursor/rul
 ## Anti-patterns
 
 - Do **not** clear the entire form when a single field fails validation.
-- Do **not** rely solely on red color or subtle icons to communicate errors; pair with descriptive text. For form-specific accessibility (labels, focus, screen readers), see `.cursor/rules/frontend/accessibility-frontend.mdc`.
+- Do **not** rely solely on red color or subtle icons to communicate errors; pair with descriptive text. For form-specific accessibility (labels, focus, screen readers), see `.cursor/rules/design/accessibility-frontend.mdc`.
 - Do **not** hide mandatory fields or requirements until after users encounter errors; state key requirements upfront.
 

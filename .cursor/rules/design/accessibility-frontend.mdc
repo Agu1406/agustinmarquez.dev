@@ -22,7 +22,7 @@ Rules curated by **Spencer Goldade (spencergoldade.ca)**.
 
 Use this when working on frontend components or views that users interact with via mouse, touch, or keyboard.
 
-**Relationship to other a11y guidance:** Principles (WCAG target, keyboard, semantics) are in `.cursor/rules/design/design-core.mdc`. This file defines frontend implementation. QA checklists that reference accessibility are in `.cursor/rules/binders/design-quality-testing.mdc`.
+**Relationship to other a11y guidance:** Principles (WCAG target, keyboard, semantics) are in `.cursor/rules/design/design-core.mdc`. This file defines frontend implementation. QA checklists that reference accessibility are in `.cursor/rules/design/design-quality-testing.mdc`.
 
 ## Core Accessibility Targets
 

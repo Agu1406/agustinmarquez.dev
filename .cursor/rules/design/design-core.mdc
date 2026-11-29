@@ -44,7 +44,7 @@ These principles apply to every task, regardless of stack, feature, or platform.
 - Use **consistent, noun-based labels** in the present tense; avoid cleverness and internal jargon.
 - Keep core navigation structures **predictable and stable**; avoid moving primary actions between views without strong reason.
 
-For implementation rules and patterns, see `.cursor/rules/frontend/ia-navigation-and-structure.mdc`. For your product’s sitemap and naming, use `design/ia/navigation.md` (see `design/ia/navigation.example.md` as a template).
+For implementation rules and patterns, see `.cursor/rules/design/ia-navigation-and-structure.mdc`. For your product’s sitemap and naming, use `design/ia/navigation.md`.
 
 ## Accessibility
 
@@ -52,7 +52,7 @@ For implementation rules and patterns, see `.cursor/rules/frontend/ia-navigation
 - Ensure that all key paths are **keyboard accessible**, with visible focus states and no keyboard traps.
 - Prefer **semantic structure** (headings, lists, landmarks) over purely visual positioning.
 
-For implementation (ARIA, keyboard patterns, focus management), see `.cursor/rules/frontend/accessibility-frontend.mdc`.
+For implementation (ARIA, keyboard patterns, focus management), see `.cursor/rules/design/accessibility-frontend.mdc`.
 
 ## Behavior When Trade-offs Arise
 
