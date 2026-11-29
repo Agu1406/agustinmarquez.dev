@@ -1,0 +1,48 @@
+---
+description: SEO técnico, AEO y GEO para este sitio Next (clases Madrid/España). Sin stuffing ni métricas inventadas.
+globs:
+  - frontend/app/**/page.tsx
+  - frontend/app/lib/seo.ts
+  - frontend/app/lib/clases.ts
+  - frontend/app/sitemap.ts
+  - frontend/app/robots.ts
+  - frontend/app/llms.txt/**
+alwaysApply: false
+---
+
+# SEO + GEO + AEO (este repo)
+
+Precedencia: ley ES → `IGNORAR.md` / `DESIGN.md` → rules actuales → esta. Look solo `--s-*`. No Lucide/shadcn.
+
+Intención principal de clases: **«Clases de {materia} online en Madrid / España»**. Elegibilidad y claridad; **no** prometas posiciones ni citas en IA.
+
+## Fuentes de verdad
+
+- Metadata y JSON-LD: `frontend/app/lib/seo.ts` (`buildPageMetadata`, `claseSeoTitle`, `claseSeoDescription`, `siteJsonLd`, `claseJsonLd`, `clasesFaqJsonLd`).
+- Copy hub/FAQ/catálogo: `frontend/app/lib/clases.ts` (`CLASES_HUB`, `CLASES_FAQ`, `CLASES`).
+- Contacto/legal: `SITE` / `LEGAL` en `site.ts`.
+- Sitemap / robots: `frontend/app/sitemap.ts`, `frontend/app/robots.ts`.
+- `llms.txt`: `frontend/app/llms.txt/route.ts` (convención low-cost; efecto en IA **no probado**).
+
+## Al editar páginas indexables
+
+- Title, description y canonical solo vía `buildPageMetadata`.
+- Un `h1` por vista; H2/H3 lógicos; alt factual (no keyword stuffing).
+- Fichas: title `claseSeoTitle`, description `claseSeoDescription` (Madrid/España); body con `descripcion` / temario.
+- FAQ: respuesta en la **primera frase**; texto visible antes que Schema.
+- JSON-LD solo desde helpers de `seo.ts` y solo hechos visibles en la página. Sin `Offer`/precio ni `aggregateRating` inventados.
+- Tests y `/animacion`: `noindex` (ya en convención).
+
+## GEO / AEO (lean)
+
+- Pasajes citables: sujeto explícito, hechos verificables, NAP coherente.
+- No doorway pages por ciudad; no reseñas falsas; no relleno IA masivo.
+- Bots: `robots.ts` permite rastreo general; no bloquear bots de recuperación sin decisión explícita del titular.
+- Auditorías: usar el skill del proyecto `.cursor/skills/seo-geo-aeo/` (`/seo-geo-aeo`). Separar observado vs inferido; sin inventar traffic/rankings/CWV.
+
+## Anti-patrones
+
+- Duplicar titles/descriptions fuera de `seo.ts` / `clases.ts`.
+- Schema de cosas que no se ven.
+- Keyword stuffing en H1 o alt.
+- «Garantizado en Google / ChatGPT».

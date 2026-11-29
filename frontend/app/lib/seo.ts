@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CLASES, CLASES_HUB, type Clase } from "./clases";
+import { CLASES, CLASES_FAQ, CLASES_HUB, type Clase } from "./clases";
 import { LEGAL, SITE } from "./site";
 
 /** Teléfono E.164 derivado del WhatsApp (sin inventar otro número). */
@@ -20,6 +20,12 @@ export const CLASES_FOOTER_SLUGS = [
   "sql",
   "react",
   "c",
+] as const;
+
+const AREA_SERVED = [
+  { "@type": "City", name: "Madrid" },
+  { "@type": "AdministrativeArea", name: "Comunidad de Madrid" },
+  { "@type": "Country", name: "España" },
 ] as const;
 
 type PageMetaInput = {
@@ -65,14 +71,20 @@ export function claseSeoTitle(clase: Clase): string {
   return `Clases de ${clase.nombre} online en Madrid`;
 }
 
+/** Meta description SERP: geo + modalidad; el body de la ficha sigue con descripcion/temario. */
+export function claseSeoDescription(clase: Clase): string {
+  return `Clases particulares de ${clase.nombre} online en Madrid (España). Temario de Grado Superior y universitario, apuntes o tests según la ficha, y reserva de hora.`;
+}
+
 export function claseSeoPath(slug: string): string {
   return `/clases/${slug}`;
 }
 
-/** JSON-LD global: persona + servicio profesional + catálogo de clases. */
+/** JSON-LD global: persona + servicios + catálogo de clases. */
 export function siteJsonLd(): Record<string, unknown> {
   const personId = `${SITE.url}/#person`;
-  const serviceId = `${SITE.url}/#servicio-web`;
+  const serviceWebId = `${SITE.url}/#servicio-web`;
+  const serviceClasesId = `${SITE.url}/#servicio-clases`;
   const catalogId = `${SITE.url}/clases#catalogo`;
 
   return {
@@ -96,15 +108,23 @@ export function siteJsonLd(): Record<string, unknown> {
       },
       {
         "@type": "ProfessionalService",
-        "@id": serviceId,
+        "@id": serviceWebId,
         name: "Desarrollo web para negocios en Madrid",
         url: SITE.url,
         description: HOME_SEO.description,
         provider: { "@id": personId },
-        areaServed: [
-          { "@type": "City", name: "Madrid" },
-          { "@type": "AdministrativeArea", name: "Comunidad de Madrid" },
-        ],
+        areaServed: [...AREA_SERVED],
+        email: SITE.email,
+        telephone: PHONE_E164,
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": serviceClasesId,
+        name: CLASES_HUB.title,
+        url: `${SITE.url}/clases`,
+        description: CLASES_HUB.metaDescription,
+        provider: { "@id": personId },
+        areaServed: [...AREA_SERVED],
         email: SITE.email,
         telephone: PHONE_E164,
       },
@@ -118,10 +138,11 @@ export function siteJsonLd(): Record<string, unknown> {
           position: index + 1,
           item: {
             "@type": "Course",
-            name: `Clases de ${clase.nombre}`,
-            description: clase.descripcion,
+            name: claseSeoTitle(clase),
+            description: claseSeoDescription(clase),
             url: `${SITE.url}/clases/${clase.slug}`,
             provider: { "@id": personId },
+            inLanguage: "es",
           },
         })),
       },
@@ -129,24 +150,38 @@ export function siteJsonLd(): Record<string, unknown> {
   };
 }
 
+/** FAQPage alineado con el HTML visible de /clases#faq. */
+export function clasesFaqJsonLd(): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: CLASES_FAQ.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+}
+
 /** JSON-LD de ficha de clase: Course + BreadcrumbList. */
 export function claseJsonLd(clase: Clase): Record<string, unknown> {
+  const personId = `${SITE.url}/#person`;
   const url = `${SITE.url}/clases/${clase.slug}`;
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Course",
-        name: `Clases de ${clase.nombre} online en Madrid`,
-        description: clase.descripcion,
+        name: claseSeoTitle(clase),
+        description: claseSeoDescription(clase),
         url,
-        provider: {
-          "@type": "Person",
-          name: LEGAL.titular,
-          url: SITE.url,
-        },
+        provider: { "@id": personId },
         educationalLevel: "Grado Superior y universitario",
         inLanguage: "es",
+        areaServed: [...AREA_SERVED],
       },
       {
         "@type": "BreadcrumbList",

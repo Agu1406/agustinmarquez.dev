@@ -23,6 +23,8 @@
   color: var(--s-text);
   font-family: var(--font-schibsted), system-ui, sans-serif;
   color-scheme: dark;
+  /* 100vw de .s-band incluye scrollbar; evita scroll horizontal en móvil */
+  overflow-x: clip;
 }
 
 .site-theme .s-muted {
@@ -821,7 +823,7 @@
 }
 
 .site-theme .s-faq-item[open] summary {
-  color: var(--s-fg);
+  color: var(--s-text);
 }
 
 .site-theme .s-faq-item p {
@@ -974,6 +976,12 @@
   background: var(--s-surface);
   color: inherit;
   font: inherit;
+}
+
+.site-theme .s-field:focus-visible,
+.site-theme .s-check input:focus-visible {
+  outline: 2px solid var(--s-accent);
+  outline-offset: 3px;
 }
 
 .site-theme textarea.s-field {

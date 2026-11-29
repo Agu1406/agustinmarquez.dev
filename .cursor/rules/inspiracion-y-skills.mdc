@@ -36,6 +36,8 @@ Usar como **referencia** para destilar 1–2 ideas; nunca copiar el repo entero 
 |----------|----------|
 | [PatrickJS/awesome-cursorrules](https://github.com/PatrickJS/awesome-cursorrules) | Ideas Next/App Router → ya destiladas en `nextjs-app-router.mdc` (sin shadcn/Lucide/Zod). |
 | [spencerpauly/awesome-cursor-skills](https://github.com/spencerpauly/awesome-cursor-skills) | Skills opcionales si el usuario pide instalarlas: p. ej. `verifying-in-browser`, `accessibility-auditing`. |
+| [RankSpotAI/awesome-seo-agent-skills](https://github.com/RankSpotAI/awesome-seo-agent-skills) | Índice SEO/GEO; **no** volcar el catálogo. |
+| [Mukiria/seo-geo-aeo](https://github.com/Mukiria/seo-geo-aeo) | Skill de auditoría → `.cursor/skills/seo-geo-aeo/` + rule `seo-geo.mdc`. |
 | Colecciones enterprise (SOC2, DDD completo, 4k+ líneas) | **No** en este portfolio (YAGNI). |
 
 Precedencia al absorber: ley ES → `IGNORAR.md` / `DESIGN.md` → rules de este repo.

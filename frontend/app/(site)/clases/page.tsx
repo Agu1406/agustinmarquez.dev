@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HomePanel } from "../../components/HomePanel";
+import { JsonLd } from "../../components/JsonLd";
 import { CLASES, CLASES_FAQ, CLASES_HUB, pathReserva } from "../../lib/clases";
-import { buildPageMetadata } from "../../lib/seo";
+import { buildPageMetadata, clasesFaqJsonLd } from "../../lib/seo";
 import { getTemario } from "../../lib/teoria";
 import { getBanco } from "../../lib/tests/bancos";
 
@@ -15,6 +16,8 @@ export const metadata: Metadata = buildPageMetadata({
 export default function ClasesIndex() {
   return (
     <div className="s-clases-home">
+      <JsonLd data={clasesFaqJsonLd()} />
+
       <section aria-labelledby="titulo-clases" className="s-band">
         <div className="s-band-inner max-w-3xl">
           <p className="s-muted s-mono text-sm">{CLASES_HUB.eyebrow}</p>

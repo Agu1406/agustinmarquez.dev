@@ -34,23 +34,24 @@ export default function Privacidad() {
         publicidad. El formulario de derechos solo abre tu programa de correo
         y no envía datos a este servidor. No se recogen datos personales de
         forma automática más allá de los registros técnicos descritos abajo.
-        La única excepción es la reserva de clases, que solo se activa si
-        pulsas el botón de reservar.
+        La única excepción es la reserva de clases con Cal.com, descrita
+        abajo.
       </p>
       <ul>
         <li>
-          <strong>Reservas de clases.</strong> En cada ficha de{" "}
+          <strong>Reservas de clases.</strong> En{" "}
+          <Link href="/clases/reservar" className="s-link">
+            /clases/reservar
+          </Link>{" "}
+          el calendario de Cal.com se carga al entrar (vista mensual
+          embebida). En la ficha de cada materia de{" "}
           <Link href="/clases" className="s-link">
             clases
           </Link>{" "}
-          puedes reservar con el calendario de Cal.com embebido en esta web (
-          <Link href="/clases/reservar" className="s-link">
-            /clases/reservar
-          </Link>
-          ). Al mostrar el calendario se carga ese servicio de terceros, y los
-          datos que escribes (nombre, correo, materia, notas y la hora elegida)
-          se guardan en mi cuenta de Cal.com. Hasta entonces no se carga nada
-          de Cal.com.
+          el embed solo se pide si pulsas «Mostrar calendario». Los datos que
+          escribes (nombre, correo, materia, notas y la hora elegida) se
+          guardan en mi cuenta de Cal.com. Fuera de esas pantallas no se carga
+          Cal.com.
         </li>
         <li>
           <strong>Correos electrónicos.</strong> Si escribes a {mail}, se

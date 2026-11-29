@@ -37,12 +37,12 @@ export default function Cookies() {
         La única excepción es el calendario de reservas. En{" "}
         <Link href="/clases/reservar" className="s-link">
           /clases/reservar
-        </Link>
-        , en la ficha de cada materia o al pulsar «Mostrar calendario», se
-        carga el booker de Cal.com embebido en esta web (vista mensual). Hasta
-        entonces no se pide nada a Cal.com. El calendario puede guardar cookies
-        en el dominio cal.com; este sitio no escribe ninguna cookie propia al
-        incrustarlo.
+        </Link>{" "}
+        el booker de Cal.com se carga al entrar (vista mensual embebida). En la
+        ficha de cada materia solo se pide al pulsar «Mostrar calendario».
+        Fuera de eso no se pide nada a Cal.com. El calendario puede guardar
+        cookies en el dominio cal.com; este sitio no escribe ninguna cookie
+        propia al incrustarlo.
       </p>
       <p>
         En una carga real del calendario, Cloudflare (el CDN de Cal.com)

@@ -1,0 +1,58 @@
+import { CLASES, CLASES_HUB } from "../lib/clases";
+import { CLASES_FOOTER_SLUGS } from "../lib/seo";
+import { LEGAL, SITE } from "../lib/site";
+
+/**
+ * Convención llms.txt (low-cost; efecto en motores de IA no confirmado).
+ * Solo hechos públicos alineados con el sitio.
+ */
+export function GET() {
+  const destacadas = CLASES_FOOTER_SLUGS.map((slug) =>
+    CLASES.find((clase) => clase.slug === slug),
+  ).filter((clase): clase is (typeof CLASES)[number] => Boolean(clase));
+
+  const lineasFichas = destacadas
+    .map(
+      (clase) =>
+        `- [Clases de ${clase.nombre} online en Madrid](${SITE.url}/clases/${clase.slug}): ${clase.descripcion}`,
+    )
+    .join("\n");
+
+  const body = `# ${SITE.domain}
+
+> Portfolio de ${LEGAL.titular}: ${LEGAL.actividad} para negocios locales en Madrid y Las Rozas, y clases particulares de programación online desde Madrid (España).
+
+## Sitio
+
+- [Inicio](${SITE.url}/): desarrollo web y proyectos publicados
+- [Clases](${SITE.url}/clases): ${CLASES_HUB.title}
+- [Reservar clase](${SITE.url}/clases/reservar): calendario embebido (Cal.com)
+
+## Clases destacadas
+
+${lineasFichas}
+
+- [Ver todas las materias](${SITE.url}/clases)
+
+## Contacto
+
+- Email: ${SITE.email}
+- WhatsApp: ${SITE.whatsappUrl}
+- LinkedIn: ${SITE.linkedin}
+- GitHub: ${SITE.github}
+
+## Legal
+
+- [Aviso legal](${SITE.url}/aviso-legal)
+- [Privacidad](${SITE.url}/privacidad)
+- [Cookies](${SITE.url}/cookies)
+- [Derechos](${SITE.url}/derechos)
+`;
+
+  return new Response(body, {
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, max-age=3600",
+    },
+  });
+}

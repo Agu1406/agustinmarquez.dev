@@ -9,6 +9,7 @@ import { CLASES, getClase } from "../../../lib/clases";
 import {
   buildPageMetadata,
   claseJsonLd,
+  claseSeoDescription,
   claseSeoPath,
   claseSeoTitle,
 } from "../../../lib/seo";
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!clase) return {};
   return buildPageMetadata({
     title: claseSeoTitle(clase),
-    description: clase.descripcion,
+    description: claseSeoDescription(clase),
     path: claseSeoPath(clase.slug),
   });
 }

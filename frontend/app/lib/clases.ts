@@ -35,18 +35,18 @@ export const CLASES_HUB = {
   title: "Clases de programación online en Madrid",
   description: `Me llamo ${LEGAL.titular}. Cursé DAW, DAM e Ingeniería Industrial y doy clases particulares online desde Madrid. Trabajo temario de Grado Superior y universitario: lenguajes, móvil, bases de datos y materias de apoyo. Hay apuntes, tests y reserva de hora; elige la asignatura abajo o entra ya en la ficha.`,
   metaDescription:
-    "Clases de programación online en Madrid: Grado Superior y universitario. Apuntes, tests y reserva con Agustín Antonio Marquéz Piña.",
+    "Clases particulares de programación online en Madrid (España): Grado Superior y universitario. Apuntes, tests y reserva con Agustín Antonio Marquéz Piña.",
 } as const;
 
-/** FAQ del hub /clases. Sin tarifas numéricas. */
+/** FAQ del hub /clases. Sin tarifas numéricas. Respuesta primero (AEO). */
 export const CLASES_FAQ = [
   {
     q: "¿Las clases son online?",
-    a: "Sí. Son clases particulares online desde Madrid.",
+    a: "Sí: son clases particulares online desde Madrid, España.",
   },
   {
     q: "¿Cómo reservo una hora?",
-    a: "Con el botón Reservar en esta web (calendario embebido, vista mensual) o en la barra inferior del móvil. También puedes escribir por WhatsApp.",
+    a: "Reservas en esta web con el botón Reservar (calendario embebido, vista mensual) o con la barra inferior del móvil. También puedes escribir por WhatsApp.",
   },
   {
     q: "¿Qué incluye?",
@@ -58,7 +58,7 @@ export const CLASES_FAQ = [
   },
   {
     q: "¿Cuánto cuesta?",
-    a: "El precio se concreta al reservar o por WhatsApp.",
+    a: "El precio se concreta al reservar o por WhatsApp; no hay tarifas publicadas en la web.",
   },
 ] as const;
 
