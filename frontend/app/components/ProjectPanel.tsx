@@ -29,8 +29,8 @@ export function ProjectPanel({ project, index }: ProjectPanelProps) {
       image={project.image}
       className="scroll-mt-16"
     >
-      <p className="s-muted s-mono text-sm uppercase tracking-wider">
-        {String(index + 1).padStart(2, "0")} · Proyecto
+      <p className="s-muted s-mono text-sm tracking-wider">
+        {String(index + 1).padStart(2, "0")} · {host}
       </p>
       <h2
         id={titleId}
