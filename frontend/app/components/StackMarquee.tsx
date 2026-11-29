@@ -1,0 +1,36 @@
+type StackMarqueeProps = {
+  items: readonly string[];
+  className?: string;
+};
+
+/**
+ * Banda de stack en marquee infinito (mono muted).
+ * Con prefers-reduced-motion: texto estático (CSS).
+ */
+export function StackMarquee({ items, className = "" }: StackMarqueeProps) {
+  if (items.length === 0) return null;
+
+  const label = items.join(" · ");
+  const unit = `${label} · `;
+  const repeats = Math.max(3, Math.ceil(12 / items.length));
+  const rootClass = ["s-stack-marquee", className].filter(Boolean).join(" ");
+
+  return (
+    <div className={rootClass}>
+      <p className="sr-only">Stack: {items.join(", ")}</p>
+      <p className="s-muted s-mono s-stack-marquee-static text-sm tracking-wide">
+        {label}
+      </p>
+      <div className="s-stack-marquee-track" aria-hidden="true">
+        {[0, 1].map((copy) => (
+          <p
+            key={copy}
+            className="s-muted s-mono s-stack-marquee-chunk text-sm tracking-wide"
+          >
+            {unit.repeat(repeats)}
+          </p>
+        ))}
+      </div>
+    </div>
+  );
+}
