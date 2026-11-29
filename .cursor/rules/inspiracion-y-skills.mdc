@@ -33,3 +33,7 @@ Las skills no son prompts: se instalan una vez. Empieza por Design DNA. Se apila
 - awasome-design-md
 - Image to code (¿GitHub?)
 - Playwright (Microsoft): E2E, axe y capturas.
+
+## Rules UX (Spencer Goldade / cursor-designer)
+
+Perfil lean + IA + microcopy en \.cursor/rules/design/\ (origen: [spencergoldade/cursor-designer](https://github.com/spencergoldade/cursor-designer)). **Subordinadas** a la ley española, \IGNORAR.md\, \DESIGN.md\ y al resto de rules de este repo. Sitemap: \design/ia/navigation.md\. No binders enterprise/métricas.

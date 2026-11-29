@@ -1,0 +1,67 @@
+# Navegación e IA — agustinmarquez.dev
+
+Fuente de verdad del mapa de rutas de este portfolio (clases + webs). Look y CTAs: `DESIGN.md`. Legal: `IGNORAR.md` + páginas legales.
+
+## Navegación global (cabecera)
+
+| Etiqueta | Destino |
+|---|---|
+| Marca (dominio) | `/` |
+| Proyectos | `/#proyectos` |
+| Clases | `/clases` |
+| Contacto | `/#contacto` |
+
+Móvil: WhatsApp + botón texto «Menú» (drawer solo con esos enlaces). Sticky inferior: Reservar (Cal.com) | WhatsApp. Ver `DESIGN.md` § CTAs móviles.
+
+## Sitemap actual
+
+### Portada y negocio
+
+| Ruta | Rol | Prioridad |
+|---|---|---|
+| `/` | Hero, proyectos publicados, contacto | Alta (existe) |
+| `/#proyectos` | Ancla a franjas de proyectos | Alta (existe) |
+| `/#contacto` | Email, WhatsApp, LinkedIn, GitHub | Alta (existe) |
+| `/#servicios` o franja Servicios | Oferta: webs para negocios locales | Alta (pendiente de copy/UI) |
+| `/#sobre` o `/sobre` | Credibilidad: DAW/DAM, Las Rozas | Alta (pendiente) |
+
+### Clases
+
+| Ruta | Rol |
+|---|---|
+| `/clases` | Hub de asignaturas |
+| `/clases/<slug>` | Ficha |
+| `/clases/<slug>/teoria` | Índice de teoría |
+| `/clases/<slug>/teoria/<tema>` | Tema |
+| `/clases/<slug>/test` | Test (`noindex`) |
+
+### Animación (material de módulo)
+
+| Ruta | Rol |
+|---|---|
+| `/animacion` | Índice |
+| `/animacion/<asignatura>` | Asignatura |
+| `/animacion/color-iluminacion-acabado/linea-temporal` | Línea temporal |
+
+### Legal (URLs estables)
+
+| Ruta | Rol |
+|---|---|
+| `/aviso-legal` | Titular y condiciones |
+| `/privacidad` | RGPD / LOPDGDD |
+| `/cookies` | Cookies |
+| `/derechos` | Acceso / supresión |
+
+## Prioridad media (cuando el copy esté listo)
+
+- FAQ de clases (`/clases#faq` o `/clases/faq`): precios solo si son reales.
+- Proceso breve de encargo web (briefing → diseño → publicación).
+- `/proyectos` como página propia solo si la home se satura.
+
+## YAGNI (no añadir por defecto)
+
+Blog, newsletter, tres tarifas inventadas, testimonios sin cliente real, área de cliente, chatbot, binders de métricas/experimentación.
+
+## Profundidad
+
+Mantener jerarquía poca profunda (≤3 niveles bajo `/clases/...`). No mover `/privacidad` ni `/aviso-legal` sin redirección.
