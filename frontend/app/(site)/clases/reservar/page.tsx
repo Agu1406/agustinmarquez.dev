@@ -8,6 +8,7 @@ import {
   urlReserva,
 } from "../../../lib/clases";
 import { buildPageMetadata } from "../../../lib/seo";
+import { AvisoRevisionNocturna } from "../components/AvisoRevisionNocturna";
 import { CalBooker } from "../components/CalBooker";
 import { DiasLibresAviso } from "../components/DiasLibresAviso";
 
@@ -89,6 +90,7 @@ export default async function ReservarPage({ searchParams }: Props) {
           </h2>
           <div className="mt-4">
             <DiasLibresAviso asignaturaSlug={clase?.slug} />
+            <AvisoRevisionNocturna />
             <CalBooker
               calLink={calLink}
               urlFallback={fallback}
