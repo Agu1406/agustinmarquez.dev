@@ -4,11 +4,11 @@ package ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U13_RepasoMoto;
  * Repaso de clase: modelo {@code Moto} con encapsulación, {@code toString} y método de
  * instancia. Reúne constructor, getters y setters, {@code toString} y un método de
  * comportamiento ({@link #hacerRuido()}). El programa que la usa es
- * {@link U14_RepasoMotoDemo}.
+ * {@link Main}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 05/09/2026
- * @see U14_RepasoMotoDemo
+ * @see Main
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>

@@ -176,6 +176,8 @@ Indice detallado: [`src/recuperacionordinaria/README.md`](src/recuperacionordina
 
 **Reglas transversales (todos los roles):** solo minusculas, ASCII y guiones `-` (nunca espacios, tildes, `(1)`, `Prog04…`, `_` de codigo de centro ni `--` doble). Preferir `.pdf`; `.md` solo material propio.
 
+**Centro desconocido:** si no se sabe CCAA/centro del PDF, usar prefijo **`madrid-iesarquitectoventurarodriguez-`**.
+
 | Rol | Patron | Ejemplo |
 |-----|--------|---------|
 | Practicas / examenes de centro | `{comunidad}-{centro}-{nombre}.pdf` | `madrid-iesrosachacel-condicionales-ejercicios.pdf` |
@@ -239,7 +241,7 @@ Aun presente en parte del repo; al tocar una practica, renombrar al patron nuevo
 
 Ruta: `src/ev3/ut9_programacionfuncional/pf/` con subtemas `u01lambda`, `u02streams`, `u03optional`, `u04principios`, `u05repaso` (pendiente renombrar a `u05examenes`). La carpeta `pf/teoria/` existe pero esta vacia.
 
-Practicas TPP EPIG: `…/u01lambda/practicas/valencianaepigtppsesion1/` … `…/u05repaso/practicas/valencianaepigtppsesion5/`. PDFs del modulo (colocar en `pf/u05repaso/teoria/universidad/`): preferir kebab canonico al archivar; diapos en `pf/teoria/interno-functional-prog-teoria.pdf`.
+Practicas TPP EPIG: `…/u01lambda/practicas/valencianaepigtppsesion1/` … `…/u05repaso/practicas/valencianaepigtppsesion5/`. PDFs del modulo (colocar en `pf/u05repaso/teoria/universidad/`): preferir kebab canonico al archivar; diapos en `pf/teoria/madrid-iesarquitectoventurarodriguez-functional-prog-teoria.pdf`.
 
 ## JavaDoc (pie de clase)
 
@@ -307,12 +309,12 @@ Sufijo del examen = RA que entran (mapa catalan del centro: RA2 programas sencil
 | `ev1/EX1/E06_ExamenRA2` | RA2 (1.ª eval) | `E01_NominaSimple`, `E02_SumaHastaLimite`, `E03_MenuEstadisticas` |
 | `ev1/EX1/E07_ExamenRA2` | RA2 (1.ª eval) | `E01_FacturaLuz`, `E02_ContadorPasos`, `E03_SimplificarFracciones`, `E04_DiaDelAno` (2 h / 10 pts; permite metodos) |
 | `ev1/EX1/E10_ExamenRA2` | RA2 (1.ª eval) | `E01_TarifaAparcamiento`, `E02_RegistroTemperaturas`, `E03_PrimosGemelos`, `E04_CajeroAutomatico` |
-| `ev1/EX1/E12_ExamenRA2` | RA2 (1.ª eval, apuntesdam) | `E01_MaquinaExpendedora`, `E02_ContadorVocales`, `E03_TablaMultiplicarRango`, `E04_MenuDescuentos` |
+| `ev1/EX1/E12_ExamenRA2` | RA2 (1.ª eval, apuntesdam Modelo A) | `E01_IndiceMasaCorporal`, `E02_TicketCompra`, `E03_NumerosCapicua`, `E04_MaquinaExpendedora` |
 | `ev2/EX2/E08_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_ButacasCine`, `E02_CifradoCesar`, `E03_InventarioTienda`, `E04_SociosGimnasio` |
 | `ev2/EX2/E09_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_NotasGrupo`, `E02_ContrasenaSegura`, `E03_CuentaBanco`, `E04_NominasEmpresa` |
 | `ev2/EX2/E11_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_JavaPaint` |
-| `ev3/EX3/E01_ExamenRA3ev` | 3.ª eval (apuntesdam A) | `E01_FiguraDescriptible`, `E02_InventarioLista`, `E03_NotasFichero`, `E04_AgendaMap` |
-| `ev3/EX3/E02_ExamenRA3ev` | 3.ª eval (apuntesdam B) | `E01_SaldoException`, `E02_ColaPedidos`, `E03_ExportarCsv`, `E04_ConsultaJdbcIdea` |
+| `ev3/EX3/E01_ExamenRA3ev` | 3.ª eval (apuntesdam A) | `E01_TarifasAparcamiento`, `E02_LecturasContador`, `E03_InscripcionesCampus`, `E04_AlmacenJdbc` |
+| `ev3/EX3/E02_ExamenRA3ev` | 3.ª eval (apuntesdam B) | `E01_ClasificacionLiga`, `E02_EstacionMeteorologica`, `E03_ColaImpresion`, `E04_TransferenciasBanco` |
 
 Indice de enlaces: `ev1/EX1/FUENTES.md`, `ev2/EX2/FUENTES.md`, `ev3/EX3/FUENTES.md`. Fuentes autorizadas (titular + apuntesdam) pueden guardar enunciado completo con atribucion; E04–E06 de EX1 son originales del repo.
 ## Requisitos y ejecucion

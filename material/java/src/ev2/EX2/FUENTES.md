@@ -8,7 +8,7 @@
 
 | Fuente | Qué hay | Enlace |
 |--------|---------|--------|
-| Apuntes DAM — examen práctico 2.ª eval | Modelo A: butacas, César, inventario, socios (`E08`). Modelo B: notas, contraseña, cuenta, nóminas (`E09`) | https://apuntesdam.com/subject/programacion/examen-practico |
+| Apuntes DAM — examen práctico 2.ª eval | Modelo A: notas, contraseña, cuenta, nóminas (`E09`). Modelo B: butacas, César, inventario, socios (`E08`) | https://apuntesdam.com/subject/programacion/examen-practico |
 | GitHub — Exámenes 1º DAM (listado) | Temáticos; Examen 4 arrays (JavaPaint) adaptado en `E11` | https://github.com/imal3xg/examenes-programacion-1-dam |
 | Monster Ninja — exámenes DAW/DAM | Cursos anteriores online (consulta) | https://monsterninja.es/ |
 

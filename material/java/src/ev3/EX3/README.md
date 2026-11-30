@@ -1,7 +1,6 @@
-﻿# EX3 — Simulacros de 3.ª evaluación
+# EX3 — Simulacros 3.ª evaluación (Apuntes DAM)
 
-- `E01_ExamenRA3ev` — Modelo A (interfaces, listas, ficheros, mapas)
-- `E02_ExamenRA3ev` — Modelo B (excepciones, cola, CSV, idea JDBC)
+- E01_ExamenRA3ev — Modelo A
+- E02_ExamenRA3ev — Modelo B
 
-Estilo / permiso: apuntesdam.com. Fuentes en `FUENTES.md`.
-Exámenes de centro siguen en `u08examenes` / prácticas UT.
+JDBC: JAR H2 en classpath para ejecutar. Fuentes en FUENTES.md.

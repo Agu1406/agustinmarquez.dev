@@ -13,7 +13,7 @@ package ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U12_PooBasica;
  * 7. {@link U07_Objetos}
  * 8. Demo de juego: {@link U08_Jugador}, {@link U09_Partida}, {@link U10_Inventario}
  *    y {@link U11_EjemploObjetosJuego}
- * 9. Repaso final: {@link U13_RepasoMoto} y {@link U14_RepasoMotoDemo}
+ * 9. Repaso final: {@link ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U13_RepasoMoto.Moto} y su {@code Main}
  *
  * Los ejercicios E01 a E10 cubren clases y objetos, E11 a E20 constructores, E21 a E30
  * encapsulamiento y E31 a E40 miembros estáticos. Práctica multiclase en

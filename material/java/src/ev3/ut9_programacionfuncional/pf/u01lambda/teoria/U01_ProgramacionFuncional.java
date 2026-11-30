@@ -50,7 +50,7 @@ public class U01_ProgramacionFuncional {
 
     public static void main(String[] args) {
         System.out.println("=== UT9 Programacion funcional en Java ===");
-        System.out.println("Diapos del modulo: src/ev3/ut9_programacionfuncional/pf/teoria/interno-functional-prog-teoria.pdf");
+        System.out.println("Diapos del modulo: src/ev3/ut9_programacionfuncional/pf/teoria/madrid-iesarquitectoventurarodriguez-functional-prog-teoria.pdf");
         System.out.println();
         System.out.println("1. u01lambda    -> ev3/ut9_programacionfuncional/pf/u01lambda/teoria/");
         System.out.println("2. u02streams   -> ev3/ut9_programacionfuncional/pf/u02streams/teoria/");

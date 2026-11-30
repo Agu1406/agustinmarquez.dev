@@ -3,20 +3,27 @@ package ev1.EX1.E07_ExamenRA2.E03_SimplificarFracciones;
 import java.util.Scanner;
 
 /**
- * <p>Enunciado: {@code enunciado.md} — E03_SimplificarFracciones.</p>
+ * OBJETIVO: mcd, mcm y simplificar fraccion (enunciado.md E07).
  *
  * @author Agustin. A. Marquez. Pina
- * @since 24/10/2026
+ * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Main {
 
-    public static void main(String[] args) {
-        // TODO: leer numerador/denominador; mcd; simplificar; signo en numerador
-        throw new UnsupportedOperationException("Ejercicio pendiente");
+    static int mcd(int a, int b) {
+        return 1;
     }
 
-    // TODO: public static int mcd(int a, int b) { ... }
+    static int mcm(int a, int b) {
+        return a * b;
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        // TODO: MCD; MCM; fraccion simplificada o entero
+        throw new UnsupportedOperationException("Ejercicio pendiente");
+    }
 }

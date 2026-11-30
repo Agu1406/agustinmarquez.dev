@@ -1,6 +1,6 @@
 # Examen 3.ª EV — Bibliotecas comunidad (JDBC)
 
-Enunciado: `comunidad-examen3ev-biblioteca-jdbc.pdf`  
+Enunciado: `madrid-iesarquitectoventurarodriguez-examen3ev-biblioteca-jdbc.pdf`  
 Esquema MySQL: `biblioteca_ces.sql` (BD `biblioteca_ces`)
 
 Solución Hibernate equivalente: carpeta hermana `examen3evbibliotecacomunidadjdbchibernate/`.

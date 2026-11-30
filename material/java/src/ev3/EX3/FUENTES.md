@@ -18,5 +18,5 @@
 | IES Julián Marías — criterios DAM Programación | https://iesjulianmarias.centros.educa.jcyl.es/sitio/upload/Criterios_CFGS_Desarrollo_de_Aplicaciones_Multiplataforma_1Virtual_Programacion_47007525_IESJulianMarias.pdf |
 | IES Doñana — RA y CE | https://pro.iesdonana.org/resultados-aprendizaje-criterios-evaluacion.html |
 
-| Apuntes DAM � 3EV Modelo A | `E01_ExamenRA3ev` | https://apuntesdam.com/subject/programacion/examen-practico |
-| Apuntes DAM � 3EV Modelo B | `E02_ExamenRA3ev` | https://apuntesdam.com/subject/programacion/examen-practico |
+| Apuntes DAM — 3EV Modelo A | `E01_ExamenRA3ev` (`E01_TarifasAparcamiento` … `E04_AlmacenJdbc`) | https://apuntesdam.com/subject/programacion/examen-practico |
+| Apuntes DAM — 3EV Modelo B | `E02_ExamenRA3ev` (`E01_ClasificacionLiga` … `E04_TransferenciasBanco`) | https://apuntesdam.com/subject/programacion/examen-practico |
