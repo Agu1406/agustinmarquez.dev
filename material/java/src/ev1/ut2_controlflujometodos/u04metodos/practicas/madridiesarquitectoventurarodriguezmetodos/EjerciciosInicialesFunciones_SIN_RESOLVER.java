@@ -100,7 +100,5 @@ public class EjerciciosInicialesFunciones_SIN_RESOLVER {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        // TODO: probar cada funcion del enunciado con casos de ejemplo
-        teclado.close();
-    }
+        // TODO: probar cada funcion del enunciado con casos de ejemplo    }
 }

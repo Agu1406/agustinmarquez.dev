@@ -31,7 +31,7 @@ import java.util.Scanner;
 public class MainNominas_SIN_RESOLVER {
 
     private static final List<Empleado_SIN_RESOLVER> empleados = new ArrayList<>();
-    private static final Scanner sc = new Scanner(System.in);
+    private static final Scanner teclado = new Scanner(System.in);
 
     public static void main(String[] args) {
         while (true) {
@@ -59,7 +59,7 @@ public class MainNominas_SIN_RESOLVER {
 
     private static int leerOpcion() {
         try {
-            return Integer.parseInt(sc.nextLine().trim());
+            return Integer.parseInt(teclado.nextLine().trim());
         } catch (NumberFormatException e) {
             return -1;
         }
@@ -74,7 +74,7 @@ public class MainNominas_SIN_RESOLVER {
 
     private static void bajaEmpleado() {
         System.out.print("DNI del empleado a dar de baja: ");
-        String dni = sc.nextLine().trim();
+        String dni = teclado.nextLine().trim();
         boolean quitado = empleados.removeIf(emp -> emp.getDni().equalsIgnoreCase(dni));
         if (quitado) {
             System.out.println("Empleado_SIN_RESOLVER dado de baja.");

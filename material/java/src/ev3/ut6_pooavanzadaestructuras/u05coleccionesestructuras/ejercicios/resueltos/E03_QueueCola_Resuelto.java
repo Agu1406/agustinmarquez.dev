@@ -1,9 +1,9 @@
 package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.resueltos;
 
 /**
- * OBJETIVO: QueueCola.
+ * OBJETIVO: Usa una cola (Queue) FIFO.
  *
- * SOLUCIÓN: Comprobación por consola.
+ * SOLUCIÓN: ArrayDeque offer/poll.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
@@ -13,6 +13,10 @@ package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.resu
  */
 public class E03_QueueCola_Resuelto {
     public static void main(String[] args) {
-        System.out.println("QueueCola");
+        java.util.Queue<String> cola = new java.util.ArrayDeque<>();
+        cola.offer("uno");
+        cola.offer("dos");
+        System.out.println(cola.poll());
+        System.out.println(cola.poll());
     }
 }

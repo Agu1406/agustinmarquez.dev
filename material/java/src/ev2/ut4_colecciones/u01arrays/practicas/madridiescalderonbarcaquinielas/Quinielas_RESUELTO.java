@@ -36,7 +36,7 @@ public class Quinielas_RESUELTO {
 	/**
 	 * Scanner para leer datos del teclado.
 	 */
-	private Scanner sc = new Scanner(System.in);
+	private Scanner teclado = new Scanner(System.in);
 	
 	/**
 	 * Constructor que inicializa la aplicacion.
@@ -109,8 +109,8 @@ public class Quinielas_RESUELTO {
 		
 		do {
 			mostrarMenu();
-			opcion = sc.nextInt();
-			sc.nextLine(); // Limpiar el buffer
+			opcion = teclado.nextInt();
+			teclado.nextLine(); // Limpiar el buffer
 			
 			switch (opcion) {
 				case 1:
@@ -200,8 +200,8 @@ public class Quinielas_RESUELTO {
 		System.out.println("Seleccione una quiniela del rango 0 a " + quinielasJugadas + ":");
 		System.out.println("(0 = Quiniela_RESUELTO oficial)");
 		
-		int seleccion = sc.nextInt();
-		sc.nextLine(); // Limpiar el buffer
+		int seleccion = teclado.nextInt();
+		teclado.nextLine(); // Limpiar el buffer
 		
 		if (seleccion >= 0 && seleccion <= quinielasJugadas) {
 			quinielaActiva = seleccion;

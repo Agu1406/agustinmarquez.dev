@@ -29,7 +29,7 @@ public class Grafo_RESUELTO {
     }
 
     public boolean eliminarArista(Arista_RESUELTO arista) {
-        for (int i = 0; i < numAristas; i++) {
+        for (int indice = 0; indice < numAristas; i++) {
             if (aristas[i].getV1().igual(arista.getV1()) && 
                 aristas[i].getV2().igual(arista.getV2())) {
                 // Mover la ultima arista a esta posicion
@@ -45,7 +45,7 @@ public class Grafo_RESUELTO {
         int pos = posicionNodo(nodo);
         if (pos != -1) {
             // Eliminar todas las aristas conectadas a este nodo
-            for (int i = 0; i < numAristas; i++) {
+            for (int indice = 0; indice < numAristas; i++) {
                 if (aristas[i].getV1().igual(nodo) || aristas[i].getV2().igual(nodo)) {
                     eliminarArista(aristas[i]);
                     i--; // Ajustar el indice ya que eliminamos una arista
@@ -60,7 +60,7 @@ public class Grafo_RESUELTO {
     }
 
     private int posicionNodo(Nodo_RESUELTO nodo) {
-        for (int i = 0; i < numNodos; i++) {
+        for (int indice = 0; indice < numNodos; i++) {
             if (nodos[i].igual(nodo)) {
                 return i;
             }
@@ -93,12 +93,12 @@ public class Grafo_RESUELTO {
         Grafo_RESUELTO grafoLimpio = new Grafo_RESUELTO(this.nodos.length);
         
         // 1. Copiar todos los nodos al nuevo grafo
-        for (int i = 0; i < numNodos; i++) {
+        for (int indice = 0; indice < numNodos; i++) {
             grafoLimpio.anadirNodo(this.nodos[i]);
         }
         
         // 2. Copiar las aristas, cambiando el signo de las negativas
-        for (int i = 0; i < numAristas; i++) {
+        for (int indice = 0; indice < numAristas; i++) {
             Arista_RESUELTO arista = this.aristas[i];
             int nuevoPeso = arista.getPeso() < 0 ? -arista.getPeso() : arista.getPeso();
             Arista_RESUELTO nuevaArista = new Arista_RESUELTO(arista.getV1(), arista.getV2(), nuevoPeso);

@@ -1,9 +1,9 @@
 package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.resueltos;
 
 /**
- * OBJETIVO: Iterator.
+ * OBJETIVO: Borra elementos con Iterator.remove de forma segura.
  *
- * SOLUCIÓN: Comprobación por consola.
+ * SOLUCIÓN: while hasNext + remove.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
@@ -13,6 +13,13 @@ package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.resu
  */
 public class E09_Iterator_Resuelto {
     public static void main(String[] args) {
-        System.out.println("Iterator");
+        java.util.List<String> datos = new java.util.ArrayList<>(java.util.Arrays.asList("a", "x", "b"));
+        java.util.Iterator<String> it = datos.iterator();
+        while (it.hasNext()) {
+            if (it.next().equals("x")) {
+                it.remove();
+            }
+        }
+        System.out.println(datos);
     }
 }

@@ -254,7 +254,7 @@ public class Sesion2FunctionalStream_SIN_RESOLVER {
      * Devuelve true si la cadena contiene al menos un digito.
      */
     private static boolean containsDigit(String s) {
-        for (int i = 0; i < s.length(); i++) {
+        for (int indice = 0; indice < s.length(); i++) {
             if (Character.isDigit(s.charAt(i))) {
                 return true;
             }
@@ -271,13 +271,13 @@ public class Sesion2FunctionalStream_SIN_RESOLVER {
      * Muestra un menu y llama a las distintas opciones.
      */
     public static void runMiniTextStreamLab() {
-        Scanner sc = new Scanner(System.in);
+        Scanner teclado = new Scanner(System.in);
         boolean exit = false;
 
         while (!exit) {
             printTextLabMenu();
             System.out.print("Choose an option: ");
-            String line = sc.nextLine().trim();
+            String line = teclado.nextLine().trim();
             int option;
             try {
                 option = Integer.parseInt(line);
@@ -353,7 +353,7 @@ public class Sesion2FunctionalStream_SIN_RESOLVER {
     // ---------------------------------------------------------
     // Opcion 3: palabras que empiezan por una letra dada
     // ---------------------------------------------------------
-    private static void runOption3WordsStartingWith(Scanner sc, List<String> words) {
+    private static void runOption3WordsStartingWith(Scanner teclado, List<String> words) {
         // TODO:
         // - Pedir al usuario una letra (usar solo el primer caracter).
         // - Filtrar palabras que empiecen por esa letra ignorando mayusculas/minusculas.
@@ -384,7 +384,7 @@ public class Sesion2FunctionalStream_SIN_RESOLVER {
     // ---------------------------------------------------------
     // Opcion 6: primeras 5 palabras con una longitud minima
     // ---------------------------------------------------------
-    private static void runOption6FirstWordsWithMinLength(Scanner sc, List<String> words) {
+    private static void runOption6FirstWordsWithMinLength(Scanner teclado, List<String> words) {
         // TODO:
         // - Pedir al usuario un entero con la longitud minima.
         // - Crear un stream, filtrar palabras con longitud >= longitud minima.

@@ -32,7 +32,7 @@ public class EjercicioHashMap_RESUELTO {
         // - El valor (Value) es un Double (nota del estudiante)
         HashMap<String, Double> estudiantes = new HashMap<String, Double>();
         
-        Scanner scanner = new Scanner(System.in);
+        Scanner teclado = new Scanner(System.in);
         int opcion;
         
         System.out.println("=== REGISTRO DE ESTUDIANTES Y NOTAS ===");
@@ -42,8 +42,8 @@ public class EjercicioHashMap_RESUELTO {
         do {
             mostrarMenu();
             System.out.print("Elige una opcion: ");
-            opcion = scanner.nextInt();
-            scanner.nextLine(); // Limpiar el buffer
+            opcion = teclado.nextInt();
+            teclado.nextLine(); // Limpiar el buffer
             
             switch (opcion) {
                 case 1:
@@ -70,10 +70,7 @@ public class EjercicioHashMap_RESUELTO {
             
             System.out.println();
             
-        } while (opcion != 6);
-        
-        scanner.close();
-    }
+        } while (opcion != 6);    }
     
     /**
      * Muestra el menu de opciones disponibles
@@ -93,13 +90,13 @@ public class EjercicioHashMap_RESUELTO {
      * @param estudiantes El HashMap donde se guardara el estudiante
      * @param scanner El Scanner para leer la entrada del usuario
      */
-    private static void agregarEstudiante(HashMap<String, Double> estudiantes, Scanner scanner) {
+    private static void agregarEstudiante(HashMap<String, Double> estudiantes, Scanner teclado) {
         System.out.print("Nombre del estudiante: ");
-        String nombre = scanner.nextLine();
+        String nombre = teclado.nextLine();
         
         System.out.print("Nota del estudiante (0.0 - 10.0): ");
-        double nota = scanner.nextDouble();
-        scanner.nextLine(); // Limpiar el buffer
+        double nota = teclado.nextDouble();
+        teclado.nextLine(); // Limpiar el buffer
         
         // Verificar que la nota este en el rango valido
         if (nota < 0.0 || nota > 10.0) {
@@ -152,14 +149,14 @@ public class EjercicioHashMap_RESUELTO {
      * @param estudiantes El HashMap donde se buscara el estudiante
      * @param scanner El Scanner para leer la entrada del usuario
      */
-    private static void buscarNotaEstudiante(HashMap<String, Double> estudiantes, Scanner scanner) {
+    private static void buscarNotaEstudiante(HashMap<String, Double> estudiantes, Scanner teclado) {
         if (estudiantes.isEmpty()) {
             System.out.println("No hay estudiantes registrados.");
             return;
         }
         
         System.out.print("Nombre del estudiante a buscar: ");
-        String nombreBuscado = scanner.nextLine();
+        String nombreBuscado = teclado.nextLine();
         
         // Verificar si el HashMap contiene la clave usando .containsKey()
         if (estudiantes.containsKey(nombreBuscado)) {
@@ -179,14 +176,14 @@ public class EjercicioHashMap_RESUELTO {
      * @param estudiantes El HashMap del cual se eliminara el estudiante
      * @param scanner El Scanner para leer la entrada del usuario
      */
-    private static void eliminarEstudiante(HashMap<String, Double> estudiantes, Scanner scanner) {
+    private static void eliminarEstudiante(HashMap<String, Double> estudiantes, Scanner teclado) {
         if (estudiantes.isEmpty()) {
             System.out.println("No hay estudiantes registrados.");
             return;
         }
         
         System.out.print("Nombre del estudiante a eliminar: ");
-        String nombreEliminar = scanner.nextLine();
+        String nombreEliminar = teclado.nextLine();
         
         // Verificar si el estudiante existe antes de eliminar
         if (estudiantes.containsKey(nombreEliminar)) {

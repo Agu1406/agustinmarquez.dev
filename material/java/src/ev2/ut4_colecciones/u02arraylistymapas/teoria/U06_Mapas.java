@@ -13,7 +13,7 @@ import java.util.HashMap;
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
-public class U06_MapasIntro {
+public class U06_Mapas {
 
 	public static void main(String[] args) {
 

@@ -14,7 +14,7 @@ import java.util.Scanner;
  */
 public class EjerciciosMetodos_RESUELTO {
     
-    private static Scanner sc = new Scanner(System.in);
+    private static Scanner teclado = new Scanner(System.in);
     
     /**
      * 1? Realiza la funcion esOrdenAscendente que recibe tres enteros y devuelve true 
@@ -31,7 +31,7 @@ public class EjerciciosMetodos_RESUELTO {
      */
     public static int pideEntero() {
         System.out.print("Introduce un numero entero: ");
-        return sc.nextInt();
+        return teclado.nextInt();
     }
     
     /**
@@ -40,7 +40,7 @@ public class EjerciciosMetodos_RESUELTO {
      */
     public static char pideCaracter() {
         System.out.print("Introduce un caracter: ");
-        String entrada = sc.next();
+        String entrada = teclado.next();
         return entrada.charAt(0);
     }
     
@@ -83,9 +83,9 @@ public class EjerciciosMetodos_RESUELTO {
      */
     public static int[] pideArrayEnterosDeTamano(int tamano) {
         int[] array = new int[tamano];
-        for (int i = 0; i < tamano; i++) {
+        for (int indice = 0; indice < tamano; i++) {
             System.out.print("Introduce el elemento " + (i + 1) + ": ");
-            array[i] = sc.nextInt();
+            array[i] = teclado.nextInt();
         }
         return array;
     }
@@ -146,7 +146,7 @@ public class EjerciciosMetodos_RESUELTO {
      */
     public static boolean tieneVocal(String cadena) {
         String vocales = "aeiouAEIOUaeiouAEIOU";
-        for (int i = 0; i < cadena.length(); i++) {
+        for (int indice = 0; indice < cadena.length(); i++) {
             if (vocales.indexOf(cadena.charAt(i)) != -1) {
                 return true;
             }
@@ -159,7 +159,7 @@ public class EjerciciosMetodos_RESUELTO {
      * true si contiene algun digito entre sus caracteres.
      */
     public static boolean tieneCifra(String cadena) {
-        for (int i = 0; i < cadena.length(); i++) {
+        for (int indice = 0; indice < cadena.length(); i++) {
             if (Character.isDigit(cadena.charAt(i))) {
                 return true;
             }
@@ -173,7 +173,7 @@ public class EjerciciosMetodos_RESUELTO {
      */
     public static String pideCadena(String mensaje) {
         System.out.print(mensaje);
-        return sc.nextLine();
+        return teclado.nextLine();
     }
     
     /**
@@ -273,7 +273,7 @@ public class EjerciciosMetodos_RESUELTO {
         System.out.println("   (Descomentar para probar)");
         // int[] array = pideArrayEnterosDeTamano(3);
         // System.out.print("   Array introducido: [");
-        // for (int i = 0; i < array.length; i++) {
+        // for (int indice = 0; indice < array.length; i++) {
         //     System.out.print(array[i]);
         //     if (i < array.length - 1) System.out.print(", ");
         // }
@@ -329,7 +329,7 @@ public class EjerciciosMetodos_RESUELTO {
         int[] arrayPrueba = {1, 5, 3, 8, 2, 9};
         int[] menores = extraeMenoresEn(arrayPrueba, 5);
         System.out.print("   extraeMenoresEn([1,5,3,8,2,9], 5) = [");
-        for (int i = 0; i < menores.length; i++) {
+        for (int indice = 0; indice < menores.length; i++) {
             System.out.print(menores[i]);
             if (i < menores.length - 1) System.out.print(", ");
         }
@@ -337,7 +337,7 @@ public class EjerciciosMetodos_RESUELTO {
         
         int[] menores2 = extraeMenoresEn(arrayPrueba, 0);
         System.out.print("   extraeMenoresEn([1,5,3,8,2,9], 0) = [");
-        for (int i = 0; i < menores2.length; i++) {
+        for (int indice = 0; indice < menores2.length; i++) {
             System.out.print(menores2[i]);
             if (i < menores2.length - 1) System.out.print(", ");
         }
@@ -350,9 +350,6 @@ public class EjerciciosMetodos_RESUELTO {
         System.out.println("   cuantoPorcentajeEsDe(50, 100) = " + cuantoPorcentajeEsDe(50, 100));
         System.out.println();
         
-        System.out.println("=== FIN DE LAS PRUEBAS ===");
-        
-        sc.close();
-    }
+        System.out.println("=== FIN DE LAS PRUEBAS ===");    }
 }
 

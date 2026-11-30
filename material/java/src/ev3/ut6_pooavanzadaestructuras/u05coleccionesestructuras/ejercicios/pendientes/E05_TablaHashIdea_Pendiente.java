@@ -1,7 +1,7 @@
 package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.pendientes;
 
 /**
- * OBJETIVO: TablaHashIdea.
+ * OBJETIVO: Explica tabla hash con Map put/get.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
@@ -10,7 +10,7 @@ package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.pend
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E05_TablaHashIdea_Pendiente {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         // TODO
     }
 }

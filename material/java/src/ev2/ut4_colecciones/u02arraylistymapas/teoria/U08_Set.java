@@ -11,7 +11,7 @@ import java.util.HashSet;
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
-public class U08_SetIntro {
+public class U08_Set {
 
 	public static void main(String[] args) {
 

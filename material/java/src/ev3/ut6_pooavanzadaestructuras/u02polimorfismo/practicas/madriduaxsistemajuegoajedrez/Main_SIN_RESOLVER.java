@@ -8,7 +8,7 @@ import java.util.Scanner;
 
 public class Main_SIN_RESOLVER {
     private static PartidaAjedrez partida;
-    private static Scanner scanner = new Scanner(System.in);
+    private static Scanner teclado = new Scanner(System.in);
 
     public static void main(String[] args) {
         partida = new PartidaAjedrez();
@@ -16,8 +16,8 @@ public class Main_SIN_RESOLVER {
 
         while (!salir) {
             mostrarMenu();
-            int opcion = scanner.nextInt();
-            scanner.nextLine(); // Consumir el salto de linea
+            int opcion = teclado.nextInt();
+            teclado.nextLine(); // Consumir el salto de linea
 
             switch (opcion) {
                 case 1:
@@ -45,9 +45,7 @@ public class Main_SIN_RESOLVER {
                 default:
                     System.out.println("Opcion no valida. Por favor, intente de nuevo.");
             }
-        }
-        scanner.close();
-    }
+        }    }
 
     private static void mostrarMenu() {
         System.out.println("\n=== MENU DEL JUEGO DE AJEDREZ ===");
@@ -63,9 +61,9 @@ public class Main_SIN_RESOLVER {
 
     private static void iniciarNuevaPartida() {
         System.out.print("Nombre del jugador con piezas blancas: ");
-        String jugadorBlancas = scanner.nextLine();
+        String jugadorBlancas = teclado.nextLine();
         System.out.print("Nombre del jugador con piezas negras: ");
-        String jugadorNegras = scanner.nextLine();
+        String jugadorNegras = teclado.nextLine();
         
         partida.iniciarPartida(jugadorBlancas, jugadorNegras);
         System.out.println("\nPartida iniciada. Estado inicial del tablero:");
@@ -74,7 +72,7 @@ public class Main_SIN_RESOLVER {
 
     private static void realizarMovimiento() {
         System.out.println("Ingrese el movimiento en formato 'e2-e4': ");
-        String movimiento = scanner.nextLine();
+        String movimiento = teclado.nextLine();
         
         if (partida.realizarMovimiento(movimiento)) {
             System.out.println("Movimiento realizado correctamente.");
@@ -97,7 +95,7 @@ public class Main_SIN_RESOLVER {
 
     private static void consultarPosicion() {
         System.out.print("Ingrese la posicion a consultar (ejemplo: e4): ");
-        String posicion = scanner.nextLine();
+        String posicion = teclado.nextLine();
         Pieza pieza = partida.obtenerPiezaEnPosicion(posicion);
         
         if (pieza != null) {

@@ -4,9 +4,7 @@ import java.util.Scanner;
 
 public class Entrada_SIN_RESOLVER {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner teclado = new Scanner(System.in);
         Centralita_SIN_RESOLVER centralita = new Centralita_SIN_RESOLVER();
-        // TODO: menu do-while con opciones 1-6
-        sc.close();
-    }
+        // TODO: menu do-while con opciones 1-6    }
 }

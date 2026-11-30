@@ -76,7 +76,7 @@ public class Main_SIN_RESOLVER {
         hilosCoches = new Thread[NUMERO_COCHES];
 
         // Bucle que crea y lanza cada coche con un tiempo aleatorio entre llegadas
-        for (int i = 0; i < NUMERO_COCHES; i++) {
+        for (int indice = 0; indice < NUMERO_COCHES; i++) {
             // Calculamos un tiempo aleatorio entre el minimo y maximo para simular llegadas reales
             tiempoEspera = TIEMPO_MINIMO_ENTRE_LLEGADAS + 
                 random.nextInt(TIEMPO_MAXIMO_ENTRE_LLEGADAS - TIEMPO_MINIMO_ENTRE_LLEGADAS + 1);

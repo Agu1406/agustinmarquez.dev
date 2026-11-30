@@ -58,10 +58,7 @@ public class Practica3_GeneradorContrasenas_RESUELTO {
                     System.out.println();
                     break;
             }
-        } while (opcion != 3);
-        
-        teclado.close();
-    }
+        } while (opcion != 3);    }
     
     /**
      * Muestra el menu del programa
@@ -193,7 +190,7 @@ public class Practica3_GeneradorContrasenas_RESUELTO {
      * @return true si el caracter ya esta en la contrasena, false en caso contrario
      */
     private static boolean contieneCaracter(String contrasena, char caracter) {
-        for (int i = 0; i < contrasena.length(); i++) {
+        for (int indice = 0; indice < contrasena.length(); i++) {
             if (contrasena.charAt(i) == caracter) {
                 return true;
             }

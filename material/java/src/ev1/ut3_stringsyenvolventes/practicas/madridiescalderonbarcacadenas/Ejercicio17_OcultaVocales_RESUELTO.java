@@ -50,7 +50,7 @@ public class Ejercicio17_OcultaVocales_RESUELTO {
         
         StringBuilder resultado = new StringBuilder();
         
-        for (int i = 0; i < texto.length(); i++) {
+        for (int indice = 0; indice < texto.length(); i++) {
             char c = texto.charAt(i);
             // Verificar si es una vocal sin acentuar (mayuscula o minuscula)
             if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' ||

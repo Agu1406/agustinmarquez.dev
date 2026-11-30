@@ -1,9 +1,9 @@
 package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.resueltos;
 
 /**
- * OBJETIVO: TablaHashIdea.
+ * OBJETIVO: Explica tabla hash con Map put/get.
  *
- * SOLUCIÓN: Comprobación por consola.
+ * SOLUCIÓN: HashMap clave-valor.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
@@ -13,6 +13,9 @@ package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.resu
  */
 public class E05_TablaHashIdea_Resuelto {
     public static void main(String[] args) {
-        System.out.println("TablaHashIdea");
+        java.util.Map<Integer, String> tabla = new java.util.HashMap<>();
+        tabla.put(1, "Ana");
+        tabla.put(2, "Luis");
+        System.out.println(tabla.get(1));
     }
 }

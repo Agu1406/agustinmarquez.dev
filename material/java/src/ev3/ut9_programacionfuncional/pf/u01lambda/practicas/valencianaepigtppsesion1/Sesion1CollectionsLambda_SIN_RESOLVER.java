@@ -175,7 +175,7 @@ class TaskManagerExample {
      * Shows a menu and allows the user to manage a list of tasks.
      */
     public static void runInteractive() {
-        Scanner sc = new Scanner(System.in);
+        Scanner teclado = new Scanner(System.in);
         List<Task> tasks = createSampleTasks();
         boolean exit = false;
 
@@ -262,10 +262,10 @@ class TaskManagerExample {
     // -----------------------------------------------------------------------
     // Safe integer input
     // -----------------------------------------------------------------------
-    private static int readInt(Scanner sc, String message) {
+    private static int readInt(Scanner teclado, String message) {
         while (true) {
             System.out.print(message + " ");
-            String line = sc.nextLine();
+            String line = teclado.nextLine();
             try {
                 return Integer.parseInt(line.trim());
             } catch (NumberFormatException e) {
@@ -288,9 +288,9 @@ class TaskManagerExample {
     // -----------------------------------------------------------------------
     // b) Add new task (no lambdas, just interaction)
     // -----------------------------------------------------------------------
-    private static void addTask(Scanner sc, List<Task> tasks) {
+    private static void addTask(Scanner teclado, List<Task> tasks) {
         System.out.print("Description: ");
-        String desc = sc.nextLine();
+        String desc = teclado.nextLine();
         int priority = readInt(sc, "Priority (1-5): ");
         if (priority < 1) priority = 1;
         if (priority > 5) priority = 5;
@@ -302,7 +302,7 @@ class TaskManagerExample {
     // -----------------------------------------------------------------------
     // c) Mark a task as completed (by index)
     // -----------------------------------------------------------------------
-    private static void markTaskAsCompleted(Scanner sc, List<Task> tasks) {
+    private static void markTaskAsCompleted(Scanner teclado, List<Task> tasks) {
         if (tasks.isEmpty()) {
             System.out.println("There are no tasks to mark.");
             return;
@@ -362,7 +362,7 @@ class TaskManagerExample {
     // -----------------------------------------------------------------------
     // i) Show only high-priority tasks → forEach + if (lambda)
     // -----------------------------------------------------------------------
-    private static void showHighPriorityTasks(Scanner sc, List<Task> tasks) {
+    private static void showHighPriorityTasks(Scanner teclado, List<Task> tasks) {
         if (tasks.isEmpty()) {
             System.out.println("There are no tasks.");
             return;

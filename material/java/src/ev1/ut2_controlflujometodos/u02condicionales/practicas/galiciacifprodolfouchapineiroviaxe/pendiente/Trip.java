@@ -36,31 +36,29 @@ public class Trip {
 
     public static void main(String[] args) {
         Locale.setDefault(Locale.of("gl", "ES"));
-        Scanner scanner = new Scanner(System.in);
+        Scanner teclado = new Scanner(System.in);
 
         System.out.print("Distancia (km): ");
-        if (!scanner.hasNextDouble()) {
+        if (!teclado.hasNextDouble()) {
             System.out.println("Distancia non válida");
             return;
         }
-        double distance = scanner.nextDouble();
-        scanner.nextLine();
+        double distance = teclado.nextDouble();
+        teclado.nextLine();
         if (!Double.isFinite(distance) || distance <= 0) {
             System.out.println("Distancia non válida");
             return;
         }
 
         System.out.print("Tempo (minutos): ");
-        int minutes = scanner.nextInt();
+        int minutes = teclado.nextInt();
         if (minutes < 1 || minutes > 1440) {
             System.out.println("Tempo non válido");
             return;
         }
 
         System.out.print("Destino: ");
-        String destination = scanner.nextLine();
-        scanner.close();
-
+        String destination = teclado.nextLine();
         double speed = distance / (minutes / 60.0);
         System.out.println();
         System.out.printf("%-12s%s%n", "Destino:", destination);

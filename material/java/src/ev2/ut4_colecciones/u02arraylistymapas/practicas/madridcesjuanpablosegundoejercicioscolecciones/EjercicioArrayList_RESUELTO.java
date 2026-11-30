@@ -34,7 +34,7 @@ public class EjercicioArrayList_RESUELTO {
         ArrayList<String> listaCompras = new ArrayList<String>();
         
         // Crear un Scanner para leer la entrada del usuario
-        Scanner scanner = new Scanner(System.in);
+        Scanner teclado = new Scanner(System.in);
         
         int opcion;
         
@@ -46,8 +46,8 @@ public class EjercicioArrayList_RESUELTO {
             // Mostrar el menu de opciones
             mostrarMenu();
             System.out.print("Elige una opcion: ");
-            opcion = scanner.nextInt();
-            scanner.nextLine(); // Limpiar el buffer despues de leer el numero
+            opcion = teclado.nextInt();
+            teclado.nextLine(); // Limpiar el buffer despues de leer el numero
             
             switch (opcion) {
                 case 1:
@@ -77,10 +77,7 @@ public class EjercicioArrayList_RESUELTO {
             
             System.out.println(); // Linea en blanco para mejor legibilidad
             
-        } while (opcion != 7);
-        
-        scanner.close();
-    }
+        } while (opcion != 7);    }
     
     /**
      * Funcion encargada de mostrar el menu y sus opciones.
@@ -102,9 +99,9 @@ public class EjercicioArrayList_RESUELTO {
      * @param lista El ArrayList donde se guardara el producto
      * @param scanner El Scanner para leer la entrada del usuario
      */
-    private static void agregarProducto(ArrayList<String> lista, Scanner scanner) {
+    private static void agregarProducto(ArrayList<String> lista, Scanner teclado) {
         System.out.print("?Que producto quieres agregar? ");
-        String producto = scanner.nextLine();
+        String producto = teclado.nextLine();
         
         // Agregar el producto al final de la lista usando .add()
         lista.add(producto);
@@ -136,7 +133,7 @@ public class EjercicioArrayList_RESUELTO {
         }
         
         // Tambien podemos usar un bucle for tradicional:
-        // for (int i = 0; i < lista.size(); i++) {
+        // for (int indice = 0; indice < lista.size(); i++) {
         //     System.out.println((i + 1) + ". " + lista.get(i));
         // }
         
@@ -149,7 +146,7 @@ public class EjercicioArrayList_RESUELTO {
      * @param lista El ArrayList del cual se eliminara el producto
      * @param scanner El Scanner para leer la entrada del usuario
      */
-    private static void eliminarProducto(ArrayList<String> lista, Scanner scanner) {
+    private static void eliminarProducto(ArrayList<String> lista, Scanner teclado) {
         if (lista.isEmpty()) {
             System.out.println("La lista esta vacia. No hay productos para eliminar.");
             return;
@@ -157,8 +154,8 @@ public class EjercicioArrayList_RESUELTO {
         
         mostrarProductos(lista);
         System.out.print("?Que numero de producto quieres eliminar? ");
-        int indice = scanner.nextInt();
-        scanner.nextLine(); // Limpiar el buffer
+        int indice = teclado.nextInt();
+        teclado.nextLine(); // Limpiar el buffer
         
         // Los indices en ArrayList empiezan en 0, pero mostramos desde 1
         // Por eso restamos 1 al numero que ingresa el usuario
@@ -181,14 +178,14 @@ public class EjercicioArrayList_RESUELTO {
      * @param lista El ArrayList donde se buscara el producto
      * @param scanner El Scanner para leer la entrada del usuario
      */
-    private static void buscarProducto(ArrayList<String> lista, Scanner scanner) {
+    private static void buscarProducto(ArrayList<String> lista, Scanner teclado) {
         if (lista.isEmpty()) {
             System.out.println("La lista esta vacia. No hay productos para buscar.");
             return;
         }
         
         System.out.print("?Que producto quieres buscar? ");
-        String productoBuscado = scanner.nextLine();
+        String productoBuscado = teclado.nextLine();
         
         // Buscar el producto usando .contains()
         if (lista.contains(productoBuscado)) {
@@ -206,7 +203,7 @@ public class EjercicioArrayList_RESUELTO {
      * @param lista El ArrayList donde se modificara el producto
      * @param scanner El Scanner para leer la entrada del usuario
      */
-    private static void modificarProducto(ArrayList<String> lista, Scanner scanner) {
+    private static void modificarProducto(ArrayList<String> lista, Scanner teclado) {
         if (lista.isEmpty()) {
             System.out.println("La lista esta vacia. No hay productos para modificar.");
             return;
@@ -214,8 +211,8 @@ public class EjercicioArrayList_RESUELTO {
         
         mostrarProductos(lista);
         System.out.print("?Que numero de producto quieres modificar? ");
-        int indice = scanner.nextInt();
-        scanner.nextLine(); // Limpiar el buffer
+        int indice = teclado.nextInt();
+        teclado.nextLine(); // Limpiar el buffer
         
         // Los indices en ArrayList empiezan en 0, pero mostramos desde 1
         // Por eso restamos 1 al numero que ingresa el usuario
@@ -226,7 +223,7 @@ public class EjercicioArrayList_RESUELTO {
             String productoAnterior = lista.get(indiceReal);
             System.out.println("Producto actual: " + productoAnterior);
             System.out.print("Ingresa el nuevo nombre del producto: ");
-            String nuevoProducto = scanner.nextLine();
+            String nuevoProducto = teclado.nextLine();
             
             // Modificar el producto usando .set()
             // .set(indice, nuevoValor) reemplaza el elemento en la posicion indicada

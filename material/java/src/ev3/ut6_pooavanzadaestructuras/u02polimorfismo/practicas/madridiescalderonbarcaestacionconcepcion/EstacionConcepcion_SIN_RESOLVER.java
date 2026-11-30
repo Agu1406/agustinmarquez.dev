@@ -79,7 +79,7 @@ public class EstacionConcepcion_SIN_RESOLVER {
         if (anden.isEmpty()) {
             System.out.println("  (anden vacio)");
         } else {
-            for (int i = 0; i < anden.size(); i++) {
+            for (int indice = 0; indice < anden.size(); i++) {
                 System.out.println("  " + (i + 1) + ". " + anden.get(i));
             }
         }

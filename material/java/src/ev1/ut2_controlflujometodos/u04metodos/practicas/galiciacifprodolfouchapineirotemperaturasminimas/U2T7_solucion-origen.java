@@ -16,7 +16,7 @@ class MinTemperatures {
      */
     public static int frostDays(int[] temps) {
         int count = 0;
-        for (int i = 0; i < temps.length; i++) {
+        for (int indice = 0; indice < temps.length; i++) {
             if (temps[i] < 0) {
                 count++;
             }
@@ -37,7 +37,7 @@ class MinTemperatures {
         }
         int min = temps[0];
         int day = 1;
-        for (int i = 1; i < temps.length; i++) {
+        for (int indice = 1; indice < temps.length; i++) {
             if (temps[i] < min) {
                 min = temps[i];
                 day = i + 1;
@@ -53,7 +53,7 @@ class MinTemperatures {
      * @param offset graos que o sensor marca de máis
      */
     public static void calibrate(int[] temps, int offset) {
-        for (int i = 0; i < temps.length; i++) {
+        for (int indice = 0; indice < temps.length; i++) {
             temps[i] -= offset;
         }
     }
@@ -72,7 +72,7 @@ class MinTemperatures {
             return new int[0];
         }
         int[] result = new int[temps.length - 1];
-        for (int i = 0; i < result.length; i++) {
+        for (int indice = 0; indice < result.length; i++) {
             result[i] = temps[i + 1] - temps[i];
         }
         return result;
@@ -110,18 +110,18 @@ class MinTemperatures {
      * @param max     valor máximo admitido
      * @return o primeiro enteiro lido que está entre min e max
      */
-    public static int readInt(Scanner scanner, String prompt,
+    public static int readInt(Scanner teclado, String prompt,
                               int min, int max) {
         int value = 0;
         boolean valid;
         do {
             System.out.print(prompt);
-            valid = scanner.hasNextInt();
+            valid = teclado.hasNextInt();
             if (valid) {
-                value = scanner.nextInt();
+                value = teclado.nextInt();
                 valid = value >= min && value <= max;
             }
-            scanner.nextLine();   // descarta o resto da liña
+            teclado.nextLine();   // descarta o resto da liña
             if (!valid) {
                 System.out.println("Escribe un enteiro de " + min
                         + " a " + max);
@@ -217,7 +217,7 @@ class MinTemperatures {
     public static void printSummary(int[] temps) {
         System.out.println();
         System.out.println("Día  Mín.");
-        for (int i = 0; i < temps.length; i++) {
+        for (int indice = 0; indice < temps.length; i++) {
             System.out.printf("%3d%6d", i + 1, temps[i]);
             if (temps[i] < 0) {
                 System.out.print(" *");
@@ -264,17 +264,14 @@ class MinTemperatures {
         checkSpell(new int[] {1, -2, 0, -1, -3, -1}, 3);
         checkSpell(new int[] {-1, -2, -3}, 3);
 
-        Scanner scanner = new Scanner(System.in);
+        Scanner teclado = new Scanner(System.in);
         int days = readInt(scanner, "Días: ", 1, 31);
         int[] temps = new int[days];
-        for (int i = 0; i < temps.length; i++) {
+        for (int indice = 0; indice < temps.length; i++) {
             String prompt = "Día " + (i + 1) + ": ";
             temps[i] = readInt(scanner, prompt, -50, 50);
         }
-        int offset = readInt(scanner, "Desvío do sensor: ", -5, 5);
-        scanner.close();
-
-        calibrate(temps, offset);
+        int offset = readInt(scanner, "Desvío do sensor: ", -5, 5);        calibrate(temps, offset);
         printSummary(temps);
     }
 }

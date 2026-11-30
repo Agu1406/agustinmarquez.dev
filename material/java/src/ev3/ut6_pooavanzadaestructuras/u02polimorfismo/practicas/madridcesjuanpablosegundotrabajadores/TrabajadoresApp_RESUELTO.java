@@ -42,47 +42,47 @@ class JefeR extends TrabajadorR {
 }
 public class TrabajadoresApp_RESUELTO {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner teclado = new Scanner(System.in);
         ArrayList<TrabajadorR> lista = new ArrayList<>();
         int op;
         do {
             System.out.println("1 Asalariado 2 Autonomo 3 Jefe 4 Listar 5 PorDNI 6 Despedir 7 Salir");
-            op = Integer.parseInt(sc.nextLine());
+            op = Integer.parseInt(teclado.nextLine());
             switch (op) {
                 case 1 -> {
-                    System.out.println("nombre"); String n = sc.nextLine();
-                    System.out.println("apellido"); String a = sc.nextLine();
-                    System.out.println("dni"); String d = sc.nextLine();
-                    System.out.println("sueldo"); double s = Double.parseDouble(sc.nextLine());
-                    System.out.println("pagas"); int p = Integer.parseInt(sc.nextLine());
-                    System.out.println("cuota"); double q = Double.parseDouble(sc.nextLine());
+                    System.out.println("nombre"); String n = teclado.nextLine();
+                    System.out.println("apellido"); String a = teclado.nextLine();
+                    System.out.println("dni"); String d = teclado.nextLine();
+                    System.out.println("sueldo"); double s = Double.parseDouble(teclado.nextLine());
+                    System.out.println("pagas"); int p = Integer.parseInt(teclado.nextLine());
+                    System.out.println("cuota"); double q = Double.parseDouble(teclado.nextLine());
                     lista.add(new AsalariadoR(n, a, d, s, p, true, q));
                 }
                 case 2 -> {
-                    System.out.println("nombre"); String n = sc.nextLine();
-                    System.out.println("apellido"); String a = sc.nextLine();
-                    System.out.println("dni"); String d = sc.nextLine();
-                    System.out.println("sueldo"); double s = Double.parseDouble(sc.nextLine());
-                    System.out.println("cuota"); double q = Double.parseDouble(sc.nextLine());
+                    System.out.println("nombre"); String n = teclado.nextLine();
+                    System.out.println("apellido"); String a = teclado.nextLine();
+                    System.out.println("dni"); String d = teclado.nextLine();
+                    System.out.println("sueldo"); double s = Double.parseDouble(teclado.nextLine());
+                    System.out.println("cuota"); double q = Double.parseDouble(teclado.nextLine());
                     lista.add(new AutonomoR(n, a, d, s, true, q));
                 }
                 case 3 -> {
-                    System.out.println("nombre"); String n = sc.nextLine();
-                    System.out.println("apellido"); String a = sc.nextLine();
-                    System.out.println("dni"); String d = sc.nextLine();
-                    System.out.println("sueldo"); double s = Double.parseDouble(sc.nextLine());
-                    System.out.println("acciones"); int ac = Integer.parseInt(sc.nextLine());
-                    System.out.println("beneficio"); double b = Double.parseDouble(sc.nextLine());
+                    System.out.println("nombre"); String n = teclado.nextLine();
+                    System.out.println("apellido"); String a = teclado.nextLine();
+                    System.out.println("dni"); String d = teclado.nextLine();
+                    System.out.println("sueldo"); double s = Double.parseDouble(teclado.nextLine());
+                    System.out.println("acciones"); int ac = Integer.parseInt(teclado.nextLine());
+                    System.out.println("beneficio"); double b = Double.parseDouble(teclado.nextLine());
                     lista.add(new JefeR(n, a, d, s, ac, b));
                 }
                 case 4 -> { for (TrabajadorR t : lista) t.mostrarDatos(); }
                 case 5 -> {
-                    System.out.println("DNI"); String dni = sc.nextLine();
+                    System.out.println("DNI"); String dni = teclado.nextLine();
                     for (TrabajadorR t : lista) if (t.dni.equalsIgnoreCase(dni)) t.mostrarDatos();
                 }
                 case 6 -> {
-                    System.out.println("DNI jefe"); String dj = sc.nextLine();
-                    System.out.println("DNI trabajador"); String dt = sc.nextLine();
+                    System.out.println("DNI jefe"); String dj = teclado.nextLine();
+                    System.out.println("DNI trabajador"); String dt = teclado.nextLine();
                     boolean jefeOk = false;
                     for (TrabajadorR t : lista) if (t.dni.equalsIgnoreCase(dj) && t instanceof JefeR) jefeOk = true;
                     if (!jefeOk) { System.out.println("El DNI del jefe no es correcto"); break; }

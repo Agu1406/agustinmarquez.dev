@@ -57,7 +57,7 @@ public class Ejercicio19_AcortaCadena_RESUELTO {
         
         StringBuilder resultado = new StringBuilder();
         
-        for (int i = 0; i < texto.length(); i += 3) {
+        for (int indice = 0; indice < texto.length(); i += 3) {
             resultado.append(texto.charAt(i));
         }
         

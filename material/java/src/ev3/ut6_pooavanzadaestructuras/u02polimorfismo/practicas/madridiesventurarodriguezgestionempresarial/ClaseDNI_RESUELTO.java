@@ -54,12 +54,12 @@ public class ClaseDNI_RESUELTO {
 	}
 
 	public static String pedirDniHastaRecibirUnoValido() {
-		Scanner scanner = new Scanner(System.in);
+		Scanner teclado = new Scanner(System.in);
 		String dni = null;
 		do {
 			try {
 				System.out.print("Introduce un DNI: ");
-				String dniTemporal = scanner.nextLine().toUpperCase();
+				String dniTemporal = teclado.nextLine().toUpperCase();
 				dniTemporal = aniadirCerosHasta9CharsDNI(dniTemporal);
 				if (validarNIF(dniTemporal)) {
 					dni = dniTemporal;

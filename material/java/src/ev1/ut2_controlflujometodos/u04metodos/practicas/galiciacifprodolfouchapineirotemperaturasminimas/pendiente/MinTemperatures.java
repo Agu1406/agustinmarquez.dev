@@ -32,7 +32,7 @@ public class MinTemperatures {
      */
     public static int frostDays(int[] temps) {
         int count = 0;
-        for (int i = 1; i < temps.length; i++) {
+        for (int indice = 1; indice < temps.length; i++) {
             if (temps[i] < 0) {
                 count++;
             }
@@ -50,7 +50,7 @@ public class MinTemperatures {
     public static int coldestDay(int[] temps) {
         int min = temps[0];
         int day = 1;
-        for (int i = 1; i < temps.length; i++) {
+        for (int indice = 1; indice < temps.length; i++) {
             if (temps[i] < min) {
                 min = temps[i];
                 day = i + 1;
@@ -183,7 +183,7 @@ public class MinTemperatures {
     public static void printSummary(int[] temps) {
         System.out.println();
         System.out.println("Dia  Min.");
-        for (int i = 0; i < temps.length; i++) {
+        for (int indice = 0; indice < temps.length; i++) {
             System.out.printf("%3d%6d", i + 1, temps[i]);
             if (temps[i] < 0) {
                 System.out.print(" *");
@@ -202,8 +202,5 @@ public class MinTemperatures {
         checkCalibrate(new int[]{2, -1, 0, -3}, 1,
                 new int[]{1, -2, -1, -4});
 
-        Scanner teclado = new Scanner(System.in);
-
-        teclado.close();
-    }
+        Scanner teclado = new Scanner(System.in);    }
 }

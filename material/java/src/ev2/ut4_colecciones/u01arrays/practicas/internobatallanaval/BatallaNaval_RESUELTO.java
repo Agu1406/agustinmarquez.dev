@@ -192,7 +192,7 @@ public class BatallaNaval_RESUELTO {
             int col = generador.nextInt(TAMANO);
 
             if (cabeBarco(flota, fila, col, longitud, horizontal)) {
-                for (int i = 0; i < longitud; i++) {
+                for (int indice = 0; indice < longitud; i++) {
                     int f = fila;
                     int c = col;
                     if (horizontal) {
@@ -209,7 +209,7 @@ public class BatallaNaval_RESUELTO {
     }
 
     public static boolean cabeBarco(boolean[][] flota, int fila, int col, int longitud, boolean horizontal) {
-        for (int i = 0; i < longitud; i++) {
+        for (int indice = 0; indice < longitud; i++) {
             int f = fila;
             int c = col;
             if (horizontal) {

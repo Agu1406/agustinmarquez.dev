@@ -91,11 +91,11 @@ public class Sesion5FunctionalDB_RESUELTO {
 		}
 		System.out.println("Loaded " + employees.size() + " employees.");
 
-		Scanner scanner = new Scanner(System.in);
+		Scanner teclado = new Scanner(System.in);
 		while (true) {
 			printMenu();
 			System.out.print("Choose an option: ");
-			String input = scanner.nextLine();
+			String input = teclado.nextLine();
 
 			try {
 				int option = Integer.parseInt(input);
@@ -140,10 +140,8 @@ public class Sesion5FunctionalDB_RESUELTO {
 				System.out.println("Invalid input. Please enter a number.");
 			}
 			System.out.println("\nPress Enter to continue...");
-			scanner.nextLine();
-		}
-		scanner.close();
-	}
+			teclado.nextLine();
+		}	}
 
 	private static void printMenu() {
 		System.out.println("\n--------------------------------------------------");

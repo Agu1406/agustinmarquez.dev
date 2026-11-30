@@ -194,10 +194,7 @@ public class JudgesScore {
         Scanner teclado = new Scanner(System.in);
         int judges = readInt(teclado, "Numero de jueces: ",
                 MIN_JUDGES, MAX_JUDGES);
-        int[] scores = readScores(teclado, judges);
-        teclado.close();
-
-        System.out.println();
+        int[] scores = readScores(teclado, judges);        System.out.println();
         printScores(scores);
         System.out.printf("Nota del ejercicio: %.2f%n",
                 finalScore(scores));

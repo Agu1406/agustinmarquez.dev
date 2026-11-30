@@ -39,22 +39,22 @@ class TrianguloR extends FiguraR {
 }
 public class FigurasApp_RESUELTO {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner teclado = new Scanner(System.in);
         ArrayList<FiguraR> figuras = new ArrayList<>();
         int op;
         do {
             System.out.println("1 Circulo 2 Rectangulo 3 Triangulo 4 Listar 5 AreaTotal 6 Salir");
-            op = Integer.parseInt(sc.nextLine());
+            op = Integer.parseInt(teclado.nextLine());
             switch (op) {
-                case 1 -> { System.out.println("Radio"); figuras.add(new CirculoR(Double.parseDouble(sc.nextLine()))); }
+                case 1 -> { System.out.println("Radio"); figuras.add(new CirculoR(Double.parseDouble(teclado.nextLine()))); }
                 case 2 -> {
-                    System.out.println("Base"); double b = Double.parseDouble(sc.nextLine());
-                    System.out.println("Altura"); double a = Double.parseDouble(sc.nextLine());
+                    System.out.println("Base"); double b = Double.parseDouble(teclado.nextLine());
+                    System.out.println("Altura"); double a = Double.parseDouble(teclado.nextLine());
                     figuras.add(new RectanguloR(b, a));
                 }
                 case 3 -> {
-                    System.out.println("Base"); double b = Double.parseDouble(sc.nextLine());
-                    System.out.println("Altura"); double a = Double.parseDouble(sc.nextLine());
+                    System.out.println("Base"); double b = Double.parseDouble(teclado.nextLine());
+                    System.out.println("Altura"); double a = Double.parseDouble(teclado.nextLine());
                     figuras.add(new TrianguloR(b, a));
                 }
                 case 4 -> { for (FiguraR f : figuras) f.mostrarDatos(); }

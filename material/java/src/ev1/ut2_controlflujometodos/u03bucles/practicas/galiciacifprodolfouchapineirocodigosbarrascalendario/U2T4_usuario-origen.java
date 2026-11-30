@@ -69,7 +69,7 @@ class BarcodesAndCalendar {
         }
     }
 
-    public static long readCode(Scanner scanner) {
+    public static long readCode(Scanner teclado) {
         return 0;   // provisional ata 4_f
     }
 
@@ -111,7 +111,7 @@ class BarcodesAndCalendar {
 
         // Coma decimal en calquera computador (U2A3)
         Locale.setDefault(Locale.of("gl", "ES"));
-        Scanner scanner = new Scanner(System.in);
+        Scanner teclado = new Scanner(System.in);
         int checked = 0;
         int valid = 0;
         long code = readCode(scanner);
@@ -125,8 +125,6 @@ class BarcodesAndCalendar {
             }
             code = readCode(scanner);
         }
-        scanner.close();
-
         if (checked == 0) {
             System.out.println("Non se comprobou ningún código");
         } else {

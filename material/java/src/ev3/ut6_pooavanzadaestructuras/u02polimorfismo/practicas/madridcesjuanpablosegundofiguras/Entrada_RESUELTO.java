@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class Entrada_RESUELTO {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner teclado = new Scanner(System.in);
         GestorFiguras_RESUELTO gestor = new GestorFiguras_RESUELTO();
         int opcion = 0;
         do {
@@ -15,25 +15,25 @@ public class Entrada_RESUELTO {
             System.out.println("5. Area total");
             System.out.println("6. Salir");
             System.out.println("Introduce la opcion");
-            opcion = Integer.parseInt(sc.nextLine());
+            opcion = Integer.parseInt(teclado.nextLine());
             switch (opcion) {
                 case 1:
                     System.out.println("Radio");
-                    gestor.registrarFigura(new Circulo_RESUELTO(Double.parseDouble(sc.nextLine())));
+                    gestor.registrarFigura(new Circulo_RESUELTO(Double.parseDouble(teclado.nextLine())));
                     break;
                 case 2: {
                     System.out.println("Base");
-                    double base = Double.parseDouble(sc.nextLine());
+                    double base = Double.parseDouble(teclado.nextLine());
                     System.out.println("Altura");
-                    double altura = Double.parseDouble(sc.nextLine());
+                    double altura = Double.parseDouble(teclado.nextLine());
                     gestor.registrarFigura(new Rectangulo_RESUELTO(base, altura));
                     break;
                 }
                 case 3: {
                     System.out.println("Base");
-                    double base = Double.parseDouble(sc.nextLine());
+                    double base = Double.parseDouble(teclado.nextLine());
                     System.out.println("Altura");
-                    double altura = Double.parseDouble(sc.nextLine());
+                    double altura = Double.parseDouble(teclado.nextLine());
                     gestor.registrarFigura(new Triangulo_RESUELTO(base, altura));
                     break;
                 }
@@ -49,7 +49,5 @@ public class Entrada_RESUELTO {
                 default:
                     System.out.println("Opcion no valida");
             }
-        } while (opcion != 6);
-        sc.close();
-    }
+        } while (opcion != 6);    }
 }

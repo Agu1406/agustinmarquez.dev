@@ -16,7 +16,7 @@ import java.util.Scanner;
  */
 public class NominasApp_RESUELTO {
 
-    private static final Scanner SC = new Scanner(System.in);
+    private static final Scanner teclado = new Scanner(System.in);
     private static final Random RANDOM = new Random();
 
     private static final List<Empleado_RESUELTO> EMPLEADOS = new ArrayList<>();
@@ -61,13 +61,13 @@ public class NominasApp_RESUELTO {
         int tipo = leerEntero("Elige tipo de empleado: ");
 
         System.out.print("Nombre: ");
-        String nombre = SC.nextLine().trim();
+        String nombre = teclado.nextLine().trim();
         System.out.print("Primer apellido: ");
-        String apellido1 = SC.nextLine().trim();
+        String apellido1 = teclado.nextLine().trim();
         System.out.print("Segundo apellido: ");
-        String apellido2 = SC.nextLine().trim();
+        String apellido2 = teclado.nextLine().trim();
         System.out.print("DNI: ");
-        String dni = SC.nextLine().trim();
+        String dni = teclado.nextLine().trim();
         int antiguedadDias = leerEntero("Antiguedad en dias: ");
 
         Empleado_RESUELTO nuevo = switch (tipo) {
@@ -90,7 +90,7 @@ public class NominasApp_RESUELTO {
     private static void bajaEmpleado() {
         System.out.println("--- BAJA EMPLEADO ---");
         System.out.print("Introduce el DNI del empleado a dar de baja: ");
-        String dni = SC.nextLine().trim();
+        String dni = teclado.nextLine().trim();
 
         Empleado_RESUELTO encontrado = null;
         for (Empleado_RESUELTO e : EMPLEADOS) {
@@ -142,12 +142,12 @@ public class NominasApp_RESUELTO {
 
     private static int leerEntero(String mensaje) {
         System.out.print(mensaje);
-        while (!SC.hasNextInt()) {
+        while (!teclado.hasNextInt()) {
             System.out.print("Introduce un numero entero valido: ");
-            SC.next();
+            teclado.next();
         }
-        int valor = SC.nextInt();
-        SC.nextLine(); // limpiar salto de linea pendiente
+        int valor = teclado.nextInt();
+        teclado.nextLine(); // limpiar salto de linea pendiente
         return valor;
     }
 

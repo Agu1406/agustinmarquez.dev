@@ -52,7 +52,7 @@ public class FishEyeFilter extends Filter
     {
         int[] xArray = new int[width];
         
-        for(int i=0; i < width; i++) {
+        for (int indice = 0; indice < width; i++) {
             xArray[i] = (int)(Math.sin( ((double)i / width) * TWO_PI) * SCALE);
         }
         return xArray;
@@ -66,7 +66,7 @@ public class FishEyeFilter extends Filter
     {
         int[] yArray = new int[height];
         
-        for(int i=0; i < height; i++) {
+        for (int indice = 0; indice < height; i++) {
             yArray[i] = (int)(Math.sin( ((double)i / height) * TWO_PI) * SCALE);
         }
         return yArray;

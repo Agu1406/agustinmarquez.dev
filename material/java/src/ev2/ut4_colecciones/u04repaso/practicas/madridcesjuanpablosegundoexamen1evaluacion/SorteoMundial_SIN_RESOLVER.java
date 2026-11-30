@@ -13,7 +13,7 @@ public class SorteoMundial_SIN_RESOLVER {
     
     private static ArrayList<String> bombo1 = new ArrayList<>();
     private static ArrayList<String> bombo2 = new ArrayList<>();
-    private static Scanner sc = new Scanner(System.in);
+    private static Scanner teclado = new Scanner(System.in);
     private static Random random = new Random();
     
     /**
@@ -42,7 +42,7 @@ public class SorteoMundial_SIN_RESOLVER {
         
         for (int indice = 0; indice < 5; indice++) {
             System.out.print("Seleccion " + (indice + 1) + ": ");
-            String seleccion = sc.next();
+            String seleccion = teclado.next();
             
             // Verificar que no este vacia
             if (seleccion.isEmpty()) {

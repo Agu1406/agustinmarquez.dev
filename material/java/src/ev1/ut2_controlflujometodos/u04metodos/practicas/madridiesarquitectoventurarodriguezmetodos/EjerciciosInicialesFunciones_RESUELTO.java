@@ -313,9 +313,6 @@ public class EjerciciosInicialesFunciones_RESUELTO {
         System.out.println();
 
         System.out.println("12. calculadoraAvanzada (interactivo, descomentar para probar):");
-        System.out.println("   // calculadoraAvanzada(teclado);");
-
-        teclado.close();
-        System.out.println("\n=== Fin de pruebas automaticas ===");
+        System.out.println("   // calculadoraAvanzada(teclado);");        System.out.println("\n=== Fin de pruebas automaticas ===");
     }
 }

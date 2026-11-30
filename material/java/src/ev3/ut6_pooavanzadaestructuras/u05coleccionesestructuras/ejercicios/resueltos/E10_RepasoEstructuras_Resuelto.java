@@ -1,9 +1,9 @@
 package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.resueltos;
 
 /**
- * OBJETIVO: RepasoEstructuras.
+ * OBJETIVO: Repaso: Map frecuencias + Set unicos sobre la misma entrada.
  *
- * SOLUCIÓN: Comprobación por consola.
+ * SOLUCIÓN: Combina HashMap y HashSet.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
@@ -13,6 +13,14 @@ package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.resu
  */
 public class E10_RepasoEstructuras_Resuelto {
     public static void main(String[] args) {
-        System.out.println("RepasoEstructuras");
+        String[] entrada = { "uno", "dos", "uno" };
+        java.util.Set<String> unicos = new java.util.HashSet<>();
+        java.util.Map<String, Integer> frec = new java.util.HashMap<>();
+        for (String valor : entrada) {
+            unicos.add(valor);
+            frec.put(valor, frec.getOrDefault(valor, 0) + 1);
+        }
+        System.out.println(unicos);
+        System.out.println(frec);
     }
 }

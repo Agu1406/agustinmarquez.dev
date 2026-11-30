@@ -96,7 +96,7 @@ public class Sesion4GraphFunctional_SIN_RESOLVER {
     private static List<List<Integer>> createSampleGraph() {
         int n = 5;
         List<List<Integer>> graph = new ArrayList<>();
-        for (int i = 0; i < n; i++) {
+        for (int indice = 0; indice < n; i++) {
             graph.add(new ArrayList<>());
         }
 
@@ -123,7 +123,7 @@ public class Sesion4GraphFunctional_SIN_RESOLVER {
      * Prints the adjacency list of the graph.
      */
     private static void printAdjacencyListGraph(List<List<Integer>> graph) {
-        for (int i = 0; i < graph.size(); i++) {
+        for (int indice = 0; indice < graph.size(); i++) {
             System.out.println("Node " + i + " -> " + graph.get(i));
         }
     }

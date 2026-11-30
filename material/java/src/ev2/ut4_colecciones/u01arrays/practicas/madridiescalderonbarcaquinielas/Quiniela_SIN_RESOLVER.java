@@ -95,11 +95,11 @@ public class Quiniela_SIN_RESOLVER {
 	 * M?todo que pide los emparejamientos uno a uno por teclado para asignar valor a los partidos.
 	 */
 	public void pedirPartidos() {
-		Scanner sc = new Scanner(System.in);
+		Scanner teclado = new Scanner(System.in);
 		String enfrentamiento="";
 		for(int pos = 0; pos < partido.length; pos++) {
 			System.out.print("\nEscriba el partido a disputar en la posici?n " + pos+ " : ");
-			enfrentamiento = sc.nextLine();
+			enfrentamiento = teclado.nextLine();
 			partido[pos] = enfrentamiento;
 		}
 		//sc.close(); //Si lo cierro aqu? salta una excepci?n la siguiente vez que pida algo por teclado
@@ -119,7 +119,7 @@ public class Quiniela_SIN_RESOLVER {
 	 * M?todo que muestra los partidos uno a uno por pantalla y pide las apuestas por teclado para asignarles valor.
 	 */
 	public void pedirApuestas() {
-		Scanner sc = new Scanner(System.in);
+		Scanner teclado = new Scanner(System.in);
 		char pronostico;
 		boolean apuestaValida = false;
 		//int pronostico;
@@ -129,7 +129,7 @@ public class Quiniela_SIN_RESOLVER {
 				apuestaValida = false;
 				System.out.print("\nEscriba su pron?stico para el partido " + partido[pos] +" : ");
 				
-				pronostico = sc.next().charAt(0);
+				pronostico = teclado.next().charAt(0);
 				if (pronostico == '1' || pronostico == 'X' || pronostico == 'x' || pronostico == '2') {
 					apuestaValida = true;				
 					System.out.println("\nRecibido partido " + partido[pos]);
@@ -166,7 +166,7 @@ public class Quiniela_SIN_RESOLVER {
 	public void generarApuestasAleatorias() {
 		Random rnd = new Random();
 		int apAle = 0;
-		for(int i = 0; i < partido.length; i++) {
+		for (int indice = 0; indice < partido.length; i++) {
 			apAle = (int)(rnd.nextDouble() * 3 + 1);
 			switch (apAle) {
 				case 1: 

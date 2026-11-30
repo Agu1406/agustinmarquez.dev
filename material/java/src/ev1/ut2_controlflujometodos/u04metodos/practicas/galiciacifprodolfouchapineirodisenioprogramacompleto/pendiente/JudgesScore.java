@@ -98,7 +98,7 @@ public class JudgesScore {
      */
     public static int[] readScores(Scanner teclado, int judges) {
         int[] scores = new int[judges];
-        for (int i = 0; i < scores.length; i++) {
+        for (int indice = 0; indice < scores.length; i++) {
             String prompt = "Nota del juez " + (i + 1) + ": ";
             scores[i] = readInt(teclado, prompt, MIN_SCORE, MAX_SCORE);
         }
@@ -115,7 +115,7 @@ public class JudgesScore {
         int low = firstMinIndex(scores);
         int high = lastMaxIndex(scores);
         System.out.printf("%4s %4s%n", "Juez", "Nota");
-        for (int i = 0; i < scores.length; i++) {
+        for (int indice = 0; indice < scores.length; i++) {
             System.out.printf("%4d %4d", i + 1, scores[i]);
             if (i == low || i == high) {
                 System.out.print(" descartada");
@@ -173,10 +173,7 @@ public class JudgesScore {
         Scanner teclado = new Scanner(System.in);
         int judges = readInt(teclado, "Numero de jueces: ",
                 MIN_JUDGES, MAX_JUDGES);
-        int[] scores = readScores(teclado, judges);
-        teclado.close();
-
-        System.out.println();
+        int[] scores = readScores(teclado, judges);        System.out.println();
         printScores(scores);
         System.out.printf("Nota del ejercicio: %.2f%n",
                 finalScore(scores));

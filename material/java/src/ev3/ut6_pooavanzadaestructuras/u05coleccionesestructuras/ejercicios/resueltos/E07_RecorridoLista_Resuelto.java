@@ -1,9 +1,9 @@
 package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.resueltos;
 
 /**
- * OBJETIVO: RecorridoLista.
+ * OBJETIVO: Recorre una List con for-each e Iterator.
  *
- * SOLUCIÓN: Comprobación por consola.
+ * SOLUCIÓN: Dos recorridos impresos.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
@@ -13,6 +13,13 @@ package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.resu
  */
 public class E07_RecorridoLista_Resuelto {
     public static void main(String[] args) {
-        System.out.println("RecorridoLista");
+        java.util.List<Integer> numeros = java.util.Arrays.asList(1, 2, 3);
+        for (Integer numero : numeros) {
+            System.out.println("for-each " + numero);
+        }
+        java.util.Iterator<Integer> it = numeros.iterator();
+        while (it.hasNext()) {
+            System.out.println("iterator " + it.next());
+        }
     }
 }

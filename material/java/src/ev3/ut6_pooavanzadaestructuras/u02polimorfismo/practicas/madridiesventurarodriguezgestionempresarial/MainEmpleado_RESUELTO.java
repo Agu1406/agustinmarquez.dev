@@ -122,7 +122,7 @@ public class MainEmpleado_RESUELTO {
 	}
 
 	public static void mostrarTodosLosEmpleados(ArrayList<Persona_RESUELTO> empleados) {
-		for (int i = 0; i < empleados.size(); i++) {
+		for (int indice = 0; indice < empleados.size(); i++) {
 			Persona_RESUELTO persona = empleados.get(i);
 			System.out.println((i + 1) + ". " + persona.getDescripcionCorta());
 		}
@@ -204,7 +204,7 @@ public class MainEmpleado_RESUELTO {
 	public static void borrarEmpleadoPorCodigo(ArrayList<Persona_RESUELTO> empleados, Scanner teclado) {
 		System.out.print("Introduce el codigo del empleado a eliminar: ");
 		String codigo = teclado.next();
-		for (int i = 0; i < empleados.size(); i++) {
+		for (int indice = 0; indice < empleados.size(); i++) {
 			Persona_RESUELTO persona = empleados.get(i);
 			if (persona instanceof Contratable) {
 				Contratable contrato = (Contratable) persona;

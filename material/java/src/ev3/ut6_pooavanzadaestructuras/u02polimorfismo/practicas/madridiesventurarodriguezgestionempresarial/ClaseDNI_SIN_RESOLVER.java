@@ -47,9 +47,9 @@ public class ClaseDNI_SIN_RESOLVER {
 
 	public static String pedirDniHastaRecibirUnoValido() {
 		// TODO: pedir DNI por teclado hasta que validarNIF devuelva true
-		Scanner scanner = new Scanner(System.in);
+		Scanner teclado = new Scanner(System.in);
 		System.out.print("Introduce un DNI: ");
-		return scanner.nextLine().toUpperCase();
+		return teclado.nextLine().toUpperCase();
 	}
 
 	public int getNumeroDNI() {

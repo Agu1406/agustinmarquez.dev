@@ -12,7 +12,10 @@ package ev1.ut1_fundamentosjava.u03comentariosestilo.ejercicios.pendientes;
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E04_JavaDocBasico_Pendiente {
+
+    // TODO: JavaDoc encima de main con descripcion, @param args y {@code main}
+
     public static void main(String[] args) {
-        // TODO
+        // TODO: println "Documentado"
     }
 }

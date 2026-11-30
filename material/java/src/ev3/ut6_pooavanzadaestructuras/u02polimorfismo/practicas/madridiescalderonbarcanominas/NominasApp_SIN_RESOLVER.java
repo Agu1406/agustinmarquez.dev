@@ -14,7 +14,7 @@ import java.util.Scanner;
  */
 public class NominasApp_SIN_RESOLVER {
 
-    private static final Scanner SC = new Scanner(System.in);
+    private static final Scanner teclado = new Scanner(System.in);
 
     // Lista de empleados de la empresa (polimorfismo sobre la superclase Empleado_SIN_RESOLVER)
     private static final List<Empleado_SIN_RESOLVER> EMPLEADOS = new ArrayList<>();
@@ -77,12 +77,12 @@ public class NominasApp_SIN_RESOLVER {
 
     private static int leerEntero(String mensaje) {
         System.out.print(mensaje);
-        while (!SC.hasNextInt()) {
+        while (!teclado.hasNextInt()) {
             System.out.print("Introduce un numero entero valido: ");
-            SC.next();
+            teclado.next();
         }
-        int valor = SC.nextInt();
-        SC.nextLine();
+        int valor = teclado.nextInt();
+        teclado.nextLine();
         return valor;
     }
 }

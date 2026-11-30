@@ -61,7 +61,7 @@ public class Ejercicio20_EscaleraCadena_RESUELTO {
         
         StringBuilder resultado = new StringBuilder();
         
-        for (int i = 0; i < texto.length(); i++) {
+        for (int indice = 0; indice < texto.length(); i++) {
             char c = texto.charAt(i);
             
             // Si la posicion es par (0, 2, 4, ...), convertir a mayuscula

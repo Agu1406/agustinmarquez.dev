@@ -32,7 +32,6 @@ public class MainEstacionConcepcion_RESUELTO {
                 default -> System.out.println("Opcion no valida.");
             }
         } while (opcion != 4);
-        TECLADO.close();
     }
 
     private static void mostrarMenu() {

@@ -13,7 +13,7 @@ import java.util.ArrayList;
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
-public class U01_ArrayListIntro {
+public class U01_ArrayList {
 
 	public static void main(String[] args) {
 

@@ -11,7 +11,7 @@ public class GestionAlmacen_RESUELTO {
     
     // HashMap para almacenar productos: clave = nombre, valor = cantidad
     private static HashMap<String, Integer> almacen = new HashMap<>();
-    private static Scanner sc = new Scanner(System.in);
+    private static Scanner teclado = new Scanner(System.in);
     
     /**
      * Metodo principal que inicia la aplicacion
@@ -22,7 +22,7 @@ public class GestionAlmacen_RESUELTO {
         // Bucle principal del menu
         do {
             mostrarMenu();
-            opcion = sc.nextInt();
+            opcion = teclado.nextInt();
             
             switch(opcion) {
                 case 1:
@@ -68,7 +68,7 @@ public class GestionAlmacen_RESUELTO {
         
         // Pedir nombre del producto
         System.out.print("Nombre del producto: ");
-        String nombre = sc.next();
+        String nombre = teclado.next();
         
         if (nombre.isEmpty()) {
             System.out.println("El nombre del producto no puede estar vacio.");
@@ -77,7 +77,7 @@ public class GestionAlmacen_RESUELTO {
         
         // Pedir cantidad
         System.out.print("Cantidad: ");
-        int cantidad = sc.nextInt();
+        int cantidad = teclado.nextInt();
         
         // Si el producto ya existe, actualizar la cantidad
         if (almacen.containsKey(nombre)) {
@@ -126,7 +126,7 @@ public class GestionAlmacen_RESUELTO {
         }
         
         System.out.print("Introduce el nombre del producto: ");
-        String nombre = sc.next();
+        String nombre = teclado.next();
         
         // Buscar el producto
         if (almacen.containsKey(nombre)) {

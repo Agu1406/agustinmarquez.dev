@@ -402,7 +402,7 @@ class TruthTableLab {
      */
     private static boolean[] decode(int num, int n) {
         boolean[] vals = new boolean[n];
-        for (int i = 0; i < n; i++) {
+        for (int indice = 0; indice < n; i++) {
             // Check bit i of num: if it is 1 -> true, otherwise false
             vals[i] = ((num >> i) & 1) == 1;
         }

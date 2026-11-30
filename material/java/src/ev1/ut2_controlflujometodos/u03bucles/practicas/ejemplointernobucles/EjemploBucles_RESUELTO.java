@@ -15,7 +15,7 @@ package ev1.ut2_controlflujometodos.u03bucles.practicas.ejemplointernobucles;
 public class EjemploBucles_RESUELTO {
 
     public static void main(String[] args) {
-        for (int i = 1; i <= 3; i++) {
+        for (int indice = 1; indice <= 3; i++) {
             System.out.println(i);
         }
     }

@@ -98,7 +98,7 @@ public class Ejercicio16_QuitaCaracter_RESUELTO {
         
         String resultado = "";
         
-        for (int i = 0; i < texto.length(); i++) {
+        for (int indice = 0; indice < texto.length(); i++) {
             char c = texto.charAt(i);
             if (c != caracter) {
                 resultado += c;  // Concatenacion de Strings

@@ -12,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(__dirname, "../..");
 const JAVA_SRC = path.join(REPO, "material/java/src");
 const OUT = path.join(REPO, "frontend/app/lib/teoria/temarios/java.ts");
-const MAX_EJERCICIOS = 4;
+const MAX_EJERCICIOS = 10;
 
 /** Metadatos por carpeta de subtema (o UT3). */
 const META = {

@@ -76,7 +76,5 @@ public class EjerciciosCondicionales_SIN_RESOLVER {
             case 4 -> notaATexto(teclado);
             default -> System.out.println("Opcion no implementada aun.");
         }
-
-        teclado.close();
     }
 }

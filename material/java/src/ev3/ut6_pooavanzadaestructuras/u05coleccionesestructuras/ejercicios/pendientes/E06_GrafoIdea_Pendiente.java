@@ -1,7 +1,7 @@
 package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.pendientes;
 
 /**
- * OBJETIVO: GrafoIdea.
+ * OBJETIVO: Representa un grafo simple con Map de listas de adyacencia.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
@@ -10,7 +10,7 @@ package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.pend
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E06_GrafoIdea_Pendiente {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         // TODO
     }
 }

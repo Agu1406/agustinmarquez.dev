@@ -11,7 +11,7 @@ import java.util.LinkedList;
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
-public class U10_LinkedListIntro {
+public class U10_LinkedList {
 
 	public static void main(String[] args) {
 

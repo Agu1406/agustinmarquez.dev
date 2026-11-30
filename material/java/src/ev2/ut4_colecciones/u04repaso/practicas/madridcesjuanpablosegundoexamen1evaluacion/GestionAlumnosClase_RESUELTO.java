@@ -13,7 +13,7 @@ import java.util.Scanner;
 public class GestionAlumnosClase_RESUELTO {
     
     private static ArrayList<AlumnoClaseResuelto> listaAlumnos = new ArrayList<>();
-    private static Scanner sc = new Scanner(System.in);
+    private static Scanner teclado = new Scanner(System.in);
     
     /**
      * Metodo principal que inicia la aplicacion
@@ -39,7 +39,7 @@ public class GestionAlumnosClase_RESUELTO {
      */
     private static int pedirNumeroAlumnos() {
         System.out.print("Introduce el numero de alumnos de la clase: ");
-        int numero = sc.nextInt();
+        int numero = teclado.nextInt();
         return numero;
     }
     
@@ -54,11 +54,11 @@ public class GestionAlumnosClase_RESUELTO {
             
             // Pedir nombre
             System.out.print("Nombre: ");
-            String nombre = sc.next();
+            String nombre = teclado.next();
             
             // Pedir nota
             System.out.print("Nota (0-10): ");
-            double nota = sc.nextDouble();
+            double nota = teclado.nextDouble();
             
             // Crear y agregar el alumno
             AlumnoClaseResuelto alumno = new AlumnoClaseResuelto(nombre, nota);

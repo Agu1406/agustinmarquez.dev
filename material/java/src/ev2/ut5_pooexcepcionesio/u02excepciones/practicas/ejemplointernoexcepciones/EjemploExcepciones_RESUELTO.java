@@ -96,10 +96,7 @@ public class EjemploExcepciones_RESUELTO {
                 default:
                     System.out.println("Opcion no valida.");
             }
-        } while (opcion != 0);
-
-        teclado.close();
-    }
+        } while (opcion != 0);    }
 
     private static void operarDivision(Scanner teclado) {
         try {

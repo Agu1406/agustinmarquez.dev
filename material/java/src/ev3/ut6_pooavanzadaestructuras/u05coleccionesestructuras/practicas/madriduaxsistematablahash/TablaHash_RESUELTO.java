@@ -11,7 +11,7 @@ public class TablaHash_RESUELTO {
     // Funcion para imprimir el estado de la tabla
     private static void imprimirTabla(Map<Integer, Integer> tabla) {
         System.out.println("\nEstado actual de la tabla:");
-        for (int i = 0; i < 7; i++) {
+        for (int indice = 0; indice < 7; i++) {
             System.out.print("Posicion " + i + ": ");
             if (tabla.containsKey(i)) {
                 System.out.println(tabla.get(i));

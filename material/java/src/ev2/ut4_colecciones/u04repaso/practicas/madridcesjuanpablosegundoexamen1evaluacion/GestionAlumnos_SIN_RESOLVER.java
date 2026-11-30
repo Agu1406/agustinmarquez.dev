@@ -11,7 +11,7 @@ public class GestionAlumnos_SIN_RESOLVER {
     
     // ArrayList para almacenar los alumnos
     private static ArrayList<Alumno> listaAlumnos = new ArrayList<>();
-    private static Scanner sc = new Scanner(System.in);
+    private static Scanner teclado = new Scanner(System.in);
     
     /**
      * Metodo principal que inicia la aplicacion
@@ -22,7 +22,7 @@ public class GestionAlumnos_SIN_RESOLVER {
         // Bucle principal del menu
         do {
             mostrarMenu();
-            opcion = sc.nextInt();
+            opcion = teclado.nextInt();
             
             switch(opcion) {
                 case 1:
@@ -77,7 +77,7 @@ public class GestionAlumnos_SIN_RESOLVER {
         
         // Pedir numero de matricula
         System.out.print("Numero de matricula: ");
-        String matricula = sc.next();
+        String matricula = teclado.next();
         
         // Verificar si la matricula ya existe
         if (existeMatricula(matricula)) {
@@ -87,15 +87,15 @@ public class GestionAlumnos_SIN_RESOLVER {
         
         // Pedir nombre
         System.out.print("Nombre: ");
-        String nombre = sc.next();
+        String nombre = teclado.next();
         
         // Pedir apellido
         System.out.print("Apellido: ");
-        String apellido = sc.next();
+        String apellido = teclado.next();
         
         // Pedir nota media
         System.out.print("Nota media (0-10): ");
-        double notaMedia = sc.nextDouble();
+        double notaMedia = teclado.nextDouble();
         
         // Crear y agregar el alumno
         Alumno alumno = new Alumno(matricula, nombre, apellido, notaMedia);
@@ -135,7 +135,7 @@ public class GestionAlumnos_SIN_RESOLVER {
         }
         
         System.out.print("Introduce el numero de matricula: ");
-        String matricula = sc.next();
+        String matricula = teclado.next();
         
         // Buscar el alumno
         Alumno alumnoEncontrado = buscarPorMatricula(matricula);
@@ -183,7 +183,7 @@ public class GestionAlumnos_SIN_RESOLVER {
         }
         
         System.out.print("Introduce el numero de matricula del alumno a expulsar: ");
-        String matricula = sc.next();
+        String matricula = teclado.next();
         
         // Buscar y eliminar el alumno
         Alumno alumnoAEliminar = buscarPorMatricula(matricula);
@@ -209,7 +209,7 @@ public class GestionAlumnos_SIN_RESOLVER {
         
         // Pedir nota minima
         System.out.print("Introduce la nota minima (0-10): ");
-        double notaMinima = sc.nextDouble();
+        double notaMinima = teclado.nextDouble();
         
         // Buscar y mostrar alumnos con nota superior
         boolean encontrados = false;

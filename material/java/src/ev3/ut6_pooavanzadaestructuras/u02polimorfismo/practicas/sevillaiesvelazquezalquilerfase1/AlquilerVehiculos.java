@@ -42,7 +42,7 @@ public class AlquilerVehiculos {
     }
 
     public Cliente getCliente(String dni) {
-        for (int i = 0; i < numClientes; i++) {
+        for (int indice = 0; indice < numClientes; i++) {
             if (clientes[i].getDni().equals(dni)) {
                 return clientes[i];
             }
@@ -64,9 +64,9 @@ public class AlquilerVehiculos {
     }
 
     public void borrarCliente(String dni) {
-        for (int i = 0; i < numClientes; i++) {
+        for (int indice = 0; indice < numClientes; i++) {
             if (clientes[i].getDni().equals(dni)) {
-                for (int j = i; j < numClientes - 1; j++) {
+                for (int columna = i; columna < numClientes - 1; columna++) {
                     clientes[j] = clientes[j + 1];
                 }
                 clientes[numClientes - 1] = null;
@@ -79,7 +79,7 @@ public class AlquilerVehiculos {
     }
 
     public Vehiculo getVehiculo(String matricula) {
-        for (int i = 0; i < numVehiculos; i++) {
+        for (int indice = 0; indice < numVehiculos; i++) {
             if (vehiculos[i].getMatricula().equals(matricula)) {
                 return vehiculos[i];
             }
@@ -101,9 +101,9 @@ public class AlquilerVehiculos {
     }
 
     public void borrarVehiculo(String matricula) {
-        for (int i = 0; i < numVehiculos; i++) {
+        for (int indice = 0; indice < numVehiculos; i++) {
             if (vehiculos[i].getMatricula().equals(matricula)) {
-                for (int j = i; j < numVehiculos - 1; j++) {
+                for (int columna = i; columna < numVehiculos - 1; columna++) {
                     vehiculos[j] = vehiculos[j + 1];
                 }
                 vehiculos[numVehiculos - 1] = null;
@@ -131,7 +131,7 @@ public class AlquilerVehiculos {
     }
 
     public void cerrarAlquiler(Cliente cliente, Vehiculo vehiculo) {
-        for (int i = 0; i < numAlquileres; i++) {
+        for (int indice = 0; indice < numAlquileres; i++) {
             if (alquileres[i].getCliente().equals(cliente) && alquileres[i].getVehiculo().equals(vehiculo)) {
                 alquileres[i].cerrar();
                 System.out.println("Alquiler cerrado. Precio: " + alquileres[i].precioAlquiler());
@@ -142,19 +142,19 @@ public class AlquilerVehiculos {
     }
 
     public void listarClientes() {
-        for (int i = 0; i < numClientes; i++) {
+        for (int indice = 0; indice < numClientes; i++) {
             System.out.println(clientes[i]);
         }
     }
 
     public void listarVehiculos() {
-        for (int i = 0; i < numVehiculos; i++) {
+        for (int indice = 0; indice < numVehiculos; i++) {
             System.out.println(vehiculos[i]);
         }
     }
 
     public void listarAlquileres() {
-        for (int i = 0; i < numAlquileres; i++) {
+        for (int indice = 0; indice < numAlquileres; i++) {
             System.out.println(alquileres[i]);
         }
     }

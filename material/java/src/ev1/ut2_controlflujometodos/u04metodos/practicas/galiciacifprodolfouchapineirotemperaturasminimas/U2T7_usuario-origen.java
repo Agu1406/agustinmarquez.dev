@@ -16,7 +16,7 @@ class MinTemperatures {
      */
     public static int frostDays(int[] temps) {
         int count = 0;
-        for (int i = 1; i < temps.length; i++) {
+        for (int indice = 1; indice < temps.length; i++) {
             if (temps[i] < 0) {
                 count++;
             }
@@ -34,7 +34,7 @@ class MinTemperatures {
     public static int coldestDay(int[] temps) {
         int min = temps[0];
         int day = 1;
-        for (int i = 1; i < temps.length; i++) {
+        for (int indice = 1; indice < temps.length; i++) {
             if (temps[i] < min) {
                 min = temps[i];
                 day = i + 1;
@@ -75,18 +75,18 @@ class MinTemperatures {
      * @param max     valor máximo admitido
      * @return o primeiro enteiro lido que está entre min e max
      */
-    public static int readInt(Scanner scanner, String prompt,
+    public static int readInt(Scanner teclado, String prompt,
                               int min, int max) {
         int value = 0;
         boolean valid;
         do {
             System.out.print(prompt);
-            valid = scanner.hasNextInt();
+            valid = teclado.hasNextInt();
             if (valid) {
-                value = scanner.nextInt();
+                value = teclado.nextInt();
                 valid = value >= min && value <= max;
             }
-            scanner.nextLine();   // descarta o resto da liña
+            teclado.nextLine();   // descarta o resto da liña
             if (!valid) {
                 System.out.println("Escribe un enteiro de " + min
                         + " a " + max);
@@ -167,7 +167,7 @@ class MinTemperatures {
     public static void printSummary(int[] temps) {
         System.out.println();
         System.out.println("Día  Mín.");
-        for (int i = 0; i < temps.length; i++) {
+        for (int indice = 0; indice < temps.length; i++) {
             System.out.printf("%3d%6d", i + 1, temps[i]);
             if (temps[i] < 0) {
                 System.out.print(" *");
@@ -186,8 +186,5 @@ class MinTemperatures {
         checkCalibrate(new int[] {2, -1, 0, -3}, 1,
                 new int[] {1, -2, -1, -4});
 
-        Scanner scanner = new Scanner(System.in);
-
-        scanner.close();
-    }
+        Scanner teclado = new Scanner(System.in);    }
 }

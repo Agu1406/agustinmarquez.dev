@@ -1,9 +1,9 @@
 package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.resueltos;
 
 /**
- * OBJETIVO: FrecuenciaMap.
+ * OBJETIVO: Cuenta frecuencias de palabras con Map.
  *
- * SOLUCIÓN: Comprobación por consola.
+ * SOLUCIÓN: HashMap e incremento por clave.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
@@ -13,6 +13,12 @@ package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.resu
  */
 public class E01_FrecuenciaMap_Resuelto {
     public static void main(String[] args) {
-        System.out.println("FrecuenciaMap");
+        String[] palabras = { "hola", "mundo", "hola", "java" };
+        java.util.Map<String, Integer> frecuencias = new java.util.HashMap<>();
+        for (String palabra : palabras) {
+            int actual = frecuencias.getOrDefault(palabra, 0);
+            frecuencias.put(palabra, actual + 1);
+        }
+        System.out.println(frecuencias);
     }
 }

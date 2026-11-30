@@ -135,13 +135,12 @@ public class Tariffs {
         checkParking(661, true, 600);
         checkParking(1441, true, -1);
 
-        Scanner scanner = new Scanner(System.in);
+        Scanner teclado = new Scanner(System.in);
         System.out.print("Carne (Intro se non tes): ");
-        String card = scanner.nextLine();
+        String card = teclado.nextLine();
         System.out.print("Idade: ");
-        int age = scanner.nextInt();
+        int age = teclado.nextInt();
         int price = ticketPrice(age, card);
         System.out.println("Prezo: " + price + " euros");
-        scanner.close();
     }
 }

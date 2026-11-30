@@ -234,8 +234,6 @@ public class BarcodesAndCalendar {
             }
             code = readCode(teclado);
         }
-        teclado.close();
-
         if (checked == 0) {
             System.out.println("No se comprobo ningun codigo");
         } else {

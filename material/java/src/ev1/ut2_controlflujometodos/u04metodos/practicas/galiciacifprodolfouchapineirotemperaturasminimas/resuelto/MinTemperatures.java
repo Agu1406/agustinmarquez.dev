@@ -294,10 +294,7 @@ public class MinTemperatures {
         for (posicion = 0; posicion < days; posicion++) {
             temps[posicion] = readInt(teclado, "Dia " + (posicion + 1) + ": ", -50, 50);
         }
-        offset = readInt(teclado, "Desvio del sensor: ", -5, 5);
-        teclado.close();
-
-        calibrate(temps, offset);
+        offset = readInt(teclado, "Desvio del sensor: ", -5, 5);        calibrate(temps, offset);
         printSummary(temps);
     }
 }

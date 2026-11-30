@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class Entrada_RESUELTO {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner teclado = new Scanner(System.in);
         Empresa_RESUELTO empresa = new Empresa_RESUELTO();
         int opcion = 0;
         do {
@@ -18,51 +18,51 @@ public class Entrada_RESUELTO {
             System.out.println("8. Despedir trabajador");
             System.out.println("9. Salir");
             System.out.println("Introduce la opcion");
-            opcion = Integer.parseInt(sc.nextLine());
+            opcion = Integer.parseInt(teclado.nextLine());
             switch (opcion) {
                 case 1: {
                     System.out.println("Nombre");
-                    String nombre = sc.nextLine();
+                    String nombre = teclado.nextLine();
                     System.out.println("Apellido");
-                    String apellido = sc.nextLine();
+                    String apellido = teclado.nextLine();
                     System.out.println("DNI");
-                    String dni = sc.nextLine();
+                    String dni = teclado.nextLine();
                     System.out.println("Sueldo");
-                    double sueldo = Double.parseDouble(sc.nextLine());
+                    double sueldo = Double.parseDouble(teclado.nextLine());
                     System.out.println("Numero de pagas");
-                    int pagas = Integer.parseInt(sc.nextLine());
+                    int pagas = Integer.parseInt(teclado.nextLine());
                     System.out.println("Cuota SS");
-                    double cuota = Double.parseDouble(sc.nextLine());
+                    double cuota = Double.parseDouble(teclado.nextLine());
                     empresa.registrarTrabajador(new Asalariado_RESUELTO(nombre, apellido, dni, sueldo, pagas, true, cuota));
                     break;
                 }
                 case 2: {
                     System.out.println("Nombre");
-                    String nombre = sc.nextLine();
+                    String nombre = teclado.nextLine();
                     System.out.println("Apellido");
-                    String apellido = sc.nextLine();
+                    String apellido = teclado.nextLine();
                     System.out.println("DNI");
-                    String dni = sc.nextLine();
+                    String dni = teclado.nextLine();
                     System.out.println("Sueldo");
-                    double sueldo = Double.parseDouble(sc.nextLine());
+                    double sueldo = Double.parseDouble(teclado.nextLine());
                     System.out.println("Cuota SS");
-                    double cuota = Double.parseDouble(sc.nextLine());
+                    double cuota = Double.parseDouble(teclado.nextLine());
                     empresa.registrarTrabajador(new Autonomo_RESUELTO(nombre, apellido, dni, sueldo, true, cuota));
                     break;
                 }
                 case 3: {
                     System.out.println("Nombre");
-                    String nombre = sc.nextLine();
+                    String nombre = teclado.nextLine();
                     System.out.println("Apellido");
-                    String apellido = sc.nextLine();
+                    String apellido = teclado.nextLine();
                     System.out.println("DNI");
-                    String dni = sc.nextLine();
+                    String dni = teclado.nextLine();
                     System.out.println("Sueldo");
-                    double sueldo = Double.parseDouble(sc.nextLine());
+                    double sueldo = Double.parseDouble(teclado.nextLine());
                     System.out.println("Acciones");
-                    int acciones = Integer.parseInt(sc.nextLine());
+                    int acciones = Integer.parseInt(teclado.nextLine());
                     System.out.println("Beneficio");
-                    double beneficio = Double.parseDouble(sc.nextLine());
+                    double beneficio = Double.parseDouble(teclado.nextLine());
                     empresa.registrarTrabajador(new Jefe_RESUELTO(nombre, apellido, dni, sueldo, acciones, beneficio));
                     break;
                 }
@@ -71,20 +71,18 @@ public class Entrada_RESUELTO {
                 case 6: empresa.listarAutonomos(); break;
                 case 7:
                     System.out.println("DNI");
-                    empresa.mostrarPorDni(sc.nextLine());
+                    empresa.mostrarPorDni(teclado.nextLine());
                     break;
                 case 8: {
                     System.out.println("DNI del jefe");
-                    String dniJefe = sc.nextLine();
+                    String dniJefe = teclado.nextLine();
                     System.out.println("DNI del trabajador a despedir");
-                    String dniTrabajador = sc.nextLine();
+                    String dniTrabajador = teclado.nextLine();
                     empresa.despedirTrabajador(dniJefe, dniTrabajador);
                     break;
                 }
                 case 9: System.out.println("Saliendo"); break;
                 default: System.out.println("Opcion no valida");
             }
-        } while (opcion != 9);
-        sc.close();
-    }
+        } while (opcion != 9);    }
 }

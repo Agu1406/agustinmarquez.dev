@@ -1,7 +1,7 @@
 package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.pendientes;
 
 /**
- * OBJETIVO: RepasoEstructuras.
+ * OBJETIVO: Repaso: Map frecuencias + Set unicos sobre la misma entrada.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
@@ -10,7 +10,7 @@ package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.pend
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E10_RepasoEstructuras_Pendiente {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         // TODO
     }
 }

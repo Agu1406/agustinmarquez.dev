@@ -41,8 +41,8 @@ public class Bingo_SIN_RESOLVER {
      * Genera un carton de Bingo_SIN_RESOLVER con numeros aleatorios
      */
     public void generarCarton() {
-        for (int i = 0; i < FILAS; i++) {
-            for (int j = 0; j < COLUMNAS; j++) {
+        for (int indice = 0; indice < FILAS; i++) {
+            for (int columna = 0; columna < COLUMNAS; columna++) {
                 // El espacio central se deja como 0 (se mostrara como XX)
                 if (i == 2 && j == 2) {
                     carton[i][j] = 0;
@@ -54,7 +54,7 @@ public class Bingo_SIN_RESOLVER {
                         numero = random.nextInt(NUMERO_MAX) + NUMERO_MIN;
                         repetido = false;
                         // Verificar que no este repetido en el carton
-                        for (int k = 0; k < FILAS; k++) {
+                        for (int paso = 0; paso < FILAS; paso++) {
                             for (int l = 0; l < COLUMNAS; l++) {
                                 if (carton[k][l] == numero) {
                                     repetido = true;
@@ -74,7 +74,7 @@ public class Bingo_SIN_RESOLVER {
      * Verifica si un numero ya fue cantado
      */
     private boolean yaFueCantado(int numero) {
-        for (int i = 0; i < cantidadNumerosCantados; i++) {
+        for (int indice = 0; indice < cantidadNumerosCantados; i++) {
             if (numerosCantados[i] == numero) {
                 return true;
             }
@@ -107,8 +107,8 @@ public class Bingo_SIN_RESOLVER {
      * @return true si el numero estaba en el carton y fue marcado
      */
     public boolean marcarNumero(int numero) {
-        for (int i = 0; i < FILAS; i++) {
-            for (int j = 0; j < COLUMNAS; j++) {
+        for (int indice = 0; indice < FILAS; i++) {
+            for (int columna = 0; columna < COLUMNAS; columna++) {
                 if (carton[i][j] == numero) {
                     cartonMarcado[i][j] = true;
                     return true;
@@ -124,9 +124,9 @@ public class Bingo_SIN_RESOLVER {
      */
     public boolean verificarLinea() {
         // Verificar lineas horizontales
-        for (int i = 0; i < FILAS; i++) {
+        for (int indice = 0; indice < FILAS; i++) {
             boolean lineaCompleta = true;
-            for (int j = 0; j < COLUMNAS; j++) {
+            for (int columna = 0; columna < COLUMNAS; columna++) {
                 if (!cartonMarcado[i][j]) {
                     lineaCompleta = false;
                     break;
@@ -138,9 +138,9 @@ public class Bingo_SIN_RESOLVER {
         }
         
         // Verificar lineas verticales
-        for (int j = 0; j < COLUMNAS; j++) {
+        for (int columna = 0; columna < COLUMNAS; columna++) {
             boolean lineaCompleta = true;
-            for (int i = 0; i < FILAS; i++) {
+            for (int indice = 0; indice < FILAS; i++) {
                 if (!cartonMarcado[i][j]) {
                     lineaCompleta = false;
                     break;
@@ -153,7 +153,7 @@ public class Bingo_SIN_RESOLVER {
         
         // Verificar diagonal principal (de arriba-izquierda a abajo-derecha)
         boolean diagonalPrincipal = true;
-        for (int i = 0; i < FILAS; i++) {
+        for (int indice = 0; indice < FILAS; i++) {
             if (!cartonMarcado[i][i]) {
                 diagonalPrincipal = false;
                 break;
@@ -165,7 +165,7 @@ public class Bingo_SIN_RESOLVER {
         
         // Verificar diagonal secundaria (de arriba-derecha a abajo-izquierda)
         boolean diagonalSecundaria = true;
-        for (int i = 0; i < FILAS; i++) {
+        for (int indice = 0; indice < FILAS; i++) {
             if (!cartonMarcado[i][COLUMNAS - 1 - i]) {
                 diagonalSecundaria = false;
                 break;
@@ -183,8 +183,8 @@ public class Bingo_SIN_RESOLVER {
      * @return true si todas las casillas estan marcadas
      */
     public boolean verificarBingo() {
-        for (int i = 0; i < FILAS; i++) {
-            for (int j = 0; j < COLUMNAS; j++) {
+        for (int indice = 0; indice < FILAS; i++) {
+            for (int columna = 0; columna < COLUMNAS; columna++) {
                 if (!cartonMarcado[i][j]) {
                     return false;
                 }
@@ -198,8 +198,8 @@ public class Bingo_SIN_RESOLVER {
      */
     public void mostrarCarton() {
         System.out.println("\nCarton de Bingo_SIN_RESOLVER:\n");
-        for (int i = 0; i < FILAS; i++) {
-            for (int j = 0; j < COLUMNAS; j++) {
+        for (int indice = 0; indice < FILAS; i++) {
+            for (int columna = 0; columna < COLUMNAS; columna++) {
                 if (carton[i][j] == 0) {
                     // Espacio libre (centro)
                     System.out.print("XX   ");

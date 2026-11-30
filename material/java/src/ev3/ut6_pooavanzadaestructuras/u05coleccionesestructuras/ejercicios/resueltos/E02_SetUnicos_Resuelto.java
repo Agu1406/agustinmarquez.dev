@@ -1,9 +1,9 @@
 package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.resueltos;
 
 /**
- * OBJETIVO: SetUnicos.
+ * OBJETIVO: Elimina duplicados con Set.
  *
- * SOLUCIÓN: Comprobación por consola.
+ * SOLUCIÓN: HashSet a partir de lista.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
@@ -13,6 +13,8 @@ package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.resu
  */
 public class E02_SetUnicos_Resuelto {
     public static void main(String[] args) {
-        System.out.println("SetUnicos");
+        java.util.List<String> lista = java.util.Arrays.asList("a", "b", "a", "c");
+        java.util.Set<String> unicos = new java.util.HashSet<>(lista);
+        System.out.println(unicos);
     }
 }

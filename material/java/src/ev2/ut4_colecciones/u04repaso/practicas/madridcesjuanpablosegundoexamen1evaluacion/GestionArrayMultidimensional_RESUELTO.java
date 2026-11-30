@@ -13,7 +13,7 @@ public class GestionArrayMultidimensional_RESUELTO {
     
     // Array bidimensional de 3x3
     private static int[][] array = new int[3][3];
-    private static Scanner sc = new Scanner(System.in);
+    private static Scanner teclado = new Scanner(System.in);
     private static Random random = new Random();
     
     /**
@@ -26,7 +26,7 @@ public class GestionArrayMultidimensional_RESUELTO {
         // Bucle principal del menu
         do {
             mostrarMenu();
-            opcion = sc.nextInt();
+            opcion = teclado.nextInt();
             
             switch(opcion) {
                 case 1:

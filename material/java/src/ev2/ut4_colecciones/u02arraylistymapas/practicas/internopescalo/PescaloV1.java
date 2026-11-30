@@ -189,7 +189,7 @@ public class PescaloV1 {
     public static void repartirCartas(ArrayList<String> baraja, ArrayList<String> manoJugador1,
             ArrayList<String> manoJugador2) {
         // Cada jugador recibe 6 cartas
-        for (int i = 0; i < 6; i++) {
+        for (int indice = 0; indice < 6; i++) {
             manoJugador1.add(baraja.remove(0));
             manoJugador2.add(baraja.remove(0));
         }
@@ -199,11 +199,11 @@ public class PescaloV1 {
 
     // Preguntar si tiene la carta ....
     public static String preguntaCartaJ(ArrayList<String> manoJugador) {
-        Scanner scanner = new Scanner(System.in);
+        Scanner teclado = new Scanner(System.in);
         String cartaSolicitada;
 
         System.out.println("¿Qué carta quieres pedir? (ejemplo: 5P, 10C, KD)");
-        cartaSolicitada = scanner.nextLine();
+        cartaSolicitada = teclado.nextLine();
 
         if (manoJugador.contains(cartaSolicitada)) {
             System.out.println("La maquina tiene la carta: " + cartaSolicitada);

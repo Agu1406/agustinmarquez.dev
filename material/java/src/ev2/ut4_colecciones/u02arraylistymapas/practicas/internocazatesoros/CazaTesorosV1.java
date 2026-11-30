@@ -37,7 +37,7 @@ public class CazaTesorosV1 {
         boolean victoria = false;
 
         // Llenamos el array de tumbas con la cruz de la tumba (✟) usando un bucle for.
-        for (int i = 0; i < arrayTumbas.length; i++) {
+        for (int indice = 0; indice < arrayTumbas.length; i++) {
             arrayTumbas[i] = '+';
         }
 
@@ -68,11 +68,11 @@ public class CazaTesorosV1 {
                     while (intentos > 0 && victoria == false) {
 
                         // Se muestra todas las tumbas
-                        for (int i = 0; i < arrayTumbas.length; i++) {
+                        for (int indice = 0; indice < arrayTumbas.length; i++) {
                             System.out.print("[" + i + "]");
                         }
                         System.out.println();
-                        for (int i = 0; i < arrayTumbas.length; i++) {
+                        for (int indice = 0; indice < arrayTumbas.length; i++) {
                             System.out.print("[" + arrayTumbas[i] + "]");
                         }
 
@@ -105,11 +105,11 @@ public class CazaTesorosV1 {
                             victoria = true;
 
                             // Se muestra todas las tumbas
-                            for (int i = 0; i < arrayTumbas.length; i++) {
+                            for (int indice = 0; indice < arrayTumbas.length; i++) {
                                 System.out.print("[" + i + "]");
                             }
                             System.out.println();
-                            for (int i = 0; i < arrayTumbas.length; i++) {
+                            for (int indice = 0; indice < arrayTumbas.length; i++) {
                                 System.out.print("[" + arrayTumbas[i] + "]");
                             }
 
@@ -139,10 +139,7 @@ public class CazaTesorosV1 {
                     break;
 
             }
-        } while (opcion != 2);
-        teclado.close();
-
-    }
+        } while (opcion != 2);    }
 
     public static void MostrarMenu() {
         System.out.println("Elije una opcion:");

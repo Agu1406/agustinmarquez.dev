@@ -63,10 +63,7 @@ public class PescaloV2 {
                 default:
                     System.out.println("¡Error! Opcion no valida.");
             }
-        } while (opcion != 2);
-
-        teclado.close();
-    }
+        } while (opcion != 2);    }
 
     public static ArrayList<String> mezclarBaraja(ArrayList<String> baraja) {
         Random generador = new Random();

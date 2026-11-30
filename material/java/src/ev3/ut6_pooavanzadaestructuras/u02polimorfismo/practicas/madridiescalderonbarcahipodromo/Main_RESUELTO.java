@@ -83,9 +83,7 @@ public class Main_RESUELTO {
                 int cuantosSiguenEnPie = 0;
                 for (Caballo_RESUELTO caballoActual : establo) if (!caballoActual.isCaballoCaido()) cuantosSiguenEnPie++;
                 if (cuantosSiguenEnPie == 0) {
-                    System.out.println("\nFIN DE LA CARRERA\nTodos los caballos se han caido. No hay ganador.");
-                    teclado.close();
-                    return;
+                    System.out.println("\nFIN DE LA CARRERA\nTodos los caballos se han caido. No hay ganador.");                    return;
                 }
             }
 
@@ -108,7 +106,5 @@ public class Main_RESUELTO {
             }
             System.out.println("Pulse ENTER para continuar");
             teclado.nextLine();
-        }
-        teclado.close();
-    }
+        }    }
 }

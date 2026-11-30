@@ -102,7 +102,7 @@ public class TresEnRaya_RESUELTO {
     }
 
     public static boolean hayGanador(char[][] tablero, char ficha) {
-        for (int i = 0; i < LADO; i++) {
+        for (int indice = 0; indice < LADO; i++) {
             if (tablero[i][0] == ficha && tablero[i][1] == ficha && tablero[i][2] == ficha) {
                 return true;
             }

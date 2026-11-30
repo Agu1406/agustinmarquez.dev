@@ -3,16 +3,16 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.practicas.sevillaiesvelaz
 import java.util.Scanner;
 
 public class ES {
-    private static final Scanner scanner = new Scanner(System.in);
+    private static final Scanner teclado = new Scanner(System.in);
 
     public static int leerEntero(String mensaje, int minimo) {
         int valor;
         boolean valido = false;
         do {
             System.out.print(mensaje);
-            if (scanner.hasNextInt()) {
-                valor = scanner.nextInt();
-                scanner.nextLine();
+            if (teclado.hasNextInt()) {
+                valor = teclado.nextInt();
+                teclado.nextLine();
                 if (valor >= minimo) {
                     valido = true;
                 } else {
@@ -20,7 +20,7 @@ public class ES {
                 }
             } else {
                 System.out.println("Debe introducir un numero entero");
-                scanner.nextLine();
+                teclado.nextLine();
                 valor = minimo;
             }
         } while (!valido);
@@ -32,9 +32,9 @@ public class ES {
         boolean valido = false;
         do {
             System.out.print(mensaje);
-            if (scanner.hasNextDouble()) {
-                valor = scanner.nextDouble();
-                scanner.nextLine();
+            if (teclado.hasNextDouble()) {
+                valor = teclado.nextDouble();
+                teclado.nextLine();
                 if (valor >= minimo) {
                     valido = true;
                 } else {
@@ -42,7 +42,7 @@ public class ES {
                 }
             } else {
                 System.out.println("Debe introducir un numero real");
-                scanner.nextLine();
+                teclado.nextLine();
                 valor = minimo;
             }
         } while (!valido);
@@ -51,7 +51,7 @@ public class ES {
 
     public static String leerCadena(String mensaje) {
         System.out.print(mensaje);
-        return scanner.nextLine();
+        return teclado.nextLine();
     }
 }
 

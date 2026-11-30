@@ -11,7 +11,12 @@ package ev1.ut1_fundamentosjava.u03comentariosestilo.ejercicios.pendientes;
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E01_ComentariosEstilo_Pendiente {
+
+    // TODO: JavaDoc sobre main
+
     public static void main(String[] args) {
-        // TODO
+        // TODO: comentario de bloque /* ... */
+        // TODO: comentario de linea //
+        // TODO: println Listo
     }
 }

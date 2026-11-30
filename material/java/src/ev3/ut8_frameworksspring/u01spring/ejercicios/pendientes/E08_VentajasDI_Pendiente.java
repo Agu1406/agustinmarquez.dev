@@ -1,7 +1,7 @@
 package ev3.ut8_frameworksspring.u01spring.ejercicios.pendientes;
 
 /**
- * OBJETIVO: Lista tres ventajas de la inyeccion de dependencias.
+ * OBJETIVO: Lista tres ventajas de la inyeccion de dependencias con un ejemplo minimo en codigo.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
@@ -10,7 +10,10 @@ package ev3.ut8_frameworksspring.u01spring.ejercicios.pendientes;
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E08_VentajasDI_Pendiente {
+
+    // TODO: interface Notificador, EmailNotificador, ServicioPedidos con constructor
+
     public static void main(String[] args) {
-        // TODO: Completa el main siguiendo el resuelto
+        // TODO: inyectar y listar tres ventajas con println
     }
 }

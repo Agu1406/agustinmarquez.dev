@@ -1,9 +1,9 @@
 package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.resueltos;
 
 /**
- * OBJETIVO: StackIdea.
+ * OBJETIVO: Simula una pila LIFO con Deque.
  *
- * SOLUCIÓN: Comprobación por consola.
+ * SOLUCIÓN: push/pop con ArrayDeque.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
@@ -13,6 +13,10 @@ package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.resu
  */
 public class E04_StackIdea_Resuelto {
     public static void main(String[] args) {
-        System.out.println("StackIdea");
+        java.util.Deque<String> pila = new java.util.ArrayDeque<>();
+        pila.push("fondo");
+        pila.push("cima");
+        System.out.println(pila.pop());
+        System.out.println(pila.pop());
     }
 }
