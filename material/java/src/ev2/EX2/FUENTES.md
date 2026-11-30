@@ -1,6 +1,7 @@
 # Fuentes públicas (EX2 — 2.ª evaluación)
 
-No se pegan aquí enunciados ajenos completos (derechos de autor). Enlaces para consultar y contrastar.
+**Autorizadas:** material del titular y exámenes de [apuntesdam.com](https://apuntesdam.com) (permiso explícito del autor) **sí** pueden guardarse completos aquí con atribución y enlace.
+**Resto de centros:** sin permiso → no republicar enunciados ajenos verbatim; solo enlaces y adaptaciones propias.
 `E08`, `E09` y `E11` adaptan el estilo de **2.ª evaluación** (arrays / String / POO).
 
 ## Exámenes y bancos online

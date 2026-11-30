@@ -4,7 +4,7 @@ package ev3.ut9_programacionfuncional.pf.u05repaso.teoria;
  * Teoria: repaso final de UT9 antes de los ejercicios de u05repaso.
  *
  * Para que sirve este archivo: es un checklist de conceptos antes de {@code ejercicios/}.
- * Las diapos de UT9 estan en {@code pf/teoria/01_functional_prog.pdf}. El indice general
+ * Las diapos de UT9 estan en {@code pf/teoria/interno-functional-prog-teoria.pdf}. El indice general
  * de la unidad esta en {@code u01lambda/teoria/U01_ProgramacionFuncional.java}.
  *
  * Que repasar en cada subtema:

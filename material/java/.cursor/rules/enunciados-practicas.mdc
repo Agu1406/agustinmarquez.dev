@@ -6,7 +6,9 @@ alwaysApply: false
 
 # Enunciados de practicas
 
-Patron obligatorio para documentos de enunciado en `practicas/`:
+Guia canonica: `material/java/README.md` (seccion *PDF y enunciados*).
+
+Patron obligatorio en `practicas/`:
 
 ```
 {comunidad}-{centro}-{nombre-practica}.{extension}
@@ -14,34 +16,39 @@ Patron obligatorio para documentos de enunciado en `practicas/`:
 
 ## Partes
 
-- **comunidad:** CCAA o `interno` (minusculas, sin tildes): `madrid`, `valenciana`, `sevilla`, `alicante`, `valladolid`, `salamanca`, `interno`
-- **centro:** tipo + nombre pegado: `iescalderonbarca`, `iesrosachacel`, `iesvelazquez`, `cesjuanpablosegundo`, `ua`, `uax`
-- **nombre-practica:** kebab-case descriptivo: `quinielas-i`, `practica-libros`, `ejercicios-funciones`
-- **extension:** preferir `.pdf`; `.md` solo material propio del repo
+- **comunidad:** CCAA o `interno` (minusculas, sin tildes): `madrid`, `valenciana`, `sevilla`, `alicante`, `valladolid`, `salamanca`, `galicia`, `interno`
+- **centro:** tipo + nombre pegado: `iescalderonbarca`, `iesrosachacel`, `iesvelazquez`, `cesjuanpablosegundo`, `cifprodolfouchapineiro`, `ua`, `uax`
+- **nombre-practica:** kebab-case: `quinielas-i`, `practica-libros`, `u2a1-seleccion`
+- **extension:** preferir `.pdf`; `.md` solo material propio
 
 ## Reglas
 
 - Minusculas, ASCII, guiones simples `-` unicamente
-- Sin espacios, tildes, `(1)`, prefijos `ProgNN` del centro original
+- Sin espacios, tildes, `(1)`, `_` de codigo de centro, prefijos `ProgNN`, ni `--` doble
 - Varios enunciados en una carpeta → distintos `{nombre-practica}`
-- Prefijo `{comunidad}-{centro}-` coherente con la carpeta del proyecto (`madridiesrosachacelobjetos` → `madrid-iesrosachacel-`)
+- Prefijo `{comunidad}-{centro}-` coherente con la carpeta del proyecto
+
+## Otros roles PDF (mismo README)
+
+| Rol | Patron |
+|-----|--------|
+| Teoria | `{comunidad}-{centro}-{tema}-teoria.pdf` |
+| Materiales / autoaval | `{comunidad}-{centro}-{codigo-o-tema}.pdf` |
+| Propio | `interno-{tema}.pdf` |
 
 ## Estructura plana (carpeta practica)
 
 - Todo en la **raiz** de `practicas/{proyecto}/`: enunciados, `_SIN_RESOLVER` / `_RESUELTO`, `.sql`, `.dat`, etc.
 - **Prohibido** crear subcarpetas (`dao/`, `fase1/`, `Objetos/`, `datos/`, …).
-- **Excepcion (examenes):** en `u{NN}_examenes/practicas/` usar `pendiente/` y `resuelto/` + PDF en la raiz (como `internotpppsalesanalytics`). Ver `enunciados-examenes.mdc`.
-- Varias fases o tecnologias → carpetas **hermanas** en `practicas/` (`…fase1`, `…fase2`, `…jdbchibernate`, `…jdbcjdbc`).
-- Material Eclipse de referencia del centro → `src/ignorar/referencia-centros/`.
+- **Excepcion (examenes):** en `u{NN}examenes/practicas/` usar `pendiente/` y `resuelto/` + PDF en la raiz. Ver `enunciados-examenes.mdc`.
+- Varias fases o tecnologias → carpetas **hermanas** en `practicas/`.
 
 ## JavaDoc
 
 ```java
- * <p>Enunciado: {@code madrid-iesrosachacel-practica-libros.pdf} (carpeta de la practica).</p>
+ * Enunciado: {@code madrid-iesrosachacel-practica-libros.pdf} (carpeta de la practica).
 ```
 
 ## Legacy (renombrar al editar)
 
-Patron antiguo `{nombre}--{comunidad}-{centro}.pdf` → migrar a `{comunidad}-{centro}-{nombre}.pdf`.
-
-Indice completo: `README.md` seccion *Enunciados de practicas*.
+`{nombre}--{comunidad}-{centro}.pdf` → `{comunidad}-{centro}-{nombre}.pdf` (teoria: anadir sufijo `-teoria` si es apunte).

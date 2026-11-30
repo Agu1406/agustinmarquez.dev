@@ -38,11 +38,13 @@ Modelo de referencia: `…/internotpppsalesanalytics/` (enunciado en raiz + `pen
 
 ## Nombre del documento
 
-Mismo patron que practicas (ver `README.md` y `enunciados-practicas.mdc`):
+Mismo patron que practicas (ver `README.md` seccion *PDF y enunciados* y `enunciados-practicas.mdc`):
 
 ```
 {comunidad}-{centro}-{nombre-examen}.pdf
 ```
+
+Minusculas, ASCII, guiones simples; sin espacios ni `--`.
 
 ## Clases Java
 

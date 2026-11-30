@@ -7441,143 +7441,214 @@ public class U12_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 ArrayList1",
+          titulo: "E01 ArrayListBasico",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Bloque ArrayList: practica 1.",
-          solucion: `public class E01_ArrayList1_Resuelto {
+          enunciado: "OBJETIVO: Crea un ArrayList de Integer, anade 4, 6, 5, 7 y 2, y muestralos con un for usando",
+          solucion: `import java.util.ArrayList;
+
+public class E01_ArrayListBasico_Resuelto {
+
     public static void main(String[] args) {
-        java.util.List<String> nombres = new java.util.ArrayList<>();
-        nombres.add("item1");
-        nombres.add("otro");
-        System.out.println(nombres.size() + " " + nombres.get(0));
-    }
+            ArrayList<Integer> numeros = new ArrayList<>();
+            numeros.add(4);
+            numeros.add(6);
+            numeros.add(5);
+            numeros.add(7);
+            numeros.add(2);
+
+            System.out.println("Valores de la lista:");
+            for (int posicion = 0; posicion < numeros.size(); posicion++) {
+                System.out.println("Posicion " + posicion + ": " + numeros.get(posicion));
+            }
+        }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "E02 ArrayList2",
+          titulo: "E02 ArrayListDeTextos",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Bloque ArrayList: practica 2.",
-          solucion: `public class E02_ArrayList2_Resuelto {
+          enunciado: "OBJETIVO: Crea un ArrayList de String con Madrid, Valencia y Bilbao. Muestralos con un\nfor-each.",
+          solucion: `import java.util.ArrayList;
+
+public class E02_ArrayListDeTextos_Resuelto {
+
     public static void main(String[] args) {
-        java.util.List<String> nombres = new java.util.ArrayList<>();
-        nombres.add("item2");
-        nombres.add("otro");
-        System.out.println(nombres.size() + " " + nombres.get(0));
-    }
+            ArrayList<String> ciudades = new ArrayList<>();
+                    ciudades.add("Madrid");
+                    ciudades.add("Valencia");
+                    ciudades.add("Bilbao");
+                    for (String ciudad : ciudades) {
+                        System.out.println(ciudad);
+                    }
+        }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "E03 ArrayList3",
+          titulo: "E03 ArrayListVacia",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Bloque ArrayList: practica 3.",
-          solucion: `public class E03_ArrayList3_Resuelto {
+          enunciado: "OBJETIVO: Crea un ArrayList de Integer vacio, comprueba isEmpty y size, anade 5 y vuelve a\nmostrar size.",
+          solucion: `import java.util.ArrayList;
+
+public class E03_ArrayListVacia_Resuelto {
+
     public static void main(String[] args) {
-        java.util.List<String> nombres = new java.util.ArrayList<>();
-        nombres.add("item3");
-        nombres.add("otro");
-        System.out.println(nombres.size() + " " + nombres.get(0));
-    }
+            ArrayList<Integer> numeros = new ArrayList<>();
+                    System.out.println("Vacia: " + numeros.isEmpty());
+                    System.out.println("Tamano: " + numeros.size());
+                    numeros.add(5);
+                    System.out.println("Tamano tras anadir: " + numeros.size());
+        }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "E04 ArrayList4",
+          titulo: "E04 ArrayListPrimerUltimo",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Bloque ArrayList: practica 4.",
-          solucion: `public class E04_ArrayList4_Resuelto {
+          enunciado: "OBJETIVO: Anade 10, 20 y 30 a un ArrayList de Integer. Imprime el primero con get(0) y el\nultimo con get(size()-1).",
+          solucion: `import java.util.ArrayList;
+
+public class E04_ArrayListPrimerUltimo_Resuelto {
+
     public static void main(String[] args) {
-        java.util.List<String> nombres = new java.util.ArrayList<>();
-        nombres.add("item4");
-        nombres.add("otro");
-        System.out.println(nombres.size() + " " + nombres.get(0));
-    }
+            ArrayList<Integer> valores = new ArrayList<>();
+                    int ultimoIndice;
+                    valores.add(10);
+                    valores.add(20);
+                    valores.add(30);
+                    ultimoIndice = valores.size() - 1;
+                    System.out.println("Primero: " + valores.get(0));
+                    System.out.println("Ultimo: " + valores.get(ultimoIndice));
+        }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "E05 ArrayList5",
+          titulo: "E05 ArrayListClear",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Bloque ArrayList: practica 5.",
-          solucion: `public class E05_ArrayList5_Resuelto {
+          enunciado: "OBJETIVO: Rellena un ArrayList con tres textos, muestra size, llama a clear y comprueba que\nqueda vacia.",
+          solucion: `import java.util.ArrayList;
+
+public class E05_ArrayListClear_Resuelto {
+
     public static void main(String[] args) {
-        java.util.List<String> nombres = new java.util.ArrayList<>();
-        nombres.add("item5");
-        nombres.add("otro");
-        System.out.println(nombres.size() + " " + nombres.get(0));
-    }
+            ArrayList<String> palabras = new ArrayList<>();
+                    palabras.add("hola");
+                    palabras.add("mundo");
+                    palabras.add("java");
+                    System.out.println("Antes: " + palabras.size());
+                    palabras.clear();
+                    System.out.println("Despues: " + palabras.size());
+        }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "E06 ArrayList6",
+          titulo: "E06 ArrayListConFuncion",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Bloque ArrayList: practica 6.",
-          solucion: `public class E06_ArrayList6_Resuelto {
+          enunciado: "OBJETIVO: Crea un ArrayList con Java, SQL, HTML y CSS, y una funcion mostrarLista que reciba la lista y la imprima.",
+          solucion: `import java.util.ArrayList;
+
+public class E06_ArrayListConFuncion_Resuelto {
+
     public static void main(String[] args) {
-        java.util.List<String> nombres = new java.util.ArrayList<>();
-        nombres.add("item6");
-        nombres.add("otro");
-        System.out.println(nombres.size() + " " + nombres.get(0));
-    }
+            ArrayList<String> lista = new ArrayList<>();
+            lista.add("Java");
+            lista.add("SQL");
+            lista.add("HTML");
+            lista.add("CSS");
+            mostrarLista(lista);
+        }
+
+        public static void mostrarLista(ArrayList<String> lista) {
+            System.out.println("Contenido de la lista:");
+            for (String elemento : lista) {
+                System.out.println(elemento);
+            }
+        }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "E07 ArrayList7",
+          titulo: "E07 ArrayListContains",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Bloque ArrayList: practica 7.",
-          solucion: `public class E07_ArrayList7_Resuelto {
+          enunciado: "OBJETIVO: Crea una lista con perro, gato y loro. Pregunta con contains si hay gato y si hay\npez.",
+          solucion: `import java.util.ArrayList;
+
+public class E07_ArrayListContains_Resuelto {
+
     public static void main(String[] args) {
-        java.util.List<String> nombres = new java.util.ArrayList<>();
-        nombres.add("item7");
-        nombres.add("otro");
-        System.out.println(nombres.size() + " " + nombres.get(0));
-    }
+            ArrayList<String> mascotas = new ArrayList<>();
+                    mascotas.add("perro");
+                    mascotas.add("gato");
+                    mascotas.add("loro");
+                    System.out.println("Hay gato: " + mascotas.contains("gato"));
+                    System.out.println("Hay pez: " + mascotas.contains("pez"));
+        }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "E08 ArrayList8",
+          titulo: "E08 ArrayListIndexOf",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Bloque ArrayList: practica 8.",
-          solucion: `public class E08_ArrayList8_Resuelto {
+          enunciado: "OBJETIVO: Con la lista rojo, azul, verde, azul muestra indexOf de azul y lastIndexOf de azul.",
+          solucion: `import java.util.ArrayList;
+
+public class E08_ArrayListIndexOf_Resuelto {
+
     public static void main(String[] args) {
-        java.util.List<String> nombres = new java.util.ArrayList<>();
-        nombres.add("item8");
-        nombres.add("otro");
-        System.out.println(nombres.size() + " " + nombres.get(0));
-    }
+            ArrayList<String> colores = new ArrayList<>();
+                    colores.add("rojo");
+                    colores.add("azul");
+                    colores.add("verde");
+                    colores.add("azul");
+                    System.out.println("Primera azul: " + colores.indexOf("azul"));
+                    System.out.println("Ultima azul: " + colores.lastIndexOf("azul"));
+        }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "E09 ArrayList9",
+          titulo: "E09 ArrayListSet",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Bloque ArrayList: practica 9.",
-          solucion: `public class E09_ArrayList9_Resuelto {
+          enunciado: "OBJETIVO: Lista con A, B y C. Sustituye la posicion 1 por Z con set y muestra la lista con\nfor por indice.",
+          solucion: `import java.util.ArrayList;
+
+public class E09_ArrayListSet_Resuelto {
+
     public static void main(String[] args) {
-        java.util.List<String> nombres = new java.util.ArrayList<>();
-        nombres.add("item9");
-        nombres.add("otro");
-        System.out.println(nombres.size() + " " + nombres.get(0));
-    }
+            ArrayList<String> letras = new ArrayList<>();
+                    int posicion;
+                    letras.add("A");
+                    letras.add("B");
+                    letras.add("C");
+                    letras.set(1, "Z");
+                    for (posicion = 0; posicion < letras.size(); posicion++) {
+                        System.out.println(letras.get(posicion));
+                    }
+        }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "E100 LinkedList10",
+          titulo: "E100 LinkedListIterator",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Bloque LinkedList: practica 10.",
-          solucion: `public class E100_LinkedList10_Resuelto {
+          enunciado: "OBJETIVO: Iterator sobre LinkedList.",
+          solucion: `import java.util.Iterator;
+import java.util.LinkedList;
+
+public class E100_LinkedListIterator_Resuelto {
+
     public static void main(String[] args) {
-        java.util.LinkedList<String> lista = new java.util.LinkedList<>();
-        lista.add("medio");
-        lista.addFirst("inicio");
-        lista.addLast("fin");
-        System.out.println(lista);
-    }
+            LinkedList<String> datos = new LinkedList<>();
+                    Iterator<String> recorrido;
+                    datos.add("x");
+                    datos.add("y");
+                    recorrido = datos.iterator();
+                    while (recorrido.hasNext()) {
+                        System.out.println(recorrido.next());
+                    }
+        }
 }`,
         },
       ],
@@ -8850,8 +8921,8 @@ public class E10_EmailsValidosLista_Resuelto {
       slug: "poo-basica",
       orden: 15,
       titulo: "POO básica",
-      resumen: "Una clase es la plantilla que describe qué datos (atributos) tiene algo. Un objeto es una copia concreta de esa plantilla, creada con el operador new. Con la cl",
-      lecturaMin: 40,
+      resumen: "Una clase es la plantilla que describe que datos (atributos) tiene algo. Un objeto es una copia concreta de esa plantilla, creada con el operador new.",
+      lecturaMin: 43,
       bloques: [
         {
           kind: "h3",
@@ -8859,11 +8930,7 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "p",
-          texto: "Una clase es la plantilla que describe qué datos (atributos) tiene algo. Un objeto es una copia concreta de esa plantilla, creada con el operador new. Con la clase Coche definimos marca y velocidad una sola vez y después podemos crear tantos coches como queramos.",
-        },
-        {
-          kind: "p",
-          texto: "Los atributos de un objeto se leen y se escriben con el operador punto.",
+          texto: "Una clase es la plantilla que describe que datos (atributos) tiene algo. Un objeto es una copia concreta de esa plantilla, creada con el operador new.",
         },
         {
           kind: "p",
@@ -8871,20 +8938,20 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U01_Clases.java",
-          codigo: `public class U01_Clases {
-
-    static class Coche {
-        String marca;
-        int velocidad;
-    }
-
+          archivo: "U01_Clases/Coche.java",
+          codigo: `public class Coche {
+    String marca;
+    int velocidad;
+}`,
+        },
+        {
+          kind: "code",
+          archivo: "U01_Clases/Main.java",
+          codigo: `public class Main {
     public static void main(String[] args) {
         Coche coche = new Coche();
-
         coche.marca = "Toyota";
         coche.velocidad = 90;
-
         System.out.println(coche.marca + " a " + coche.velocidad + " km/h");
     }
 }`,
@@ -8895,47 +8962,36 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "p",
-          texto: "Un constructor es un método especial que se ejecuta al crear el objeto con new. Lleva el mismo nombre que la clase y no declara tipo de retorno. Sirve para dar valores iniciales a los atributos.",
-        },
-        {
-          kind: "p",
-          texto: "La palabra this apunta al objeto que se está creando y permite distinguir el atributo del parámetro cuando se llaman igual. Una clase puede tener varios constructores con distintos parámetros (sobrecarga) y uno puede llamar a otro con this(...).",
+          texto: "Un constructor se ejecuta al crear el objeto con new. Practica en ejercicios, de E11 a E20.",
         },
         {
           kind: "code",
-          archivo: "U02_Constructores.java",
-          codigo: `public class U02_Constructores {
+          archivo: "U02_Constructores/Libro.java",
+          codigo: `public class Libro {
+    String titulo;
+    String autor;
+    int paginas;
 
-    static class Libro {
-        String titulo;
-        String autor;
-        int paginas;
-
-        Libro(String titulo, String autor, int paginas) {
-            this.titulo = titulo;
-            this.autor = autor;
-            this.paginas = paginas;
-        }
-
-        Libro(String titulo, String autor) {
-            this(titulo, autor, 0);
-        }
+    Libro(String titulo, String autor, int paginas) {
+        this.titulo = titulo;
+        this.autor = autor;
+        this.paginas = paginas;
     }
 
+    Libro(String titulo, String autor) {
+        this(titulo, autor, 0);
+    }
+}`,
+        },
+        {
+          kind: "code",
+          archivo: "U02_Constructores/Main.java",
+          codigo: `public class Main {
     public static void main(String[] args) {
         Libro libro1 = new Libro("Don Quijote de la Mancha", "Miguel de Cervantes", 863);
         Libro libro2 = new Libro("La granja animal", "George Orwell");
-
-        System.out.println(
-                "¡Datos del primer libro!\\n"
-                        + "- Titulo: " + libro1.titulo + ".\\n"
-                        + "- Autor: " + libro1.autor + ".\\n"
-                        + "- Paginas: " + libro1.paginas + ".\\n");
-        System.out.println(
-                "¡Datos del segundo libro!\\n"
-                        + "- Titulo: " + libro2.titulo + ".\\n"
-                        + "- Autor: " + libro2.autor + ".\\n"
-                        + "- Paginas: " + libro2.paginas + ".\\n");
+        System.out.println(libro1.titulo + " / " + libro1.autor + " / " + libro1.paginas);
+        System.out.println(libro2.titulo + " / " + libro2.autor + " / " + libro2.paginas);
     }
 }`,
         },
@@ -8953,33 +9009,35 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U03_Encapsulamiento.java",
-          codigo: `public class U03_Encapsulamiento {
+          archivo: "U03_Encapsulamiento/Cuenta.java",
+          codigo: `public class Cuenta {
+    private String titular;
+    private double saldo;
 
-    static class Cuenta {
-        private String titular;
-        private double saldo;
-
-        Cuenta(String titular, double saldo) {
-            this.titular = titular;
-            this.saldo = saldo;
-        }
-
-        public String getTitular() {
-            return titular;
-        }
-
-        public double getSaldo() {
-            return saldo;
-        }
-
-        public void setSaldo(double saldo) {
-            if (saldo >= 0) {
-                this.saldo = saldo;
-            }
-        }
+    Cuenta(String titular, double saldo) {
+        this.titular = titular;
+        this.saldo = saldo;
     }
 
+    public String getTitular() {
+        return titular;
+    }
+
+    public double getSaldo() {
+        return saldo;
+    }
+
+    public void setSaldo(double saldo) {
+        if (saldo >= 0) {
+            this.saldo = saldo;
+        }
+    }
+}`,
+        },
+        {
+          kind: "code",
+          archivo: "U03_Encapsulamiento/Main.java",
+          codigo: `public class Main {
     public static void main(String[] args) {
         Cuenta cuenta1 = new Cuenta("Daniel", 123456.99);
         Cuenta cuenta2 = new Cuenta("Agustin", 2000.56);
@@ -9019,24 +9077,26 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U04_Estatico.java",
-          codigo: `public class U04_Estatico {
+          archivo: "U04_Estatico/Usuario.java",
+          codigo: `public class Usuario {
+    static final String PREFIJO = "ID";
+    static int contador = 0;
+    String id;
 
-    static class Usuario {
-        static final String PREFIJO = "ID";
-        static int contador = 0;
-        String id;
-
-        Usuario() {
-            contador++;
-            this.id = PREFIJO + contador;
-        }
-
-        static int getContador() {
-            return contador;
-        }
+    Usuario() {
+        contador++;
+        this.id = PREFIJO + contador;
     }
 
+    static int getContador() {
+        return contador;
+    }
+}`,
+        },
+        {
+          kind: "code",
+          archivo: "U04_Estatico/Main.java",
+          codigo: `public class Main {
     public static void main(String[] args) {
         Usuario usuario1 = new Usuario();
         Usuario usuario2 = new Usuario();
@@ -9061,34 +9121,39 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U05_Instancias.java",
-          codigo: `public class U05_Instancias {
+          archivo: "U05_Instancias/Coche.java",
+          codigo: `public class Coche {
+    private String marca;
+    private String color;
+    private int velocidadMax;
 
-    static class Contador {
-        int valor;
-
-        void incrementar() {
-            valor++;
-        }
+    Coche(String marca, String color, int velocidadMax) {
+        this.marca = marca;
+        this.color = color;
+        this.velocidadMax = velocidadMax;
     }
 
-    static class Coche {
-        private String marca;
-        private String color;
-        private int velocidadMax;
-
-        Coche(String marca, String color, int velocidadMax) {
-            this.marca = marca;
-            this.color = color;
-            this.velocidadMax = velocidadMax;
-        }
-
-        @Override
-        public String toString() {
-            return "Coche{" + marca + ", " + color + ", " + velocidadMax + " km/h}";
-        }
+    @Override
+    public String toString() {
+        return "Coche{" + marca + ", " + color + ", " + velocidadMax + " km/h}";
     }
+}`,
+        },
+        {
+          kind: "code",
+          archivo: "U05_Instancias/Contador.java",
+          codigo: `public class Contador {
+    int valor;
 
+    void incrementar() {
+        valor++;
+    }
+}`,
+        },
+        {
+          kind: "code",
+          archivo: "U05_Instancias/Main.java",
+          codigo: `public class Main {
     public static void main(String[] args) {
         Contador contador1 = new Contador();
         Contador contador2 = new Contador();
@@ -9115,31 +9180,33 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U06_Metodos.java",
-          codigo: `public class U06_Metodos {
+          archivo: "U06_Metodos/Rectangulo.java",
+          codigo: `public class Rectangulo {
+    private double base;
+    private double altura;
 
-    static class Rectangulo {
-        private double base;
-        private double altura;
-
-        Rectangulo(double base, double altura) {
-            this.base = base;
-            this.altura = altura;
-        }
-
-        double calcularArea() {
-            return base * altura;
-        }
-
-        @Override
-        public String toString() {
-            return "¡Datos de la figura!\\n"
-                    + "- Base: " + this.base + "\\n"
-                    + "- Altura: " + this.altura + "\\n"
-                    + "- Area: " + this.calcularArea() + "\\n";
-        }
+    Rectangulo(double base, double altura) {
+        this.base = base;
+        this.altura = altura;
     }
 
+    double calcularArea() {
+        return base * altura;
+    }
+
+    @Override
+    public String toString() {
+        return "¡Datos de la figura!\\n"
+                + "- Base: " + this.base + "\\n"
+                + "- Altura: " + this.altura + "\\n"
+                + "- Area: " + this.calcularArea() + "\\n";
+    }
+}`,
+        },
+        {
+          kind: "code",
+          archivo: "U06_Metodos/Main.java",
+          codigo: `public class Main {
     public static void main(String[] args) {
         Rectangulo figura1 = new Rectangulo(10, 10);
         Rectangulo figura2 = new Rectangulo(15, 20);
@@ -9165,14 +9232,16 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U07_Objetos.java",
-          codigo: `public class U07_Objetos {
-
-    static class Persona {
-        String nombre;
-        int edad;
-    }
-
+          archivo: "U07_Objetos/Persona.java",
+          codigo: `public class Persona {
+    String nombre;
+    int edad;
+}`,
+        },
+        {
+          kind: "code",
+          archivo: "U07_Objetos/Main.java",
+          codigo: `public class Main {
     public static void main(String[] args) {
         Persona ana = new Persona();
         Persona luis = new Persona();
@@ -9198,8 +9267,8 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U08_Jugador.java",
-          codigo: `public class U08_Jugador {
+          archivo: "U08_Jugador/Jugador.java",
+          codigo: `public class Jugador {
 
     /** Atributos comunes a todos los objetos de esta clase. */
     public String nombre;
@@ -9207,7 +9276,7 @@ public class E10_EmailsValidosLista_Resuelto {
     public boolean online;
     public double saldo;
 
-    public U08_Jugador(String nombre, int edad) {
+    public Jugador(String nombre, int edad) {
         this.nombre = nombre;
         this.edad = edad;
         this.online = false;
@@ -9225,14 +9294,14 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U09_Partida.java",
-          codigo: `public class U09_Partida {
+          archivo: "U09_Partida/Partida.java",
+          codigo: `public class Partida {
 
     public String nombreMapa;
     public int maxJugadores;
     public boolean clasificada;
 
-    public U09_Partida(String nombreMapa, int maxJugadores, boolean clasificada) {
+    public Partida(String nombreMapa, int maxJugadores, boolean clasificada) {
         this.nombreMapa = nombreMapa;
         this.maxJugadores = maxJugadores;
         this.clasificada = clasificada;
@@ -9249,14 +9318,14 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U10_Inventario.java",
-          codigo: `public class U10_Inventario {
+          archivo: "U10_Inventario/Inventario.java",
+          codigo: `public class Inventario {
 
     public String objeto;
     public int cantidad;
     public double pesoTotal;
 
-    public U10_Inventario(String objeto, int cantidad, double pesoTotal) {
+    public Inventario(String objeto, int cantidad, double pesoTotal) {
         this.objeto = objeto;
         this.cantidad = cantidad;
         this.pesoTotal = pesoTotal;
@@ -9269,18 +9338,22 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "p",
-          texto: "Demo de clase: varias clases del dominio juego trabajando juntas. Crea instancias independientes de , y y muestra sus atributos por consola.",
+          texto: "Varias clases del dominio juego trabajando juntas.",
         },
         {
           kind: "code",
-          archivo: "U11_EjemploObjetosJuego.java",
-          codigo: `public class U11_EjemploObjetosJuego {
+          archivo: "U11_EjemploObjetosJuego/Main.java",
+          codigo: `import ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U08_Jugador.Jugador;
+import ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U09_Partida.Partida;
+import ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U10_Inventario.Inventario;
+
+public class Main {
 
     public static void main(String[] args) {
-        U08_Jugador jugador1 = new U08_Jugador("Diego", 19);
-        U08_Jugador jugador2 = new U08_Jugador("Lucia", 21);
-        U09_Partida partida = new U09_Partida("Bosque Sombrio", 10, true);
-        U10_Inventario inventario = new U10_Inventario("Pocion", 3, 1.2);
+        Jugador jugador1 = new Jugador("Diego", 19);
+        Jugador jugador2 = new Jugador("Lucia", 21);
+        Partida partida = new Partida("Bosque Sombrio", 10, true);
+        Inventario inventario = new Inventario("Pocion", 3, 1.2);
 
         jugador1.online = true;
         jugador1.saldo = 25.75;
@@ -9317,8 +9390,8 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U12_PooBasica.java",
-          codigo: `public class U12_PooBasica {
+          archivo: "U12_PooBasica/Main.java",
+          codigo: `public class Main {
 
     public static void main(String[] args) {
         System.out.println("POO basica: lee cada bloque de teoria en orden");
@@ -9334,12 +9407,12 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "p",
-          texto: "Repaso de clase: modelo Moto con encapsulación, toString y método de instancia. Reúne constructor, getters y setters, toString y un método de comportamiento (). El programa que la usa es .",
+          texto: "Demo del modelo Moto.",
         },
         {
           kind: "code",
-          archivo: "U13_RepasoMoto.java",
-          codigo: `public class U13_RepasoMoto {
+          archivo: "U13_RepasoMoto/Moto.java",
+          codigo: `public class Moto {
 
     private String matricula;
     private String marca;
@@ -9347,7 +9420,7 @@ public class E10_EmailsValidosLista_Resuelto {
     private int velocidadMax;
     private boolean itv;
 
-    public U13_RepasoMoto(String matricula, String marca, String titular, int velocidadMax) {
+    public Moto(String matricula, String marca, String titular, int velocidadMax) {
         this.matricula = matricula;
         this.marca = marca;
         this.titular = titular;
@@ -9395,21 +9468,12 @@ public class E10_EmailsValidosLista_Resuelto {
 }`,
         },
         {
-          kind: "h3",
-          texto: "U14 RepasoMotoDemo",
-        },
-        {
-          kind: "p",
-          texto: "Programa del repaso . Crea dos motos, imprime su toString y llama a .",
-        },
-        {
           kind: "code",
-          archivo: "U14_RepasoMotoDemo.java",
-          codigo: `public class U14_RepasoMotoDemo {
-
+          archivo: "U13_RepasoMoto/Main.java",
+          codigo: `public class Main {
     public static void main(String[] args) {
-        U13_RepasoMoto moto001 = new U13_RepasoMoto("ABC123", "Kawazaki", "Daniel", 180);
-        U13_RepasoMoto moto002 = new U13_RepasoMoto("DF5432", "Yamaha", "Agustin", 120);
+        Moto moto001 = new Moto("ABC123", "Kawazaki", "Daniel", 180);
+        Moto moto002 = new Moto("DF5432", "Yamaha", "Agustin", 120);
 
         System.out.println(moto001);
         System.out.println(moto002);
@@ -9725,7 +9789,7 @@ public class E06_ObjetoAlumnoTeclado_Resuelto {
       orden: 16,
       titulo: "Excepciones",
       resumen: "manejar errores en tiempo de ejecucion con try-catch-finally,\nthrow, throws y excepciones propias, sin detener todo el programa.\nSe apoya en temas previos: Inte",
-      lecturaMin: 23,
+      lecturaMin: 27,
       bloques: [
         {
           kind: "h3",
@@ -9976,9 +10040,18 @@ public class U03_TryCatchFinally {
         },
         {
           kind: "code",
-          archivo: "U04_ThrowThrowsYExcepcionesPropias.java",
-          codigo: `public class U04_ThrowThrowsYExcepcionesPropias {
+          archivo: "U04_ThrowThrowsYExcepcionesPropias/EdadInvalidaException.java",
+          codigo: `public class EdadInvalidaException extends Exception {
 
+    public EdadInvalidaException(String mensaje) {
+        super(mensaje);
+    }
+}`,
+        },
+        {
+          kind: "code",
+          archivo: "U04_ThrowThrowsYExcepcionesPropias/Main.java",
+          codigo: `public class Main {
     public static void main(String[] args) {
         System.out.println("=== THROW, THROWS Y EXCEPCIONES PROPIAS ===\\n");
 
@@ -10079,42 +10152,44 @@ public class U03_TryCatchFinally {
         },
         {
           kind: "code",
-          archivo: "U05_ExcepcionesYPooDemo.java",
-          codigo: `public class U05_ExcepcionesYPooDemo {
+          archivo: "U05_ExcepcionesYPooDemo/Cuenta.java",
+          codigo: `public class Cuenta {
+    private final String titular;
+    private double saldo;
 
-    static class Cuenta {
-        private final String titular;
-        private double saldo;
-
-        Cuenta(String titular, double saldoInicial) {
-            this.titular = titular;
-            this.saldo = saldoInicial;
-        }
-
-        public String getTitular() {
-            return titular;
-        }
-
-        public double getSaldo() {
-            return saldo;
-        }
-
-        /**
-         * Resta importe del saldo o lanza IllegalArgumentException si el importe es
-         * menor o igual que cero o si el saldo no alcanza.
-         */
-        public void retirar(double importe) {
-            if (importe <= 0) {
-                throw new IllegalArgumentException("El importe debe ser positivo.");
-            }
-            if (importe > saldo) {
-                throw new IllegalArgumentException(
-                        "Saldo insuficiente (saldo=" + saldo + ", importe=" + importe + ").");
-            }
-            saldo -= importe;
-        }
+    Cuenta(String titular, double saldoInicial) {
+        this.titular = titular;
+        this.saldo = saldoInicial;
     }
 
+    public String getTitular() {
+        return titular;
+    }
+
+    public double getSaldo() {
+        return saldo;
+    }
+
+    /**
+     * Resta importe del saldo o lanza IllegalArgumentException si el importe es
+     * menor o igual que cero o si el saldo no alcanza.
+     */
+    public void retirar(double importe) {
+        if (importe <= 0) {
+            throw new IllegalArgumentException("El importe debe ser positivo.");
+        }
+        if (importe > saldo) {
+            throw new IllegalArgumentException(
+                    "Saldo insuficiente (saldo=" + saldo + ", importe=" + importe + ").");
+        }
+        saldo -= importe;
+    }
+}`,
+        },
+        {
+          kind: "code",
+          archivo: "U05_ExcepcionesYPooDemo/Main.java",
+          codigo: `public class Main {
     public static void main(String[] args) {
         Cuenta cuenta;
 
@@ -10158,10 +10233,45 @@ public class U03_TryCatchFinally {
         },
         {
           kind: "code",
-          archivo: "U06_Repaso.java",
+          archivo: "U06_Repaso/Cuenta.java",
+          codigo: `public class Cuenta {
+    private double saldo;
+
+    Cuenta(double saldoInicial) {
+        this.saldo = saldoInicial;
+    }
+
+    public double getSaldo() {
+        return saldo;
+    }
+
+    public void retirar(double importe) {
+        if (importe <= 0) {
+            throw new IllegalArgumentException("El importe debe ser positivo.");
+        }
+        if (importe > saldo) {
+            throw new IllegalArgumentException("Saldo insuficiente.");
+        }
+        saldo -= importe;
+    }
+}`,
+        },
+        {
+          kind: "code",
+          archivo: "U06_Repaso/EdadInvalidaException.java",
+          codigo: `public class EdadInvalidaException extends Exception {
+
+    public EdadInvalidaException(String mensaje) {
+        super(mensaje);
+    }
+}`,
+        },
+        {
+          kind: "code",
+          archivo: "U06_Repaso/Main.java",
           codigo: `import java.util.Scanner;
 
-public class U06_Repaso {
+public class Main {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
@@ -12762,7 +12872,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
       orden: 20,
       titulo: "Herencia",
       resumen: "ampliar POO basica (UT5) con jerarquias, en este orden:",
-      lecturaMin: 11,
+      lecturaMin: 13,
       bloques: [
         {
           kind: "h3",
@@ -12813,8 +12923,37 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U01_Herencia.java",
-          codigo: `public class U01_Herencia {
+          archivo: "U01_Herencia/Animal.java",
+          codigo: `public class Animal {
+    protected final String nombre;
+
+    Animal(String nombre) {
+        this.nombre = nombre;
+    }
+
+    String describir() {
+        return "Animal: " + nombre;
+    }
+}`,
+        },
+        {
+          kind: "code",
+          archivo: "U01_Herencia/Perro.java",
+          codigo: `public class Perro extends Animal {
+    Perro(String nombre) {
+        super(nombre);
+    }
+
+    @Override
+    String describir() {
+        return "Perro: " + nombre;
+    }
+}`,
+        },
+        {
+          kind: "code",
+          archivo: "U01_Herencia/Main.java",
+          codigo: `public class Main {
     public static void main(String[] args) {
         Animal generico = new Animal("criatura");
         Perro rex = new Perro("Rex");
@@ -19944,7 +20083,12 @@ public class E01_CapasManuales_Resuelto {
           enunciado: "OBJETIVO: Imprime un checklist de IoC (3 puntos).",
           solucion: `public class E01_ChecklistIoC_Resuelto {
     public static void main(String[] args) {
-        System.out.println("Imprime un checklist de IoC (3 puntos).");
+        System.out.println("1 Quien crea el objeto?");
+        System.out.println("2 Quien inyecta dependencias?");
+        System.out.println("3 Donde se configura el bean?");
+        java.util.Map<String, Object> contenedor = new java.util.HashMap<>();
+        contenedor.put("saludo", "hola");
+        System.out.println(contenedor.get("saludo"));
     }
 }`,
         },
@@ -20273,7 +20417,7 @@ public class E04_LeerAnotacion_Resuelto {
 
     public static void main(String[] args) {
         System.out.println("=== UT9 Programacion funcional en Java ===");
-        System.out.println("Diapos del modulo: src/ev3/ut9_programacionfuncional/pf/teoria/01_functional_prog.pdf");
+        System.out.println("Diapos del modulo: src/ev3/ut9_programacionfuncional/pf/teoria/interno-functional-prog-teoria.pdf");
         System.out.println();
         System.out.println("1. u01lambda    -> ev3/ut9_programacionfuncional/pf/u01lambda/teoria/");
         System.out.println("2. u02streams   -> ev3/ut9_programacionfuncional/pf/u02streams/teoria/");
@@ -22889,7 +23033,7 @@ public class E10_PredicateCompuesto_Resuelto {
         },
         {
           kind: "p",
-          texto: "Para que sirve este archivo: es un checklist de conceptos antes de ejercicios/. Las diapos de UT9 estan en pf/teoria/01_functional_prog.pdf. El indice general de la unidad esta en u01lambda/teoria/U01_ProgramacionFuncional.java.",
+          texto: "Para que sirve este archivo: es un checklist de conceptos antes de ejercicios/. Las diapos de UT9 estan en pf/teoria/interno-functional-prog-teoria.pdf. El indice general de la unidad esta en u01lambda/teoria/U01_ProgramacionFuncional.java.",
         },
         {
           kind: "p",

@@ -1,6 +1,7 @@
 # Fuentes públicas (EX1 — 1.ª evaluación)
 
-No se pegan aquí enunciados ajenos completos (derechos de autor). Enlaces para consultar y contrastar.
+**Autorizadas:** material del titular y exámenes de [apuntesdam.com](https://apuntesdam.com) (permiso explícito del autor) **sí** pueden guardarse completos aquí con atribución y enlace.
+**Resto de centros:** sin permiso → no republicar enunciados ajenos verbatim; solo enlaces y adaptaciones propias.
 Los exámenes `E04`–`E06` de este repo son **originales**, del mismo nivel que una 1.ª evaluación típica (tipos, control, `Scanner`), inspirados en patrones habituales de centros.
 `E07` y `E10` adaptan modelos de **1.ª evaluación**.
 
@@ -31,3 +32,5 @@ En este repo las carpetas de simulacro usan el **mapa RA del alumno (catalán / 
 | `ExamenRA2` (`E01`–`E07`, `E10`) | RA2 — programas sencillos (tipos, if, bucles, métodos, Scanner) | 1.ª |
 
 En el **BOE**, RA4 es POO con clases propias y RA5 es E/S con librerías (ficheros). No confundir con el sufijo `RA2` de las carpetas: aquí refleja el listado que le dieron al alumno.
+
+| Apuntes DAM � modelo 1EV (expendedora / menu) | Adaptado en `E12` | https://apuntesdam.com/subject/programacion/examen-practico |

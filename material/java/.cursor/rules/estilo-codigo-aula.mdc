@@ -36,9 +36,11 @@ Scanner teclado = new Scanner(System.in);
 
 ## Nomenclatura de archivos
 
-- Teoría: `U{NN}_{Nombre}.java` **sin** sufijo `Intro` (p. ej. `U01_If`, `U01_While`).
+- Teoría mono-clase: `U{NN}_{Nombre}.java` **sin** sufijo `Intro` (p. ej. `U01_If`, `U01_While`).
+- Teoría **POO multi-clase**: directorio `teoria/U{NN}_{Nombre}/` con clases de dominio de nombre natural (`Coche.java`, `Moto.java`) y `Main.java` (o `Demo.java`) para la demo. **Prohibido** modelos como `static class` internas en el driver. `package` = ruta (p. ej. `….teoria.U01_Clases`).
 - Ejercicios: `E{NN}_{Nombre}_Pendiente.java` / `_Resuelto.java` (ver `ejercicios-javadoc.mdc`).
 - `package` = ruta bajo `src/`. La clase pública coincide con el nombre del archivo.
+- PDF / enunciados: ver `README.md` (*PDF y enunciados*) y `enunciados-practicas.mdc`.
 
 ## Pedagogía
 

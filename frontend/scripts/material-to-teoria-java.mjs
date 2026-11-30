@@ -420,8 +420,12 @@ function findTeoriaDirs(root) {
       if (!e.isDirectory()) continue;
       const full = path.join(dir, e.name);
       if (e.name === "teoria") {
-        const javas = fs.readdirSync(full).filter((f) => f.endsWith(".java"));
-        if (javas.length > 0) out.push(full);
+        const entriesTeoria = fs.readdirSync(full, { withFileTypes: true });
+        const javas = entriesTeoria.filter((f) => f.isFile() && f.name.endsWith(".java"));
+        const u0nDirs = entriesTeoria.filter(
+          (f) => f.isDirectory() && /^U\d+_/.test(f.name),
+        );
+        if (javas.length > 0 || u0nDirs.length > 0) out.push(full);
       } else {
         walk(full);
       }
@@ -526,29 +530,91 @@ function collectEjercicios(subtemaDir) {
   return exercises;
 }
 
+/** Orden: modelos primero, Main/Demo al final. */
+function sortTeoriaJavaNames(names) {
+  return names.slice().sort((a, b) => {
+    const rank = (n) =>
+      /^(Main|Demo)/i.test(n) ? 2 : /^U\d+_/.test(n) ? 1 : 0;
+    const d = rank(a) - rank(b);
+    return d !== 0 ? d : a.localeCompare(b);
+  });
+}
+
+function pushParsedBlocks(bloques, seenText, filePath, h3Texto) {
+  const parsed = parseJavaFile(filePath);
+  if (h3Texto) {
+    bloques.push({ kind: "h3", texto: h3Texto });
+  }
+  for (const p of parsed.paragraphs.slice(0, 4)) {
+    const key = p.slice(0, 60);
+    if (seenText.has(key)) continue;
+    seenText.add(key);
+    bloques.push({ kind: "p", texto: p });
+  }
+  if (parsed.code && parsed.code.length > 20) {
+    bloques.push({
+      kind: "code",
+      archivo: parsed.archivo,
+      codigo: parsed.code,
+    });
+  }
+}
+
 function blocksForTheme(teoriaDir, subtemaDir) {
-  const files = fs
-    .readdirSync(teoriaDir)
-    .filter((f) => f.endsWith(".java"))
+  const entries = fs.readdirSync(teoriaDir, { withFileTypes: true });
+  const flatJava = entries
+    .filter((e) => e.isFile() && e.name.endsWith(".java"))
+    .map((e) => e.name)
     .sort();
+  const u0nDirs = entries
+    .filter((e) => e.isDirectory() && /^U\d+_/.test(e.name))
+    .map((e) => e.name)
+    .sort();
+
   const bloques = [];
   const seenText = new Set();
 
-  for (const f of files) {
-    const parsed = parseJavaFile(path.join(teoriaDir, f));
-    bloques.push({ kind: "h3", texto: parsed.className.replace(/_/g, " ") });
-    for (const p of parsed.paragraphs.slice(0, 4)) {
+  // Entradas ordenadas: mezcla flat + dirs por nombre U0N / archivo
+  const units = [
+    ...flatJava.map((n) => ({ kind: "file", name: n })),
+    ...u0nDirs.map((n) => ({ kind: "dir", name: n })),
+  ].sort((a, b) => a.name.localeCompare(b.name));
+
+  for (const unit of units) {
+    if (unit.kind === "file") {
+      pushParsedBlocks(
+        bloques,
+        seenText,
+        path.join(teoriaDir, unit.name),
+        unit.name.replace(/\.java$/, "").replace(/_/g, " "),
+      );
+      continue;
+    }
+    const dirPath = path.join(teoriaDir, unit.name);
+    const javaFiles = sortTeoriaJavaNames(
+      fs.readdirSync(dirPath).filter((f) => f.endsWith(".java")),
+    );
+    if (javaFiles.length === 0) continue;
+    bloques.push({ kind: "h3", texto: unit.name.replace(/_/g, " ") });
+    // Párrafos del primer archivo con JavaDoc (suele ser Main o el modelo principal)
+    const docSource =
+      javaFiles.find((f) => /^Main|^Demo/i.test(f)) || javaFiles[0];
+    const parsedDoc = parseJavaFile(path.join(dirPath, docSource));
+    for (const p of parsedDoc.paragraphs.slice(0, 4)) {
       const key = p.slice(0, 60);
       if (seenText.has(key)) continue;
       seenText.add(key);
       bloques.push({ kind: "p", texto: p });
     }
-    if (parsed.code && parsed.code.length > 20) {
-      bloques.push({
-        kind: "code",
-        archivo: parsed.archivo,
-        codigo: parsed.code,
-      });
+    for (const jf of javaFiles) {
+      const parsed = parseJavaFile(path.join(dirPath, jf));
+      if (parsed.code && parsed.code.length > 20) {
+        bloques.push({
+          kind: "code",
+          archivo: `${unit.name}/${parsed.archivo}`,
+          codigo: parsed.code,
+        });
+      }
     }
   }
 

@@ -170,11 +170,22 @@ Enunciado: [`recuperacion-ordinaria-enunciado.md`](src/recuperacionordinaria/int
 
 Indice detallado: [`src/recuperacionordinaria/README.md`](src/recuperacionordinaria/README.md).
 
-### Enunciados de practicas y examenes (convencion de nombres)
+### PDF y enunciados (convencion de nombres)
 
-**Origen de la convencion:** definida en este `README.md` (seccion siguiente) y replicada en `.cursor/rules/enunciados-practicas.mdc`, `.cursor/rules/enunciados-examenes.mdc` y `.cursor/rules/ejercicios-javadoc.mdc`. El README es la **guia canonica**; las reglas Cursor son un extracto operativo.
+**Origen de la convencion:** este `README.md`. Replicada en `.cursor/rules/enunciados-practicas.mdc`, `.cursor/rules/enunciados-examenes.mdc`, `.cursor/rules/estilo-codigo-aula.mdc` y la skill `material-java-aula`. El README es la **guia canonica**.
 
-Todos los documentos de enunciado en `practicas/` (incluido `u{NN}examenes/practicas/`) siguen **un solo patron**:
+**Reglas transversales (todos los roles):** solo minusculas, ASCII y guiones `-` (nunca espacios, tildes, `(1)`, `Prog04…`, `_` de codigo de centro ni `--` doble). Preferir `.pdf`; `.md` solo material propio.
+
+| Rol | Patron | Ejemplo |
+|-----|--------|---------|
+| Practicas / examenes de centro | `{comunidad}-{centro}-{nombre}.pdf` | `madrid-iesrosachacel-condicionales-ejercicios.pdf` |
+| Teoria / apunte de centro | `{comunidad}-{centro}-{tema}-teoria.pdf` | `santiago-usc-herencia-teoria.pdf` |
+| Materiales / autoaval / anexos | `{comunidad}-{centro}-{codigo-o-tema}.pdf` | `galicia-cifprodolfouchapineiro-t1z-autoaval.pdf` |
+| Material propio del titular | `interno-{tema}.pdf` (o `.md`) | `interno-ejemplo-condicionales.md` |
+
+Web publica (`frontend/public/clases/{slug}/`): kebab del producto (p. ej. `simulacro-ejercicios-soluciones.pdf`). PDFs de otras asignaturas fuera de `material/java` no usan este prefijo CCAA-centro.
+
+#### Practicas y examenes (`practicas/`)
 
 ```
 {comunidad}-{centro}-{nombre-practica}.{extension}
@@ -183,15 +194,13 @@ Todos los documentos de enunciado en `practicas/` (incluido `u{NN}examenes/pract
 | Parte | Reglas | Ejemplos |
 |-------|--------|----------|
 | **comunidad** | CCAA o ambito, minusculas, sin tildes | `madrid`, `valenciana`, `sevilla`, `alicante`, `valladolid`, `salamanca`, `interno` |
-| **centro** | Tipo + nombre del centro, pegado, sin guiones internos | `iescalderonbarca`, `iesrosachacel`, `iesarquitectoventurarodriguez`, `cesjuanpablosegundo`, `iesvelazquez`, `ua`, `uax`, `epig` |
-| **nombre-practica** | Tema en kebab-case (palabras separadas por `-`) | `quinielas-i`, `ejercicios-funciones`, `practica-libros`, `examen-1-evaluacion` |
+| **centro** | Tipo + nombre del centro, pegado, sin guiones internos | `iescalderonbarca`, `iesrosachacel`, `iesarquitectoventurarodriguez`, `cesjuanpablosegundo`, `iesvelazquez`, `ua`, `uax`, `epig`, `cifprodolfouchapineiro` |
+| **nombre-practica** | Tema en kebab-case (palabras separadas por `-`) | `quinielas-i`, `ejercicios-funciones`, `practica-libros`, `examen-1-evaluacion`, `u2a1-seleccion` |
 | **extension** | Preferir **PDF** para enunciados oficiales del centro; `md` solo para material propio del repo | `.pdf`, `.docx` (pendiente de convertir), `.md` |
 
-**Reglas generales**
-
-- Solo minusculas, ASCII y guiones `-` (nunca espacios, tildes, `(1)`, `Prog04…` ni `--` doble).
 - Varios enunciados en la misma carpeta: distintos `{nombre-practica}` (`…-condicionales-extra`, `…-condicionales-ejercicios-if`).
 - El prefijo `{comunidad}-{centro}-` debe coincidir con la carpeta del proyecto (sin el sufijo del nombre corto de practica).
+- **Legacy:** `{nombre}--{comunidad}-{centro}.pdf` → migrar al patron de la tabla.
 
 **Relacion carpeta ↔ documento**
 
@@ -230,7 +239,7 @@ Aun presente en parte del repo; al tocar una practica, renombrar al patron nuevo
 
 Ruta: `src/ev3/ut9_programacionfuncional/pf/` con subtemas `u01lambda`, `u02streams`, `u03optional`, `u04principios`, `u05repaso` (pendiente renombrar a `u05examenes`). La carpeta `pf/teoria/` existe pero esta vacia.
 
-Practicas TPP EPIG: `…/u01lambda/practicas/valencianaepigtppsesion1/` … `…/u05repaso/practicas/valencianaepigtppsesion5/`. PDFs del modulo (colocar en `pf/u05repaso/teoria/universidad/`): `sesion1_lambda_collections.pdf`, `TPPHoja2_alumno_clase.pdf`, `TPPHoja3_alumno_fix.pdf`, `TPPHoja4_alumno_clase_fix.pdf`, `TPPHoja5_alumno.pdf`, `Metodos y Funciones (Parcial 1 PL).docx`; diapos en `pf/u05repaso/teoria/01_functional_prog.pdf`.
+Practicas TPP EPIG: `…/u01lambda/practicas/valencianaepigtppsesion1/` … `…/u05repaso/practicas/valencianaepigtppsesion5/`. PDFs del modulo (colocar en `pf/u05repaso/teoria/universidad/`): preferir kebab canonico al archivar; diapos en `pf/teoria/interno-functional-prog-teoria.pdf`.
 
 ## JavaDoc (pie de clase)
 
@@ -298,12 +307,14 @@ Sufijo del examen = RA que entran (mapa catalan del centro: RA2 programas sencil
 | `ev1/EX1/E06_ExamenRA2` | RA2 (1.ª eval) | `E01_NominaSimple`, `E02_SumaHastaLimite`, `E03_MenuEstadisticas` |
 | `ev1/EX1/E07_ExamenRA2` | RA2 (1.ª eval) | `E01_FacturaLuz`, `E02_ContadorPasos`, `E03_SimplificarFracciones`, `E04_DiaDelAno` (2 h / 10 pts; permite metodos) |
 | `ev1/EX1/E10_ExamenRA2` | RA2 (1.ª eval) | `E01_TarifaAparcamiento`, `E02_RegistroTemperaturas`, `E03_PrimosGemelos`, `E04_CajeroAutomatico` |
+| `ev1/EX1/E12_ExamenRA2` | RA2 (1.ª eval, apuntesdam) | `E01_MaquinaExpendedora`, `E02_ContadorVocales`, `E03_TablaMultiplicarRango`, `E04_MenuDescuentos` |
 | `ev2/EX2/E08_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_ButacasCine`, `E02_CifradoCesar`, `E03_InventarioTienda`, `E04_SociosGimnasio` |
 | `ev2/EX2/E09_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_NotasGrupo`, `E02_ContrasenaSegura`, `E03_CuentaBanco`, `E04_NominasEmpresa` |
 | `ev2/EX2/E11_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_JavaPaint` |
+| `ev3/EX3/E01_ExamenRA3ev` | 3.ª eval (apuntesdam A) | `E01_FiguraDescriptible`, `E02_InventarioLista`, `E03_NotasFichero`, `E04_AgendaMap` |
+| `ev3/EX3/E02_ExamenRA3ev` | 3.ª eval (apuntesdam B) | `E01_SaldoException`, `E02_ColaPedidos`, `E03_ExportarCsv`, `E04_ConsultaJdbcIdea` |
 
-Indice de enlaces: `ev1/EX1/FUENTES.md` y `ev2/EX2/FUENTES.md` (no se copian enunciados ajenos por copyright; E04–E06 son originales al estilo 1.ª eval).
-
+Indice de enlaces: `ev1/EX1/FUENTES.md`, `ev2/EX2/FUENTES.md`, `ev3/EX3/FUENTES.md`. Fuentes autorizadas (titular + apuntesdam) pueden guardar enunciado completo con atribucion; E04–E06 de EX1 son originales del repo.
 ## Requisitos y ejecucion
 
 - **JDK 8+** — mayoria de ejercicios de consola

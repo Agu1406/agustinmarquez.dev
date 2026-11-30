@@ -18,14 +18,23 @@ Al añadir o reescribir `.java` bajo `material/java/src/`, sobre todo `teoria/` 
 2. `material/java/.cursor/rules/estilo-codigo-aula.mdc` — estilo de código.
 3. `material/java/.cursor/rules/ejercicios-javadoc.mdc` — JavaDoc Pendiente/Resuelto.
 
-## Checklist teoría (`U{NN}_Nombre.java`)
+## Checklist teoría
 
-- [ ] Nombre **sin** sufijo `Intro`.
+- [ ] Mono-clase: `U{NN}_Nombre.java` **sin** sufijo `Intro`.
+- [ ] **POO multi-clase:** directorio `teoria/U{NN}_Nombre/` con `Coche.java` / `Main.java` (nombres naturales); sin `static class` de modelo en el driver; `package` = ruta.
 - [ ] Orden didáctico del subtema (primitivos antes que casteos; while → do-while → for; etc.).
 - [ ] Sin `¡INICIO/FIN DEL PROGRAMA!`; usar `\n` si hace falta.
 - [ ] Variables al inicio de cada método; contadores descriptivos.
 - [ ] Si hay `Scanner`: solo `teclado`, sin `close`.
 - [ ] JavaDoc en texto plano (sin `<p>`/`<b>`/`<br>`/`<ul>`); pie con `https://agustinmarquez.dev`.
+
+## Checklist PDF al añadir material
+
+- [ ] Prácticas/exámenes: `{comunidad}-{centro}-{nombre}.pdf`.
+- [ ] Teoría de centro: `{comunidad}-{centro}-{tema}-teoria.pdf`.
+- [ ] Materiales/autoaval: `{comunidad}-{centro}-{codigo-o-tema}.pdf`.
+- [ ] Propio: `interno-{tema}.pdf` o `.md`.
+- [ ] Sin espacios, tildes, `_` de código de centro ni `--` doble (ver `material/java/README.md`).
 
 ## Checklist ejercicios
 
