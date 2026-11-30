@@ -39,7 +39,7 @@ export async function calFetchJson<T>({
       "cal-api-version": apiVersion,
       "Content-Type": "application/json",
     },
-    next: { revalidate: 3600 },
+    next: { revalidate: 900 },
   });
 
   if (!res.ok) {

@@ -7,15 +7,17 @@ export type DiaLibre = {
   date: string;
   /** Etiqueta legible, p. ej. «lunes 30 de noviembre». */
   label: string;
-  /** Horas aproximadas de ventana o de huecos. */
+  /** Horas libres reservables (suma de slots; restan bookings). */
   horasAprox: number;
-  /** Origen del dato. */
+  /** Por qué entró en el aviso (las horas siempre vienen de slots). */
   fuente: "override" | "slots";
 };
 
 const UMBRAL_HORAS_LIBRE = 6;
 const DIAS_HORIZONTE = 21;
 const MAX_AVISO = 4;
+/** Cache alineada con `calFetchJson` (15 min). */
+const REVALIDATE_SEG = 900;
 
 type ScheduleOverride = {
   date: string;
@@ -84,32 +86,6 @@ function capitalize(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-async function fetchOverridesLargos(): Promise<DiaLibre[]> {
-  const json = await calFetchJson<ScheduleResponse>({
-    path: `/schedules/${CAL.scheduleId}`,
-    apiVersion: "2024-06-11",
-  });
-  const overrides = json?.data?.overrides ?? [];
-  const hoy = todayMadridYmd();
-  const limite = addDaysYmd(hoy, DIAS_HORIZONTE);
-  const out: DiaLibre[] = [];
-
-  for (const o of overrides) {
-    if (!o.date || o.date < hoy || o.date > limite) continue;
-    const horas = horasEntre(o.startTime, o.endTime);
-    if (horas <= UMBRAL_HORAS_LIBRE) continue;
-    out.push({
-      date: o.date,
-      label: capitalize(labelFecha(o.date)),
-      horasAprox: horas,
-      fuente: "override",
-    });
-  }
-
-  out.sort((a, b) => a.date.localeCompare(b.date));
-  return out;
-}
-
 function isSlotsByDay(value: unknown): value is SlotsByDay {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   if ("slots" in value) return false;
@@ -124,81 +100,127 @@ function extractSlotsByDay(data: SlotsResponse["data"]): SlotsByDay {
   return isSlotsByDay(data) ? data : {};
 }
 
-async function fetchTopPorSlots(excluir: Set<string>): Promise<DiaLibre[]> {
-  const hoy = todayMadridYmd();
-  const fin = addDaysYmd(hoy, DIAS_HORIZONTE);
+function horasDeSlots(slots: SlotPoint[]): number {
+  let minutos = 0;
+  for (const slot of slots) {
+    if (slot.start && slot.end) {
+      const a = Date.parse(slot.start);
+      const b = Date.parse(slot.end);
+      if (Number.isFinite(a) && Number.isFinite(b) && b > a) {
+        minutos += (b - a) / 60000;
+        continue;
+      }
+    }
+    // Sin end: cada hueco ≈ duración del evento (60 min)
+    minutos += 60;
+  }
+  return Math.round((minutos / 60) * 10) / 10;
+}
 
-  const json = await calFetchJson<SlotsResponse>({
-    path: "/slots",
-    apiVersion: "2024-09-04",
-    searchParams: {
-      eventTypeId: CAL.eventTypeId,
-      start: hoy,
-      end: fin,
-      timeZone: CAL.timeZone,
-      format: "range",
-      duration: 60,
-    },
-  });
+/** Fechas con override de ventana > umbral (solo señal; no horas a mostrar). */
+function fechasOverrideLargos(
+  overrides: ScheduleOverride[],
+  hoy: string,
+  limite: string,
+): string[] {
+  const dates: string[] = [];
+  for (const o of overrides) {
+    if (!o.date || o.date < hoy || o.date > limite) continue;
+    if (horasEntre(o.startTime, o.endTime) <= UMBRAL_HORAS_LIBRE) continue;
+    dates.push(o.date);
+  }
+  dates.sort((a, b) => a.localeCompare(b));
+  return dates;
+}
 
-  const byDay = extractSlotsByDay(json?.data);
-  const ranked: DiaLibre[] = [];
-
+/** Mapa fecha → horas libres según /slots. */
+function mapaHorasSlots(byDay: SlotsByDay, hoy: string, fin: string): Map<string, number> {
+  const map = new Map<string, number>();
   for (const [date, slots] of Object.entries(byDay)) {
     if (!Array.isArray(slots) || slots.length === 0) continue;
-    if (excluir.has(date)) continue;
     if (date < hoy || date > fin) continue;
-
-    let minutos = 0;
-    for (const slot of slots) {
-      if (slot.start && slot.end) {
-        const a = Date.parse(slot.start);
-        const b = Date.parse(slot.end);
-        if (Number.isFinite(a) && Number.isFinite(b) && b > a) {
-          minutos += (b - a) / 60000;
-          continue;
-        }
-      }
-      // Sin end: cada hueco ≈ duración del evento (60 min)
-      minutos += 60;
-    }
-
-    const horas = Math.round((minutos / 60) * 10) / 10;
-    if (horas <= 0) continue;
-    ranked.push({
-      date,
-      label: capitalize(labelFecha(date)),
-      horasAprox: horas,
-      fuente: "slots",
-    });
+    const horas = horasDeSlots(slots);
+    if (horas > 0) map.set(date, horas);
   }
-
-  ranked.sort((a, b) => b.horasAprox - a.horasAprox || a.date.localeCompare(b.date));
-  return ranked;
+  return map;
 }
 
 async function computeDiasLibres(): Promise<DiaLibre[]> {
   try {
-    const overrides = await fetchOverridesLargos();
-    const excluir = new Set(overrides.map((d) => d.date));
-    let lista = [...overrides];
+    const hoy = todayMadridYmd();
+    const fin = addDaysYmd(hoy, DIAS_HORIZONTE);
 
-    if (lista.length < 2) {
-      const porSlots = await fetchTopPorSlots(excluir);
-      for (const d of porSlots) {
-        if (lista.length >= MAX_AVISO) break;
-        // Solo rellenar con días claramente por encima del día «normal» (~4 h)
-        if (d.horasAprox <= UMBRAL_HORAS_LIBRE && lista.length >= 2) continue;
-        lista.push(d);
-      }
-      // Si aún no hay overrides y solo slots, quedarnos con los 2 mejores
-      if (overrides.length === 0 && lista.length > 2) {
-        lista = lista.slice(0, 2);
-      }
+    const [scheduleJson, slotsJson] = await Promise.all([
+      calFetchJson<ScheduleResponse>({
+        path: `/schedules/${CAL.scheduleId}`,
+        apiVersion: "2024-06-11",
+      }),
+      calFetchJson<SlotsResponse>({
+        path: "/slots",
+        apiVersion: "2024-09-04",
+        searchParams: {
+          eventTypeId: CAL.eventTypeId,
+          start: hoy,
+          end: fin,
+          timeZone: CAL.timeZone,
+          format: "range",
+          duration: 60,
+        },
+      }),
+    ]);
+
+    const overrideDates = fechasOverrideLargos(
+      scheduleJson?.data?.overrides ?? [],
+      hoy,
+      fin,
+    );
+    const horasPorDia = mapaHorasSlots(extractSlotsByDay(slotsJson?.data), hoy, fin);
+
+    const lista: DiaLibre[] = [];
+    const usados = new Set<string>();
+
+    for (const date of overrideDates) {
+      if (lista.length >= MAX_AVISO) break;
+      const horas = horasPorDia.get(date);
+      if (horas === undefined || horas <= 0) continue; // lleno o sin slots
+      lista.push({
+        date,
+        label: capitalize(labelFecha(date)),
+        horasAprox: horas,
+        fuente: "override",
+      });
+      usados.add(date);
     }
 
-    lista.sort((a, b) => a.date.localeCompare(b.date));
-    return lista.slice(0, MAX_AVISO);
+    const ranked = [...horasPorDia.entries()]
+      .filter(([date]) => !usados.has(date))
+      .map(([date, horas]) => ({ date, horas }))
+      .sort((a, b) => b.horas - a.horas || a.date.localeCompare(b.date));
+
+    for (const { date, horas } of ranked) {
+      if (lista.length >= MAX_AVISO) break;
+      // Rellenar con días claramente por encima del día «normal» (~4 h)
+      // salvo que aún no haya al menos 2 entradas
+      if (horas <= UMBRAL_HORAS_LIBRE && lista.length >= 2) continue;
+      lista.push({
+        date,
+        label: capitalize(labelFecha(date)),
+        horasAprox: horas,
+        fuente: "slots",
+      });
+      usados.add(date);
+    }
+
+    // Sin overrides largos: quedarnos con los 2 mejores por slots
+    let out = lista;
+    if (overrideDates.length === 0 && out.length > 2) {
+      out = [...out]
+        .sort((a, b) => b.horasAprox - a.horasAprox || a.date.localeCompare(b.date))
+        .slice(0, 2);
+    }
+
+    out.sort((a, b) => a.date.localeCompare(b.date));
+    return out.slice(0, MAX_AVISO);
   } catch (err) {
     console.error("[cal] diasLibres", err);
     return [];
@@ -206,15 +228,15 @@ async function computeDiasLibres(): Promise<DiaLibre[]> {
 }
 
 const getDiasLibresCached = unstable_cache(computeDiasLibres, ["cal-dias-libres"], {
-  revalidate: 3600,
+  revalidate: REVALIDATE_SEG,
   tags: ["cal-dias-libres"],
 });
 
 let warnedMissingKey = false;
 
 /**
- * Próximos días libres / con más huecos. Cache 1 h solo si hay API key.
- * Sin clave no se cachea el vacío (evita congelar el aviso genérico en prod/SSG).
+ * Próximos días libres / con más huecos. Horas = slots libres (restan bookings).
+ * Cache 15 min solo si hay API key. Sin clave no se cachea el vacío.
  */
 export async function getDiasLibres(): Promise<DiaLibre[]> {
   if (!getCalApiKey()) {
