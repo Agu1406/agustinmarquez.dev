@@ -1,11 +1,11 @@
 package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Usa un for para mostrar los numeros pares del 2 al 20, uno por linea.</p>
+ * <p><b>OBJETIVO:</b> Usa un while para mostrar los numeros pares del 2 al 20, uno por linea.</p>
  *
  * <br>
  *
- * <p><b>SOLUCIÓN:</b> El contador empieza en 2 y suma 2 en cada vuelta, hasta 20.</p>
+ * <p><b>SOLUCIÓN:</b> numero empieza en 2 y suma 2 en cada vuelta, hasta 20.</p>
  *
  * @author Agustin. A. Marquez. Pina
  * @since 29/04/2026
@@ -16,8 +16,10 @@ package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 
 public class E02_Pares2A20_Resuelto {
     public static void main(String[] args) {
-        for (int numero = 2; numero <= 20; numero += 2) {
+        int numero = 2;
+        while (numero <= 20) {
             System.out.println(numero);
+            numero += 2;
         }
     }
 }

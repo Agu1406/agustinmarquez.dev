@@ -19,7 +19,7 @@ import java.util.Scanner;
  * @see U01_StringInmutabilidad
  * @see U02_MetodosString
  * @see U03_StringBuilderIntro
- * @see ev1.ut1_fundamentosjava.u02tiposvariablesconversion.teoria.U03_DatosAvanzados
+ * @see ev1.ut1_fundamentosjava.u02tiposvariablesconversion.teoria.U02_DatosEnvolventes
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
  * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>

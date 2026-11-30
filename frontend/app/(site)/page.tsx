@@ -11,6 +11,8 @@ import {
   LEGAL,
   PROJECTS,
   SITE,
+  legalLocalidad,
+  legalLocalidadProvincia,
 } from "../lib/site";
 import { HomeMotion } from "./HomeMotion";
 
@@ -52,7 +54,7 @@ export default function Home() {
                 .
               </p>
               <p className="s-muted mt-4 text-sm leading-relaxed">
-                {LEGAL.titular} · Las Rozas de Madrid · {SITE.phoneDisplay}
+                {LEGAL.titular} · {legalLocalidad()} · {SITE.phoneDisplay}
               </p>
               <div data-home="cta" className="s-cta-row mt-8">
                 <a href={`mailto:${SITE.email}`} className="s-btn">
@@ -60,7 +62,7 @@ export default function Home() {
                 </a>
                 <a
                   href={SITE.whatsappUrl}
-                  className="s-btn"
+                  className="s-btn-secondary"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -105,7 +107,7 @@ export default function Home() {
               <a href={`mailto:${SITE.email}`} className="s-btn">
                 ¡Enviar un correo!
               </a>
-              <Link href="/clases" className="s-btn">
+              <Link href="/clases" className="s-btn-secondary">
                 Ver clases
               </Link>
             </div>
@@ -143,7 +145,7 @@ export default function Home() {
               </a>
               <a
                 href={SITE.whatsappUrl}
-                className="s-btn"
+                className="s-btn-secondary"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -194,7 +196,7 @@ export default function Home() {
               Contacto
             </h2>
             <p className="s-muted mt-4 max-w-xl text-base leading-relaxed">
-              {LEGAL.titular}. Las Rozas de Madrid, Comunidad de Madrid.
+              {LEGAL.titular}. {legalLocalidadProvincia()}.
             </p>
             <ul className="mt-6 flex flex-col gap-3 text-lg">
               <li>

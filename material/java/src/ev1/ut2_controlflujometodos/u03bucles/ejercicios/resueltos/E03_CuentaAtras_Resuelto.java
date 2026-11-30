@@ -1,11 +1,11 @@
 package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Usa un for para mostrar una cuenta atras del 10 al 1, uno por linea.</p>
+ * <p><b>OBJETIVO:</b> Usa un while para mostrar una cuenta atras del 10 al 1, uno por linea.</p>
  *
  * <br>
  *
- * <p><b>SOLUCIÓN:</b> El contador empieza en 10 y resta 1 mientras sea mayor o igual que 1.</p>
+ * <p><b>SOLUCIÓN:</b> numero empieza en 10. Se imprime y se resta 1 mientras sea mayor o igual que 1.</p>
  *
  * @author Agustin. A. Marquez. Pina
  * @since 29/04/2026
@@ -16,8 +16,10 @@ package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 
 public class E03_CuentaAtras_Resuelto {
     public static void main(String[] args) {
-        for (int numero = 10; numero >= 1; numero--) {
+        int numero = 10;
+        while (numero >= 1) {
             System.out.println(numero);
+            numero--;
         }
     }
 }

@@ -39,11 +39,13 @@ Sin degradados de adorno. Sin sombras difusas de plantilla. Sin orbes. Sin neón
 ## Composición
 
 - Un `h1` por página. Titular con peso, párrafo corto, luego contenido.
-- Cabecera sticky sobre `--s-surface`: dominio + nav en texto (no chips de color). Móvil: botón «Menú» con borde (44 px), no solo icono ☰ sin etiqueta accesible.
+- Cabecera sticky sobre `--s-surface`: dominio + nav en texto (no chips de color). Móvil: un botón hamburguesa 44×44 (SVG propio) con `aria-label` / texto sr-only «Menú» / «Cerrar menú»; no Lucide ni icono sin nombre accesible.
 - Pie sobre `--s-surface`, enlaces claros, NAP breve.
 - **Portada / hub `/clases`:** franjas full-bleed que alternan `--s-bg` y `--s-surface`. Split texto|imagen o texto|logo. Sin tarjetas en el primer viewport.
 - En portada el nombre/dominio es señal hero: no lo tape el titular.
 - Botón primario (`.s-btn`): fondo `--s-accent`, texto `#0b0d10`, borde `--s-line`. Hover: `--s-accent-hover`.
+- Botón secundario (`.s-btn-secondary`): fondo transparente, texto `--s-text`, borde `--s-line`. Hover: fondo `--s-surface` (en franja dark, `--s-bg`).
+- Callouts (`.s-aviso`): borde `--s-line`, no borde de acento; el acento solo en el título mono.
 - Radio de borde: 4 px. Objetivos táctiles de 44 px. Foco: outline `--s-accent`.
 - Sin tarjetas con borde de color. Sin tres cajas con icono en fila. Sin bento. Sin badge sobre el titular.
 - Iconos: solo si hacen falta, SVG propio. No Lucide. No emojis.
@@ -51,9 +53,9 @@ Sin degradados de adorno. Sin sombras difusas de plantilla. Sin orbes. Sin neón
 
 ## CTAs móviles (estándar)
 
-Patrón compartido entre webs (mismas medidas que Cerrajería/Getafe). Aquí el primario es **Reservar** (Cal.com) y el secundario **WhatsApp**.
+Patrón compartido entre webs (mismas medidas que Cerrajería/Getafe). Aquí el primario es **Reservar** (`/clases/reservar`) y el secundario **WhatsApp**.
 
-1. Cabecera móvil: enlace WhatsApp + botón texto «Menú» (borde, 44 px; no icono ☰). El drawer solo lista navegación; no duplica los CTAs.
+1. Cabecera móvil: solo hamburguesa accesible (borde, 44 px). WhatsApp no va en la cabecera (está en la sticky). El drawer solo lista navegación; no duplica los CTAs.
 2. Barra inferior 50/50 (`.s-sticky-cta`): primario + secundario. Siempre visible en móvil desde el primer pintado. Oculta desde **640 px**. Altura de barra ~**104 px**, botones en columna con icono SVG **32 px** + label **16 px** / weight **700**, `min-height` del botón ~**5.5 rem**, gap fino entre mitades. Colores de **esta** paleta (`--s-accent` / superficie).
 3. Sin FABs circulares. Reservar / WhatsApp usable sin depender de un FAB. Sin Booksy ni «Llamar» de barbería.
 
@@ -82,6 +84,8 @@ SOLID, DRY, Singleton (solo donde haga falta una instancia) y CRUD con D = inact
 Degradados de adorno (también en texto), glassmorphism, liquid glass, sombras difusas, emojis, iconos genéricos en cajas, bento, badges sobre el titular, haz de luz al cursor, orbes, rejillas de puntos, destellos, grano sobre degradado, Inter / Geist / Space Grotesk, shadcn sin tocar, tres tarjetas de features, tres tarifas, viñetas con check, terminal de adorno, morado con negro de plantilla, neón, pasteles, arcoíris, testimonios falsos, cartel Marvel / Ben-Day / bocadillos.
 
 **Autorizado:** UI **solo oscura** con contraste AA (esto no es «modo oscuro de bajo contraste»). Logos de lenguajes solo en `/clases`.
+
+**Excepción:** `/animacion/.../linea-temporal` (noindex) usa TimelineJS (Knight Lab) con UI clara de terceros. No restylar el vendor ni inventar tokens paralelos; el resto del sitio sigue dark-only `--s-*`.
 
 Una web de cliente publicada no se copia aquí: se enlaza.
 

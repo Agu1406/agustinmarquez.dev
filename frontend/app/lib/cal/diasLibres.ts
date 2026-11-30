@@ -178,8 +178,6 @@ async function fetchTopPorSlots(excluir: Set<string>): Promise<DiaLibre[]> {
 }
 
 async function computeDiasLibres(): Promise<DiaLibre[]> {
-  if (!getCalApiKey()) return [];
-
   try {
     const overrides = await fetchOverridesLargos();
     const excluir = new Set(overrides.map((d) => d.date));
@@ -207,10 +205,26 @@ async function computeDiasLibres(): Promise<DiaLibre[]> {
   }
 }
 
-/**
- * Próximos días libres / con más huecos. Cache 1 h. Vacío sin API key o error.
- */
-export const getDiasLibres = unstable_cache(computeDiasLibres, ["cal-dias-libres"], {
+const getDiasLibresCached = unstable_cache(computeDiasLibres, ["cal-dias-libres"], {
   revalidate: 3600,
   tags: ["cal-dias-libres"],
 });
+
+let warnedMissingKey = false;
+
+/**
+ * Próximos días libres / con más huecos. Cache 1 h solo si hay API key.
+ * Sin clave no se cachea el vacío (evita congelar el aviso genérico en prod/SSG).
+ */
+export async function getDiasLibres(): Promise<DiaLibre[]> {
+  if (!getCalApiKey()) {
+    if (process.env.NODE_ENV === "production" && !warnedMissingKey) {
+      warnedMissingKey = true;
+      console.warn(
+        "[cal] CAL_API_KEY ausente: el aviso de días libres será genérico. Define la variable en el hosting y redeploy.",
+      );
+    }
+    return [];
+  }
+  return getDiasLibresCached();
+}

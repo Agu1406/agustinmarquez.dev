@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${tema.titulo} · ${clase.nombre}`,
     description: tema.resumen,
     path: `/clases/${asignatura}/teoria/${temaSlug}`,
+    absoluteTitle: true,
   });
 }
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CLASES } from "../lib/clases";
 import { CLASES_FOOTER_SLUGS } from "../lib/seo";
-import { LEGAL, PROJECTS, SITE } from "../lib/site";
+import { LEGAL, PROJECTS, SITE, legalLocalidadProvincia } from "../lib/site";
 
 const clasesFooter = CLASES_FOOTER_SLUGS.map((slug) =>
   CLASES.find((clase) => clase.slug === slug),
@@ -94,7 +94,7 @@ export default function Footer() {
           <p className="s-muted mt-4 text-sm leading-relaxed">
             {LEGAL.titular}
             <br />
-            Las Rozas de Madrid, Madrid
+            {legalLocalidadProvincia()}
           </p>
           <ul className="mt-4 flex flex-col gap-2">
             <li>

@@ -31,8 +31,10 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.teoria;
  * existe. La forma que sí compila y hace lo que quieres es
  * {@code (flags & 4) == 4}.</p>
  *
+ * <p>Ejercicios de esta parte: E21 a E30 (precedencia).</p>
+ *
  * @author Agustin. A. Marquez. Pina
- * @since 26/10/2026
+ * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
  * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
@@ -40,16 +42,27 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.teoria;
 public class U03_ExpresionesYPrecedencia {
 
     public static void main(String[] args) {
-        System.out.println();
-        System.out.println("¡INICIO DEL PROGRAMA!");
-        System.out.println();
+        int a;
+        int b;
+        int c;
+        int media;
+        boolean p;
+        boolean q;
+        boolean r;
+        int flags;
+        boolean encendido;
+        int fahrenheit;
+        int celsius;
+        int malCelsius;
+        int horasTotales;
+        int dias;
+        int horasSobrantes;
 
         /*
         PRIMERA PARTE - * y / van antes que + y -.
           2 + 3 * 4  se lee  2 + (3 * 4)  = 14
         */
-        System.out.println("--- PRIMERA PARTE: Aritmetica ---");
-        System.out.println();
+        System.out.println("--- PRIMERA PARTE: Aritmetica ---\n");
 
         System.out.println("2 + 3 * 4     = " + (2 + 3 * 4));
         System.out.println("(2 + 3) * 4   = " + ((2 + 3) * 4));
@@ -64,17 +77,13 @@ public class U03_ExpresionesYPrecedencia {
         SEGUNDA PARTE - Asociatividad.
           a = b = c = 4  se lee de derecha a izquierda.
         */
-        System.out.println("--- SEGUNDA PARTE: Asociatividad ---");
-        System.out.println();
+        System.out.println("--- SEGUNDA PARTE: Asociatividad ---\n");
 
-        int a;
-        int b;
-        int c;
         a = b = c = 4;
         System.out.println("a = b = c = 4 -> a=" + a + " b=" + b + " c=" + c);
         System.out.println("2 * 3 % 4 = " + (2 * 3 % 4) + "  ((2*3)%4)");
 
-        int media = (8 + 6 + 10) / 3;
+        media = (8 + 6 + 10) / 3;
         System.out.println("Media de 8, 6 y 10 = " + media);
         System.out.println();
 
@@ -85,12 +94,11 @@ public class U03_ExpresionesYPrecedencia {
               p || q && r    equivale a    p || (q && r)
           Escribe los parentesis para que quien lea no tenga que recordarlo.
         */
-        System.out.println("--- TERCERA PARTE: Logica ---");
-        System.out.println();
+        System.out.println("--- TERCERA PARTE: Logica ---\n");
 
-        boolean p = true;
-        boolean q = false;
-        boolean r = false;
+        p = true;
+        q = false;
+        r = false;
         System.out.println("p || (q && r) = " + (p || (q && r)));
         System.out.println("(p || q) && r = " + ((p || q) && r));
         System.out.println("!p || q       = " + (!p || q));
@@ -102,11 +110,10 @@ public class U03_ExpresionesYPrecedencia {
           & tiene menos precedencia que ==, pero en Java hay que parentizar
           porque el tipo boolean no se mezcla con el int.
         */
-        System.out.println("--- CUARTA PARTE: & y == ---");
-        System.out.println();
+        System.out.println("--- CUARTA PARTE: & y == ---\n");
 
-        int flags = 4;
-        boolean encendido = (flags & 4) == 4;
+        flags = 4;
+        encendido = (flags & 4) == 4;
         System.out.println("(flags & 4) == 4 -> " + encendido);
         System.out.println();
 
@@ -115,8 +122,7 @@ public class U03_ExpresionesYPrecedencia {
           (double) (7 / 2)  parte de la division entera 3 y luego la convierte.
           (double) 7 / 2   convierte el 7 antes de dividir.
         */
-        System.out.println("--- QUINTA PARTE: Casteo dentro de la expresion ---");
-        System.out.println();
+        System.out.println("--- QUINTA PARTE: Casteo dentro de la expresion ---\n");
 
         System.out.println("7 / 2           = " + (7 / 2));
         System.out.println("7 / 2.0         = " + (7 / 2.0));
@@ -124,18 +130,15 @@ public class U03_ExpresionesYPrecedencia {
         System.out.println("(double) (7 / 2) = " + ((double) (7 / 2)));
         System.out.println("(double) 7 / 2   = " + ((double) 7 / 2));
 
-        int fahrenheit = 98;
-        int celsius = (fahrenheit - 32) * 5 / 9;
-        int malCelsius = fahrenheit - 32 * 5 / 9;
+        fahrenheit = 98;
+        celsius = (fahrenheit - 32) * 5 / 9;
+        malCelsius = fahrenheit - 32 * 5 / 9;
         System.out.println("(98 - 32) * 5 / 9 = " + celsius);
         System.out.println("98 - 32 * 5 / 9   = " + malCelsius);
 
-        int horasTotales = 47;
-        int dias = horasTotales / 24;
-        int horasSobrantes = horasTotales % 24;
+        horasTotales = 47;
+        dias = horasTotales / 24;
+        horasSobrantes = horasTotales % 24;
         System.out.println(horasTotales + " horas = " + dias + " dia y " + horasSobrantes + " horas");
-        System.out.println();
-        System.out.println("¡FIN DEL PROGRAMA!");
-        System.out.println();
     }
 }

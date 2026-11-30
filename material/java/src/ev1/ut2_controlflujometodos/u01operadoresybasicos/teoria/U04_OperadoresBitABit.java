@@ -21,8 +21,10 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.teoria;
  * distancia ({@code n & 31}). Para ver 8 bits, enmascara con {@code 0xFF}:
  * {@code ~} sobre un {@code int} invierte los 32 bits, no solo los 8 de la derecha.</p>
  *
+ * <p>Ejercicios de esta parte: E31 a E40 (bit a bit).</p>
+ *
  * @author Agustin. A. Marquez. Pina
- * @since 26/10/2026
+ * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
  * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
@@ -39,19 +41,23 @@ public class U04_OperadoresBitABit {
     private static final int PERMISO_EJECUTAR = 1 << 2;
 
     public static void main(String[] args) {
-        System.out.println();
-        System.out.println("¡INICIO DEL PROGRAMA!");
-        System.out.println();
+        int numero;
+        int otro;
+        int izq;
+        int der;
+        int x;
+        int v;
+        int w;
+        int permisos;
 
         /*
         PRIMERA PARTE - Ocho bits, el mas significativo a la izquierda.
         */
-        System.out.println("--- PRIMERA PARTE: Binario ---");
-        System.out.println();
+        System.out.println("--- PRIMERA PARTE: Binario ---\n");
 
-        int numero = 45;
+        numero = 45;
         System.out.println(numero + " en binario = " + bits8(numero));
-        int otro = 12;
+        otro = 12;
         System.out.println(otro + " en binario = " + bits8(otro));
         System.out.println();
 
@@ -59,17 +65,16 @@ public class U04_OperadoresBitABit {
         SEGUNDA PARTE - &  |  ^  ~
           Se muestra solo el byte de la derecha para poder leerlo.
         */
-        System.out.println("--- SEGUNDA PARTE: &, |, ^, ~ ---");
-        System.out.println();
+        System.out.println("--- SEGUNDA PARTE: &, |, ^, ~ ---\n");
 
-        int izq = 45;
-        int der = 12;
+        izq = 45;
+        der = 12;
         System.out.println("a     = " + bits8(izq) + " (" + izq + ")");
         System.out.println("b     = " + bits8(der) + " (" + der + ")");
         System.out.println("a & b = " + bits8(izq & der) + " (" + (izq & der) + ")");
         System.out.println("a | b = " + bits8(izq | der) + " (" + (izq | der) + ")");
         System.out.println("a ^ b = " + bits8(izq ^ der) + " (" + (izq ^ der) + ")");
-        System.out.println("~a    = " + bits8(~izq) + " (" + ( (~izq) & 0xFF ) + " en 8 bits)");
+        System.out.println("~a    = " + bits8(~izq) + " (" + ((~izq) & 0xFF) + " en 8 bits)");
         System.out.println();
 
         /*
@@ -77,10 +82,9 @@ public class U04_OperadoresBitABit {
           << y >> sobre positivos coinciden con * y / por potencias de 2.
           >>> rellena con ceros: en un negativo se ve la diferencia con >>.
         */
-        System.out.println("--- TERCERA PARTE: << >> >>> ---");
-        System.out.println();
+        System.out.println("--- TERCERA PARTE: << >> >>> ---\n");
 
-        int x = 5;
+        x = 5;
         System.out.println(x + " << 1 = " + (x << 1));
         System.out.println(x + " << 3 = " + (x << 3) + "  (5 * 8)");
         System.out.println("40 >> 1 = " + (40 >> 1));
@@ -97,10 +101,9 @@ public class U04_OperadoresBitABit {
           INVERTIR el bit n:   valor ^= (1 << n)
           COMPROBAR el bit n:  (valor >> n) & 1
         */
-        System.out.println("--- CUARTA PARTE: Mascaras ---");
-        System.out.println();
+        System.out.println("--- CUARTA PARTE: Mascaras ---\n");
 
-        int v = 0;
+        v = 0;
         System.out.println("inicial    : " + bits8(v));
         v |= (1 << 3);
         System.out.println("encender 3 : " + bits8(v));
@@ -111,7 +114,7 @@ public class U04_OperadoresBitABit {
         v &= ~(1 << 0);
         System.out.println("apagar 0   : " + bits8(v));
 
-        int w = 0x25;
+        w = 0x25;
         System.out.println("bit 5 de 0x25 = " + ((w >> 5) & 1) + ", bit 4 = " + ((w >> 4) & 1));
         System.out.println();
 
@@ -119,10 +122,9 @@ public class U04_OperadoresBitABit {
         QUINTA PARTE - Varias opciones en un solo entero.
           Cada permiso ocupa un bit. Es la idea de los permisos rwx.
         */
-        System.out.println("--- QUINTA PARTE: Permisos ---");
-        System.out.println();
+        System.out.println("--- QUINTA PARTE: Permisos ---\n");
 
-        int permisos = PERMISO_LEER | PERMISO_ESCRIBIR;
+        permisos = PERMISO_LEER | PERMISO_ESCRIBIR;
         System.out.println("permisos = " + permisos + "  " + bits8(permisos));
         System.out.println("puede leer?     " + tiene(permisos, PERMISO_LEER));
         System.out.println("puede ejecutar? " + tiene(permisos, PERMISO_EJECUTAR));
@@ -132,15 +134,15 @@ public class U04_OperadoresBitABit {
         System.out.println("tras cambios: leer=" + tiene(permisos, PERMISO_LEER)
                 + " escribir=" + tiene(permisos, PERMISO_ESCRIBIR)
                 + " ejecutar=" + tiene(permisos, PERMISO_EJECUTAR));
-        System.out.println();
-        System.out.println("¡FIN DEL PROGRAMA!");
-        System.out.println();
     }
 
     /** Ocho bits de la derecha, el mas significativo primero. */
     private static String bits8(int valor) {
-        String texto = "";
-        for (int bit = 7; bit >= 0; bit--) {
+        String texto;
+        int bit;
+
+        texto = "";
+        for (bit = 7; bit >= 0; bit--) {
             texto = texto + ((valor >> bit) & 1);
         }
         return texto;

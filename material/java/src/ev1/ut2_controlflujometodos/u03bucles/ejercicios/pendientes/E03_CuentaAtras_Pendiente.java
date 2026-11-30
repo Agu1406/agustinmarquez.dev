@@ -1,7 +1,7 @@
 package ev1.ut2_controlflujometodos.u03bucles.ejercicios.pendientes;
 
 /**
- * <p><b>OBJETIVO:</b> Usa un for para mostrar una cuenta atras del 10 al 1, uno por linea.</p>
+ * <p><b>OBJETIVO:</b> Usa un while para mostrar una cuenta atras del 10 al 1, uno por linea.</p>
  *
  * @author Agustin. A. Marquez. Pina
  * @since 29/04/2026

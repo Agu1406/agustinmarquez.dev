@@ -1,7 +1,7 @@
 package ev1.ut2_controlflujometodos.u03bucles.ejercicios.pendientes;
 
 /**
- * <p><b>OBJETIVO:</b> Usa un do-while para contar las vocales de la palabra desarrollo y muestra Vocales: con el total.</p>
+ * <p><b>OBJETIVO:</b> Usa un for para contar las vocales de la palabra programacion y muestra Vocales: con el total.</p>
  *
  * @author Agustin. A. Marquez. Pina
  * @since 29/04/2026

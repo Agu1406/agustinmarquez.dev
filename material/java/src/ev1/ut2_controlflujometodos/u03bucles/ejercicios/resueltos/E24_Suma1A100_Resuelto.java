@@ -1,11 +1,11 @@
 package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Usa un do-while para sumar los numeros del 1 al 100 y muestra Suma: con el resultado.</p>
+ * <p><b>OBJETIVO:</b> Usa un for para sumar los numeros del 1 al 100 y muestra Suma: con el resultado.</p>
  *
  * <br>
  *
- * <p><b>SOLUCIÓN:</b> Se suma numero y luego numero avanza. La condicion se mira al final. El total es 5050.</p>
+ * <p><b>SOLUCIÓN:</b> Un acumulador suma numero en cada vuelta. El total es 5050.</p>
  *
  * @author Agustin. A. Marquez. Pina
  * @since 29/04/2026
@@ -16,12 +16,10 @@ package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 
 public class E24_Suma1A100_Resuelto {
     public static void main(String[] args) {
-        int numero = 1;
         int suma = 0;
-        do {
+        for (int numero = 1; numero <= 100; numero++) {
             suma += numero;
-            numero++;
-        } while (numero <= 100);
+        }
         System.out.println("Suma: " + suma);
     }
 }

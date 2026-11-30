@@ -34,11 +34,13 @@ export default function AvisoLegal() {
 
       <h2>Objeto</h2>
       <p>
-        Este sitio web es un portfolio profesional. Muestra proyectos
-        realizados y un medio de contacto. No
-        ofrece venta de productos ni servicios de pago a través del propio
-        sitio. No hay cobro en esta web, así que no hay una política de
-        reembolso que aplicar.
+        Este sitio web es el portfolio profesional del titular y el canal de
+        información y reserva de clases particulares de programación online.
+        Muestra proyectos realizados, materiales de apoyo a las clases y un
+        calendario de reserva (Cal.com embebido en esta web). No hay cobro de
+        productos ni de clases a través de este sitio: el precio y la forma de
+        pago se acuerdan al reservar o por WhatsApp. Por tanto no aplica una
+        política de reembolso en esta web.
       </p>
 
       <h2>Condiciones de uso</h2>

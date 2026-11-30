@@ -91,10 +91,16 @@
   border-bottom: 1px solid var(--s-line);
 }
 
+.site-theme .s-header-inner {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
 .site-theme .s-header-brand {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  min-width: 0;
   color: var(--s-header-fg);
   text-decoration: none;
 }
@@ -103,11 +109,22 @@
   color: var(--s-accent);
 }
 
+.site-theme .s-header-brand-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .site-theme .s-header-mark {
   display: block;
   width: 1.5rem;
   height: 1.5rem;
   flex-shrink: 0;
+}
+
+.site-theme .s-header-actions {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
 }
 
 .site-theme .s-nav-chip {
@@ -143,17 +160,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  width: 44px;
+  height: 44px;
   min-height: 44px;
   min-width: 44px;
-  padding: 0.35rem 0.75rem;
+  padding: 0;
   border: 1px solid var(--s-line);
   border-radius: 4px;
   background: transparent;
   color: var(--s-header-fg);
-  font: inherit;
-  font-weight: 600;
   cursor: pointer;
+}
+
+.site-theme .s-header-menu-icon {
+  display: block;
+  flex-shrink: 0;
 }
 
 @media (min-width: 768px) {
@@ -629,11 +650,11 @@
   font-weight: 600;
 }
 
-/* Aviso destacado (p. ej. días libres en reserva): callout con acento, no muted. */
+/* Aviso destacado (p. ej. días libres en reserva): callout con borde de línea; acento solo en el título. */
 .site-theme .s-aviso {
   margin-bottom: 1.5rem;
   padding: 1.1rem 1.2rem;
-  border: 1px solid var(--s-accent);
+  border: 1px solid var(--s-line);
   border-radius: 4px;
   background: var(--s-surface);
   color: var(--s-text);
@@ -806,28 +827,19 @@
 
 .site-theme .s-faq-item {
   border-bottom: 1px solid var(--s-line);
+  padding: 0.85rem 0 1rem;
 }
 
-.site-theme .s-faq-item summary {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0.85rem 0;
-  cursor: pointer;
+.site-theme .s-faq-q {
+  margin: 0;
+  font-size: 1.05rem;
   font-weight: 600;
-  list-style: none;
-}
-
-.site-theme .s-faq-item summary::-webkit-details-marker {
-  display: none;
-}
-
-.site-theme .s-faq-item[open] summary {
+  line-height: 1.4;
   color: var(--s-text);
 }
 
 .site-theme .s-faq-item p {
-  margin: 0 0 1rem;
+  margin: 0.5rem 0 0;
   max-width: 40rem;
   line-height: 1.7;
 }
@@ -864,11 +876,39 @@
   color: var(--s-accent-fg);
 }
 
-.site-theme .s-band-dark .s-btn:hover {
+.site-theme .s-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--s-line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--s-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms, border-color 150ms, color 150ms;
+}
+
+.site-theme .s-btn-secondary:hover {
+  background: var(--s-surface);
+  border-color: var(--s-line);
+  color: var(--s-text);
+}
+
+.site-theme .s-band-dark .s-btn:hover,
+.site-theme .s-band-dark .s-btn-secondary:hover {
   border-color: var(--s-line);
 }
 
-.site-theme .s-btn:disabled {
+.site-theme .s-band-dark .s-btn-secondary:hover {
+  background: var(--s-bg);
+}
+
+.site-theme .s-btn:disabled,
+.site-theme .s-btn-secondary:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }

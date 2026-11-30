@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CLASES, CLASES_FAQ, CLASES_HUB, type Clase } from "./clases";
-import { LEGAL, SITE } from "./site";
+import { LEGAL, SITE, legalLocalidad } from "./site";
 
 /** Teléfono E.164 derivado del WhatsApp (sin inventar otro número). */
 export const PHONE_E164 = `+${SITE.whatsappUrl.replace(/\D/g, "")}` as const;
@@ -34,7 +34,19 @@ type PageMetaInput = {
   path: string;
   /** Si false, no indexar. Por defecto true. */
   index?: boolean;
+  /**
+   * Si true, no aplica el template `%s | dominio` del layout.
+   * Usar en títulos ya largos (fichas, temas).
+   */
+  absoluteTitle?: boolean;
 };
+
+const OG_IMAGE = {
+  url: `${SITE.url}/opengraph-image`,
+  width: 1200,
+  height: 630,
+  alt: `${SITE.name}, desarrollo web y clases en Madrid`,
+} as const;
 
 /**
  * Metadata uniforme: title, description, canonical, Open Graph y Twitter.
@@ -44,10 +56,11 @@ export function buildPageMetadata({
   description,
   path,
   index = true,
+  absoluteTitle = false,
 }: PageMetaInput): Metadata {
   const url = path === "/" ? SITE.url : `${SITE.url}${path}`;
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     robots: index ? { index: true, follow: true } : { index: false, follow: false },
@@ -58,11 +71,13 @@ export function buildPageMetadata({
       siteName: SITE.domain,
       title,
       description,
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [OG_IMAGE.url],
     },
   };
 }
@@ -101,7 +116,7 @@ export function siteJsonLd(): Record<string, unknown> {
         jobTitle: "Desarrollador web y profesor particular",
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Las Rozas de Madrid",
+          addressLocality: legalLocalidad(),
           addressRegion: "Madrid",
           addressCountry: "ES",
         },

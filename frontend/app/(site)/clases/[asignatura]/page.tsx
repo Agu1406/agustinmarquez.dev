@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: claseSeoTitle(clase),
     description: claseSeoDescription(clase),
     path: claseSeoPath(clase.slug),
+    absoluteTitle: true,
   });
 }
 

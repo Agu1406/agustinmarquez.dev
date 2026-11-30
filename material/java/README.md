@@ -34,7 +34,7 @@ Otros modulos relacionados (temario propio, no espejo UT1–UT9 de Programacion 
 java/
 ├── BOE-2023-06-03-RD-405-modulo-0485-programacion.md
 ├── README.md
-├── .cursor/rules/          # enunciados-practicas, enunciados-examenes, ejercicios-javadoc
+├── .cursor/rules/          # estilo-codigo-aula, ejercicios-javadoc, enunciados-practicas/examenes
 └── src/                    # Sources Root en IntelliJ
     ├── diagnostico/        # 38 ejercicios de nivel + DiagnosticoNivelIntro
     ├── recuperacionordinaria/   # examen ordinario (ej. 1, 2, 4, 5); ej. 3 en javafx/
@@ -303,6 +303,16 @@ Indice de enlaces a examenes/materiales publicos de otros centros: `ev4/FUENTES.
 - **Swing** — GUI basica en `ev2/ut5_pooexcepcionesio/u04guieventosbasico`
 - **JavaFX** — modulo [`javafx/`](../javafx/README.md) (JDK 21, Gradle); no compilar desde `java/`
 - **Proyectos Maven de referencia del centro** — en `javafx/src/ignorar/referencia-centros/`
+
+## Estilo de codigo de aula
+
+Detalle normativo: `.cursor/rules/estilo-codigo-aula.mdc`. Skill de agente: `.cursor/skills/material-java-aula/` (en la raiz del monorepo).
+
+- `Scanner teclado = new Scanner(System.in);` — nunca otro nombre; **no** `close`.
+- Variables descriptivas en camelCase; **prohibido** `i`, `j`, `k` (usar `indice`, `contador`, …).
+- Todas las variables locales al **inicio** del metodo (bajo la firma).
+- Sin banners `¡INICIO/FIN DEL PROGRAMA!`; si hace falta aire, un `println` con `\n`.
+- Teoria: `U{NN}_{Nombre}` sin sufijo `Intro`. Ejercicios: pares `E{NN}_…_Pendiente` / `_Resuelto`.
 
 ## Nomenclatura
 

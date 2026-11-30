@@ -1,7 +1,7 @@
 package ev1.ut2_controlflujometodos.u03bucles.ejercicios.pendientes;
 
 /**
- * <p><b>OBJETIVO:</b> Usa un do-while para sumar los numeros del 1 al 100 y muestra Suma: con el resultado.</p>
+ * <p><b>OBJETIVO:</b> Usa un for para sumar los numeros del 1 al 100 y muestra Suma: con el resultado.</p>
  *
  * @author Agustin. A. Marquez. Pina
  * @since 29/04/2026

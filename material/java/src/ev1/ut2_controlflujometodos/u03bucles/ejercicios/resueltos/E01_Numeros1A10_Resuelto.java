@@ -1,11 +1,11 @@
 package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Usa un for para mostrar los numeros del 1 al 10, uno por linea.</p>
+ * <p><b>OBJETIVO:</b> Usa un while para mostrar los numeros del 1 al 10, uno por linea.</p>
  *
  * <br>
  *
- * <p><b>SOLUCIÓN:</b> El contador va de 1 a 10 y cada vuelta imprime numero.</p>
+ * <p><b>SOLUCIÓN:</b> numero empieza en 1. El bucle imprime numero y luego lo incrementa mientras numero sea menor o igual que 10.</p>
  *
  * @author Agustin. A. Marquez. Pina
  * @since 29/04/2026
@@ -16,8 +16,10 @@ package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 
 public class E01_Numeros1A10_Resuelto {
     public static void main(String[] args) {
-        for (int numero = 1; numero <= 10; numero++) {
+        int numero = 1;
+        while (numero <= 10) {
             System.out.println(numero);
+            numero++;
         }
     }
 }

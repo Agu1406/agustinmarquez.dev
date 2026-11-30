@@ -13,7 +13,7 @@ Fuente de verdad del mapa de rutas de este portfolio (clases + webs). Look y CTA
 | Clases | `/clases` |
 | Contacto | `/#contacto` |
 
-Móvil: WhatsApp + botón texto «Menú» (drawer solo con esos enlaces). Sticky inferior: Reservar (Cal.com) | WhatsApp. Ver `DESIGN.md` § CTAs móviles.
+Móvil: hamburguesa accesible (drawer solo con esos enlaces). Sticky inferior: Reservar (`/clases/reservar`) | WhatsApp. Ver `DESIGN.md` § CTAs móviles.
 
 ## Sitemap actual
 

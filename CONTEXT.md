@@ -50,8 +50,8 @@ No publicado en la web (clases y encargos bajo cita / Cal.com).
 | NIF/CIF | 54951141R |
 | Email | agustin6041@outlook.es |
 | Domicilio | Las Rozas de Madrid, Madrid, España |
-| Actividad | Diseño y desarrollo de sitios web |
-| Última actualización legal | 27 de noviembre de 2026 |
+| Actividad | Diseño y desarrollo de sitios web y clases particulares de programación online |
+| Última actualización legal | 30 de noviembre de 2026 |
 
 ## 6. Servicios / oferta (resumen)
 
@@ -77,7 +77,7 @@ Detalle: `design/ia/navigation.md`.
 
 | Afirmación | Fuente / prueba |
 |------------|-----------------|
-| Diseño y desarrollo de sitios web | `LEGAL.actividad` |
+| Diseño y desarrollo de sitios web y clases particulares de programación online | `LEGAL.actividad` |
 | Webs para negocios locales en Madrid y Las Rozas | Hero de portada |
 | Cursó DAW, DAM e Ingeniería Industrial | `CLASES_HUB` en `clases.ts` |
 | Clases particulares online desde Madrid | `CLASES_HUB` |
@@ -111,4 +111,4 @@ Detalle: `material/README.md`.
 | Horario | schedule «Horas laborables» (`CAL.scheduleId`): base 10:00–14:00; días libres = overrides más largos |
 | Reserva en web | `/clases/reservar` (embed) |
 | Aviso días libres | `DiasLibresAviso` + `lib/cal/diasLibres.ts` (overrides &gt; 6 h y/o top huecos) |
-| Secret | `CAL_API_KEY` solo servidor (`frontend/.env.example`); sin clave el booker sigue y el aviso es genérico |
+| Secret | `CAL_API_KEY` solo servidor (`.env.local` + **variable en el hosting**; plantilla `frontend/.env.example`). Sin clave en el alojamiento el booker sigue y el aviso de días libres es genérico; tras añadirla, redeploy |

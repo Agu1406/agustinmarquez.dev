@@ -1,0 +1,42 @@
+---
+description: Estilo de código Java de aula (Scanner teclado, vars al inicio, sin i/j/k)
+globs: src/**/*.java
+alwaysApply: false
+---
+
+# Estilo de código de aula (Java)
+
+Canon: `material/java/README.md`. JavaDoc de ejercicios: `ejercicios-javadoc.mdc`.
+
+## Scanner
+
+```java
+Scanner teclado = new Scanner(System.in);
+```
+
+- Siempre el nombre `teclado`. Nunca `sc`, `scanner`, `input`, etc.
+- **No** llamar a `teclado.close()` (ni `close` de `System.in`).
+
+## Variables
+
+- Nombres **descriptivos** en camelCase (`edadAlumno`, `sumaTotal`, `indice`).
+- **Prohibido** usar `i`, `j`, `k` como contadores o índices. Usar `indice`, `contador`, `fila`, `columna`, `paso`, etc.
+- Declarar **todas** las variables locales al **inicio del método**, justo debajo de la firma. Nada «sobre la marcha» a mitad del cuerpo.
+
+## Salida por consola
+
+- Sin banners `¡INICIO DEL PROGRAMA!` / `¡FIN DEL PROGRAMA!`.
+- Si hace falta aire visual, un solo `println` con `\n` al principio o al final del mensaje.
+
+## Nomenclatura de archivos
+
+- Teoría: `U{NN}_{Nombre}.java` **sin** sufijo `Intro` (p. ej. `U01_If`, `U01_While`).
+- Ejercicios: `E{NN}_{Nombre}_Pendiente.java` / `_Resuelto.java` (ver `ejercicios-javadoc.mdc`).
+- `package` = ruta bajo `src/`. La clase pública coincide con el nombre del archivo.
+
+## Pedagogía
+
+- En UT1 u01 el alumno memoriza `public class` + `main` aunque aún no entienda `public` / `static`.
+- Tipos: primero **primitivos** y **envolventes**; casteos después.
+- Condicionales: If → IfElse → Switch → SwitchExpresion → Repaso. Comparar Strings con `equals` vive en UT3.
+- Bucles: While → DoWhile → For → Repaso; validación con Scanner al final del subtema de bucles.

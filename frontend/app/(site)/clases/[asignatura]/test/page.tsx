@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TestForm } from "../../components/TestForm";
 import { CLASES, getClase } from "../../../../lib/clases";
+import { buildPageMetadata } from "../../../../lib/seo";
 import { contarPorTipo, filtrarBanco, getBanco } from "../../../../lib/tests/bancos";
 import { parseConfig } from "../../../../lib/tests/config";
 import TestPlayer from "./TestPlayer";
@@ -22,11 +23,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { asignatura } = await params;
   const clase = getClase(asignatura);
   if (!clase) return {};
-  return {
+  return buildPageMetadata({
     title: `Test · ${clase.nombre}`,
     description: `Test de ${clase.nombre}.`,
-    robots: { index: false, follow: false },
-  };
+    path: `/clases/${asignatura}/test`,
+    index: false,
+  });
 }
 
 function uno(valor: string | string[] | undefined): string | undefined {

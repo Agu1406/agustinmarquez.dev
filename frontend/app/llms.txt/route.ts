@@ -20,7 +20,7 @@ export function GET() {
 
   const body = `# ${SITE.domain}
 
-> Portfolio de ${LEGAL.titular}: ${LEGAL.actividad} para negocios locales en Madrid y Las Rozas, y clases particulares de programación online desde Madrid (España).
+> Portfolio de ${LEGAL.titular}: ${LEGAL.actividad}. Negocios locales en Madrid y Las Rozas; clases desde Madrid (España).
 
 ## Sitio
 

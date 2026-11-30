@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { getDiasLibres } from "../../../lib/cal/diasLibres";
 import { pathReserva } from "../../../lib/clases";
 
@@ -15,8 +16,10 @@ type Props = {
 /**
  * Aviso de próximos días con más huecos.
  * Cada fecha enlaza a /clases/reservar con esa fecha en el calendario.
+ * `connection()` fuerza datos en request (no SSG congelado sin key).
  */
 export async function DiasLibresAviso({ asignaturaSlug }: Props) {
+  await connection();
   const dias = await getDiasLibres();
   const claseRef = asignaturaSlug ? { slug: asignaturaSlug } : undefined;
 

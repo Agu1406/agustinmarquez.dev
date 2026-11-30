@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { CLASES, getClase } from "../../../../lib/clases";
+import { buildPageMetadata } from "../../../../lib/seo";
 import { getTemario } from "../../../../lib/teoria";
 
 type Props = { params: Promise<{ asignatura: string }> };
@@ -18,10 +19,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const clase = getClase(asignatura);
   const temario = getTemario(asignatura);
   if (!clase || !temario) return {};
-  return {
-    title: clase.nombre,
+  return buildPageMetadata({
+    title: `Apuntes · ${clase.nombre}`,
     description: temario.descripcion,
-  };
+    path: `/clases/${asignatura}/teoria`,
+    index: false,
+  });
 }
 
 export default async function TeoriaIndexPage({ params }: Props) {

@@ -1,7 +1,7 @@
 package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Usa un do-while para contar las vocales de la palabra desarrollo y muestra Vocales: con el total.</p>
+ * <p><b>OBJETIVO:</b> Usa un for para contar las vocales de la palabra programacion y muestra Vocales: con el total.</p>
  *
  * <br>
  *
@@ -16,16 +16,15 @@ package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 
 public class E27_ContarVocales_Resuelto {
     public static void main(String[] args) {
-        String palabra = "desarrollo";
-        int posicion = 0;
+        String palabra = "programacion";
         int vocales = 0;
-        do {
-            char c = Character.toLowerCase(palabra.charAt(posicion));
-            if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {
+        char letra;
+        for (int posicion = 0; posicion < palabra.length(); posicion++) {
+            letra = Character.toLowerCase(palabra.charAt(posicion));
+            if (letra == 'a' || letra == 'e' || letra == 'i' || letra == 'o' || letra == 'u') {
                 vocales++;
             }
-            posicion++;
-        } while (posicion < palabra.length());
+        }
         System.out.println("Vocales: " + vocales);
     }
 }

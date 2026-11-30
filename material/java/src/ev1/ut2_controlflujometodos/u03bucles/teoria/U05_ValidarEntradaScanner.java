@@ -6,7 +6,7 @@ import java.util.Scanner;
  * <p><b>OBJETIVO:</b> comprobar el tipo con {@code hasNextInt}/{@code hasNextDouble}
  * antes de leer, para no romper el programa con una excepcion.</p>
  *
- * <p>Relacionado con Galicia viaxe (U2T3) y con {@code E12} ejercicio 3.</p>
+ * <p>Relacionado con Galicia viaxe (U2T3).</p>
  *
  * @author Agustin. A. Marquez. Pina
  * @since 18/11/2026
@@ -19,11 +19,11 @@ public class U05_ValidarEntradaScanner {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         int edad;
+
         System.out.print("Edad (entero): ");
 
         if (!teclado.hasNextInt()) {
             System.out.println("Dato no valido");
-            teclado.close();
             return;
         }
 
@@ -33,7 +33,5 @@ public class U05_ValidarEntradaScanner {
         } else {
             System.out.println("Edad leida: " + edad);
         }
-
-        teclado.close();
     }
 }

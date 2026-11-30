@@ -31,11 +31,9 @@ export type Clase = {
 
 /** Copy del hero de /clases (SEO + bio). */
 export const CLASES_HUB = {
-  eyebrow: "Clases particulares",
   title: "Clases de programación online en Madrid",
   description: `Me llamo ${LEGAL.titular}. Cursé DAW, DAM e Ingeniería Industrial y doy clases particulares online desde Madrid. Trabajo temario de Grado Superior y universitario: lenguajes, móvil, bases de datos y materias de apoyo. Hay apuntes, tests y reserva de hora; elige la asignatura abajo o entra ya en la ficha.`,
-  metaDescription:
-    "Clases particulares de programación online en Madrid (España): Grado Superior y universitario. Apuntes, tests y reserva con Agustín Antonio Marquéz Piña.",
+  metaDescription: `Clases particulares de programación online en Madrid (España): Grado Superior y universitario. Apuntes, tests y reserva con ${LEGAL.titular}.`,
 } as const;
 
 /** FAQ del hub /clases. Sin tarifas numéricas. Respuesta primero (AEO). */

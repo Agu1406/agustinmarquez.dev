@@ -11,6 +11,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: CLASES_HUB.title,
   description: CLASES_HUB.metaDescription,
   path: "/clases",
+  absoluteTitle: true,
 });
 
 export default function ClasesIndex() {
@@ -20,10 +21,9 @@ export default function ClasesIndex() {
 
       <section aria-labelledby="titulo-clases" className="s-band">
         <div className="s-band-inner max-w-3xl">
-          <p className="s-muted s-mono text-sm">{CLASES_HUB.eyebrow}</p>
           <h1
             id="titulo-clases"
-            className="mt-4 text-4xl font-semibold leading-tight tracking-tight md:text-5xl"
+            className="text-4xl font-semibold leading-tight tracking-tight md:text-5xl"
           >
             {CLASES_HUB.title}
           </h1>
@@ -82,7 +82,7 @@ export default function ClasesIndex() {
                   clase de {clase.nombre} en esta web
                 </span>
               </a>
-              <Link href={`/clases/${clase.slug}`} className="s-btn">
+              <Link href={`/clases/${clase.slug}`} className="s-btn-secondary">
                 Ver más
               </Link>
             </div>
@@ -104,10 +104,10 @@ export default function ClasesIndex() {
           </h2>
           <div className="s-faq mt-6">
             {CLASES_FAQ.map((item) => (
-              <details key={item.q} className="s-faq-item">
-                <summary>{item.q}</summary>
+              <div key={item.q} className="s-faq-item">
+                <h3 className="s-faq-q">{item.q}</h3>
                 <p className="s-muted">{item.a}</p>
-              </details>
+              </div>
             ))}
           </div>
         </div>

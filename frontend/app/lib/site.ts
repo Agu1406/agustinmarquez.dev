@@ -1,7 +1,7 @@
 /**
  * Datos del titular y del sitio. Se usan en el aviso legal, la política de
- * privacidad y el pie de página. Los valores marcados con PENDIENTE deben
- * completarse antes de publicar (el aviso legal exige titular, NIF y domicilio).
+ * privacidad y el pie de página. Completa titular, NIF y domicilio antes de
+ * publicar (assertLegalIdentity lo exige en producción).
  */
 export const SITE = {
   name: "Agustín Márquez",
@@ -36,9 +36,24 @@ export const LEGAL = {
   titular: "Agustín Antonio Marquéz Piña",
   nif: "54951141R",
   domicilio: "Las Rozas de Madrid, Madrid, España",
-  actividad: "Diseño y desarrollo de sitios web",
-  lastUpdate: "27 de noviembre de 2026",
+  actividad:
+    "Diseño y desarrollo de sitios web y clases particulares de programación online",
+  lastUpdate: "30 de noviembre de 2026",
 } as const;
+
+/** Primer segmento de `LEGAL.domicilio` (NAP, pie, schema). */
+export function legalLocalidad(): string {
+  return LEGAL.domicilio.split(",")[0]!.trim();
+}
+
+/** Localidad + provincia (sin país) para pie y contacto. */
+export function legalLocalidadProvincia(): string {
+  return LEGAL.domicilio
+    .split(",")
+    .map((part) => part.trim())
+    .slice(0, 2)
+    .join(", ");
+}
 
 /**
  * En producción, un dato legal vacío rompe la página. En desarrollo se
@@ -72,7 +87,7 @@ export const HOME_HERO_IMAGE = {
 /** Copy de la franja Servicios (home). Solo afirmaciones de CONTEXT.md / LEGAL. */
 export const HOME_SERVICIOS = {
   title: "Servicios",
-  body: `${LEGAL.actividad} para negocios locales en Madrid y Las Rozas: sitios claros, con datos legales y contacto usable. También doy clases de programación online (apuntes, tests y reserva).`,
+  body: `Sitios web para negocios locales en Madrid y Las Rozas: claros, con datos legales y contacto usable. Clases particulares de programación online con apuntes, tests y reserva.`,
 } as const;
 
 /** Proceso de encargo (home). Sin tarifas. */
@@ -97,7 +112,7 @@ export const HOME_PROCESO = {
 /** Copy de la franja Sobre (home). Formación ya publicada en CLASES_HUB. */
 export const HOME_SOBRE = {
   title: "Sobre mí",
-  body: `Me llamo ${LEGAL.titular}. Cursé DAW, DAM e Ingeniería Industrial y trabajo desde Las Rozas de Madrid. Diseño y programo webs de cliente y doy clases particulares online.`,
+  body: `Me llamo ${LEGAL.titular}. Cursé DAW, DAM e Ingeniería Industrial y trabajo desde ${legalLocalidad()}. Diseño y programo webs de cliente y doy clases particulares online.`,
 } as const;
 
 /** Orden: stack custom más fuerte primero; CMS/SaaS al final. */
