@@ -156,6 +156,27 @@ const META = {
     evaluacion: "EV3",
     nivel: "Avanzado",
   },
+  u02polimorfismo: {
+    slug: "polimorfismo",
+    titulo: "Polimorfismo",
+    unidad: "UT6 · POO avanzada",
+    evaluacion: "EV3",
+    nivel: "Avanzado",
+  },
+  u03abstraccion: {
+    slug: "abstraccion",
+    titulo: "Abstracción",
+    unidad: "UT6 · POO avanzada",
+    evaluacion: "EV3",
+    nivel: "Avanzado",
+  },
+  u04interfaces: {
+    slug: "interfaces",
+    titulo: "Interfaces",
+    unidad: "UT6 · POO avanzada",
+    evaluacion: "EV3",
+    nivel: "Avanzado",
+  },
   u05coleccionesestructuras: {
     slug: "colecciones-estructuras",
     titulo: "Colecciones y estructuras",

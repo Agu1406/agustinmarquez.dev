@@ -624,7 +624,7 @@ export const temarioJava: TeoriaTemario = {
       slug: "comentarios",
       orden: 3,
       titulo: "Comentarios y estilo",
-      resumen: "Practica en ejercicios/pendientes y ejercicios/resueltos, el E01.",
+      resumen: "Existen tres tipos de comentarios en Java. Los comentarios como este se llaman JavaDoc: empiezan con una barra diagonal \"/\" seguida de dos asteriscos y cada lin",
       lecturaMin: 8,
       bloques: [
         {
@@ -633,15 +633,15 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "Practica en ejercicios/pendientes y ejercicios/resueltos, el E01.",
-        },
-        {
-          kind: "p",
           texto: "Existen tres tipos de comentarios en Java. Los comentarios como este se llaman JavaDoc: empiezan con una barra diagonal \"/\" seguida de dos asteriscos y cada linea de texto despues de la marca de inicio lleva un asterisco. Marcamos el final con un asterisco seguido de una barra diagonal \"/\".",
         },
         {
           kind: "p",
           texto: "Este mismo comentario es un ejemplo: se usa para documentar los fragmentos de codigo mas importantes de un programa.",
+        },
+        {
+          kind: "p",
+          texto: "Practica en ejercicios/pendientes y ejercicios/resueltos, de E01 a E10.",
         },
         {
           kind: "code",
@@ -671,7 +671,7 @@ export const temarioJava: TeoriaTemario = {
           kind: "ejercicio",
           titulo: "E01 ComentariosEstilo",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Escribe los tres comentarios de Java: uno de linea con //,\r\nuno de bloque con /* y un JavaDoc sobre main. El programa imprime Listo.",
+          enunciado: "OBJETIVO: Escribe los tres comentarios de Java: uno de linea con //,\nuno de bloque con /* y un JavaDoc sobre main. El programa imprime Listo.",
           solucion: `public class E01_ComentariosEstilo_Resuelto {
 
     /**
@@ -683,6 +683,64 @@ export const temarioJava: TeoriaTemario = {
          */
         // Comentario de una sola linea.
         System.out.println("Listo");
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 ComentarioLinea",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Declara tres enteros al inicio de main: numeroA, numeroB\ny sumaTotal. Asigna 7 y 5 a los dos primeros, calcula la suma y muestra\n\"La suma es 12\". Usa comentarios de una linea con // encima de cada paso\ny uno al final de la linea de la suma.",
+          solucion: `public class E02_ComentarioLinea_Resuelto {
+    public static void main(String[] args) {
+        int numeroA;
+        int numeroB;
+        int sumaTotal;
+
+        // Asignamos los dos sumandos
+        numeroA = 7;
+        numeroB = 5;
+
+        // Calculamos la suma
+        sumaTotal = numeroA + numeroB; // 7 + 5
+
+        // Mostramos el resultado
+        System.out.println("La suma es " + sumaTotal);
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E03 ComentarioBloque",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Escribe al principio de main un comentario de bloque de varias lineas\nque explique que hace el programa (nombre, descripcion y que muestra por pantalla).\nDespues declara nombrePrograma con el valor \"Bienvenida\" y muestra\n\"Programa: Bienvenida\".",
+          solucion: `public class E03_ComentarioBloque_Resuelto {
+    public static void main(String[] args) {
+        String nombrePrograma = "Bienvenida";
+
+        /*
+         * Programa: Bienvenida.
+         * Descripcion: guarda el nombre del programa en una variable.
+         * Salida: una linea con el nombre del programa.
+         */
+        System.out.println("Programa: " + nombrePrograma);
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 JavaDocBasico",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Escribe un JavaDoc sobre main con una descripcion de una frase y la\netiqueta @param args. Dentro del texto cita el nombre del metodo con la\nmarca inline {@code}. El programa muestra \"Documentado\".",
+          solucion: `public class E04_JavaDocBasico_Resuelto {
+
+    /**
+     * Punto de entrada: {@code main} muestra un mensaje por pantalla.
+     *
+     * @param args argumentos de linea de comandos (no se usan)
+     */
+    public static void main(String[] args) {
+        System.out.println("Documentado");
     }
 }`,
         },
@@ -1959,7 +2017,7 @@ public class U05_BibliotecaMath {
       orden: 6,
       titulo: "Bucles",
       resumen: "repetir un bloque mientras se cumpla una condicion, sin fijar\nel numero de iteraciones en la cabecera del bucle.",
-      lecturaMin: 14,
+      lecturaMin: 15,
       bloques: [
         {
           kind: "h3",
@@ -2105,26 +2163,44 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "p",
-          texto: "elegir el bucle adecuado segun el problema, no memorizar un solo tipo.",
+          texto: "Elegir while, do-while o for según el problema.",
         },
         {
           kind: "p",
-          texto: "while - repeticiones dependientes de una condicion que puede no ejecutarse nunca.",
+          texto: "while: la condición puede no cumplirse nunca.",
         },
         {
           kind: "p",
-          texto: "do-while - al menos una ejecucion obligatoria antes de comprobar la condicion.",
+          texto: "do-while: al menos una ejecución.",
         },
         {
           kind: "p",
-          texto: "for - repeticiones conocidas o indice sobre un rango (0..n, recorridos fijos).",
+          texto: "for: repeticiones con índice o rango conocido.",
         },
         {
           kind: "code",
           archivo: "U04_Repaso.java",
           codigo: `public class U04_Repaso {
 
-    private U04_Repaso() {
+    public static void main(String[] args) {
+        int contador = 1;
+        while (contador <= 3) {
+            System.out.println("while " + contador);
+            contador++;
+        }
+
+        int intento = 0;
+        do {
+            intento++;
+            System.out.println("do-while intento " + intento);
+        } while (intento < 2);
+
+        for (int indice = 0; indice < 3; indice++) {
+            if (indice == 1) {
+                continue;
+            }
+            System.out.println("for indice " + indice);
+        }
     }
 }`,
         },
@@ -2239,11 +2315,11 @@ public class U05_ValidarEntradaScanner {
       orden: 7,
       titulo: "Métodos",
       resumen: "entender que es un metodo, por que sirve y como se declara y se llama.",
-      lecturaMin: 21,
+      lecturaMin: 24,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 MetodosIntro",
+          texto: "U01 Metodos",
         },
         {
           kind: "p",
@@ -2251,41 +2327,50 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "p",
-          texto: "modificador - en este curso usamos public static para llamar desde main.",
+          texto: "modificador: en este curso usamos public static para llamar desde main.",
         },
         {
           kind: "p",
-          texto: "tipo de retorno - void si no devuelve nada, o int, double, String, etc.",
+          texto: "tipo de retorno: void si no devuelve nada, o int, double, String, etc.",
         },
         {
           kind: "p",
-          texto: "nombre - en camelCase, descriptivo (calcularMedia, mostrarMenu).",
+          texto: "nombre: en camelCase y descriptivo (calcularMedia, mostrarMenu).",
         },
         {
           kind: "code",
-          archivo: "U01_MetodosIntro.java",
-          codigo: `public class U01_MetodosIntro {
+          archivo: "U01_Metodos.java",
+          codigo: `import java.util.Scanner;
+
+public class U01_Metodos {
 
     public static void mostrarBienvenida() {
         System.out.println("Bienvenido al programa");
     }
 
-    public static int sumar(int a, int b) {
-        return a + b;
+    public static int sumar(int primero, int segundo) {
+        return primero + segundo;
     }
 
     public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        int primero;
+        int segundo;
         int resultado;
         mostrarBienvenida();
-        resultado = sumar(3, 5);
-        System.out.println("3 + 5 = " + resultado);
-        System.out.println("10 + 2 = " + sumar(10, 2));
+        System.out.print("Primer numero: ");
+        primero = teclado.nextInt();
+        System.out.print("Segundo numero: ");
+        segundo = teclado.nextInt();
+        resultado = sumar(primero, segundo);
+        System.out.println("Suma: " + resultado);
+        System.out.println("Suma de 10 y 2: " + sumar(10, 2));
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U02 MetodosVoidIntro",
+          texto: "U02 MetodosVoid",
         },
         {
           kind: "p",
@@ -2293,20 +2378,22 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "p",
-          texto: "Sin parametros - mostrarMensaje() no necesita datos externos.",
+          texto: "Sin parametros: mostrarMensaje() no necesita datos externos.",
         },
         {
           kind: "p",
-          texto: "Con parametros - saludar(String nombre) recibe el nombre para personalizar el saludo.",
+          texto: "Con parametros: saludar(String nombre) recibe el nombre para personalizar el saludo.",
         },
         {
           kind: "p",
-          texto: "Sin return - el metodo termina al llegar a la ultima linea o con return; vacio (salida anticipada).",
+          texto: "Sin return: el metodo termina al llegar a la ultima linea o con return; vacio (salida anticipada).",
         },
         {
           kind: "code",
-          archivo: "U02_MetodosVoidIntro.java",
-          codigo: `public class U02_MetodosVoidIntro {
+          archivo: "U02_MetodosVoid.java",
+          codigo: `import java.util.Scanner;
+
+public class U02_MetodosVoid {
 
     public static void mostrarMensaje() {
         System.out.println("Hola desde un metodo void");
@@ -2321,17 +2408,20 @@ public class U05_ValidarEntradaScanner {
     }
 
     public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        String nombre;
         mostrarSeparador();
         mostrarMensaje();
-        saludar("Ana");
-        saludar("Luis");
+        System.out.print("Nombre: ");
+        nombre = teclado.nextLine();
+        saludar(nombre);
         mostrarSeparador();
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U03 MetodosReturnIntro",
+          texto: "U03 MetodosReturn",
         },
         {
           kind: "p",
@@ -2339,23 +2429,23 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "p",
-          texto: "int - numeros enteros (sumar, contarDigitos).",
+          texto: "int: numeros enteros (sumar, contarDigitos).",
         },
         {
           kind: "p",
-          texto: "double - numeros decimales (calcularAreaCirculo).",
+          texto: "double: numeros decimales (calcularAreaCirculo).",
         },
         {
           kind: "p",
-          texto: "String - cadenas de texto (obtenerMensaje).",
+          texto: "String: cadenas de texto (obtenerMensaje).",
         },
         {
           kind: "code",
-          archivo: "U03_MetodosReturnIntro.java",
-          codigo: `public class U03_MetodosReturnIntro {
+          archivo: "U03_MetodosReturn.java",
+          codigo: `public class U03_MetodosReturn {
 
-    public static int sumar(int a, int b) {
-        return a + b;
+    public static int sumar(int primero, int segundo) {
+        return primero + segundo;
     }
 
     public static double calcularAreaCirculo(double radio) {
@@ -2370,25 +2460,32 @@ public class U05_ValidarEntradaScanner {
         return numero % 2 == 0;
     }
 
+    public static char primeraLetra(String texto) {
+        return texto.charAt(0);
+    }
+
     public static void main(String[] args) {
         int suma;
         double area;
         String mensaje;
         boolean par;
+        char inicial;
         suma = sumar(7, 5);
         area = calcularAreaCirculo(3);
         mensaje = obtenerMensaje("Programacion");
         par = esPar(14);
+        inicial = primeraLetra(mensaje);
         System.out.println("Suma: " + suma);
         System.out.println("Area: " + area);
         System.out.println(mensaje);
         System.out.println("Es par: " + par);
+        System.out.println("Inicial: " + inicial);
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U04 MetodosParametrosIntro",
+          texto: "U04 MetodosParametros",
         },
         {
           kind: "p",
@@ -2396,20 +2493,20 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "p",
-          texto: "Los parametros son variables locales que reciben valores al invocar el metodo.\r\nEn la declaracion se indica el tipo y el nombre; en la llamada se envian los valores (argumentos).",
+          texto: "Los parametros son variables locales que reciben valores al invocar el metodo. En la declaracion se indica el tipo y el nombre; en la llamada se envian los valores (argumentos). Ejemplo: calcularMedia(7.0, 8.5, 6.0) copia 7.0, 8.5 y 6.0 a los tres parametros.",
         },
         {
           kind: "p",
-          texto: "Paso por valor: en Java los tipos primitivos (int, double, boolean…)\r\nse copian al metodo. Si cambias el parametro dentro del metodo, la variable original en main\r\nno se modifica.",
+          texto: "Paso por valor: en Java los tipos primitivos (int, double, boolean, etc.) se copian al metodo. Si cambias el parametro dentro del metodo, la variable original en main no se modifica.",
         },
         {
           kind: "p",
-          texto: "Orden de los parametros: deben coincidir en tipo y posicion al llamar al metodo.\r\nsaludar(\"Ana\", 20) solo es valido si el metodo espera (String, int) en ese orden.",
+          texto: "Orden de los parametros: deben coincidir en tipo y posicion al llamar al metodo. mostrarFicha(\"Ana\", 20) solo es valido si el metodo espera (String, int) en ese orden.",
         },
         {
           kind: "code",
-          archivo: "U04_MetodosParametrosIntro.java",
-          codigo: `public class U04_MetodosParametrosIntro {
+          archivo: "U04_MetodosParametros.java",
+          codigo: `public class U04_MetodosParametros {
 
     public static double calcularMedia(double notaUno, double notaDos, double notaTres) {
         double suma;
@@ -2443,7 +2540,7 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "h3",
-          texto: "U05 MetodosEstructurasIntro",
+          texto: "U05 MetodosEstructuras",
         },
         {
           kind: "p",
@@ -2451,20 +2548,20 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "p",
-          texto: "if / else - devolver distintos resultados segun una condicion.",
+          texto: "if / else: devolver distintos resultados segun una condicion.",
         },
         {
           kind: "p",
-          texto: "for / while / do-while - repetir calculos (sumar 1..n, tablas, contadores).",
+          texto: "for / while / do-while: repetir calculos (sumar 1..n, tablas, contadores).",
         },
         {
           kind: "p",
-          texto: "switch - elegir un resultado entre varias opciones fijas (dia de la semana, menu).",
+          texto: "switch: elegir un resultado entre varias opciones fijas (dia de la semana, menu).",
         },
         {
           kind: "code",
-          archivo: "U05_MetodosEstructurasIntro.java",
-          codigo: `public class U05_MetodosEstructurasIntro {
+          archivo: "U05_MetodosEstructuras.java",
+          codigo: `public class U05_MetodosEstructuras {
 
     public static String calificarNota(double nota) {
         if (nota >= 5) {
@@ -2475,10 +2572,10 @@ public class U05_ValidarEntradaScanner {
 
     public static int sumarDelUnoAlN(int limite) {
         int suma;
-        int indice;
+        int numero;
         suma = 0;
-        for (indice = 1; indice <= limite; indice++) {
-            suma += indice;
+        for (numero = 1; numero <= limite; numero++) {
+            suma += numero;
         }
         return suma;
     }
@@ -2507,12 +2604,8 @@ public class U05_ValidarEntradaScanner {
     public static String resumenNumero(int numero) {
         String paridad;
         int suma;
-        int indice;
+        suma = sumarDelUnoAlN(numero);
         paridad = (numero % 2 == 0) ? "par" : "impar";
-        suma = 0;
-        for (indice = 1; indice <= numero; indice++) {
-            suma += indice;
-        }
         return "Numero " + numero + ", " + paridad + ", suma 1..n = " + suma;
     }
 
@@ -2527,7 +2620,7 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "h3",
-          texto: "U06 MetodosSobrecargaIntro",
+          texto: "U06 MetodosSobrecarga",
         },
         {
           kind: "p",
@@ -2535,29 +2628,33 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "p",
-          texto: "Java distingue las versiones por la firma: numero y tipo de parametros.\r\nEl tipo de retorno por si solo no basta para sobrecargar.",
+          texto: "Java distingue las versiones por la firma: numero y tipo de parametros. El tipo de retorno por si solo no basta para sobrecargar.",
         },
         {
           kind: "p",
-          texto: "Cuando usar sobrecarga: la misma operacion con distintos tipos o cantidades de datos\r\n(imprimir, calcular, formatear) sin inventar nombres distintos\r\n(maximoEntero, maximoDecimal).",
+          texto: "Java elige la version segun los argumentos de la llamada: maximo(3, 7) usa la version con int y maximo(3.5, 2.1) la version con double.",
+        },
+        {
+          kind: "p",
+          texto: "Cuando usar sobrecarga: la misma operacion con distintos tipos o cantidades de datos (imprimir, calcular, formatear) sin inventar nombres distintos (maximoEntero, maximoDecimal).",
         },
         {
           kind: "code",
-          archivo: "U06_MetodosSobrecargaIntro.java",
-          codigo: `public class U06_MetodosSobrecargaIntro {
+          archivo: "U06_MetodosSobrecarga.java",
+          codigo: `public class U06_MetodosSobrecarga {
 
-    public static int maximo(int a, int b) {
-        return a >= b ? a : b;
+    public static int maximo(int primero, int segundo) {
+        return primero >= segundo ? primero : segundo;
     }
 
-    public static double maximo(double a, double b) {
-        return a >= b ? a : b;
+    public static double maximo(double primero, double segundo) {
+        return primero >= segundo ? primero : segundo;
     }
 
-    public static int maximo(int a, int b, int c) {
+    public static int maximo(int primero, int segundo, int tercero) {
         int mayor;
-        mayor = maximo(a, b);
-        return maximo(mayor, c);
+        mayor = maximo(primero, segundo);
+        return maximo(mayor, tercero);
     }
 
     public static void imprimir(String texto) {
@@ -2582,92 +2679,177 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "h3",
-          texto: "U07 MetodosComparacionIntro",
+          texto: "U07 MetodosComparacion",
         },
         {
           kind: "p",
-          texto: "repasar que tipo de metodo usar segun el problema y como organizar el codigo.",
+          texto: "decidir que tipo de metodo usar segun el problema y como organizar el codigo.",
         },
         {
           kind: "p",
-          texto: "void sin parametros - accion fija (mostrarMenu, mostrarCreditos).",
+          texto: "void sin parametros: accion fija (mostrarMenu, mostrarCreditos).",
         },
         {
           kind: "p",
-          texto: "void con parametros - accion que depende de datos (saludar(nombre)).",
+          texto: "void con parametros: accion que depende de datos (saludar(nombre)).",
         },
         {
           kind: "p",
-          texto: "con return - calculo o consulta que devuelve un valor para usarlo despues.",
+          texto: "con return: calculo o consulta que devuelve un valor para usarlo despues.",
         },
         {
           kind: "code",
-          archivo: "U07_MetodosComparacionIntro.java",
-          codigo: `public class U07_MetodosComparacionIntro {
+          archivo: "U07_MetodosComparacion.java",
+          codigo: `import java.util.Scanner;
 
-    private U07_MetodosComparacionIntro() {
+public class U07_MetodosComparacion {
+
+    public static int leerEntero(Scanner teclado, String mensaje) {
+        System.out.print(mensaje);
+        return teclado.nextInt();
+    }
+
+    public static boolean esPar(int numero) {
+        return numero % 2 == 0;
+    }
+
+    public static void mostrarResultado(int numero, boolean par) {
+        if (par) {
+            System.out.println(numero + " es par");
+        } else {
+            System.out.println(numero + " es impar");
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        int numero;
+        numero = leerEntero(teclado, "Numero: ");
+        mostrarResultado(numero, esPar(numero));
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U08 Repaso",
+        },
+        {
+          kind: "p",
+          texto: "Repaso de métodos — void, return, parámetros y sobrecarga en un solo sitio.",
+        },
+        {
+          kind: "code",
+          archivo: "U08_Repaso.java",
+          codigo: `public class U08_Repaso {
+
+    public static void main(String[] args) {
+        mostrarTitulo();
+        int suma = sumar(4, 6);
+        System.out.println("suma=" + suma);
+        System.out.println("doble int=" + doble(5));
+        System.out.println("doble double=" + doble(2.5));
+    }
+
+    static void mostrarTitulo() {
+        System.out.println("\\nRepaso metodos");
+    }
+
+    static int sumar(int izquierda, int derecha) {
+        return izquierda + derecha;
+    }
+
+    static int doble(int valor) {
+        return valor * 2;
+    }
+
+    static double doble(double valor) {
+        return valor * 2.0;
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "E01 VoidSinParametros",
+          titulo: "E01 MetodoBienvenida",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Crea el metodo void mostrarMensaje, sin parametros, que imprima Hola desde la funcion. Llamalo desde main.",
-          solucion: `public class E01_VoidSinParametros_Resuelto {
-    public static void mostrarMensaje() {
-        System.out.println("Hola desde la funcion");
+          enunciado: "OBJETIVO: Crea el metodo void mostrarBienvenida, sin parametros, que imprima Bienvenido al\nprograma. Llamalo desde main.",
+          solucion: `public class E01_MetodoBienvenida_Resuelto {
+    public static void mostrarBienvenida() {
+        System.out.println("Bienvenido al programa");
     }
 
     public static void main(String[] args) {
-        mostrarMensaje();
+        mostrarBienvenida();
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "E02 VoidConParametros",
+          titulo: "E02 LlamarVariasVeces",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Crea el metodo void saludar, que recibe un String nombre e imprime Hola, y el nombre. Llamalo desde main con Agustin.",
-          solucion: `public class E02_VoidConParametros_Resuelto {
-    public static void saludar(String nombre) {
-        System.out.println("Hola, " + nombre);
+          enunciado: "OBJETIVO: Crea el metodo void mostrarLinea, que imprima 20 guiones. Llamalo tres veces desde\nmain, intercalando dos textos entre las lineas.",
+          solucion: `public class E02_LlamarVariasVeces_Resuelto {
+    public static void mostrarLinea() {
+        System.out.println("--------------------");
     }
 
     public static void main(String[] args) {
-        saludar("Agustin");
+        mostrarLinea();
+        System.out.println("Titulo del programa");
+        mostrarLinea();
+        System.out.println("Contenido principal");
+        mostrarLinea();
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "E03 RetornaInt",
+          titulo: "E03 OrdenDeLlamadas",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Crea el metodo int sumar, con dos int, que devuelva la suma. En main suma 7 y 5 e imprime Suma: con el resultado.",
-          solucion: `public class E03_RetornaInt_Resuelto {
-    public static int sumar(int a, int b) {
-        return a + b;
+          enunciado: "OBJETIVO: Crea tres metodos void, paso1, paso2 y paso3, que impriman Paso 1, Paso 2 y Paso 3. En\nmain llama a paso1, paso2, paso3 y otra vez paso2.",
+          solucion: `public class E03_OrdenDeLlamadas_Resuelto {
+    public static void paso3() {
+        System.out.println("Paso 3: mostrar resultado");
+    }
+
+    public static void paso1() {
+        System.out.println("Paso 1: leer datos");
+    }
+
+    public static void paso2() {
+        System.out.println("Paso 2: calcular");
     }
 
     public static void main(String[] args) {
-        int resultado = sumar(7, 5);
+        paso1();
+        paso2();
+        paso3();
+        paso2();
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 SumarDosEnteros",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Crea el metodo int sumar, con dos int, que devuelva la suma. En main lee dos enteros\ncon teclado e imprime Suma: con el resultado.",
+          solucion: `import java.util.Scanner;
+
+public class E04_SumarDosEnteros_Resuelto {
+    public static int sumar(int primero, int segundo) {
+        return primero + segundo;
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        int primero;
+        int segundo;
+        int resultado;
+        System.out.print("Primer numero: ");
+        primero = teclado.nextInt();
+        System.out.print("Segundo numero: ");
+        segundo = teclado.nextInt();
+        resultado = sumar(primero, segundo);
         System.out.println("Suma: " + resultado);
-    }
-}`,
-        },
-        {
-          kind: "ejercicio",
-          titulo: "E04 RetornaDouble",
-          dificultad: "Medio",
-          enunciado: "OBJETIVO: Crea el metodo double calcularAreaCirculo, que recibe el radio y devuelve el area. En main usa radio 3 e imprime Area: con el resultado.",
-          solucion: `public class E04_RetornaDouble_Resuelto {
-    public static double calcularAreaCirculo(double radio) {
-        return Math.PI * radio * radio;
-    }
-
-    public static void main(String[] args) {
-        double area = calcularAreaCirculo(3);
-        System.out.println("Area: " + area);
     }
 }`,
         },
@@ -2681,11 +2863,11 @@ public class U05_ValidarEntradaScanner {
       orden: 8,
       titulo: "Repaso de control de flujo",
       resumen: "consolidar bucles y condicionales combinados antes de examen o practica final de EV1.",
-      lecturaMin: 24,
+      lecturaMin: 35,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 RepasoMixtoIntro",
+          texto: "U01 RepasoMixto",
         },
         {
           kind: "p",
@@ -2693,30 +2875,57 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "p",
-          texto: "Condicionales - if, if-else, switch (u02condicionales).",
+          texto: "En UT2 has estudiado por separado condicionales (if, if-else, switch en u02condicionales), bucles (for, while, do-while en u03bucles) y metodos (void, return, parametros en u04metodos). Este subtema u05repaso mezcla las tres familias de bucles con las tres familias de condicionales en problemas cortos, como los 30 ejercicios de ejercicios/.",
         },
         {
           kind: "p",
-          texto: "Bucles - for, while, do-while (u03bucles).",
+          texto: "Matriz de combinaciones (9 patrones): for, while y do-while, cada uno con if, if-else y switch. El detalle esta en .",
         },
         {
           kind: "p",
-          texto: "Metodos - void, return, parametros (u04metodos).",
+          texto: "Recorrido teorico recomendado: de a . Practica: del E01 al E30 en ejercicios/pendientes y ejercicios/resueltos. Cierre del subtema: .",
         },
         {
           kind: "code",
-          archivo: "U01_RepasoMixtoIntro.java",
-          codigo: `public class U01_RepasoMixtoIntro {
+          archivo: "U01_RepasoMixto.java",
+          codigo: `public class U01_RepasoMixto {
 
     public static void main(String[] args) {
-        System.out.println("=== Repaso UT2: bucles + condicionales ===");
-        System.out.println("Sigue el orden U01 -> U08 en teoria/ y luego los 30 ejercicios.");
+        int numero;
+        int limite;
+        int contadorMultiplosTres;
+        int sumaMultiplosCinco;
+
+        limite = 20;
+        contadorMultiplosTres = 0;
+        sumaMultiplosCinco = 0;
+
+        System.out.println("Repaso UT2: for + if (numeros del 1 al " + limite + ")");
+        for (numero = 1; numero <= limite; numero++) {
+            if (numero % 15 == 0) {
+                System.out.println(numero + " multiplo de 3 y de 5");
+                contadorMultiplosTres++;
+                sumaMultiplosCinco += numero;
+            } else if (numero % 3 == 0) {
+                System.out.println(numero + " multiplo de 3");
+                contadorMultiplosTres++;
+            } else if (numero % 5 == 0) {
+                System.out.println(numero + " multiplo de 5");
+                sumaMultiplosCinco += numero;
+            } else {
+                System.out.println(numero + " ninguno");
+            }
+        }
+
+        System.out.println("\\nMultiplos de 3 encontrados: " + contadorMultiplosTres);
+        System.out.println("Suma de los multiplos de 5: " + sumaMultiplosCinco);
+        System.out.println("Sigue el orden U02 a U10 en teoria/ y luego los 30 ejercicios.");
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U02 ForConCondicionalesIntro",
+          texto: "U02 ForConCondicionales",
         },
         {
           kind: "p",
@@ -2724,30 +2933,32 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "p",
-          texto: "for + if - filtrar (solo multiplos de 3, solo vocales, solo primos).",
+          texto: "Patron tipico: el for controla cuantas veces iteras; el if o el switch decide que hacer con cada valor.",
         },
         {
           kind: "p",
-          texto: "for + if-else - clasificar cada numero (par/impar, mayor/menor que X).",
+          texto: "for + if: filtrar (solo multiplos de 3, solo vocales, solo primos). for + if-else: clasificar cada numero (par o impar, mayor o menor que un limite). for + switch: traducir un indice a etiquetas (dias, notas, estaciones).",
         },
         {
           kind: "p",
-          texto: "for + switch - traducir un indice a etiquetas (dias, notas, estaciones).",
+          texto: "Ejercicios de referencia: E01, E03, E05, E08, E11, E14, E17, E20, E23, E26 y E29 en ejercicios/pendientes y ejercicios/resueltos.",
         },
         {
           kind: "code",
-          archivo: "U02_ForConCondicionalesIntro.java",
-          codigo: `public class U02_ForConCondicionalesIntro {
+          archivo: "U02_ForConCondicionales.java",
+          codigo: `public class U02_ForConCondicionales {
 
     public static void main(String[] args) {
         int indice;
-        System.out.println("--- for + if: multiplos de 3 (1..15) ---");
+
+        System.out.println("for + if: multiplos de 3 (1..15)");
         for (indice = 1; indice <= 15; indice++) {
             if (indice % 3 == 0) {
                 System.out.println(indice);
             }
         }
-        System.out.println("--- for + if-else: par o impar ---");
+
+        System.out.println("\\nfor + if-else: par o impar (1..6)");
         for (indice = 1; indice <= 6; indice++) {
             if (indice % 2 == 0) {
                 System.out.println(indice + " PAR");
@@ -2755,7 +2966,8 @@ public class U05_ValidarEntradaScanner {
                 System.out.println(indice + " IMPAR");
             }
         }
-        System.out.println("--- for + switch: dias 1..3 ---");
+
+        System.out.println("\\nfor + switch: dias (1..3)");
         for (indice = 1; indice <= 3; indice++) {
             switch (indice) {
                 case 1:
@@ -2776,7 +2988,7 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "h3",
-          texto: "U03 WhileConCondicionalesIntro",
+          texto: "U03 WhileConCondicionales",
         },
         {
           kind: "p",
@@ -2784,24 +2996,25 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "p",
-          texto: "while + if-else - clasificar valores mientras avanzas un contador.",
+          texto: "El while es util cuando el numero de vueltas no esta fijado en un rango simple (por ejemplo, leer hasta agotar datos o procesar hasta que un contador llegue a un tope).",
         },
         {
           kind: "p",
-          texto: "while + if - mostrar solo los que cumplen una propiedad.",
+          texto: "while + if-else: clasificar valores mientras avanzas un contador. while + if: mostrar solo los que cumplen una propiedad. while + switch: elegir accion segun codigo mientras el bucle sigue activo.",
         },
         {
           kind: "p",
-          texto: "while + switch - elegir accion segun codigo mientras el bucle sigue activo.",
+          texto: "Recuerda: actualiza la variable de control dentro del while (contador++, numero /= 10) para evitar bucles infinitos.",
         },
         {
           kind: "code",
-          archivo: "U03_WhileConCondicionalesIntro.java",
-          codigo: `public class U03_WhileConCondicionalesIntro {
+          archivo: "U03_WhileConCondicionales.java",
+          codigo: `public class U03_WhileConCondicionales {
 
     public static void main(String[] args) {
         int contador;
-        System.out.println("--- while + if-else: PAR/IMPAR 1..8 ---");
+
+        System.out.println("while + if-else: PAR o IMPAR (1..8)");
         contador = 1;
         while (contador <= 8) {
             if (contador % 2 == 0) {
@@ -2811,7 +3024,17 @@ public class U05_ValidarEntradaScanner {
             }
             contador++;
         }
-        System.out.println("--- while + switch: operaciones 1..3 ---");
+
+        System.out.println("\\nwhile + if: solo mayores que 5 (1..8)");
+        contador = 1;
+        while (contador <= 8) {
+            if (contador > 5) {
+                System.out.println(contador);
+            }
+            contador++;
+        }
+
+        System.out.println("\\nwhile + switch: operaciones (1..3)");
         contador = 1;
         while (contador <= 3) {
             switch (contador) {
@@ -2834,7 +3057,7 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "h3",
-          texto: "U04 DoWhileConCondicionalesIntro",
+          texto: "U04 DoWhileConCondicionales",
         },
         {
           kind: "p",
@@ -2842,24 +3065,25 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "p",
-          texto: "Menus - mostrar opciones y repetir hasta elegir salir.",
+          texto: "El do-while encaja bien en menus (mostrar opciones y repetir hasta elegir salir), en validacion de entrada (pedir un dato al menos una vez y repetir si no es valido) y en recuentos descendentes (procesar y luego comprobar si quedan vueltas).",
         },
         {
           kind: "p",
-          texto: "Validacion de entrada - pedir un dato al menos una vez y repetir si no es valido.",
+          texto: "Forma general: do { cuerpo con if, switch o lectura while (condicion);} Fijate en el punto y coma final tras el while.",
         },
         {
           kind: "p",
-          texto: "Recuentos descendentes - procesar y luego comprobar si quedan vueltas.",
+          texto: "Ejercicios de referencia: E04, E07, E10, E13, E16, E19, E22, E25 y E28 en ejercicios/pendientes y ejercicios/resueltos.",
         },
         {
           kind: "code",
-          archivo: "U04_DoWhileConCondicionalesIntro.java",
-          codigo: `public class U04_DoWhileConCondicionalesIntro {
+          archivo: "U04_DoWhileConCondicionales.java",
+          codigo: `public class U04_DoWhileConCondicionales {
 
     public static void main(String[] args) {
         int numero;
-        System.out.println("--- do-while + if: cuenta atras 10..1, solo > 5 ---");
+
+        System.out.println("do-while + if: cuenta atras 10..1, solo mayores que 5");
         numero = 10;
         do {
             if (numero > 5) {
@@ -2867,7 +3091,19 @@ public class U05_ValidarEntradaScanner {
             }
             numero--;
         } while (numero >= 1);
-        System.out.println("--- do-while + switch: simular menu 1..3 ---");
+
+        System.out.println("\\ndo-while + if-else: par o impar (1..4)");
+        numero = 1;
+        do {
+            if (numero % 2 == 0) {
+                System.out.println(numero + " par");
+            } else {
+                System.out.println(numero + " impar");
+            }
+            numero++;
+        } while (numero <= 4);
+
+        System.out.println("\\ndo-while + switch: simular menu (1..3)");
         numero = 1;
         do {
             switch (numero) {
@@ -2890,7 +3126,7 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "h3",
-          texto: "U05 AcumuladoresYContadoresIntro",
+          texto: "U05 AcumuladoresYContadores",
         },
         {
           kind: "p",
@@ -2898,20 +3134,20 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "p",
-          texto: "Contador - variable que aumenta cuando ocurre algo (if (esPar) contadorPares++;).",
+          texto: "Contador: variable que aumenta cuando ocurre algo, por ejemplo if (esPar) contadorPares++;",
         },
         {
           kind: "p",
-          texto: "Acumulador - variable que suma valores (acumulado += indice).",
+          texto: "Acumulador: variable que suma valores, por ejemplo acumulado += indice.",
         },
         {
           kind: "p",
-          texto: "Maximo / minimo - comparar en cada vuelta con if y guardar el mejor valor.",
+          texto: "Maximo y minimo: comparar en cada vuelta con if y guardar el mejor valor.",
         },
         {
           kind: "code",
-          archivo: "U05_AcumuladoresYContadoresIntro.java",
-          codigo: `public class U05_AcumuladoresYContadoresIntro {
+          archivo: "U05_AcumuladoresYContadores.java",
+          codigo: `public class U05_AcumuladoresYContadores {
 
     public static void main(String[] args) {
         int indice;
@@ -2919,10 +3155,12 @@ public class U05_ValidarEntradaScanner {
         int contadorPares;
         int acumuladoPares;
         int maximo;
+
         limite = 20;
         contadorPares = 0;
         acumuladoPares = 0;
         maximo = 0;
+
         for (indice = 1; indice <= limite; indice++) {
             if (indice % 2 == 0) {
                 contadorPares++;
@@ -2932,6 +3170,7 @@ public class U05_ValidarEntradaScanner {
                 }
             }
         }
+
         System.out.println("Pares encontrados: " + contadorPares);
         System.out.println("Suma de pares: " + acumuladoPares);
         System.out.println("Par maximo: " + maximo);
@@ -2940,7 +3179,7 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "h3",
-          texto: "U06 BreakYContinueIntro",
+          texto: "U06 BreakYContinue",
         },
         {
           kind: "p",
@@ -2948,28 +3187,30 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "p",
-          texto: "break - sale del bucle mas interno inmediatamente (ej. primo encontrado un divisor).",
+          texto: "break: sale del bucle mas interno inmediatamente (por ejemplo, un primo deja de buscar en cuanto encuentra un divisor).",
         },
         {
           kind: "p",
-          texto: "continue - salta al siguiente ciclo sin ejecutar el resto del cuerpo.",
+          texto: "continue: salta al siguiente ciclo sin ejecutar el resto del cuerpo.",
         },
         {
           kind: "p",
-          texto: "Ejemplo clasico (primos): bucle externo recorre candidatos; bucle interno busca divisores.\r\nSi encuentra uno, break evita comprobar mas divisores.",
+          texto: "Ejemplo clasico (primos): el bucle externo recorre candidatos y el bucle interno busca divisores. Si encuentra uno, break evita comprobar mas divisores. Se ve en el main de esta clase.",
         },
         {
           kind: "code",
-          archivo: "U06_BreakYContinueIntro.java",
-          codigo: `public class U06_BreakYContinueIntro {
+          archivo: "U06_BreakYContinue.java",
+          codigo: `public class U06_BreakYContinue {
 
     public static void main(String[] args) {
         int candidato;
         int divisor;
         int limite;
         boolean esPrimo;
+
         limite = 30;
-        System.out.println("--- Primos hasta " + limite + " (break) ---");
+
+        System.out.println("Primos hasta " + limite + " (break)");
         for (candidato = 2; candidato <= limite; candidato++) {
             esPrimo = true;
             for (divisor = 2; divisor * divisor <= candidato; divisor++) {
@@ -2982,7 +3223,8 @@ public class U05_ValidarEntradaScanner {
                 System.out.println(candidato);
             }
         }
-        System.out.println("--- Multiplos de 3 sin el 15 (continue) ---");
+
+        System.out.println("\\nMultiplos de 3 sin el 15 (continue)");
         for (candidato = 1; candidato <= 20; candidato++) {
             if (candidato % 3 != 0) {
                 continue;
@@ -2997,7 +3239,7 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "h3",
-          texto: "U07 MenusConTecladoIntro",
+          texto: "U07 MenusConTeclado",
         },
         {
           kind: "p",
@@ -3005,33 +3247,30 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "p",
-          texto: "Declarar Scanner teclado y variables al inicio del main.",
+          texto: "Patron tipico de examen y practica: 1. Declarar Scanner teclado y las variables al inicio del main. 2. do-while con condicion opcion != 0 (o similar). 3. Mostrar opciones, leer opcion y usar switch para cada caso. 4. Caso 0: mensaje de salida y fin del bucle.",
         },
         {
           kind: "p",
-          texto: "do-while con condicion opcion != 0 (o similar).",
-        },
-        {
-          kind: "p",
-          texto: "Mostrar opciones, leer opcion, switch para cada caso.",
+          texto: "Relacionado con y los ejercicios E10, E22, E25, E26 y E28.",
         },
         {
           kind: "code",
-          archivo: "U07_MenusConTecladoIntro.java",
+          archivo: "U07_MenusConTeclado.java",
           codigo: `import java.util.Scanner;
 
-public class U07_MenusConTecladoIntro {
+public class U07_MenusConTeclado {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         int opcion;
+
         do {
-            System.out.println();
-            System.out.println("1. Ver saludo");
+            System.out.println("\\n1. Ver saludo");
             System.out.println("2. Ver fecha ficticia");
             System.out.println("0. Salir");
             System.out.print("Opcion: ");
             opcion = teclado.nextInt();
+
             switch (opcion) {
                 case 1:
                     System.out.println("Hola desde el menu de repaso");
@@ -3046,13 +3285,12 @@ public class U07_MenusConTecladoIntro {
                     System.out.println("Opcion no valida");
             }
         } while (opcion != 0);
-        teclado.close();
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U08 MatrizCombinacionesIntro",
+          texto: "U08 MatrizCombinaciones",
         },
         {
           kind: "p",
@@ -3060,28 +3298,33 @@ public class U07_MenusConTecladoIntro {
         },
         {
           kind: "p",
-          texto: "Rango fijo 1..N o recorrer array ? for.",
+          texto: "Como elegir el bucle en un enunciado nuevo: Rango fijo 1..N o recorrer un array: for. Condicion que puede no ejecutarse nunca: while. Menu o validar entrada al menos una vez: do-while.",
         },
         {
           kind: "p",
-          texto: "Condicion que puede no ejecutarse nunca ? while.",
+          texto: "Como elegir la condicional: Una sola comprobacion o filtro: if. Dos ramas excluyentes: if-else (o cadena if-else if). Muchos casos sobre el mismo valor: switch.",
         },
         {
           kind: "p",
-          texto: "Menu o validar entrada al menos una vez ? do-while.",
+          texto: "Bloques teoricos: a . Practica final: practicas/pruebaslibres2023/.",
         },
         {
           kind: "code",
-          archivo: "U08_MatrizCombinacionesIntro.java",
-          codigo: `public class U08_MatrizCombinacionesIntro {
+          archivo: "U08_MatrizCombinaciones.java",
+          codigo: `public class U08_MatrizCombinaciones {
 
-    private U08_MatrizCombinacionesIntro() {
+    public static void main(String[] args) {
+        System.out.println("Matriz de combinaciones UT2 (numero de ejercicio E{NN})");
+        System.out.println("bucle    | if            | if-else        | switch");
+        System.out.println("for      | 1, 8, 17, 20  | 5, 14, 23, 29  | 3, 11, 26");
+        System.out.println("while    | 9, 24         | 2, 12, 21, 27  | 6, 15, 18, 30");
+        System.out.println("do-while | 4, 13, 28     | 7, 16, 19      | 10, 22, 25");
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U09 EstrategiaRepasoIntro",
+          texto: "U09 EstrategiaRepaso",
         },
         {
           kind: "p",
@@ -3089,44 +3332,48 @@ public class U07_MenusConTecladoIntro {
         },
         {
           kind: "p",
-          texto: "Identifica el bucle (for / while / do-while).",
+          texto: "Paso 1, leer el enunciado y clasificar: identifica el bucle (for, while, do-while), identifica la condicional (if, if-else, switch) y detecta si necesitas contador, acumulador o menu (ver ).",
         },
         {
           kind: "p",
-          texto: "Identifica la condicional (if / if-else / switch).",
+          texto: "Paso 2, esqueleto minimo antes de detalles: variables al inicio, bucle elegido, condicional dentro y actualizar el contador en while y do-while.",
         },
         {
           kind: "p",
-          texto: "Detecta si necesitas contador, acumulador o menu ().",
+          texto: "Paso 3, probar con valores pequenos: limite 5 en lugar de 100 y 2 o 3 opciones de menu. Comprueba casos borde (0, negativos, opcion invalida en switch).",
         },
         {
           kind: "code",
-          archivo: "U09_EstrategiaRepasoIntro.java",
-          codigo: `public class U09_EstrategiaRepasoIntro {
+          archivo: "U09_EstrategiaRepaso.java",
+          codigo: `public class U09_EstrategiaRepaso {
 
-    private U09_EstrategiaRepasoIntro() {
+    public static void main(String[] args) {
+        System.out.println("Estrategia de repaso UT2");
+        System.out.println("1. Clasifica el enunciado: bucle + condicional + contador.");
+        System.out.println("2. Escribe el esqueleto: variables, bucle, condicional.");
+        System.out.println("3. Prueba con valores pequenos y casos borde.");
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U10 RepasoIntro",
+          texto: "U10 Repaso",
         },
         {
           kind: "p",
-          texto: "repaso rapido UT2 con menu canonico\r\n(boolean continuar + do-while + switch).",
+          texto: "repaso rapido UT2 con menu canonico\n(boolean continuar + do-while + switch).",
         },
         {
           kind: "p",
-          texto: "SOLUCION: un metodo por tema (tarifas, String/case, parking, switch,\r\ntres bucles, break/continue, Scanner, printf, digitos, metodos, arrays).\r\nSalir pone continuar = false.",
+          texto: "SOLUCION: un metodo por tema (tarifas, String/case, parking, switch, tres bucles, break/continue, Scanner, printf, digitos, metodos, arrays). Salir pone continuar = false.",
         },
         {
           kind: "code",
-          archivo: "U10_RepasoIntro.java",
+          archivo: "U10_Repaso.java",
           codigo: `import java.util.Arrays;
 import java.util.Scanner;
 
-public class U10_RepasoIntro {
+public class U10_Repaso {
 
     public static void main(String[] args) {
         /* --- Variables al principio del metodo --- */
@@ -3203,8 +3450,6 @@ public class U10_RepasoIntro {
                     break;
             }
         } while (continuar);
-
-        teclado.close();
     }
 
     /**
@@ -3344,7 +3589,7 @@ public class U10_RepasoIntro {
      */
     public static void repasoTresBucles() {
         int posicion;
-        int n;
+        int vueltas;
 
         System.out.println("--- 5. Tres bucles ---");
 
@@ -3357,11 +3602,11 @@ public class U10_RepasoIntro {
         System.out.println("| TRUCO: 0 veces si la condicion ya es falsa.");
 
         System.out.print("do-while (menu): ");
-        n = 0;
+        vueltas = 0;
         do {
             System.out.print("vuelta ");
-            n++;
-        } while (n < 1);
+            vueltas++;
+        } while (vueltas < 1);
         System.out.println("| TRUCO: siempre 1 vez; ideal para menus.");
 
         System.out.print("for (indice): ");
@@ -3494,11 +3739,11 @@ public class U10_RepasoIntro {
     /**
      * Demo return: multiplica por 2.
      *
-     * @param n valor de entrada
-     * @return el doble de n
+     * @param numero valor de entrada
+     * @return el doble de numero
      */
-    public static int duplicar(int n) {
-        return n * 2;
+    public static int duplicar(int numero) {
+        return numero * 2;
     }
 
     /**
@@ -3549,10 +3794,13 @@ public class U10_RepasoIntro {
           kind: "ejercicio",
           titulo: "E01 ForConIf",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Recorre del 1 al 30 y muestra solo multiplos de 3.",
+          enunciado: "OBJETIVO: Recorre del 1 al 30 con un for y muestra solo los multiplos de 3.",
           solucion: `public class E01_ForConIf_Resuelto {
+
     public static void main(String[] args) {
-        for (int numero = 1; numero <= 30; numero++) {
+        int numero;
+
+        for (numero = 1; numero <= 30; numero++) {
             if (numero % 3 == 0) {
                 System.out.println(numero);
             }
@@ -3564,10 +3812,13 @@ public class U10_RepasoIntro {
           kind: "ejercicio",
           titulo: "E02 WhileConIfElse",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Cuenta del 1 al 20 y muestra PAR/IMPAR con if-else.",
+          enunciado: "OBJETIVO: Con un while cuenta del 1 al 20 y muestra si cada numero es PAR o IMPAR con if-else.",
           solucion: `public class E02_WhileConIfElse_Resuelto {
+
     public static void main(String[] args) {
-        int numero = 1;
+        int numero;
+
+        numero = 1;
         while (numero <= 20) {
             if (numero % 2 == 0) {
                 System.out.println(numero + " PAR");
@@ -3583,10 +3834,13 @@ public class U10_RepasoIntro {
           kind: "ejercicio",
           titulo: "E03 ForConSwitch",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Recorre del 1 al 7 y muestra el dia de la semana con switch.",
+          enunciado: "OBJETIVO: Con un for recorre del 1 al 7 y muestra el nombre del dia de la semana con switch (1 = Lunes).",
           solucion: `public class E03_ForConSwitch_Resuelto {
+
     public static void main(String[] args) {
-        for (int dia = 1; dia <= 7; dia++) {
+        int dia;
+
+        for (dia = 1; dia <= 7; dia++) {
             switch (dia) {
                 case 1 -> System.out.println("Lunes");
                 case 2 -> System.out.println("Martes");
@@ -3605,16 +3859,19 @@ public class U10_RepasoIntro {
           kind: "ejercicio",
           titulo: "E04 DoWhileConIf",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Cuenta del 10 al 1 y muestra solo numeros mayores que 5.",
+          enunciado: "OBJETIVO: Con un do-while cuenta del 10 al 1 y muestra solo los numeros mayores que 5.",
           solucion: `public class E04_DoWhileConIf_Resuelto {
+
     public static void main(String[] args) {
-        int n = 10;
+        int numero;
+
+        numero = 10;
         do {
-            if (n > 5) {
-                System.out.println(n);
+            if (numero > 5) {
+                System.out.println(numero);
             }
-            n--;
-        } while (n >= 1);
+            numero--;
+        } while (numero >= 1);
     }
 }`,
         },
@@ -3627,33 +3884,212 @@ public class U10_RepasoIntro {
       slug: "depuracion-aserciones",
       orden: 9,
       titulo: "Depuración y aserciones",
-      resumen: "Detectar errores durante el desarrollo con assert.",
+      resumen: "encontrar y prevenir errores durante el desarrollo usando\nassert y mensajes por consola (System.out).",
       lecturaMin: 8,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 DepuracionAsercionesIntro",
+          texto: "U01 DepuracionAserciones",
         },
         {
           kind: "p",
-          texto: "Detectar errores durante el desarrollo con assert.",
+          texto: "encontrar y prevenir errores durante el desarrollo usando\nassert y mensajes por consola (System.out).",
         },
         {
           kind: "p",
-          texto: "Las aserciones solo se comprueban si el programa se ejecuta con -ea.\r\nPractica en ejercicios/pendientes y ejercicios/resueltos, el E01.",
+          texto: "Sintaxis simple: assert condicion;",
+        },
+        {
+          kind: "p",
+          texto: "Sintaxis con mensaje: assert condicion : \"mensaje si falla\";",
+        },
+        {
+          kind: "p",
+          texto: "Si la condicion es true, no pasa nada y el programa sigue.",
         },
         {
           kind: "code",
-          archivo: "U01_DepuracionAsercionesIntro.java",
-          codigo: `public class U01_DepuracionAsercionesIntro {
+          archivo: "U01_DepuracionAserciones.java",
+          codigo: `public class U01_DepuracionAserciones {
 
-    public static int dividir(int a, int b) {
-        assert b != 0 : "El divisor no puede ser cero";
-        return a / b;
+    /**
+     * Divide dos enteros. Precondicion: el divisor no puede ser cero.
+     *
+     * @param dividendo numero a dividir
+     * @param divisor numero por el que se divide
+     * @return el cociente entero
+     */
+    public static int dividir(int dividendo, int divisor) {
+        assert divisor != 0 : "El divisor no puede ser cero";
+        return dividendo / divisor;
+    }
+
+    /**
+     * Calcula el area de un rectangulo con precondicion y postcondicion.
+     *
+     * @param base base del rectangulo
+     * @param altura altura del rectangulo
+     * @return el area
+     */
+    public static int areaRectangulo(int base, int altura) {
+        int area;
+
+        assert base > 0 && altura > 0 : "Base y altura deben ser positivas";
+        area = base * altura;
+        assert area > 0 : "El area debe ser positiva";
+        return area;
     }
 
     public static void main(String[] args) {
-        System.out.println(dividir(10, 2));
+        System.out.println("--- 1. Estan activadas las aserciones? ---");
+        demoAsercionesActivas();
+
+        System.out.println("\\n--- 2. assert que se cumple ---");
+        demoAssertBasico();
+
+        System.out.println("\\n--- 3. assert que falla (con -ea) o error normal (sin -ea) ---");
+        demoAssertFalla();
+
+        System.out.println("\\n--- 4. Precondicion y postcondicion ---");
+        demoPrePost();
+
+        System.out.println("\\n--- 5. Error comun: off-by-one ---");
+        demoOffByOne();
+
+        System.out.println("\\n--- 6. Error comun: punto y coma tras el if ---");
+        demoPuntoYComa();
+
+        System.out.println("\\n--- 7. Error comun: division entera ---");
+        demoDivisionEntera();
+
+        System.out.println("\\n--- 8. Error comun: desbordamiento ---");
+        demoDesbordamiento();
+
+        System.out.println("\\n--- 9. Depuracion basica con System.out ---");
+        demoTrazaPrintln();
+    }
+
+    /**
+     * Truco clasico: la asignacion dentro del assert solo se ejecuta si hay -ea.
+     */
+    public static void demoAsercionesActivas() {
+        boolean activas = false;
+
+        assert activas = true;
+        if (activas) {
+            System.out.println("Aserciones ACTIVADAS (ejecutando con -ea)");
+        } else {
+            System.out.println("Aserciones DESACTIVADAS (ejecucion normal, sin -ea)");
+        }
+    }
+
+    /**
+     * Un assert cuya condicion es true: el programa sigue sin avisar.
+     */
+    public static void demoAssertBasico() {
+        int edad = 17;
+
+        assert edad >= 0 : "La edad no puede ser negativa";
+        System.out.println("edad = " + edad + " (la asercion se cumple)");
+    }
+
+    /**
+     * Dividir entre cero: con -ea salta AssertionError (con nuestro mensaje);
+     * sin -ea salta ArithmeticException (mensaje de Java).
+     */
+    public static void demoAssertFalla() {
+        int resultado;
+
+        try {
+            resultado = dividir(10, 0);
+            System.out.println("resultado = " + resultado);
+        } catch (AssertionError error) {
+            System.out.println("AssertionError: " + error.getMessage());
+        } catch (ArithmeticException error) {
+            System.out.println("ArithmeticException: " + error.getMessage());
+        }
+    }
+
+    /**
+     * Metodo con precondicion y postcondicion llamado con datos validos.
+     */
+    public static void demoPrePost() {
+        int area;
+
+        area = areaRectangulo(4, 5);
+        System.out.println("area = " + area);
+    }
+
+    /**
+     * Off-by-one: {@code <=} con {@code length} recorre una posicion de mas.
+     */
+    public static void demoOffByOne() {
+        int[] notas = {7, 5, 9};
+        int suma = 0;
+        int indice;
+
+        for (indice = 0; indice < notas.length; indice++) {
+            suma += notas[indice];
+        }
+        System.out.println("Con < la suma es correcta: " + suma);
+
+        suma = 0;
+        try {
+            for (indice = 0; indice <= notas.length; indice++) {
+                suma += notas[indice];
+            }
+        } catch (ArrayIndexOutOfBoundsException error) {
+            System.out.println("Con <= falla: " + error.getMessage());
+        }
+    }
+
+    /**
+     * Un punto y coma tras el if cierra la sentencia: el bloque siguiente se ejecuta siempre.
+     */
+    public static void demoPuntoYComa() {
+        int nota = 3;
+
+        if (nota >= 5); {
+            System.out.println("MAL: este mensaje sale siempre, aunque la nota es " + nota);
+        }
+    }
+
+    /**
+     * Entero entre entero da entero. Para decimales, al menos un operando debe ser double.
+     */
+    public static void demoDivisionEntera() {
+        int dividendo = 7;
+        int divisor = 2;
+
+        System.out.println("7 / 2 = " + (dividendo / divisor));
+        System.out.println("7 / 2.0 = " + ((double) dividendo / divisor));
+    }
+
+    /**
+     * Al pasarse del maximo, el int da la vuelta y se vuelve negativo, sin avisar.
+     */
+    public static void demoDesbordamiento() {
+        int maximo = Integer.MAX_VALUE;
+        int siguiente;
+
+        siguiente = maximo + 1;
+        System.out.println("MAX_VALUE = " + maximo);
+        System.out.println("MAX_VALUE + 1 = " + siguiente);
+    }
+
+    /**
+     * Traza: imprimir variables clave en cada vuelta para ver que pasa realmente.
+     */
+    public static void demoTrazaPrintln() {
+        int limite = 4;
+        int acumulado = 0;
+        int numero;
+
+        for (numero = 1; numero <= limite; numero++) {
+            acumulado += numero;
+            System.out.println("[TRAZA] numero=" + numero + " acumulado=" + acumulado);
+        }
+        System.out.println("Suma de 1 a " + limite + " = " + acumulado);
     }
 }`,
         },
@@ -3661,12 +4097,83 @@ public class U10_RepasoIntro {
           kind: "ejercicio",
           titulo: "E01 AsercionesBasicas",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: n vale -1. Anade una asercion que compruebe que n es positivo\r\ne imprime n = con su valor.",
+          enunciado: "OBJETIVO: La variable n vale 5. Añade una aserción con mensaje que compruebe que n es\npositivo e imprime \"n = \" seguido de su valor. Ejecuta con -ea y cambia n a -1 para ver\nel AssertionError.",
           solucion: `public class E01_AsercionesBasicas_Resuelto {
     public static void main(String[] args) {
         int n = 5;
+
         assert n > 0 : "n debe ser positivo";
         System.out.println("n = " + n);
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 AsercionPrecondicion",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: El método calcularMedia divide la suma entre la cantidad de notas. Añade dentro\ndel método una aserción (precondición) que compruebe que cantidad es mayor que cero, con\nun mensaje claro. Después prueba con -ea llamando con cantidad 0.",
+          solucion: `public class E02_AsercionPrecondicion_Resuelto {
+
+    public static double calcularMedia(int suma, int cantidad) {
+        assert cantidad > 0 : "La cantidad de notas debe ser mayor que cero";
+        return (double) suma / cantidad;
+    }
+
+    public static void main(String[] args) {
+        int sumaNotas = 24;
+        int numeroNotas = 3;
+        double media;
+
+        media = calcularMedia(sumaNotas, numeroNotas);
+        System.out.println("Media = " + media);
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E03 AsercionPrePost",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: El método aplicarDescuento calcula el precio final. Añade una precondición\n(precio mayor que cero y porcentaje entre 0 y 100) y una postcondición (el precio final\nno es negativo ni supera al precio original). Usa mensajes claros en cada aserción.",
+          solucion: `public class E03_AsercionPrePost_Resuelto {
+
+    public static double aplicarDescuento(double precio, int porcentaje) {
+        double precioFinal;
+
+        assert precio > 0 : "El precio debe ser mayor que cero";
+        assert porcentaje >= 0 && porcentaje <= 100 : "El porcentaje debe estar entre 0 y 100";
+        precioFinal = precio - precio * porcentaje / 100;
+        assert precioFinal >= 0 && precioFinal <= precio : "El precio final no tiene sentido";
+        return precioFinal;
+    }
+
+    public static void main(String[] args) {
+        double precioOriginal = 80.0;
+        int porcentajeDescuento = 25;
+        double precioFinal;
+
+        precioFinal = aplicarDescuento(precioOriginal, porcentajeDescuento);
+        System.out.println("Precio final = " + precioFinal);
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 BugMaximoNegativos",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Este programa debería imprimir el máximo del array (-2), pero imprime otro\nvalor. Ejecútalo, encuentra el bug lógico y corrígelo. Después añade una aserción que\ncompruebe que el máximo es -2.",
+          solucion: `public class E04_BugMaximoNegativos_Resuelto {
+    public static void main(String[] args) {
+        int[] valores = {-5, -2, -9};
+        int maximo = valores[0];
+        int indice;
+
+        for (indice = 1; indice < valores.length; indice++) {
+            if (valores[indice] > maximo) {
+                maximo = valores[indice];
+            }
+        }
+        assert maximo == -2 : "El maximo deberia ser -2 y es " + maximo;
+        System.out.println("Maximo = " + maximo);
     }
 }`,
         },
@@ -3679,8 +4186,8 @@ public class U10_RepasoIntro {
       slug: "strings-y-envolventes",
       orden: 10,
       titulo: "Strings y envolventes",
-      resumen: "entender que un String no cambia de contenido tras crearse;\r\noperaciones como + o concat generan nuevos objetos.\r\nDistinguir == (misma referencia) de equals (mi",
-      lecturaMin: 17,
+      resumen: "entender que un String no cambia de contenido tras crearse. Operaciones\ncomo +, += o concat generan objetos nuevos. Distinguir una referencia\nque cambia de un o",
+      lecturaMin: 20,
       bloques: [
         {
           kind: "h3",
@@ -3688,15 +4195,11 @@ public class U10_RepasoIntro {
         },
         {
           kind: "p",
-          texto: "entender que un String no cambia de contenido tras crearse;\r\noperaciones como + o concat generan nuevos objetos.\r\nDistinguir == (misma referencia) de equals (mismo contenido) y el pool\r\nde literales de forma breve.",
+          texto: "entender que un String no cambia de contenido tras crearse. Operaciones\ncomo +, += o concat generan objetos nuevos. Distinguir una referencia\nque cambia de un objeto que se modifica, y ver el pool de literales de forma breve.",
         },
         {
           kind: "p",
-          texto: "Siguiente bloque: . Ejercicios E01 a E11 (strings),\r\nE14_CompareTo y E12 a E13 (envolventes) en ejercicios/pendientes\r\ny ejercicios/resueltos. Practica de centro en\r\npracticas/madridiescalderonbarcacadenas/.",
-        },
-        {
-          kind: "p",
-          texto: "Siguiente bloque: . Ejercicios E01 a E11 (strings), E14_CompareTo y E12 a E13 (envolventes) en ejercicios/pendientes y ejercicios/resueltos. Practica de centro en practicas/madridiescalderonbarcacadenas/.",
+          texto: "Siguiente bloque: . Practica del bloque en ejercicios/pendientes y ejercicios/resueltos, del E01 al E10.",
         },
         {
           kind: "code",
@@ -3706,39 +4209,39 @@ public class U10_RepasoIntro {
     public static void main(String[] args) {
         String original = "Hola";
         String referenciaMisma = original;
+        String concatenado;
+        String conMas;
+        String nombre1 = "Daniel";
+        String nombre2 = "Agustin";
+        String literalA = "Ana";
+        String literalB = "Ana";
+        String conNew = new String("Ana");
 
-        // concat / + no modifican original: crean otro String
-        String concatenado = original.concat(" mundo");
-        String conMas = original + "!";
-
+        // concat y + no modifican original: crean otro String
+        concatenado = original.concat(" mundo");
+        conMas = original + "!";
         System.out.println("original:     " + original);
         System.out.println("concatenado:  " + concatenado);
         System.out.println("con +:        " + conMas);
         System.out.println("original intacto: " + original.equals("Hola"));
 
         /*
-         * += reserva un String nuevo en RAM (p. ej. "Daniel" + " Masso" -> "Daniel Masso")
+         * += reserva un String nuevo en RAM (por ejemplo "Daniel" + " Masso" -> "Daniel Masso")
          * y el recolector puede liberar el literal antiguo cuando ya no hay referencias.
          */
-        String nombre1 = "Daniel";
         nombre1 += " Masso";
         System.out.println("tras +=: " + nombre1);
 
         /*
-         * concat() tambien crea un String nuevo; si no se guarda el resultado,
+         * concat tambien crea un String nuevo; si no se guarda el resultado,
          * el original sigue igual (error tipico en clase).
          */
-        String nombre2 = "Agustin";
         nombre2.concat(" Pina");
         System.out.println("concat sin asignar (sigue Agustin): " + nombre2);
         nombre2 = nombre2.concat(" Pina");
         System.out.println("concat asignado: " + nombre2);
 
         // Literales iguales suelen compartir la misma referencia (string pool)
-        String literalA = "Ana";
-        String literalB = "Ana";
-        String conNew = new String("Ana");
-
         System.out.println("literalA == literalB: " + (literalA == literalB));
         System.out.println("literalA == conNew:   " + (literalA == conNew));
         System.out.println("literalA.equals(conNew): " + literalA.equals(conNew));
@@ -3754,15 +4257,11 @@ public class U10_RepasoIntro {
         },
         {
           kind: "p",
-          texto: "usar length, charAt, substring,\r\nequals / equalsIgnoreCase, compareTo / compareToIgnoreCase\r\ne indexOf (resultado de compareTo: negativo, cero o positivo segun el orden\r\nlexicografico).",
+          texto: "usar length, charAt, substring, indexOf,\ncontains, trim, replace, split, startsWith,\nendsWith y compareTo / compareToIgnoreCase. El resultado de\ncompareTo es negativo, cero o positivo segun el orden lexicografico.",
         },
         {
           kind: "p",
-          texto: "Bloque anterior: . Siguiente: .\r\nPractica: E02 a E06 y E14_CompareTo en ejercicios/pendientes\r\ny ejercicios/resueltos.",
-        },
-        {
-          kind: "p",
-          texto: "Bloque anterior: . Siguiente: . Practica: E02 a E06 y E14_CompareTo en ejercicios/pendientes y ejercicios/resueltos.",
+          texto: "Bloque anterior: . Siguiente: . Practica del bloque en ejercicios/pendientes y ejercicios/resueltos, del E11 al E20.",
         },
         {
           kind: "code",
@@ -3778,30 +4277,57 @@ public class U02_MetodosString {
          * length     => 12
          */
         String nombreCompleto = "Daniel Masso";
+        String nombre;
+        String apellido;
+        String texto = "Programacion";
+        String sucio = "   Programacion en Java   ";
+        String lenguajes = "Java Python C++";
+        String[] partes;
+        String x = "casa";
+        String y = "caso";
+        String a = "Java";
+        String b = "java";
+        String leido;
+        int orden;
+        int posicion;
+        Scanner teclado = new Scanner(System.in);
 
         System.out.println("length: " + nombreCompleto.length());
         System.out.println("charAt(0) nombre: " + nombreCompleto.charAt(0));
         System.out.println("charAt(7) apellido: " + nombreCompleto.charAt(7));
 
         // substring(inicio, fin): fin exclusivo
-        String nombre = nombreCompleto.substring(0, 6);
-        String apellido = nombreCompleto.substring(7);
+        nombre = nombreCompleto.substring(0, 6);
+        apellido = nombreCompleto.substring(7);
         System.out.println("substring nombre: " + nombre);
         System.out.println("substring apellido: " + apellido);
-
-        String texto = "Programacion";
         System.out.println("Programacion substring(0, 7): " + texto.substring(0, 7));
         System.out.println("Programacion substring(7):    " + texto.substring(7));
 
-        String a = "Java";
-        String b = "java";
+        // indexOf devuelve -1 si no encuentra; contains devuelve boolean
+        System.out.println("indexOf('a'): " + texto.indexOf('a'));
+        System.out.println("indexOf(\\"gram\\"): " + texto.indexOf("gram"));
+        System.out.println("contains(\\"ramac\\"): " + texto.contains("ramac"));
+
+        // trim y replace devuelven un String nuevo
+        System.out.println("trim: [" + sucio.trim() + "]");
+        System.out.println("replace: " + sucio.trim().replace("Java", "Python"));
+
+        // split devuelve un array de Strings
+        partes = lenguajes.split(" ");
+        for (posicion = 0; posicion < partes.length; posicion++) {
+            System.out.println("parte " + posicion + ": " + partes[posicion]);
+        }
+
+        System.out.println("startsWith(\\"Prog\\"): " + texto.startsWith("Prog"));
+        System.out.println("endsWith(\\"cion\\"): " + texto.endsWith("cion"));
+
+        // equals distingue mayusculas; equalsIgnoreCase no
         System.out.println("equals: " + a.equals(b));
         System.out.println("equalsIgnoreCase: " + a.equalsIgnoreCase(b));
 
         // compareTo: <0 si this va antes, 0 si iguales, >0 si this va despues
-        String x = "casa";
-        String y = "caso";
-        int orden = x.compareTo(y);
+        orden = x.compareTo(y);
         System.out.println("compareTo(\\"casa\\", \\"caso\\"): " + orden);
         if (orden < 0) {
             System.out.println("\\"casa\\" va antes que \\"caso\\"");
@@ -3810,61 +4336,66 @@ public class U02_MetodosString {
         } else {
             System.out.println("Son iguales en orden");
         }
-
-        System.out.println("compareToIgnoreCase(\\"Java\\", \\"java\\"): "
-                + a.compareToIgnoreCase(b));
+        System.out.println("compareToIgnoreCase(\\"Java\\", \\"java\\"): " + a.compareToIgnoreCase(b));
 
         // indexOf + Scanner: partir nombre y apellido por el primer espacio
-        Scanner teclado = new Scanner(System.in);
         System.out.print("Introduce tu nombre completo --> ");
-        String leido = teclado.nextLine();
-        int posicion = leido.indexOf(' ');
+        leido = teclado.nextLine();
+        posicion = leido.indexOf(' ');
         if (posicion >= 0) {
             System.out.println("Nombre: " + leido.substring(0, posicion));
             System.out.println("Apellido: " + leido.substring(posicion + 1));
         } else {
             System.out.println("Sin espacio; cadena completa: " + leido);
         }
-        teclado.close();
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U03 StringBuilderIntro",
+          texto: "U03 StringBuilder",
         },
         {
           kind: "p",
-          texto: "ver que StringBuilder es mutable: append\r\nmodifica el mismo objeto. En bucles con muchas concatenaciones evita crear un\r\nString nuevo en cada paso (a diferencia de += con String).",
-        },
-        {
-          kind: "p",
-          texto: "Bloque anterior: . Siguiente: .\r\nPractica: E09_StringBuilder en ejercicios/pendientes y ejercicios/resueltos.",
-        },
-        {
-          kind: "p",
-          texto: "Bloque anterior: . Siguiente: . Practica: E09_StringBuilder en ejercicios/pendientes y ejercicios/resueltos.",
+          texto: "ver que StringBuilder es mutable. append modifica el mismo objeto,\ninsert, delete, deleteCharAt, replace, setCharAt y\nreverse tambien. En bucles con muchas concatenaciones evita crear un String\nnuevo en cada vuelta, a diferencia de += con String.",
         },
         {
           kind: "code",
-          archivo: "U03_StringBuilderIntro.java",
-          codigo: `public class U03_StringBuilderIntro {
+          archivo: "U03_StringBuilder.java",
+          codigo: `public class U03_StringBuilder {
 
     public static void main(String[] args) {
+        StringBuilder constructor = new StringBuilder();
+        StringBuilder editable = new StringBuilder("Hola mundo");
+        StringBuilder enBucle = new StringBuilder();
+        String conMas = "";
+        int numero;
+
         /*
          * StringBuilder no crea un String nuevo en cada modificacion:
          * usa un buffer mutable y al final se obtiene el texto con toString().
          */
-        StringBuilder sb = new StringBuilder();
-        sb.append("Hola");
-        sb.append(' ');
-        sb.append("mundo");
-        sb.append('!');
-        System.out.println("StringBuilder: " + sb.toString());
+        constructor.append("Hola");
+        constructor.append(' ');
+        constructor.append("mundo");
+        constructor.append('!');
+        System.out.println("StringBuilder: " + constructor.toString());
+
+        // Otros metodos que modifican el mismo objeto
+        editable.insert(4, " bello");
+        System.out.println("insert: " + editable);
+        editable.delete(4, 10);
+        System.out.println("delete: " + editable);
+        editable.setCharAt(0, 'h');
+        System.out.println("setCharAt: " + editable);
+        editable.replace(5, 10, "Java");
+        System.out.println("replace: " + editable);
+        editable.deleteCharAt(editable.length() - 1);
+        System.out.println("deleteCharAt: " + editable);
+        System.out.println("reverse: " + editable.reverse());
 
         // Contraste: += con String crea objetos intermedios en cada vuelta
-        String conMas = "";
-        for (int numero = 1; numero <= 5; numero++) {
+        for (numero = 1; numero <= 5; numero++) {
             conMas += numero;
             if (numero < 5) {
                 conMas += ", ";
@@ -3873,9 +4404,8 @@ public class U02_MetodosString {
         System.out.println("Con += (String): " + conMas);
 
         // Preferible en bucles: un solo buffer mutable
-        StringBuilder enBucle = new StringBuilder();
         enBucle.append("Numeros: ");
-        for (int numero = 1; numero <= 5; numero++) {
+        for (numero = 1; numero <= 5; numero++) {
             enBucle.append(numero);
             if (numero < 5) {
                 enBucle.append(", ");
@@ -3887,50 +4417,75 @@ public class U02_MetodosString {
         },
         {
           kind: "h3",
-          texto: "U04 EnvolventesIntro",
+          texto: "U04 Envolventes",
         },
         {
           kind: "p",
-          texto: "usar la libreria estandar de Java para convertir texto a numeros\n(Integer.parseInt, Double.parseDouble), limpiar entrada (trim,\nreemplazo de coma), autoboxing basico y comparacion con equals frente a ==.",
+          texto: "usar la libreria estandar de Java para convertir texto a numeros\n(Integer.parseInt, Double.parseDouble), limpiar la entrada (trim,\ncambio de coma por punto), autoboxing y unboxing, constantes MAX_VALUE y\nMIN_VALUE, metodos de Character y comparacion con equals frente a\n==.",
         },
         {
           kind: "p",
-          texto: "Los tipos envolventes ya se nombraron en UT1; aqui se aplican junto a cadenas.\nBloques de String: , ,\n. Ejercicios E12 y E13 en ejercicios/pendientes y\nejercicios/resueltos.",
+          texto: "Los tipos envolventes ya se nombraron en UT1; aqui se aplican junto a cadenas. Bloque anterior: . Siguiente: . Practica del bloque en ejercicios/pendientes y ejercicios/resueltos, del E31 al E40.",
         },
         {
           kind: "code",
-          archivo: "U04_EnvolventesIntro.java",
+          archivo: "U04_Envolventes.java",
           codigo: `import java.util.Scanner;
 
-public class U04_EnvolventesIntro {
+public class U04_Envolventes {
 
     public static void main(String[] args) {
         String textoEntero = "42";
         String textoDecimal = "3.14";
+        String cadena;
+        int entero;
+        int parteEntera;
+        int primitivo = 10;
+        double decimal;
+        double leido;
+        Integer envolvente;
+        Integer otro;
+        Integer caja;
+        Scanner teclado = new Scanner(System.in);
 
-        int entero = Integer.parseInt(textoEntero);
-        double decimal = Double.parseDouble(textoDecimal);
-
-        Integer envolvente = entero;
-        Integer otro = Integer.valueOf("42");
+        entero = Integer.parseInt(textoEntero);
+        decimal = Double.parseDouble(textoDecimal);
+        envolvente = entero;
+        otro = Integer.valueOf("42");
 
         System.out.println("Entero: " + entero);
         System.out.println("Decimal: " + decimal);
         System.out.println("Autoboxing: " + envolvente);
         System.out.println("valueOf: " + otro);
         System.out.println("equals: " + envolvente.equals(otro));
-        System.out.println("== (referencias distintas): " + (envolvente == otro));
 
-        // Entrada por teclado: validar/limpiar antes de parsear
-        Scanner teclado = new Scanner(System.in);
+        // Autoboxing (int a Integer) y unboxing (Integer a int)
+        caja = primitivo;
+        entero = caja + 5;
+        System.out.println("Unboxing en la suma: " + entero);
+
+        // Constantes de cada envolvente
+        System.out.println("Integer.MAX_VALUE: " + Integer.MAX_VALUE);
+        System.out.println("Integer.MIN_VALUE: " + Integer.MIN_VALUE);
+
+        // Metodos de Character
+        System.out.println("isDigit('7'): " + Character.isDigit('7'));
+        System.out.println("isLetter('7'): " + Character.isLetter('7'));
+        System.out.println("toUpperCase('a'): " + Character.toUpperCase('a'));
+
+        // Cache de Integer: entre -128 y 127 == puede dar true; fuera no
+        System.out.println("100 == 100: " + (Integer.valueOf(100) == Integer.valueOf(100)));
+        System.out.println("1000 == 1000: " + (Integer.valueOf(1000) == Integer.valueOf(1000)));
+        System.out.println("1000 equals 1000: " + Integer.valueOf(1000).equals(Integer.valueOf(1000)));
+
+        // Entrada por teclado: limpiar antes de parsear
         System.out.print("Introduce un numero (usa . o ,) --> ");
-        String cadena = teclado.nextLine();
+        cadena = teclado.nextLine();
         cadena = cadena.replace(',', '.').trim();
-        double leido = Double.parseDouble(cadena);
-        int parteEntera = (int) leido;
+        leido = Double.parseDouble(cadena);
+        parteEntera = (int) leido;
         System.out.println("Double.parseDouble: " + leido);
         System.out.println("Casteo a int: " + parteEntera);
-        teclado.close();
     }
 }`,
         },
@@ -3940,11 +4495,11 @@ public class U04_EnvolventesIntro {
         },
         {
           kind: "p",
-          texto: "entender por que == no sirve para comparar el\ncontenido de dos String y usar equals /\nequalsIgnoreCase.",
+          texto: "entender por que == no sirve para comparar el contenido de dos\nString y usar equals / equalsIgnoreCase. Poner la constante delante\n(\"XOVE\".equals(texto)) evita un fallo si la variable es null.",
         },
         {
           kind: "p",
-          texto: "Relacionado con la practica Galicia tarifas (U2T1) y con E12 ejercicio 1.",
+          texto: "Bloque anterior: . Siguiente: . Relacionado con la practica Galicia tarifas (U2T1). Practica del bloque en ejercicios/pendientes y ejercicios/resueltos, del E41 al E50.",
         },
         {
           kind: "code",
@@ -3952,12 +4507,11 @@ public class U04_EnvolventesIntro {
           codigo: `public class U05_CompararStringsEquals {
 
     public static void main(String[] args) {
-        String literal;
+        String literal = "XOVE";
+        String otroLiteral = "XOVE";
         String desdeTeclado;
-        String otroLiteral;
+        String vacio = null;
 
-        literal = "XOVE";
-        otroLiteral = "XOVE";
         /*
          * MAL para contenido: == pregunta si son EL MISMO objeto en memoria.
          * Dos literales iguales a veces comparten objeto (pool), y parece que
@@ -3965,14 +4519,74 @@ public class U04_EnvolventesIntro {
          */
         System.out.println("literal == otroLiteral -> " + (literal == otroLiteral));
 
-        /*
-         * Simulamos un texto "leido": new String crea otro objeto.
-         */
+        // Simulamos un texto leido: new String crea otro objeto
         desdeTeclado = new String("XOVE");
         System.out.println("literal == desdeTeclado -> " + (literal == desdeTeclado));
         System.out.println("literal.equals(desdeTeclado) -> " + literal.equals(desdeTeclado));
-        System.out.println("equalsIgnoreCase(\\"xove\\") -> "
-                + literal.equalsIgnoreCase("xove"));
+        System.out.println("equalsIgnoreCase(\\"xove\\") -> " + literal.equalsIgnoreCase("xove"));
+
+        // Con null, la constante delante no falla
+        System.out.println("\\"XOVE\\".equals(null) -> " + "XOVE".equals(vacio));
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U06 Repaso",
+        },
+        {
+          kind: "p",
+          texto: "juntar en un solo programa lo visto en los cinco bloques anteriores. Inmutabilidad\n(U01), metodos de String (U02), StringBuilder (U03), conversion con envolventes\n(U04) y comparacion con equals (U05).",
+        },
+        {
+          kind: "p",
+          texto: "Ejemplo: se parte una lista de notas en texto, se convierten a numeros, se acumula un resumen y se comprueba el resultado con equals.",
+        },
+        {
+          kind: "p",
+          texto: "Bloque anterior: . Los ejercicios del E01 al E50 cubren cada bloque en ejercicios/pendientes y ejercicios/resueltos.",
+        },
+        {
+          kind: "code",
+          archivo: "U06_Repaso.java",
+          codigo: `public class U06_Repaso {
+
+    public static void main(String[] args) {
+        String lineaNotas = "  7, 5, abc, 9 ,10  ";
+        String[] partes;
+        StringBuilder resumen = new StringBuilder();
+        String textoLimpio;
+        int nota;
+        int suma = 0;
+        int validas = 0;
+        int posicion;
+
+        // U01 y U02: trim devuelve un String nuevo; split separa por comas
+        textoLimpio = lineaNotas.trim();
+        partes = textoLimpio.split(",");
+
+        // U03: un StringBuilder acumula el resumen sin crear Strings intermedios
+        resumen.append("Notas validas:");
+        for (posicion = 0; posicion < partes.length; posicion++) {
+            try {
+                // U04: parseInt convierte el texto; trim quita espacios de cada parte
+                nota = Integer.parseInt(partes[posicion].trim());
+                suma += nota;
+                validas++;
+                resumen.append(' ').append(nota);
+            } catch (NumberFormatException excepcion) {
+                System.out.println("Se ignora: " + partes[posicion].trim());
+            }
+        }
+        System.out.println(resumen);
+        System.out.println("Validas: " + validas + ", suma: " + suma);
+
+        // U05: comparar contenido con equals, nunca con ==
+        if ("Notas validas: 7 5 9 10".equals(resumen.toString())) {
+            System.out.println("El resumen coincide");
+        } else {
+            System.out.println("El resumen es distinto");
+        }
     }
 }`,
         },
@@ -3980,69 +4594,68 @@ public class U04_EnvolventesIntro {
           kind: "ejercicio",
           titulo: "E01 CrearYConcatenarStrings",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Crea dos String, Juan y Perez, concatenalos con un espacio y muestra Nombre completo: y Hola, con el resultado.",
+          enunciado: "OBJETIVO: Crea dos String, Juan y Perez, concatenalos con un espacio y muestra Nombre\ncompleto: y Hola, con el resultado.",
           solucion: `public class E01_CrearYConcatenarStrings_Resuelto {
     public static void main(String[] args) {
         String nombre = "Juan";
         String apellido = "Perez";
-        String nombreCompleto = nombre + " " + apellido;
+        String nombreCompleto;
+
+        nombreCompleto = nombre + " " + apellido;
         System.out.println("Nombre completo: " + nombreCompleto);
-        System.out.println("Hola, " + nombre + " " + apellido);
+        System.out.println("Hola, " + nombreCompleto);
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "E02 LongitudString",
+          titulo: "E02 ConcatNoModifica",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Crea el String Programacion en Java y muestra su longitud con length().",
-          solucion: `public class E02_LongitudString_Resuelto {
+          enunciado: "OBJETIVO: Crea el String Hola y otro con concat(\" mundo\") sin tocar el original. Muestra los\ndos y comprueba con equals que el original sigue siendo Hola.",
+          solucion: `public class E02_ConcatNoModifica_Resuelto {
     public static void main(String[] args) {
-        String texto = "Programacion en Java";
-        int longitud = texto.length();
-        System.out.println("El texto \\"" + texto + "\\" tiene " + longitud + " caracteres");
-        System.out.println("Longitud: " + texto.length());
+        String original = "Hola";
+        String ampliado;
+        boolean sigueIgual;
+
+        ampliado = original.concat(" mundo");
+        sigueIgual = original.equals("Hola");
+        System.out.println("original: " + original);
+        System.out.println("ampliado: " + ampliado);
+        System.out.println("original sigue siendo Hola: " + sigueIgual);
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "E03 CompararStrings",
+          titulo: "E03 ConcatSinAsignar",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Compara Hola con Hola y Hola con Adios usando equals. Imprime si son iguales.",
-          solucion: `public class E03_CompararStrings_Resuelto {
+          enunciado: "OBJETIVO: Llama a concat sobre Agustin sin guardar el resultado y muestra que el nombre no\ncambia. Despues asigna el resultado a la misma variable y vuelve a mostrarlo.",
+          solucion: `public class E03_ConcatSinAsignar_Resuelto {
     public static void main(String[] args) {
-        String texto1 = "Hola";
-        String texto2 = "Hola";
-        String texto3 = "Adios";
-        boolean sonIguales1 = texto1.equals(texto2);
-        boolean sonIguales2 = texto1.equals(texto3);
-        System.out.println("¿'" + texto1 + "' es igual a '" + texto2 + "'? " + sonIguales1);
-        System.out.println("¿'" + texto1 + "' es igual a '" + texto3 + "'? " + sonIguales2);
-        if (texto1.equals(texto2)) {
-            System.out.println("Los textos son iguales");
-        } else {
-            System.out.println("Los textos son diferentes");
-        }
+        String nombre = "Agustin";
+
+        nombre.concat(" Pina");
+        System.out.println("Sin asignar: " + nombre);
+        nombre = nombre.concat(" Pina");
+        System.out.println("Asignando: " + nombre);
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "E04 CharAtYSubstring",
+          titulo: "E04 MasIgualCreaNuevo",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Con el String Programacion muestra el primer caracter, el ultimo, la subcadena de 0 a 4 y el texto desde la posicion 4.",
-          solucion: `public class E04_CharAtYSubstring_Resuelto {
+          enunciado: "OBJETIVO: Parte de Daniel, guarda una copia de la referencia y usa += para anadir un espacio\ny Masso. Muestra la variable y la copia para comprobar que el texto original no se ha\nmodificado.",
+          solucion: `public class E04_MasIgualCreaNuevo_Resuelto {
     public static void main(String[] args) {
-        String texto = "Programacion";
-        char primerCaracter = texto.charAt(0);
-        System.out.println("Primer caracter: " + primerCaracter);
-        char ultimoCaracter = texto.charAt(texto.length() - 1);
-        System.out.println("Ultimo caracter: " + ultimoCaracter);
-        String subcadena = texto.substring(0, 4);
-        System.out.println("Subcadena (0-4): " + subcadena);
-        String desdeMedio = texto.substring(4);
-        System.out.println("Desde la posicion 4 hasta el final: " + desdeMedio);
+        String nombre = "Daniel";
+        String antiguo = nombre;
+
+        nombre += " Masso";
+        System.out.println("nombre: " + nombre);
+        System.out.println("antiguo: " + antiguo);
+        System.out.println("Son el mismo objeto: " + (nombre == antiguo));
     }
 }`,
         },
@@ -4055,16 +4668,12 @@ public class U04_EnvolventesIntro {
       slug: "arrays",
       orden: 11,
       titulo: "Arrays",
-      resumen: "Practica en ejercicios/pendientes y ejercicios/resueltos\r\n(E01–E32). Teoria en orden: U01–U03 (base 1D), U04–U07 (copiar, sumar,\r\ninsertar, extremos), U08–U10 (",
-      lecturaMin: 26,
+      resumen: "Clase introductoria a los arrays de una dimension.",
+      lecturaMin: 27,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 IntroduccionArrays",
-        },
-        {
-          kind: "p",
-          texto: "Practica en ejercicios/pendientes y ejercicios/resueltos\r\n(E01–E32). Teoria en orden: U01–U03 (base 1D), U04–U07 (copiar, sumar,\r\ninsertar, extremos), U08–U10 (bidimensionales, recorridos, burbuja).",
+          texto: "U01 Arrays",
         },
         {
           kind: "p",
@@ -4076,8 +4685,8 @@ public class U04_EnvolventesIntro {
         },
         {
           kind: "code",
-          archivo: "U01_IntroduccionArrays.java",
-          codigo: `public class U01_IntroduccionArrays {
+          archivo: "U01_Arrays.java",
+          codigo: `public class U01_Arrays {
 
     public static void main(String[] args) {
 
@@ -4224,7 +4833,7 @@ public class U02_ArraysBucles {
         },
         {
           kind: "p",
-          texto: "copiar un array en otro independiente (mismo tamano y valores)\r\ny entender por que destino = origen no duplica el array.",
+          texto: "copiar un array en otro independiente (mismo tamano y valores)\ny entender por que destino = origen no duplica el array.",
         },
         {
           kind: "p",
@@ -4286,7 +4895,7 @@ public class U02_ArraysBucles {
         },
         {
           kind: "p",
-          texto: "sumar dos arrays de la misma longitud posicion a posicion\r\ny guardar el resultado en un tercer array.",
+          texto: "sumar dos arrays de la misma longitud posicion a posicion\ny guardar el resultado en un tercer array.",
         },
         {
           kind: "p",
@@ -4330,7 +4939,7 @@ public class U02_ArraysBucles {
         },
         {
           kind: "p",
-          texto: "copiar un array pequeno dentro de uno mas grande a partir\r\nde una posicion de inicio, sin salirse y dejando el resto del destino intacto.",
+          texto: "copiar un array pequeno dentro de uno mas grande a partir\nde una posicion de inicio, sin salirse y dejando el resto del destino intacto.",
         },
         {
           kind: "p",
@@ -4379,11 +4988,7 @@ public class U02_ArraysBucles {
         },
         {
           kind: "p",
-          texto: "localizar la primera posicion del minimo y la ultima del\r\nmaximo, y calcular una media saltando esas dos posiciones (estilo U2A9).",
-        },
-        {
-          kind: "p",
-          texto: "Practica en E32_ArrayPrimeraMinUltimaMax y en la practica\r\nGalicia CIFP JudgesScore (U2A9).",
+          texto: "localizar la primera posicion del minimo y la ultima del\nmaximo, y calcular una media saltando esas dos posiciones (estilo U2A9).",
         },
         {
           kind: "p",
@@ -4458,11 +5063,11 @@ public class U02_ArraysBucles {
         },
         {
           kind: "p",
-          texto: "Practica en ejercicios/pendientes y ejercicios/resueltos, del E16 al E21.",
+          texto: "Arrays bidimensionales: declaracion, asignacion y lectura de valores.",
         },
         {
           kind: "p",
-          texto: "Arrays bidimensionales: declaracion, asignacion y lectura de valores.",
+          texto: "Practica en ejercicios/pendientes y ejercicios/resueltos, del E16 al E21.",
         },
         {
           kind: "code",
@@ -4569,7 +5174,7 @@ public class U02_ArraysBucles {
         },
         {
           kind: "p",
-          texto: "recorrer el array varias veces intercambiando pares\r\nadyacentes desordenados hasta dejarlo ascendente. Practica en\r\nejercicios/pendientes y ejercicios/resueltos, el E12\r\n(E12_ArrayOrdenarBurbuja).",
+          texto: "recorrer el array varias veces intercambiando pares\nadyacentes desordenados hasta dejarlo ascendente. Practica en\nejercicios/pendientes y ejercicios/resueltos, el E12\n(E12_ArrayOrdenarBurbuja).",
         },
         {
           kind: "code",
@@ -4622,7 +5227,7 @@ public class U10_ArrayBurbuja {
         },
         {
           kind: "p",
-          texto: "buscar la primera aparicion de un valor y contar cuantas\r\nveces aparece en un array (patrones de U2A8).",
+          texto: "buscar la primera aparicion de un valor y contar cuantas\nveces aparece en un array (patrones de U2A8).",
         },
         {
           kind: "code",
@@ -4655,10 +5260,41 @@ public class U10_ArrayBurbuja {
 }`,
         },
         {
+          kind: "h3",
+          texto: "U12 Repaso",
+        },
+        {
+          kind: "p",
+          texto: "Repaso de arrays — recorrido, suma, máximo y copia.",
+        },
+        {
+          kind: "code",
+          archivo: "U12_Repaso.java",
+          codigo: `public class U12_Repaso {
+
+    public static void main(String[] args) {
+        int[] notas = { 4, 7, 9, 6 };
+        int suma = 0;
+        int maximo = notas[0];
+        for (int indice = 0; indice < notas.length; indice++) {
+            suma += notas[indice];
+            if (notas[indice] > maximo) {
+                maximo = notas[indice];
+            }
+        }
+        int[] copia = new int[notas.length];
+        for (int indice = 0; indice < notas.length; indice++) {
+            copia[indice] = notas[indice];
+        }
+        System.out.println("suma=" + suma + " maximo=" + maximo + " copia[0]=" + copia[0]);
+    }
+}`,
+        },
+        {
           kind: "ejercicio",
           titulo: "E01 ArrayUnidimensional",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Crea un array de numeros enteros con 5 elementos, asignales valores y muestra todos los valores del array usando un bucle for int[] ejemplo = new int[] {4, 6, 5, 7, 2} Eso significa que el Array tiene 5 cajitas, una cosa es el valor dentro de las cajitas y otra la posicion que tienen las cajitas, ejemplo Valores = [4][6][5][7][2] Posiciones = [0][1][2][3][4]",
+          enunciado: "OBJETIVO: Crea un array de numeros enteros con 5 elementos, asignales valores y muestra todos\nlos valores del array usando un bucle for.\n\nEjemplo: int[] ejemplo = new int[] {4, 6, 5, 7, 2}\nEl array tiene 5 casillas: una cosa es el valor de cada casilla y otra la posicion que ocupa.\nValores    = [4][6][5][7][2]\nPosiciones = [0][1][2][3][4]",
           solucion: `public class E01_ArrayUnidimensional_Resuelto {
     public static void main(String[] args) {
         // Crear array de 5 elementos
@@ -4683,7 +5319,7 @@ public class U10_ArrayBurbuja {
           kind: "ejercicio",
           titulo: "E02 ArrayConFuncion",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Crea un array de numeros enteros con 5 elementos y asignales valores. Crea una funcion llamada mostrarArray que reciba el array como parametro y muestre todos sus valores usando un bucle for. Llamala desde el main int[] ejemplo = new int[] {4, 6, 5, 7, 2} Eso significa que el Array tiene 5 cajitas, una cosa es el valor dentro de las cajitas y otra la posicion que tienen las cajitas, ejemplo Valores = [4][6][5][7][2] Posiciones = [0][1][2][3][4]",
+          enunciado: "OBJETIVO: Crea un array de numeros enteros con 5 elementos y asignales valores. Crea una funcion\nllamada mostrarArray que reciba el array como parametro y muestre todos sus valores usando un\nbucle for. Llamala desde el main.\n\nEjemplo: int[] ejemplo = new int[] {4, 6, 5, 7, 2}\nEl array tiene 5 casillas: una cosa es el valor de cada casilla y otra la posicion que ocupa.\nValores    = [4][6][5][7][2]\nPosiciones = [0][1][2][3][4]",
           solucion: `public class E02_ArrayConFuncion_Resuelto {
     
     /**
@@ -4710,7 +5346,7 @@ public class U10_ArrayBurbuja {
           kind: "ejercicio",
           titulo: "E03 ArrayConIf",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Crea un array de numeros enteros con 6 elementos y asignales valores. Usa un bucle for para recorrer el array y un if para mostrar solo los numeros mayores que 5 int[] ejemplo = new int[] {4, 6, 5, 7, 2} Eso significa que el Array tiene 5 cajitas, una cosa es el valor dentro de las cajitas y otra la posicion que tienen las cajitas, ejemplo Valores = [4][6][5][7][2] Posiciones = [0][1][2][3][4]",
+          enunciado: "OBJETIVO: Crea un array de numeros enteros con 6 elementos y asignales valores. Usa un bucle for\npara recorrer el array y un if para mostrar solo los numeros mayores que 5.\n\nEjemplo: int[] ejemplo = new int[] {4, 6, 5, 7, 2}\nEl array tiene 5 casillas: una cosa es el valor de cada casilla y otra la posicion que ocupa.\nValores    = [4][6][5][7][2]\nPosiciones = [0][1][2][3][4]",
           solucion: `public class E03_ArrayConIf_Resuelto {
     public static void main(String[] args) {
         // Crear array de 6 elementos y asignar valores
@@ -4730,7 +5366,7 @@ public class U10_ArrayBurbuja {
           kind: "ejercicio",
           titulo: "E04 ArraySumarElementos",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Crea un array de numeros enteros con 5 elementos y asignales valores. Crea una funcion llamada sumarArray que reciba el array como parametro, use un bucle for para sumar todos sus elementos y retorne el resultado. Llamala desde el main y muestra la suma int[] ejemplo = new int[] {4, 6, 5, 7, 2} Eso significa que el Array tiene 5 cajitas, una cosa es el valor dentro de las cajitas y otra la posicion que tienen las cajitas, ejemplo Valores = [4][6][5][7][2] Posiciones = [0][1][2][3][4]",
+          enunciado: "OBJETIVO: Crea un array de numeros enteros con 5 elementos y asignales valores. Crea una funcion\nllamada sumarArray que reciba el array como parametro, use un bucle for para sumar todos sus\nelementos y retorne el resultado. Llamala desde el main y muestra la suma.\n\nEjemplo: int[] ejemplo = new int[] {4, 6, 5, 7, 2}\nEl array tiene 5 casillas: una cosa es el valor de cada casilla y otra la posicion que ocupa.\nValores    = [4][6][5][7][2]\nPosiciones = [0][1][2][3][4]",
           solucion: `public class E04_ArraySumarElementos_Resuelto {
     
     /**
@@ -4765,8 +5401,8 @@ public class U10_ArrayBurbuja {
       slug: "arraylist-y-mapas",
       orden: 12,
       titulo: "ArrayList y mapas",
-      resumen: "Practica en ejercicios/pendientes y ejercicios/resueltos, del E01 al E10.",
-      lecturaMin: 23,
+      resumen: "Clase introductoria a : listas dinamicas que crecen y se reducen en ejecucion.",
+      lecturaMin: 24,
       bloques: [
         {
           kind: "h3",
@@ -4774,15 +5410,15 @@ public class U10_ArrayBurbuja {
         },
         {
           kind: "p",
-          texto: "Practica en ejercicios/pendientes y ejercicios/resueltos, del E01 al E10.",
-        },
-        {
-          kind: "p",
           texto: "Clase introductoria a : listas dinamicas que crecen y se reducen en ejecucion.",
         },
         {
+          kind: "p",
+          texto: "Practica en ejercicios/pendientes y ejercicios/resueltos, del E01 al E10.",
+        },
+        {
           kind: "code",
-          archivo: "U01_ArrayListIntro.java",
+          archivo: "U01_ArrayList.java",
           codigo: `import java.util.ArrayList;
 
 public class U01_ArrayListIntro {
@@ -5180,7 +5816,7 @@ public class U05_ArrayListConcesionario {
         },
         {
           kind: "code",
-          archivo: "U06_MapasIntro.java",
+          archivo: "U06_Mapas.java",
           codigo: `import java.util.HashMap;
 
 public class U06_MapasIntro {
@@ -5298,7 +5934,7 @@ public class U07_MapasOperacionesYRecorridos {
         },
         {
           kind: "code",
-          archivo: "U08_SetIntro.java",
+          archivo: "U08_Set.java",
           codigo: `import java.util.HashSet;
 
 public class U08_SetIntro {
@@ -5430,7 +6066,7 @@ public class U09_SetOperacionesYRecorridos {
         },
         {
           kind: "code",
-          archivo: "U10_LinkedListIntro.java",
+          archivo: "U10_LinkedList.java",
           codigo: `import java.util.LinkedList;
 
 public class U10_LinkedListIntro {
@@ -5558,10 +6194,45 @@ public class U11_LinkedListOperacionesYExtremos {
 }`,
         },
         {
+          kind: "h3",
+          texto: "U12 Repaso",
+        },
+        {
+          kind: "p",
+          texto: "Repaso ArrayList, Map y Set en un solo recorrido.",
+        },
+        {
+          kind: "code",
+          archivo: "U12_Repaso.java",
+          codigo: `import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+public class U12_Repaso {
+
+    public static void main(String[] args) {
+        List<String> nombres = new ArrayList<>();
+        nombres.add("Ana");
+        nombres.add("Luis");
+        nombres.add("Ana");
+
+        Set<String> unicos = new HashSet<>(nombres);
+        Map<String, Integer> longitudes = new HashMap<>();
+        for (String nombre : unicos) {
+            longitudes.put(nombre, nombre.length());
+        }
+        System.out.println("lista=" + nombres.size() + " unicos=" + unicos + " longitudes=" + longitudes);
+    }
+}`,
+        },
+        {
           kind: "ejercicio",
           titulo: "E01 ArrayListBasico",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Crea un ArrayList de Integer, anade 4, 6, 5, 7 y 2, y muestralos con un for usando size y get.",
+          enunciado: "OBJETIVO: Crea un ArrayList de Integer, anade 4, 6, 5, 7 y 2, y muestralos con un for usando\nsize y get.",
           solucion: `import java.util.ArrayList;
 
 public class E01_ArrayListBasico_Resuelto {
@@ -5584,7 +6255,7 @@ public class E01_ArrayListBasico_Resuelto {
           kind: "ejercicio",
           titulo: "E02 ArrayListConFuncion",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Crea un ArrayList con Java, SQL, HTML y CSS, y una funcion mostrarLista que reciba la lista y la imprima.",
+          enunciado: "OBJETIVO: Crea un ArrayList con Java, SQL, HTML y CSS, y una funcion mostrarLista que reciba la\nlista y la imprima.",
           solucion: `import java.util.ArrayList;
 
 public class E02_ArrayListConFuncion_Resuelto {
@@ -5615,13 +6286,15 @@ public class E02_ArrayListConFuncion_Resuelto {
 public class E03_ArrayListBuscarMayor_Resuelto {
     public static void main(String[] args) {
         ArrayList<Integer> lista = new ArrayList<>();
+        int mayor;
+
         lista.add(12);
         lista.add(7);
         lista.add(30);
         lista.add(4);
         lista.add(18);
 
-        int mayor = buscarMayor(lista);
+        mayor = buscarMayor(lista);
         System.out.println("El mayor valor es: " + mayor);
     }
 
@@ -5640,7 +6313,7 @@ public class E03_ArrayListBuscarMayor_Resuelto {
           kind: "ejercicio",
           titulo: "E04 ArrayListEliminar",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Crea la lista Ana, Luis, Marta y Pedro. Elimina Ana y comprueba con contains si sigue en la lista.",
+          enunciado: "OBJETIVO: Crea la lista Ana, Luis, Marta y Pedro. Elimina Ana y comprueba con contains si sigue\nen la lista.",
           solucion: `import java.util.ArrayList;
 
 public class E04_ArrayListEliminar_Resuelto {
@@ -5667,33 +6340,458 @@ public class E04_ArrayListEliminar_Resuelto {
       slug: "estructuras-avanzadas",
       orden: 13,
       titulo: "Estructuras de datos avanzadas",
-      resumen: "Teoria: genericos, regex y datos de intercambio (RA6).",
+      resumen: "escribir clases y metodos que funcionen con varios tipos sin duplicar\ncodigo y sin casteos, dejando que el compilador detecte los errores de tipo.",
       lecturaMin: 8,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 GenericosRegexIntro",
+          texto: "U01 Genericos",
         },
         {
           kind: "p",
-          texto: "Teoria: genericos, regex y datos de intercambio (RA6).",
+          texto: "escribir clases y metodos que funcionen con varios tipos sin duplicar\ncodigo y sin casteos, dejando que el compilador detecte los errores de tipo.",
+        },
+        {
+          kind: "p",
+          texto: "Un parametro de tipo se escribe entre < > (por convencion T, A, B, E).",
+        },
+        {
+          kind: "p",
+          texto: "Los genericos solo trabajan con objetos: usa Integer en lugar de int.",
+        },
+        {
+          kind: "p",
+          texto: "<T extends Comparable<T>> limita el tipo a los que se pueden comparar.",
         },
         {
           kind: "code",
-          archivo: "U01_GenericosRegexIntro.java",
-          codigo: `public class U01_GenericosRegexIntro {
+          archivo: "U01_Genericos.java",
+          codigo: `import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
 
-    private U01_GenericosRegexIntro() {
+public class U01_Genericos {
+
+    /*
+     * Clase generica: T es un tipo que se decide al crear el objeto.
+     * Caja<String> guarda String; Caja<Integer> guarda Integer.
+     */
+    static class Caja<T> {
+        private T contenido;
+
+        public void guardar(T contenido) {
+            this.contenido = contenido;
+        }
+
+        public T obtener() {
+            return contenido;
+        }
+    }
+
+    /*
+     * Dos parametros de tipo: cada uno puede ser distinto.
+     */
+    static class Par<A, B> {
+        private final A primero;
+        private final B segundo;
+
+        public Par(A primero, B segundo) {
+            this.primero = primero;
+            this.segundo = segundo;
+        }
+
+        public A getPrimero() {
+            return primero;
+        }
+
+        public B getSegundo() {
+            return segundo;
+        }
+    }
+
+    /*
+     * Metodo generico: el <T> va antes del tipo de retorno.
+     * Sirve para cualquier lista sin escribir un metodo por tipo.
+     */
+    static <T> void mostrarLista(List<T> lista) {
+        int posicion;
+
+        for (posicion = 0; posicion < lista.size(); posicion++) {
+            System.out.println("  " + posicion + ": " + lista.get(posicion));
+        }
+    }
+
+    /*
+     * Tipo acotado: T debe implementar Comparable<T> para poder usar compareTo.
+     */
+    static <T extends Comparable<T>> T mayor(T primero, T segundo) {
+        T resultado;
+
+        if (primero.compareTo(segundo) >= 0) {
+            resultado = primero;
+        } else {
+            resultado = segundo;
+        }
+        return resultado;
+    }
+
+    /*
+     * Comodin: acepta List<Integer>, List<Double>... (cualquier subtipo de Number).
+     * Con comodin se puede leer, pero no anadir elementos a la lista.
+     */
+    static double sumar(List<? extends Number> lista) {
+        double suma = 0;
+
+        for (Number numero : lista) {
+            suma += numero.doubleValue();
+        }
+        return suma;
+    }
+
+    private static void demoClaseGenerica(Scanner teclado) {
+        Caja<String> cajaNombre = new Caja<>();
+        Caja<Integer> cajaEdad = new Caja<>();
+        Par<String, Integer> alumno;
+        String nombre;
+        int edad;
+
+        System.out.println("\\n--- Clase generica: Caja<T> y Par<A, B> ---");
+        System.out.print("Nombre: ");
+        nombre = teclado.nextLine();
+        System.out.print("Edad: ");
+        edad = Integer.parseInt(teclado.nextLine());
+
+        cajaNombre.guardar(nombre);
+        cajaEdad.guardar(edad);
+        alumno = new Par<>(cajaNombre.obtener(), cajaEdad.obtener());
+
+        System.out.println("Caja<String>: " + cajaNombre.obtener());
+        System.out.println("Caja<Integer>: " + cajaEdad.obtener());
+        System.out.println("Par: " + alumno.getPrimero() + " tiene " + alumno.getSegundo() + " anios");
+    }
+
+    private static void demoColeccionTipada() {
+        ArrayList<String> frutas = new ArrayList<>();
+        String primera;
+
+        System.out.println("\\n--- Coleccion tipada: ArrayList<String> ---");
+        frutas.add("manzana");
+        frutas.add("pera");
+
+        /*
+         * frutas.add(5); no compila: el compilador avisa antes de ejecutar.
+         * Sin genericos (ArrayList sin <>) haria falta un casteo y fallaria en ejecucion.
+         */
+        primera = frutas.get(0);
+        System.out.println("Primera fruta: " + primera);
+    }
+
+    private static void demoMetodosGenericos() {
+        List<Integer> numeros = new ArrayList<>();
+        List<String> nombres = new ArrayList<>();
+        List<Double> decimales = new ArrayList<>();
+
+        System.out.println("\\n--- Metodos genericos ---");
+        numeros.add(7);
+        numeros.add(3);
+        nombres.add("Ana");
+        nombres.add("Luis");
+        decimales.add(1.5);
+        decimales.add(2.25);
+
+        System.out.println("Lista de enteros:");
+        mostrarLista(numeros);
+        System.out.println("Lista de nombres:");
+        mostrarLista(nombres);
+
+        System.out.println("Mayor de 7 y 3: " + mayor(7, 3));
+        System.out.println("Mayor de Ana y Luis: " + mayor("Ana", "Luis"));
+
+        System.out.println("Suma de enteros: " + sumar(numeros));
+        System.out.println("Suma de decimales: " + sumar(decimales));
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        demoClaseGenerica(teclado);
+        demoColeccionTipada();
+        demoMetodosGenericos();
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U02 PatternMatcher",
+        },
+        {
+          kind: "p",
+          texto: "validar, buscar, extraer y reemplazar texto describiendo su forma con\nun patron en lugar de recorrerlo caracter a caracter.",
+        },
+        {
+          kind: "p",
+          texto: "Pattern.compile(regex) crea el patron; patron.matcher(texto) crea el Matcher.",
+        },
+        {
+          kind: "p",
+          texto: "matches() exige que TODO el texto cumpla el patron.",
+        },
+        {
+          kind: "p",
+          texto: "find() busca la siguiente coincidencia dentro del texto.",
+        },
+        {
+          kind: "code",
+          archivo: "U02_PatternMatcher.java",
+          codigo: `import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+public class U02_PatternMatcher {
+
+    private static void demoMatches() {
+        Pattern patronCodigo = Pattern.compile("\\\\d{5}");
+        Matcher comprobador;
+        String[] codigos = {"28013", "2801", "28O13"};
+        int posicion;
+
+        System.out.println("--- matches(): el texto completo cumple el patron ---");
+        for (posicion = 0; posicion < codigos.length; posicion++) {
+            comprobador = patronCodigo.matcher(codigos[posicion]);
+            System.out.println(codigos[posicion] + " -> " + comprobador.matches());
+        }
+
+        /*
+         * Atajo para una sola comprobacion, sin guardar el Pattern.
+         * Si se valida muchas veces, compilar el Pattern una vez es mas eficiente.
+         */
+        System.out.println("Pattern.matches: " + Pattern.matches("[a-z]+", "java"));
+        System.out.println("String.matches: " + "Java".matches("[a-z]+"));
+    }
+
+    private static void demoFind() {
+        Pattern patronNumero = Pattern.compile("\\\\d+");
+        Matcher buscador;
+        String texto = "Pedido 15: 3 cafes y 12 tostadas";
+        int contador = 0;
+
+        System.out.println("\\n--- find(): coincidencias dentro del texto ---");
+        buscador = patronNumero.matcher(texto);
+        while (buscador.find()) {
+            contador++;
+            System.out.println("Coincidencia " + contador + ": " + buscador.group()
+                    + " (posicion " + buscador.start() + " a " + buscador.end() + ")");
+        }
+    }
+
+    private static void demoGrupos() {
+        Pattern patronFecha = Pattern.compile("(\\\\d{2})/(\\\\d{2})/(\\\\d{4})");
+        Matcher comprobador;
+        String fecha = "25/12/2026";
+
+        System.out.println("\\n--- Grupos de captura ---");
+        comprobador = patronFecha.matcher(fecha);
+        if (comprobador.matches()) {
+            System.out.println("Todo: " + comprobador.group(0));
+            System.out.println("Dia: " + comprobador.group(1));
+            System.out.println("Mes: " + comprobador.group(2));
+            System.out.println("Anio: " + comprobador.group(3));
+        }
+    }
+
+    private static void demoFlagsReemplazoYSplit() {
+        Pattern patronJava = Pattern.compile("java", Pattern.CASE_INSENSITIVE);
+        Matcher buscador;
+        String frase = "Java, JAVA y java";
+        String sinEspacios = "uno   dos    tres";
+        String[] partes;
+        int posicion;
+
+        System.out.println("\\n--- Flags, replaceAll y split ---");
+        buscador = patronJava.matcher(frase);
+        System.out.println("Sin distinguir mayusculas: " + buscador.replaceAll("LENGUAJE"));
+        System.out.println("Espacios normalizados: " + sinEspacios.replaceAll("\\\\s+", " "));
+
+        partes = "pan, leche;huevos".split("\\\\s*[,;]\\\\s*");
+        for (posicion = 0; posicion < partes.length; posicion++) {
+            System.out.println("Parte " + posicion + ": " + partes[posicion]);
+        }
+    }
+
+    private static void demoValidacionTeclado(Scanner teclado) {
+        Pattern patronEmail = Pattern.compile("[\\\\w.]+@\\\\w+(\\\\.\\\\w+)+");
+        String email;
+
+        System.out.println("\\n--- Validacion por teclado ---");
+        System.out.print("Escribe un email: ");
+        email = teclado.nextLine();
+
+        if (patronEmail.matcher(email).matches()) {
+            System.out.println("Formato de email valido");
+        } else {
+            System.out.println("Formato de email no valido");
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        demoMatches();
+        demoFind();
+        demoGrupos();
+        demoFlagsReemplazoYSplit();
+        demoValidacionTeclado(teclado);
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "GenericosRegex",
+          titulo: "E01 CajaGenerica",
           dificultad: "Medio",
-          enunciado: "Completa GenericosRegex según el enunciado del material.",
-          solucion: `public class GenericosRegex_RESUELTO {
-    // Resuelto: anadir implementacion didactica progresiva.
+          enunciado: "OBJETIVO:Crea una clase generica Caja<T> con los metodos guardar(T) y obtener(). Pide por\nteclado un nombre y una edad, guardalos en una Caja<String> y en una Caja y\nmuestralos.",
+          solucion: `import java.util.Scanner;
+
+public class E01_CajaGenerica_Resuelto {
+    static class Caja<T> {
+        private T contenido;
+
+        public void guardar(T contenido) {
+            this.contenido = contenido;
+        }
+
+        public T obtener() {
+            return contenido;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        Caja<String> cajaNombre = new Caja<>();
+        Caja<Integer> cajaEdad = new Caja<>();
+        String nombre;
+        int edad;
+
+        System.out.print("Nombre: ");
+        nombre = teclado.nextLine();
+        System.out.print("Edad: ");
+        edad = Integer.parseInt(teclado.nextLine());
+
+        cajaNombre.guardar(nombre);
+        cajaEdad.guardar(edad);
+
+        System.out.println("Caja de String: " + cajaNombre.obtener());
+        System.out.println("Caja de Integer: " + cajaEdad.obtener());
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 ListaStringsTeclado",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO:Crea un ArrayList<String>, pide tres palabras por teclado, guardalas y muestra la\nlista completa y su tamano. Comprueba que el compilador no deja anadir un Integer.",
+          solucion: `import java.util.ArrayList;
+import java.util.Scanner;
+
+public class E02_ListaStringsTeclado_Resuelto {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        ArrayList<String> palabras = new ArrayList<>();
+        String palabra;
+        int contador;
+
+        for (contador = 1; contador <= 3; contador++) {
+            System.out.print("Palabra " + contador + ": ");
+            palabra = teclado.nextLine();
+            palabras.add(palabra);
+        }
+
+        System.out.println("Lista: " + palabras);
+        System.out.println("Tamano: " + palabras.size());
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E03 ParGenerico",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO:Crea una clase generica Par con dos campos de tipos distintos. Pide un nombre\ny una nota decimal por teclado, guardalos en un Par<String, Double> y muestra ambos con los\ngetters.",
+          solucion: `import java.util.Scanner;
+
+public class E03_ParGenerico_Resuelto {
+    static class Par<A, B> {
+        private final A primero;
+        private final B segundo;
+
+        public Par(A primero, B segundo) {
+            this.primero = primero;
+            this.segundo = segundo;
+        }
+
+        public A getPrimero() {
+            return primero;
+        }
+
+        public B getSegundo() {
+            return segundo;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        Par<String, Double> alumno;
+        String nombre;
+        double nota;
+
+        System.out.print("Nombre: ");
+        nombre = teclado.nextLine();
+        System.out.print("Nota: ");
+        nota = Double.parseDouble(teclado.nextLine());
+
+        alumno = new Par<>(nombre, nota);
+
+        System.out.println("Alumno: " + alumno.getPrimero());
+        System.out.println("Nota: " + alumno.getSegundo());
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 MetodoGenericoMostrar",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO:Escribe un metodo generico static <T> void mostrarLista(List<T> lista) que imprima\ncada elemento con su posicion. Usalo con una lista de Integer y otra de String leidas por\nteclado (dos datos de cada tipo).",
+          solucion: `import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class E04_MetodoGenericoMostrar_Resuelto {
+    static <T> void mostrarLista(List<T> lista) {
+        int posicion;
+
+        for (posicion = 0; posicion < lista.size(); posicion++) {
+            System.out.println(posicion + ": " + lista.get(posicion));
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        List<Integer> numeros = new ArrayList<>();
+        List<String> nombres = new ArrayList<>();
+        int contador;
+
+        for (contador = 1; contador <= 2; contador++) {
+            System.out.print("Numero " + contador + ": ");
+            numeros.add(Integer.parseInt(teclado.nextLine()));
+        }
+        for (contador = 1; contador <= 2; contador++) {
+            System.out.print("Nombre " + contador + ": ");
+            nombres.add(teclado.nextLine());
+        }
+
+        System.out.println("Numeros:");
+        mostrarLista(numeros);
+        System.out.println("Nombres:");
+        mostrarLista(nombres);
+    }
 }`,
         },
       ],
@@ -5705,43 +6803,368 @@ public class E04_ArrayListEliminar_Resuelto {
       slug: "repaso-colecciones",
       orden: 14,
       titulo: "Repaso de colecciones",
-      resumen: "punto de entrada del subtema. Ampliar JavaDoc y demos aqui\r\no en mas clases U02_ en la misma carpeta teoria/.",
+      resumen: "comparar arrays, matrices y ArrayList en un mismo programa para\ndecidir cual conviene en cada caso.",
       lecturaMin: 8,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 Repasout4Intro",
+          texto: "U01 RepasoArraysYListas",
         },
         {
           kind: "p",
-          texto: "punto de entrada del subtema. Ampliar JavaDoc y demos aqui\r\no en mas clases U02_ en la misma carpeta teoria/.",
+          texto: "comparar arrays, matrices y ArrayList en un mismo programa para\ndecidir cual conviene en cada caso.",
         },
         {
           kind: "p",
-          texto: "Ejercicios en ejercicios/pendientes y ejercicios/resueltos.\r\nPracticas (si aplica) en practicas/<proyecto>/.",
+          texto: "Array: tamano fijo, acceso por indice, admite primitivos (int[]).",
         },
         {
           kind: "p",
-          texto: "Ejercicios en ejercicios/pendientes y ejercicios/resueltos. Practicas (si aplica) en practicas/<proyecto>/.",
+          texto: "Matriz: array de arrays, se recorre con dos bucles anidados (fila y columna).",
+        },
+        {
+          kind: "p",
+          texto: "ArrayList: tamano variable, solo objetos (ArrayList),",
         },
         {
           kind: "code",
-          archivo: "U01_Repasout4Intro.java",
-          codigo: `public class U01_Repasout4Intro {
+          archivo: "U01_RepasoArraysYListas.java",
+          codigo: `import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Scanner;
 
-    private U01_Repasout4Intro() {
+public class U01_RepasoArraysYListas {
+
+    private static void demoArray(Scanner teclado) {
+        int[] notas = new int[3];
+        int indice;
+        int suma = 0;
+        double media;
+
+        System.out.println("--- Array: tamano fijo ---");
+        for (indice = 0; indice < notas.length; indice++) {
+            System.out.print("Nota " + (indice + 1) + ": ");
+            notas[indice] = Integer.parseInt(teclado.nextLine());
+            suma += notas[indice];
+        }
+        media = (double) suma / notas.length;
+        System.out.println("Media de las notas: " + media);
+    }
+
+    private static void demoMatriz() {
+        int[][] tabla = {{1, 2, 3}, {4, 5, 6}};
+        int fila;
+        int columna;
+        int sumaFila;
+
+        System.out.println("\\n--- Matriz: suma por filas ---");
+        for (fila = 0; fila < tabla.length; fila++) {
+            sumaFila = 0;
+            for (columna = 0; columna < tabla[fila].length; columna++) {
+                sumaFila += tabla[fila][columna];
+            }
+            System.out.println("Fila " + fila + ": " + sumaFila);
+        }
+    }
+
+    private static void demoArrayList() {
+        ArrayList<String> nombres = new ArrayList<>();
+        int posicion;
+
+        System.out.println("\\n--- ArrayList: tamano variable ---");
+        nombres.add("Marta");
+        nombres.add("Alberto");
+        nombres.add("Zoe");
+        System.out.println("Inicial: " + nombres);
+
+        nombres.set(1, "Alejandro");
+        nombres.remove(0);
+        nombres.add("Carlos");
+        Collections.sort(nombres);
+        System.out.println("Tras set, remove, add y sort: " + nombres);
+
+        for (posicion = 0; posicion < nombres.size(); posicion++) {
+            System.out.println(posicion + " -> " + nombres.get(posicion));
+        }
+    }
+
+    private static void demoFiltrarLista() {
+        ArrayList<Integer> numeros = new ArrayList<>();
+        ArrayList<Integer> pares = new ArrayList<>();
+        int contador;
+
+        System.out.println("\\n--- Filtrar una lista ---");
+        for (contador = 1; contador <= 8; contador++) {
+            numeros.add(contador * 3);
+        }
+        for (int numero : numeros) {
+            if (numero % 2 == 0) {
+                pares.add(numero);
+            }
+        }
+        System.out.println("Originales: " + numeros);
+        System.out.println("Pares: " + pares);
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        demoArray(teclado);
+        demoMatriz();
+        demoArrayList();
+        demoFiltrarLista();
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U02 RepasoMapasSetsYRegex",
+        },
+        {
+          kind: "p",
+          texto: "combinar las colecciones que no son listas con los genericos y las\nexpresiones regulares de u03.",
+        },
+        {
+          kind: "p",
+          texto: "HashMap<K, V>: pares clave-valor, sin orden; TreeMap ordena por clave.",
+        },
+        {
+          kind: "p",
+          texto: "HashSet<E>: sin duplicados; add devuelve false si ya estaba.",
+        },
+        {
+          kind: "p",
+          texto: "TreeSet<E>: sin duplicados y ordenado.",
+        },
+        {
+          kind: "code",
+          archivo: "U02_RepasoMapasSetsYRegex.java",
+          codigo: `import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Scanner;
+import java.util.TreeMap;
+import java.util.TreeSet;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+public class U02_RepasoMapasSetsYRegex {
+
+    static <T extends Comparable<T>> T maximo(List<T> lista) {
+        T mayor = lista.get(0);
+
+        for (T elemento : lista) {
+            if (elemento.compareTo(mayor) > 0) {
+                mayor = elemento;
+            }
+        }
+        return mayor;
+    }
+
+    private static void demoMapa() {
+        HashMap<String, Integer> stock = new HashMap<>();
+        String producto = "tornillos";
+
+        System.out.println("--- HashMap: producto -> unidades ---");
+        stock.put("tornillos", 40);
+        stock.put("clavos", 25);
+        stock.put("tornillos", 55);
+
+        System.out.println("Unidades de " + producto + ": " + stock.get(producto));
+        System.out.println("Existe 'bisagras'? " + stock.containsKey("bisagras"));
+        System.out.println("Valor por defecto: " + stock.getOrDefault("bisagras", 0));
+        for (Map.Entry<String, Integer> entrada : stock.entrySet()) {
+            System.out.println(entrada.getKey() + " -> " + entrada.getValue());
+        }
+    }
+
+    private static void demoFrecuencias(Scanner teclado) {
+        TreeMap<String, Integer> frecuencias = new TreeMap<>();
+        String frase;
+        String[] palabras;
+        int posicion;
+
+        System.out.println("\\n--- Contar palabras con TreeMap ---");
+        System.out.print("Escribe una frase: ");
+        frase = teclado.nextLine().trim().toLowerCase();
+        palabras = frase.split("\\\\s+");
+
+        for (posicion = 0; posicion < palabras.length; posicion++) {
+            frecuencias.put(palabras[posicion], frecuencias.getOrDefault(palabras[posicion], 0) + 1);
+        }
+        System.out.println(frecuencias);
+    }
+
+    private static void demoSets() {
+        HashSet<Integer> conjunto = new HashSet<>();
+        TreeSet<Integer> ordenado;
+        int[] datos = {5, 3, 5, 1, 3, 9};
+        int indice;
+        int repetidos = 0;
+
+        System.out.println("\\n--- Set: sin duplicados ---");
+        for (indice = 0; indice < datos.length; indice++) {
+            if (!conjunto.add(datos[indice])) {
+                repetidos++;
+            }
+        }
+        ordenado = new TreeSet<>(conjunto);
+        System.out.println("Unicos ordenados: " + ordenado + " (repetidos: " + repetidos + ")");
+    }
+
+    private static void demoGenericosYRegex() {
+        Pattern patronMatricula = Pattern.compile("\\\\d{4}[BCDFGHJKLMNPRSTVWXYZ]{3}");
+        Matcher comprobador;
+        List<Integer> numeros = List.of(14, 3, 27, 9);
+        String[] matriculas = {"1234BCD", "12BCD", "9876XYZ"};
+        int posicion;
+
+        System.out.println("\\n--- Genericos y regex juntos ---");
+        System.out.println("Maximo de la lista: " + maximo(numeros));
+        for (posicion = 0; posicion < matriculas.length; posicion++) {
+            comprobador = patronMatricula.matcher(matriculas[posicion]);
+            System.out.println(matriculas[posicion] + " valida? " + comprobador.matches());
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        demoMapa();
+        demoFrecuencias(teclado);
+        demoSets();
+        demoGenericosYRegex();
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio01 Repaso",
+          titulo: "E01 ArrayEstadisticas",
           dificultad: "Medio",
-          enunciado: "Ejercicio 01 (repaso): plantilla de practica guiada.\r\n\nObjetivo: repaso integrado.\n\r\nCompletar el metodo main.",
-          solucion: `public class Ejercicio01_Repaso_RESUELTO {
+          enunciado: "OBJETIVO:Lee cinco enteros por teclado en un array y muestra la suma, la media, el maximo y\nel minimo.",
+          solucion: `import java.util.Scanner;
 
+public class E01_ArrayEstadisticas_Resuelto {
     public static void main(String[] args) {
-        System.out.println("Ejercicio de ejemplo: repaso");
+        Scanner teclado = new Scanner(System.in);
+        int[] numeros = new int[5];
+        int indice;
+        int suma = 0;
+        int maximo;
+        int minimo;
+        double media;
+
+        for (indice = 0; indice < numeros.length; indice++) {
+            System.out.print("Numero " + (indice + 1) + ": ");
+            numeros[indice] = Integer.parseInt(teclado.nextLine());
+            suma += numeros[indice];
+        }
+
+        maximo = numeros[0];
+        minimo = numeros[0];
+        for (indice = 1; indice < numeros.length; indice++) {
+            if (numeros[indice] > maximo) {
+                maximo = numeros[indice];
+            }
+            if (numeros[indice] < minimo) {
+                minimo = numeros[indice];
+            }
+        }
+        media = (double) suma / numeros.length;
+
+        System.out.println("Suma: " + suma);
+        System.out.println("Media: " + media);
+        System.out.println("Maximo: " + maximo);
+        System.out.println("Minimo: " + minimo);
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 ArrayInvertido",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO:Lee cinco enteros por teclado en un array y muestralos en orden inverso, del ultimo\nal primero, sin crear un segundo array.",
+          solucion: `import java.util.Scanner;
+
+public class E02_ArrayInvertido_Resuelto {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        int[] numeros = new int[5];
+        int indice;
+
+        for (indice = 0; indice < numeros.length; indice++) {
+            System.out.print("Numero " + (indice + 1) + ": ");
+            numeros[indice] = Integer.parseInt(teclado.nextLine());
+        }
+
+        System.out.println("En orden inverso:");
+        for (indice = numeros.length - 1; indice >= 0; indice--) {
+            System.out.println(numeros[indice]);
+        }
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E03 MatrizSumaFilas",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO:Lee por teclado los seis valores de una matriz de 2 filas y 3 columnas. Muestra la\nsuma de cada fila y la suma total.",
+          solucion: `import java.util.Scanner;
+
+public class E03_MatrizSumaFilas_Resuelto {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        int[][] matriz = new int[2][3];
+        int fila;
+        int columna;
+        int sumaFila;
+        int sumaTotal = 0;
+
+        for (fila = 0; fila < matriz.length; fila++) {
+            for (columna = 0; columna < matriz[fila].length; columna++) {
+                System.out.print("Valor [" + fila + "][" + columna + "]: ");
+                matriz[fila][columna] = Integer.parseInt(teclado.nextLine());
+            }
+        }
+
+        for (fila = 0; fila < matriz.length; fila++) {
+            sumaFila = 0;
+            for (columna = 0; columna < matriz[fila].length; columna++) {
+                sumaFila += matriz[fila][columna];
+            }
+            System.out.println("Suma de la fila " + fila + ": " + sumaFila);
+            sumaTotal += sumaFila;
+        }
+        System.out.println("Suma total: " + sumaTotal);
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 ListaNombresOrdenados",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO:Lee cuatro nombres por teclado en un ArrayList<String>. Muestralos ordenados\nalfabeticamente, elimina el primero de la lista ordenada y muestra la lista final.",
+          solucion: `import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Scanner;
+
+public class E04_ListaNombresOrdenados_Resuelto {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        ArrayList<String> nombres = new ArrayList<>();
+        int contador;
+
+        for (contador = 1; contador <= 4; contador++) {
+            System.out.print("Nombre " + contador + ": ");
+            nombres.add(teclado.nextLine());
+        }
+
+        Collections.sort(nombres);
+        System.out.println("Ordenados: " + nombres);
+
+        nombres.remove(0);
+        System.out.println("Tras eliminar el primero: " + nombres);
     }
 }`,
         },
@@ -5754,33 +7177,29 @@ public class E04_ArrayListEliminar_Resuelto {
       slug: "poo-basica",
       orden: 15,
       titulo: "POO básica",
-      resumen: "distinguir la clase (plantilla con atributos) del\r\nobjeto (instancia concreta creada con new).",
-      lecturaMin: 30,
+      resumen: "Una clase es la plantilla que describe qué datos (atributos) tiene algo. Un objeto es una copia concreta de esa plantilla, creada con el operador new. Con la cl",
+      lecturaMin: 35,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 ClasesIntro",
+          texto: "U01 Clases",
         },
         {
           kind: "p",
-          texto: "distinguir la clase (plantilla con atributos) del\r\nobjeto (instancia concreta creada con new).",
+          texto: "Una clase es la plantilla que describe qué datos (atributos) tiene algo. Un objeto es una copia concreta de esa plantilla, creada con el operador new. Con la clase Coche definimos marca y velocidad una sola vez y después podemos crear tantos coches como queramos.",
         },
         {
           kind: "p",
-          texto: "Practica en ejercicios/01-clases/pendientes y resueltos.",
+          texto: "Los atributos de un objeto se leen y se escriben con el operador punto.",
         },
         {
           kind: "p",
-          texto: "class Coche { String marca; int velocidad;",
-        },
-        {
-          kind: "p",
-          texto: "Coche c = new Coche(); c.marca = \"Toyota\"; }",
+          texto: "Practica en ejercicios/pendientes y ejercicios/resueltos, de E01 a E10.",
         },
         {
           kind: "code",
-          archivo: "U01_ClasesIntro.java",
-          codigo: `public class U01_ClasesIntro {
+          archivo: "U01_Clases.java",
+          codigo: `public class U01_Clases {
 
     static class Coche {
         String marca;
@@ -5789,82 +7208,80 @@ public class E04_ArrayListEliminar_Resuelto {
 
     public static void main(String[] args) {
         Coche coche = new Coche();
+
         coche.marca = "Toyota";
         coche.velocidad = 90;
+
         System.out.println(coche.marca + " a " + coche.velocidad + " km/h");
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U02 ConstructoresIntro",
+          texto: "U02 Constructores",
         },
         {
           kind: "p",
-          texto: "inicializar objetos al crearlos con un metodo especial que lleva\r\nel mismo nombre que la clase. this distingue atributos del objeto de los\r\nparametros.",
+          texto: "Un constructor es un método especial que se ejecuta al crear el objeto con new. Lleva el mismo nombre que la clase y no declara tipo de retorno. Sirve para dar valores iniciales a los atributos.",
         },
         {
           kind: "p",
-          texto: "Practica en ejercicios/ (constructores).",
+          texto: "La palabra this apunta al objeto que se está creando y permite distinguir el atributo del parámetro cuando se llaman igual. Una clase puede tener varios constructores con distintos parámetros (sobrecarga) y uno puede llamar a otro con this(...).",
         },
         {
           kind: "code",
-          archivo: "U02_ConstructoresIntro.java",
-          codigo: `public class U02_ConstructoresIntro {
+          archivo: "U02_Constructores.java",
+          codigo: `public class U02_Constructores {
 
     static class Libro {
         String titulo;
         String autor;
+        int paginas;
 
-        Libro(String titulo, String autor) {
+        Libro(String titulo, String autor, int paginas) {
             this.titulo = titulo;
             this.autor = autor;
+            this.paginas = paginas;
+        }
+
+        Libro(String titulo, String autor) {
+            this(titulo, autor, 0);
         }
     }
 
     public static void main(String[] args) {
-        /*
-         * this permite saber a que objeto se asignan titulo/autor
-         * (libro1 vs libro2) al ejecutar el constructor.
-         */
-        Libro libro1 = new Libro("Don Quijote de la Mancha", "Miguel de Cervantes");
+        Libro libro1 = new Libro("Don Quijote de la Mancha", "Miguel de Cervantes", 863);
         Libro libro2 = new Libro("La granja animal", "George Orwell");
 
         System.out.println(
                 "¡Datos del primer libro!\\n"
                         + "- Titulo: " + libro1.titulo + ".\\n"
-                        + "- Autor: " + libro1.autor + ".\\n");
+                        + "- Autor: " + libro1.autor + ".\\n"
+                        + "- Paginas: " + libro1.paginas + ".\\n");
         System.out.println(
                 "¡Datos del segundo libro!\\n"
                         + "- Titulo: " + libro2.titulo + ".\\n"
-                        + "- Autor: " + libro2.autor + ".\\n");
+                        + "- Autor: " + libro2.autor + ".\\n"
+                        + "- Paginas: " + libro2.paginas + ".\\n");
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U03 EncapsulamientoIntro",
+          texto: "U03 Encapsulamiento",
         },
         {
           kind: "p",
-          texto: "ocultar atributos con private y acceder mediante\r\nmetodos get / set, validando datos cuando haga falta.",
+          texto: "Encapsular es ocultar los atributos con private y dejar que el resto del programa los use solo a través de métodos públicos. Los getters leen el valor y los setters lo modifican, y ahí es donde se valida que el dato tenga sentido.",
         },
         {
           kind: "p",
-          texto: "private - solo visible dentro de la clase.",
-        },
-        {
-          kind: "p",
-          texto: "public getters/setters - interfaz controlada hacia fuera.",
-        },
-        {
-          kind: "p",
-          texto: "Practica en ejercicios/ (encapsulamiento).",
+          texto: "private solo es visible dentro de la propia clase. Los getters y setters públicos son la puerta controlada hacia fuera.",
         },
         {
           kind: "code",
-          archivo: "U03_EncapsulamientoIntro.java",
-          codigo: `public class U03_EncapsulamientoIntro {
+          archivo: "U03_Encapsulamiento.java",
+          codigo: `public class U03_Encapsulamiento {
 
     static class Cuenta {
         private String titular;
@@ -5893,6 +7310,7 @@ public class E04_ArrayListEliminar_Resuelto {
     public static void main(String[] args) {
         Cuenta cuenta1 = new Cuenta("Daniel", 123456.99);
         Cuenta cuenta2 = new Cuenta("Agustin", 2000.56);
+        Cuenta cuenta3 = new Cuenta("Demo", 0);
 
         /*
          * No se puede: cuenta1.titular = "...";  (private)
@@ -5901,10 +7319,9 @@ public class E04_ArrayListEliminar_Resuelto {
         imprimirDatosCuenta(cuenta1);
         imprimirDatosCuenta(cuenta2);
 
-        Cuenta cuenta = new Cuenta("Demo", 0);
-        cuenta.setSaldo(100);
-        cuenta.setSaldo(-50);
-        System.out.println("Saldo tras setSaldo(-50) rechazado: " + cuenta.getSaldo());
+        cuenta3.setSaldo(100);
+        cuenta3.setSaldo(-50);
+        System.out.println("Saldo tras setSaldo(-50) rechazado: " + cuenta3.getSaldo());
     }
 
     public static void imprimirDatosCuenta(Cuenta cuenta) {
@@ -5917,48 +7334,62 @@ public class E04_ArrayListEliminar_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U04 EstaticoIntro",
+          texto: "U04 Estatico",
         },
         {
           kind: "p",
-          texto: "compartir un atributo entre todas las instancias de la clase\r\n(por ejemplo un contador de objetos creados) y generar IDs unicos.",
+          texto: "Un miembro static pertenece a la clase y no a cada objeto. Todas las instancias comparten el mismo atributo estático, por ejemplo un contador de objetos creados que además sirve para generar identificadores únicos.",
+        },
+        {
+          kind: "p",
+          texto: "Un método estático se llama con el nombre de la clase, sin crear ningún objeto, y no puede usar atributos de instancia. Con static final se declaran constantes.",
         },
         {
           kind: "code",
-          archivo: "U04_EstaticoIntro.java",
-          codigo: `public class U04_EstaticoIntro {
+          archivo: "U04_Estatico.java",
+          codigo: `public class U04_Estatico {
 
     static class Usuario {
+        static final String PREFIJO = "ID";
         static int contador = 0;
         String id;
 
         Usuario() {
             contador++;
-            this.id = "ID" + contador;
+            this.id = PREFIJO + contador;
+        }
+
+        static int getContador() {
+            return contador;
         }
     }
 
     public static void main(String[] args) {
-        Usuario u1 = new Usuario();
-        Usuario u2 = new Usuario();
-        Usuario u3 = new Usuario();
-        System.out.println("Usuarios creados: " + Usuario.contador);
-        System.out.println(u1.id + ", " + u2.id + ", " + u3.id);
+        Usuario usuario1 = new Usuario();
+        Usuario usuario2 = new Usuario();
+        Usuario usuario3 = new Usuario();
+
+        System.out.println("Usuarios creados: " + Usuario.getContador());
+        System.out.println(usuario1.id + ", " + usuario2.id + ", " + usuario3.id);
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U05 InstanciasIntro",
+          texto: "U05 Instancias",
         },
         {
           kind: "p",
-          texto: "comprobar que cada objeto mantiene su propio estado: cambiar\r\nun atributo en una instancia no afecta a otra de la misma clase.",
+          texto: "Cada objeto guarda su propio estado. Si cambiamos un atributo en una instancia, las demás instancias de la misma clase no se enteran. Lo que se comparte es la clase (el código), no los valores.",
+        },
+        {
+          kind: "p",
+          texto: "Si queremos ver un objeto en consola de forma legible, sobrescribimos toString con @Override.",
         },
         {
           kind: "code",
-          archivo: "U05_InstanciasIntro.java",
-          codigo: `public class U05_InstanciasIntro {
+          archivo: "U05_Instancias.java",
+          codigo: `public class U05_Instancias {
 
     static class Contador {
         int valor;
@@ -5986,15 +7417,16 @@ public class E04_ArrayListEliminar_Resuelto {
     }
 
     public static void main(String[] args) {
-        Contador c1 = new Contador();
-        Contador c2 = new Contador();
-        c1.incrementar();
-        c1.incrementar();
-        c2.incrementar();
-        System.out.println("c1 = " + c1.valor + ", c2 = " + c2.valor);
-
+        Contador contador1 = new Contador();
+        Contador contador2 = new Contador();
         Coche coche1 = new Coche("Seat", "Rojo", 180);
         Coche coche2 = new Coche("Ford", "Azul", 200);
+
+        contador1.incrementar();
+        contador1.incrementar();
+        contador2.incrementar();
+
+        System.out.println("contador1 = " + contador1.valor + ", contador2 = " + contador2.valor);
         System.out.println(coche1);
         System.out.println(coche2);
     }
@@ -6002,20 +7434,16 @@ public class E04_ArrayListEliminar_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U06 MetodosIntro",
+          texto: "U06 Metodos",
         },
         {
           kind: "p",
-          texto: "definir comportamiento dentro de la clase (calcular area,\r\ntoString con @Override) y llamarlo desde el objeto.",
-        },
-        {
-          kind: "p",
-          texto: "Practica en ejercicios/ (metodos).",
+          texto: "Los métodos de instancia definen el comportamiento del objeto. Se llaman con el operador punto sobre un objeto concreto y pueden usar sus atributos. Aquí calcularArea devuelve un valor y toString (con @Override) devuelve el texto que se muestra al imprimir el objeto.",
         },
         {
           kind: "code",
-          archivo: "U06_MetodosIntro.java",
-          codigo: `public class U06_MetodosIntro {
+          archivo: "U06_Metodos.java",
+          codigo: `public class U06_Metodos {
 
     static class Rectangulo {
         private double base;
@@ -6052,28 +7480,140 @@ public class E04_ArrayListEliminar_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U07 EjemploObjetosJuego",
+          texto: "U07 Objetos",
         },
         {
           kind: "p",
-          texto: "crear instancias independientes de ,\r\n e  y mostrar que cada objeto guarda\r\nsus propios valores. Complementa  (clases internas simples).",
+          texto: "De una misma clase se pueden crear varios objetos. Cada uno es independiente y tiene sus propios valores de atributo.",
+        },
+        {
+          kind: "p",
+          texto: "La demo ampliada con varias clases del dominio juego está en , que usa , y .",
         },
         {
           kind: "code",
-          archivo: "U07_EjemploObjetosJuego.java",
-          codigo: `public class U07_EjemploObjetosJuego {
+          archivo: "U07_Objetos.java",
+          codigo: `public class U07_Objetos {
+
+    static class Persona {
+        String nombre;
+        int edad;
+    }
 
     public static void main(String[] args) {
-        U07_Jugador jugador1 = new U07_Jugador("Diego", 19);
+        Persona ana = new Persona();
+        Persona luis = new Persona();
+
+        ana.nombre = "Ana";
+        ana.edad = 20;
+
+        luis.nombre = "Luis";
+        luis.edad = 24;
+
+        System.out.println(ana.nombre + ", " + ana.edad);
+        System.out.println(luis.nombre + ", " + luis.edad);
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U08 Jugador",
+        },
+        {
+          kind: "p",
+          texto: "Demo de clase: jugador de un videojuego con atributos y constructor. Modela un jugador con nombre, edad, estado online y saldo. Se usa desde junto a y .",
+        },
+        {
+          kind: "code",
+          archivo: "U08_Jugador.java",
+          codigo: `public class U08_Jugador {
+
+    /** Atributos comunes a todos los objetos de esta clase. */
+    public String nombre;
+    public int edad;
+    public boolean online;
+    public double saldo;
+
+    public U08_Jugador(String nombre, int edad) {
+        this.nombre = nombre;
+        this.edad = edad;
+        this.online = false;
+        this.saldo = 0.0;
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U09 Partida",
+        },
+        {
+          kind: "p",
+          texto: "Demo de clase: partida o mapa de un videojuego. Es otra clase del mismo dominio que , para mostrar varios tipos de objetos relacionados.",
+        },
+        {
+          kind: "code",
+          archivo: "U09_Partida.java",
+          codigo: `public class U09_Partida {
+
+    public String nombreMapa;
+    public int maxJugadores;
+    public boolean clasificada;
+
+    public U09_Partida(String nombreMapa, int maxJugadores, boolean clasificada) {
+        this.nombreMapa = nombreMapa;
+        this.maxJugadores = maxJugadores;
+        this.clasificada = clasificada;
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U10 Inventario",
+        },
+        {
+          kind: "p",
+          texto: "Demo de clase: objeto de inventario de un videojuego. Es el tercer tipo de objeto del ejemplo de juego, junto a y .",
+        },
+        {
+          kind: "code",
+          archivo: "U10_Inventario.java",
+          codigo: `public class U10_Inventario {
+
+    public String objeto;
+    public int cantidad;
+    public double pesoTotal;
+
+    public U10_Inventario(String objeto, int cantidad, double pesoTotal) {
+        this.objeto = objeto;
+        this.cantidad = cantidad;
+        this.pesoTotal = pesoTotal;
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U11 EjemploObjetosJuego",
+        },
+        {
+          kind: "p",
+          texto: "Demo de clase: varias clases del dominio juego trabajando juntas. Crea instancias independientes de , y y muestra sus atributos por consola.",
+        },
+        {
+          kind: "code",
+          archivo: "U11_EjemploObjetosJuego.java",
+          codigo: `public class U11_EjemploObjetosJuego {
+
+    public static void main(String[] args) {
+        U08_Jugador jugador1 = new U08_Jugador("Diego", 19);
+        U08_Jugador jugador2 = new U08_Jugador("Lucia", 21);
+        U09_Partida partida = new U09_Partida("Bosque Sombrio", 10, true);
+        U10_Inventario inventario = new U10_Inventario("Pocion", 3, 1.2);
+
         jugador1.online = true;
         jugador1.saldo = 25.75;
 
-        U07_Jugador jugador2 = new U07_Jugador("Lucia", 21);
         jugador2.online = false;
         jugador2.saldo = 8.40;
-
-        U07_Partida partida = new U07_Partida("Bosque Sombrio", 10, true);
-        U07_Inventario inventario = new U07_Inventario("Pocion", 3, 1.2);
 
         System.out.println("Jugador 1: " + jugador1.nombre + ", edad " + jugador1.edad
                 + ", online=" + jugador1.online + ", saldo=" + jugador1.saldo);
@@ -6088,138 +7628,27 @@ public class E04_ArrayListEliminar_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U07 Inventario",
+          texto: "U12 PooBasica",
         },
         {
           kind: "p",
-          texto: "tercer tipo de objeto del ejemplo de juego (junto a\r\n y ).",
+          texto: "Índice del subtema POO básica (UT5). Se pasa de la programación estructurada a clases y objetos. Orden sugerido de la teoría:",
+        },
+        {
+          kind: "p",
+          texto: "1. 2. 3. 4. 5. 6. 7. 8. Demo de juego: , , y 9. Repaso final: y",
+        },
+        {
+          kind: "p",
+          texto: "Los ejercicios E01 a E10 cubren clases y objetos, E11 a E20 constructores, E21 a E30 encapsulamiento y E31 a E40 miembros estáticos. Práctica multiclase en practicas/internoconcesionario/.",
         },
         {
           kind: "code",
-          archivo: "U07_Inventario.java",
-          codigo: `public class U07_Inventario {
-
-    public String objeto;
-    public int cantidad;
-    public double pesoTotal;
-
-    public U07_Inventario(String objeto, int cantidad, double pesoTotal) {
-        this.objeto = objeto;
-        this.cantidad = cantidad;
-        this.pesoTotal = pesoTotal;
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U07 Jugador",
-        },
-        {
-          kind: "p",
-          texto: "modelar un jugador con nombre, edad, estado online y saldo.\r\nUsado desde  junto a  e\r\n.",
-        },
-        {
-          kind: "code",
-          archivo: "U07_Jugador.java",
-          codigo: `public class U07_Jugador {
-
-    /** Atributos comunes a todos los objetos de esta clase. */
-    public String nombre;
-    public int edad;
-    public boolean online;
-    public double saldo;
-
-    public U07_Jugador(String nombre, int edad) {
-        this.nombre = nombre;
-        this.edad = edad;
-        this.online = false;
-        this.saldo = 0.0;
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U07 ObjetosIntro",
-        },
-        {
-          kind: "p",
-          texto: "crear varias instancias independientes; cada objeto tiene sus\r\npropios valores de atributo.",
-        },
-        {
-          kind: "p",
-          texto: "Demo ampliada con varias clases del dominio juego:\r\n (, ,\r\n).",
-        },
-        {
-          kind: "p",
-          texto: "Demo ampliada con varias clases del dominio juego: (, , ).",
-        },
-        {
-          kind: "code",
-          archivo: "U07_ObjetosIntro.java",
-          codigo: `public class U07_ObjetosIntro {
-
-    static class Persona {
-        String nombre;
-        int edad;
-    }
+          archivo: "U12_PooBasica.java",
+          codigo: `public class U12_PooBasica {
 
     public static void main(String[] args) {
-        Persona ana = new Persona();
-        ana.nombre = "Ana";
-        ana.edad = 20;
-
-        Persona luis = new Persona();
-        luis.nombre = "Luis";
-        luis.edad = 24;
-
-        System.out.println(ana.nombre + ", " + ana.edad);
-        System.out.println(luis.nombre + ", " + luis.edad);
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U07 Partida",
-        },
-        {
-          kind: "p",
-          texto: "otra clase del mismo dominio que , para\r\nmostrar varios tipos de objetos relacionados.",
-        },
-        {
-          kind: "code",
-          archivo: "U07_Partida.java",
-          codigo: `public class U07_Partida {
-
-    public String nombreMapa;
-    public int maxJugadores;
-    public boolean clasificada;
-
-    public U07_Partida(String nombreMapa, int maxJugadores, boolean clasificada) {
-        this.nombreMapa = nombreMapa;
-        this.maxJugadores = maxJugadores;
-        this.clasificada = clasificada;
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U08 PooBasicaIntro",
-        },
-        {
-          kind: "p",
-          texto: "pasar de programacion estructurada a clases y objetos.\r\nOrden sugerido de los bloques *Intro en teoria/:",
-        },
-        {
-          kind: "p",
-          texto: "Practica multi-clase: practicas/internoconcesionario/.",
-        },
-        {
-          kind: "code",
-          archivo: "U08_PooBasicaIntro.java",
-          codigo: `public class U08_PooBasicaIntro {
-
-    public static void main(String[] args) {
-        System.out.println("POO basica - lee cada *Intro en teoria/");
+        System.out.println("POO basica: lee cada bloque de teoria en orden");
         System.out.println("Orden: clases -> constructores -> encapsulamiento -> estatico");
         System.out.println("       -> instancias -> metodos -> objetos/juego -> repaso Moto");
         System.out.println("Practica: internoconcesionario");
@@ -6228,16 +7657,16 @@ public class E04_ArrayListEliminar_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U09 RepasoMoto",
+          texto: "U13 RepasoMoto",
         },
         {
           kind: "p",
-          texto: "reunir constructor, getters/setters, toString y un metodo\r\nde comportamiento (). Driver: .",
+          texto: "Repaso de clase: modelo Moto con encapsulación, toString y método de instancia. Reúne constructor, getters y setters, toString y un método de comportamiento (). El programa que la usa es .",
         },
         {
           kind: "code",
-          archivo: "U09_RepasoMoto.java",
-          codigo: `public class U09_RepasoMoto {
+          archivo: "U13_RepasoMoto.java",
+          codigo: `public class U13_RepasoMoto {
 
     private String matricula;
     private String marca;
@@ -6245,7 +7674,7 @@ public class E04_ArrayListEliminar_Resuelto {
     private int velocidadMax;
     private boolean itv;
 
-    public U09_RepasoMoto(String matricula, String marca, String titular, int velocidadMax) {
+    public U13_RepasoMoto(String matricula, String marca, String titular, int velocidadMax) {
         this.matricula = matricula;
         this.marca = marca;
         this.titular = titular;
@@ -6294,20 +7723,20 @@ public class E04_ArrayListEliminar_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U09 RepasoMotoDemo",
+          texto: "U14 RepasoMotoDemo",
         },
         {
           kind: "p",
-          texto: "crear dos motos, imprimir toString y llamar a\r\n.",
+          texto: "Programa del repaso . Crea dos motos, imprime su toString y llama a .",
         },
         {
           kind: "code",
-          archivo: "U09_RepasoMotoDemo.java",
-          codigo: `public class U09_RepasoMotoDemo {
+          archivo: "U14_RepasoMotoDemo.java",
+          codigo: `public class U14_RepasoMotoDemo {
 
     public static void main(String[] args) {
-        U09_RepasoMoto moto001 = new U09_RepasoMoto("ABC123", "Kawazaki", "Daniel", 180);
-        U09_RepasoMoto moto002 = new U09_RepasoMoto("DF5432", "Yamaha", "Agustin", 120);
+        U13_RepasoMoto moto001 = new U13_RepasoMoto("ABC123", "Kawazaki", "Daniel", 180);
+        U13_RepasoMoto moto002 = new U13_RepasoMoto("DF5432", "Yamaha", "Agustin", 120);
 
         System.out.println(moto001);
         System.out.println(moto002);
@@ -6319,99 +7748,111 @@ public class E04_ArrayListEliminar_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio1 ClaseYObjeto",
+          titulo: "E01 ClaseYObjeto",
           dificultad: "Medio",
-          enunciado: "Ejercicio POO Basico - Clases\r\nDefine una clase Coche con atributos marca y velocidad.\r\nCrea un objeto en main y muestra sus datos.",
-          solucion: `public class Ejercicio1_ClaseYObjeto_RESUELTO {
+          enunciado: "OBJETIVO: Define una clase Coche con los atributos marca (String) y\nvelocidad (int). En main crea un objeto con new, asígnale marca\ny velocidad con el operador punto y muestra los datos por consola.",
+          solucion: `public class E01_ClaseYObjeto_Resuelto {
+
+    static class Coche {
+        String marca;
+        int velocidad;
+    }
 
     public static void main(String[] args) {
-        CocheResuelto coche = new CocheResuelto();
+        Coche coche = new Coche();
+
         coche.marca = "Toyota";
         coche.velocidad = 120;
 
         System.out.println("Marca: " + coche.marca);
         System.out.println("Velocidad: " + coche.velocidad + " km/h");
     }
-}
-
-class CocheResuelto {
-    String marca;
-    int velocidad;
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio1 ConstructoresBasicos",
+          titulo: "E02 ObjetosPersona",
           dificultad: "Medio",
-          enunciado: "Ejercicio POO Basico - Constructores\r\nCrea una clase Libro con constructor que reciba titulo y autor.",
-          solucion: `public class Ejercicio1_ConstructoresBasicos_RESUELTO {
-    public static void main(String[] args) {
-        LibroResuelto libro = new LibroResuelto("Clean Code", "Robert C. Martin");
-        System.out.println("Titulo: " + libro.titulo);
-        System.out.println("Autor: " + libro.autor);
+          enunciado: "OBJETIVO: Crea dos objetos de la clase Persona (atributos nombre y\nedad) con datos diferentes y muestra ambos por consola.",
+          solucion: `public class E02_ObjetosPersona_Resuelto {
+
+    static class Persona {
+        String nombre;
+        int edad;
     }
-}
 
-class LibroResuelto {
-    String titulo;
-    String autor;
+    public static void main(String[] args) {
+        Persona persona1 = new Persona();
+        Persona persona2 = new Persona();
 
-    LibroResuelto(String titulo, String autor) {
-        this.titulo = titulo;
-        this.autor = autor;
+        persona1.nombre = "Ana";
+        persona1.edad = 20;
+
+        persona2.nombre = "Luis";
+        persona2.edad = 24;
+
+        System.out.println(persona1.nombre + " - " + persona1.edad);
+        System.out.println(persona2.nombre + " - " + persona2.edad);
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio1 EncapsulamientoCuenta",
+          titulo: "E03 InstanciasIndependientes",
           dificultad: "Medio",
-          enunciado: "Ejercicio POO Basico - Encapsulamiento\r\nUsa atributos privados y metodos get/set con validacion.",
-          solucion: `public class Ejercicio1_EncapsulamientoCuenta_RESUELTO {
-    public static void main(String[] args) {
-        CuentaResuelta cuenta = new CuentaResuelta();
-        cuenta.setSaldo(150.50);
-        cuenta.setSaldo(-30);
-        System.out.println("Saldo final: " + cuenta.getSaldo());
-    }
-}
+          enunciado: "OBJETIVO: Comprueba que dos instancias de ContadorSimple mantienen estado\nindependiente. Incrementa solo el primero dos veces y muestra el valor de ambos\ncontadores.",
+          solucion: `public class E03_InstanciasIndependientes_Resuelto {
 
-class CuentaResuelta {
-    private double saldo;
+    static class ContadorSimple {
+        int valor;
 
-    public double getSaldo() {
-        return saldo;
-    }
-
-    public void setSaldo(double saldo) {
-        if (saldo >= 0) {
-            this.saldo = saldo;
-        } else {
-            System.out.println("No se admiten saldos negativos.");
+        void incrementar() {
+            valor++;
         }
     }
+
+    public static void main(String[] args) {
+        ContadorSimple contador1 = new ContadorSimple();
+        ContadorSimple contador2 = new ContadorSimple();
+
+        contador1.incrementar();
+        contador1.incrementar();
+
+        System.out.println("Contador 1: " + contador1.valor);
+        System.out.println("Contador 2: " + contador2.valor);
+    }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio1 EstaticoContador",
+          titulo: "E04 MetodosBasicos",
           dificultad: "Medio",
-          enunciado: "Ejercicio POO Basico - Estatico\r\nUsa un atributo static para contar cuantas instancias se crean.",
-          solucion: `public class Ejercicio1_EstaticoContador_RESUELTO {
-    public static void main(String[] args) {
-        new UsuarioResuelto();
-        new UsuarioResuelto();
-        new UsuarioResuelto();
+          enunciado: "OBJETIVO: Completa los métodos de instancia de Rectangulo para calcular el área\ny el perímetro. En main crea un rectángulo de base 8 y altura 5 y muestra ambos\nresultados.",
+          solucion: `public class E04_MetodosBasicos_Resuelto {
 
-        System.out.println("Total usuarios creados: " + UsuarioResuelto.totalUsuarios);
+    static class Rectangulo {
+        double base;
+        double altura;
+
+        Rectangulo(double base, double altura) {
+            this.base = base;
+            this.altura = altura;
+        }
+
+        double calcularArea() {
+            return base * altura;
+        }
+
+        double calcularPerimetro() {
+            return 2 * (base + altura);
+        }
     }
-}
 
-class UsuarioResuelto {
-    static int totalUsuarios = 0;
+    public static void main(String[] args) {
+        Rectangulo rectangulo = new Rectangulo(8, 5);
 
-    UsuarioResuelto() {
-        totalUsuarios++;
+        System.out.println("Area: " + rectangulo.calcularArea());
+        System.out.println("Perimetro: " + rectangulo.calcularPerimetro());
     }
 }`,
         },
@@ -6424,41 +7865,38 @@ class UsuarioResuelto {
       slug: "excepciones",
       orden: 16,
       titulo: "Excepciones",
-      resumen: "manejar errores en tiempo de ejecucion con try-catch-finally,\r\nthrow, throws y excepciones propias, sin detener todo el programa.\r\nSe apoya en temas previos: In",
-      lecturaMin: 15,
+      resumen: "manejar errores en tiempo de ejecucion con try-catch-finally,\nthrow, throws y excepciones propias, sin detener todo el programa.\nSe apoya en temas previos: Inte",
+      lecturaMin: 19,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 ExcepcionesIntro",
+          texto: "U01 Excepciones",
         },
         {
           kind: "p",
-          texto: "manejar errores en tiempo de ejecucion con try-catch-finally,\r\nthrow, throws y excepciones propias, sin detener todo el programa.\r\nSe apoya en temas previos: Integer.parseInt (UT3), arrays (UT4) y encapsulamiento\r\n(Cuenta en POO basica).",
+          texto: "manejar errores en tiempo de ejecucion con try-catch-finally,\nthrow, throws y excepciones propias, sin detener todo el programa.\nSe apoya en temas previos: Integer.parseInt (UT3), arrays (UT4) y\nencapsulamiento (Cuenta en POO basica).",
         },
         {
           kind: "p",
-          texto: "— que es una excepcion y tipos habituales",
+          texto: "Orden de estudio: : que es una excepcion y tipos habituales. : try, catch y finally. : throw, throws y clases propias. : validacion de negocio en una Cuenta. : menu de repaso del subtema.",
         },
         {
           kind: "p",
-          texto: "— try, catch y finally",
-        },
-        {
-          kind: "p",
-          texto: "— throw, throws y clases propias",
+          texto: "Practica: ejercicios E01 a E14 en ejercicios/ y el proyecto practicas/ejemplointernoexcepciones/.",
         },
         {
           kind: "code",
-          archivo: "U01_ExcepcionesIntro.java",
-          codigo: `public class U01_ExcepcionesIntro {
+          archivo: "U01_Excepciones.java",
+          codigo: `public class U01_Excepciones {
 
     public static void main(String[] args) {
-        System.out.println("Excepciones — orden de estudio:");
+        System.out.println("Excepciones, orden de estudio:");
         System.out.println("  1. U02_ExcepcionesConceptos");
-        System.out.println("  2. U03_TryCatchFinallyIntro");
+        System.out.println("  2. U03_TryCatchFinally");
         System.out.println("  3. U04_ThrowThrowsYExcepcionesPropias");
         System.out.println("  4. U05_ExcepcionesYPooDemo");
-        System.out.println("Practica: ejercicios/ (1-11 y E12-E14) + ejemplointernoexcepciones");
+        System.out.println("  5. U06_Repaso");
+        System.out.println("Practica: ejercicios/ (E01 a E14) + ejemplointernoexcepciones");
     }
 }`,
         },
@@ -6468,7 +7906,7 @@ class UsuarioResuelto {
         },
         {
           kind: "p",
-          texto: "ver fallos en tiempo de ejecucion (el codigo compila, pero al\r\ncorrer puede romper) y reconocer las excepciones mas usadas en este subtema,\r\nenlazando con parseo de Strings (UT3), division y arrays (UT4).",
+          texto: "ver fallos en tiempo de ejecucion (el codigo compila, pero al correr puede\nromper) y reconocer las excepciones mas usadas en este subtema, enlazando con parseo de\nStrings (UT3), division y arrays (UT4).",
         },
         {
           kind: "p",
@@ -6480,6 +7918,15 @@ class UsuarioResuelto {
           codigo: `public class U02_ExcepcionesConceptos {
 
     public static void main(String[] args) {
+        int dividendo;
+        int resultado;
+        String texto;
+        int[] numeros;
+
+        dividendo = 10;
+        texto = null;
+        numeros = new int[] {10, 20};
+
         System.out.println("=== EXCEPCIONES: CONCEPTOS ===\\n");
 
         /*
@@ -6497,8 +7944,8 @@ class UsuarioResuelto {
 
         System.out.println("2) ArithmeticException (division entera entre cero)");
         try {
-            int x = 10 / 0;
-            System.out.println(x);
+            resultado = dividendo / 0;
+            System.out.println(resultado);
         } catch (ArithmeticException e) {
             System.out.println("   Capturado: " + e.getClass().getSimpleName());
             System.out.println("   Mensaje: " + e.getMessage());
@@ -6507,7 +7954,6 @@ class UsuarioResuelto {
 
         System.out.println("3) NullPointerException (usar un String null)");
         try {
-            String texto = null;
             System.out.println(texto.length());
         } catch (NullPointerException e) {
             System.out.println("   Capturado: " + e.getClass().getSimpleName());
@@ -6522,7 +7968,6 @@ class UsuarioResuelto {
          */
         System.out.println("4) ArrayIndexOutOfBoundsException (UT4 arrays)");
         try {
-            int[] numeros = {10, 20};
             System.out.println(numeros[5]);
         } catch (ArrayIndexOutOfBoundsException e) {
             System.out.println("   Capturado: " + e.getClass().getSimpleName());
@@ -6534,21 +7979,17 @@ class UsuarioResuelto {
         System.out.println("  ArithmeticException             -> division entre cero");
         System.out.println("  NullPointerException            -> objeto null");
         System.out.println("  ArrayIndexOutOfBoundsException  -> indice invalido");
-        System.out.println("\\nSiguiente: U03_TryCatchFinallyIntro");
+        System.out.println("\\nSiguiente: U03_TryCatchFinally");
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U03 TryCatchFinallyIntro",
+          texto: "U03 TryCatchFinally",
         },
         {
           kind: "p",
-          texto: "capturar errores en tiempo de ejecucion sin detener todo el programa\r\ny ejecutar codigo de limpieza con finally. Varios catch: de mas concreto\r\na mas general. Entrada por teclado como en UT3 (Scanner + parseInt).",
-        },
-        {
-          kind: "p",
-          texto: "Indice: . Anterior: .\r\nSiguiente: .",
+          texto: "capturar errores en tiempo de ejecucion sin detener todo el programa y ejecutar\ncodigo de limpieza con finally. Con varios catch, el orden va de lo mas\nconcreto a lo mas general. La entrada por teclado sigue el estilo de UT3 (Scanner\nmas parseInt).",
         },
         {
           kind: "p",
@@ -6556,10 +7997,10 @@ class UsuarioResuelto {
         },
         {
           kind: "code",
-          archivo: "U03_TryCatchFinallyIntro.java",
+          archivo: "U03_TryCatchFinally.java",
           codigo: `import java.util.Scanner;
 
-public class U03_TryCatchFinallyIntro {
+public class U03_TryCatchFinally {
 
     public static void main(String[] args) {
         System.out.println("=== TRY - CATCH - FINALLY ===\\n");
@@ -6581,9 +8022,11 @@ public class U03_TryCatchFinallyIntro {
     }
 
     private static void ejemploBasico() {
+        int resultado;
+
         System.out.println("1) TRY-CATCH BASICO (division entre cero)");
         try {
-            int resultado = 10 / 0;
+            resultado = 10 / 0;
             System.out.println("Resultado: " + resultado);
         } catch (ArithmeticException e) {
             System.out.println("Error: no se puede dividir entre cero.");
@@ -6591,15 +8034,19 @@ public class U03_TryCatchFinallyIntro {
     }
 
     private static void ejemploMultiplesCatch(String textoNumero, String textoDivisor) {
+        int numero;
+        int divisor;
+        int resultado;
+
         System.out.println("2) VARIOS CATCH con entradas: " + textoNumero + " y " + textoDivisor);
         /*
          * Java entra en el primer catch que coincida.
          * Orden: de mas concreto a mas general.
          */
         try {
-            int numero = Integer.parseInt(textoNumero);
-            int divisor = Integer.parseInt(textoDivisor);
-            int resultado = numero / divisor;
+            numero = Integer.parseInt(textoNumero);
+            divisor = Integer.parseInt(textoDivisor);
+            resultado = numero / divisor;
             System.out.println("Resultado: " + resultado);
         } catch (NumberFormatException e) {
             System.out.println("Error: debes escribir numeros validos.");
@@ -6609,20 +8056,22 @@ public class U03_TryCatchFinallyIntro {
     }
 
     private static void ejemploFinally() {
+        int valor;
+
         System.out.println("3) FINALLY (siempre se ejecuta)");
         try {
             System.out.println("Dentro del try.");
-            int valor = 5 / 0;
+            valor = 5 / 0;
             System.out.println(valor);
         } catch (ArithmeticException e) {
             System.out.println("Se capturo: " + e.getClass().getSimpleName());
         } finally {
-            System.out.println("finally: bloque de limpieza / cierre de operacion.");
+            System.out.println("finally: bloque de limpieza o cierre de operacion.");
         }
     }
 
     private static void ejemploCatchGenerico() {
-        System.out.println("4) CATCH GENERICO (Exception) — util al empezar (ejercicios 1-4)");
+        System.out.println("4) CATCH GENERICO (Exception), util al empezar (ejercicios E01 a E04)");
         try {
             Integer.parseInt("xyz");
         } catch (Exception e) {
@@ -6632,19 +8081,21 @@ public class U03_TryCatchFinallyIntro {
     }
 
     private static void ejemploScanner() {
-        System.out.println("5) SCANNER + parseInt (estilo UT3)");
         Scanner teclado = new Scanner(System.in);
+        String linea;
+        int numero;
+
+        System.out.println("5) SCANNER + parseInt (estilo UT3)");
         System.out.print("Escribe un entero --> ");
-        String linea = teclado.nextLine().trim();
+        linea = teclado.nextLine().trim();
         try {
-            int n = Integer.parseInt(linea);
-            System.out.println("Numero leido: " + n);
+            numero = Integer.parseInt(linea);
+            System.out.println("Numero leido: " + numero);
         } catch (NumberFormatException e) {
             System.out.println("No es un entero valido: \\"" + linea + "\\"");
         } finally {
             System.out.println("finally: fin de la lectura.");
         }
-        teclado.close();
     }
 }`,
         },
@@ -6654,15 +8105,15 @@ public class U03_TryCatchFinallyIntro {
         },
         {
           kind: "p",
-          texto: "lanzar excepciones cuando una regla de negocio no se cumple y\r\ndeclarar metodos que pueden fallar con throws.",
+          texto: "lanzar excepciones cuando una regla de negocio no se cumple y declarar metodos\nque pueden fallar con throws.",
         },
         {
           kind: "p",
-          texto: "Unchecked ( y subclases, p. ej.\r\n      ): no obligan a throws ni a capturar.",
+          texto: "Unchecked ( y subclases, por ejemplo ): no obligan a throws ni a capturar.",
         },
         {
           kind: "p",
-          texto: "Checked (extienden  pero no RuntimeException):\r\n      el compilador exige try-catch o throws en la cabecera.",
+          texto: "Checked (extienden pero no RuntimeException): el compilador exige try-catch o throws en la cabecera del metodo.",
         },
         {
           kind: "code",
@@ -6719,10 +8170,12 @@ public class U03_TryCatchFinallyIntro {
     }
 
     private static void ejemploDivisionConReglas(int dividendo, int divisor) {
-        System.out.println("3) Varias reglas con throw (como ejercicio 11)");
+        double resultado;
+
+        System.out.println("3) Varias reglas con throw (como E11)");
         System.out.println("   Operacion: " + dividendo + " / " + divisor);
         try {
-            double resultado = dividirConReglas(dividendo, divisor);
+            resultado = dividirConReglas(dividendo, divisor);
             System.out.println("   Resultado: " + resultado);
         } catch (IllegalArgumentException e) {
             System.out.println("   Error de validacion: " + e.getMessage());
@@ -6759,15 +8212,11 @@ public class U03_TryCatchFinallyIntro {
         },
         {
           kind: "p",
-          texto: "combinar encapsulamiento (private saldo) con\r\nthrow / try-catch-finally. Si el importe no es valido o no hay\r\nsaldo,  lanza .",
+          texto: "combinar encapsulamiento (private saldo) con throw y\ntry-catch-finally. Si el importe no es valido o no hay saldo,\nCuenta.retirar(double) lanza .",
         },
         {
           kind: "p",
-          texto: "Puente con .\r\nPractica: E14_CuentaRetirar y ejemplointernoexcepciones.",
-        },
-        {
-          kind: "p",
-          texto: "Puente con . Practica: E14_CuentaRetirar y ejemplointernoexcepciones.",
+          texto: "Puente con el encapsulamiento de u01poobasica/teoria. Practica: E14_CuentaRetirar y ejemplointernoexcepciones.",
         },
         {
           kind: "code",
@@ -6792,8 +8241,8 @@ public class U03_TryCatchFinallyIntro {
         }
 
         /**
-         * Resta importe del saldo o lanza IllegalArgumentException
-         * si importe &lt;= 0 o saldo insuficiente.
+         * Resta importe del saldo o lanza IllegalArgumentException si el importe es
+         * menor o igual que cero o si el saldo no alcanza.
          */
         public void retirar(double importe) {
             if (importe <= 0) {
@@ -6808,8 +8257,10 @@ public class U03_TryCatchFinallyIntro {
     }
 
     public static void main(String[] args) {
-        Cuenta cuenta = new Cuenta("Daniel", 100.0);
-        System.out.println("Cuenta de " + cuenta.getTitular() + " — saldo inicial: " + cuenta.getSaldo());
+        Cuenta cuenta;
+
+        cuenta = new Cuenta("Daniel", 100.0);
+        System.out.println("Cuenta de " + cuenta.getTitular() + ", saldo inicial: " + cuenta.getSaldo());
 
         intentarRetiro(cuenta, 30);
         intentarRetiro(cuenta, -5);
@@ -6818,7 +8269,7 @@ public class U03_TryCatchFinallyIntro {
     }
 
     private static void intentarRetiro(Cuenta cuenta, double importe) {
-        System.out.println("\\nIntentando retirar " + importe + "…");
+        System.out.println("\\nIntentando retirar " + importe + "...");
         try {
             cuenta.retirar(importe);
             System.out.println("OK. Saldo ahora: " + cuenta.getSaldo());
@@ -6831,71 +8282,230 @@ public class U03_TryCatchFinallyIntro {
 }`,
         },
         {
-          kind: "ejercicio",
-          titulo: "E12 NullPointerYArray",
-          dificultad: "Medio",
-          enunciado: "OBJETIVO: En un try, provoca (o simula) un\r\nNullPointerException y un ArrayIndexOutOfBoundsException\r\nen dos bloques separados. Captura cada uno con su catch concreto e\r\nimprime el nombre de la excepcion. Enlace: teoria U02_ExcepcionesConceptos.",
-          solucion: `public class E12_NullPointerYArray_Resuelto {
-
-    public static void main(String[] args) {
-        try {
-            String texto = null;
-            System.out.println(texto.length());
-        } catch (NullPointerException e) {
-            System.out.println("Capturado: " + e.getClass().getSimpleName());
-        }
-
-        try {
-            int[] numeros = {10, 20};
-            System.out.println(numeros[5]);
-        } catch (ArrayIndexOutOfBoundsException e) {
-            System.out.println("Capturado: " + e.getClass().getSimpleName());
-            System.out.println("Mensaje: " + e.getMessage());
-        }
-    }
-}`,
+          kind: "h3",
+          texto: "U06 Repaso",
         },
         {
-          kind: "ejercicio",
-          titulo: "E13 ThrowsChecked",
-          dificultad: "Medio",
-          enunciado: "OBJETIVO: Crea una excepcion propia comprobada (extiende Exception)\r\ny un metodo validarEdad(int) con throws. En el main, llama\r\nal metodo dentro de try/catch con edades valida e invalida.\r\nEnlace: teoria U04_ThrowThrowsYExcepcionesPropias.",
-          solucion: `public class E13_ThrowsChecked_Resuelto {
+          kind: "p",
+          texto: "repasar con un menu (boolean continuar mas do-while mas\r\nswitch) todo lo visto en U02 a U05: excepciones habituales, varios catch,\r\nfinally, throw unchecked, throws checked con excepcion propia y\r\nvalidacion de negocio en una clase.",
+        },
+        {
+          kind: "p",
+          texto: "Cada opcion llama a un metodo con su truco de examen. Salir pone continuar a false. Practica: ejercicios E01 a E14 de ejercicios/.",
+        },
+        {
+          kind: "p",
+          texto: "Indice: . Anterior: .",
+        },
+        {
+          kind: "code",
+          archivo: "U06_Repaso.java",
+          codigo: `import java.util.Scanner;
 
+public class U06_Repaso {
+
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        boolean continuar;
+        int opcion;
+
+        continuar = true;
+        do {
+            System.out.println(""
+                    + "\\nOpciones del menu de repaso\\n"
+                    + "[1] - Excepciones habituales.\\n"
+                    + "[2] - Varios catch: de concreto a general.\\n"
+                    + "[3] - Finally: siempre se ejecuta.\\n"
+                    + "[4] - Throw unchecked (IllegalArgumentException).\\n"
+                    + "[5] - Throws checked con excepcion propia.\\n"
+                    + "[6] - Excepciones y POO (Cuenta).\\n"
+                    + "[0] - Salir.\\n");
+            System.out.print("Opcion: ");
+
+            if (!teclado.hasNextInt()) {
+                System.out.println("Escribe un numero de opcion.");
+                teclado.next();
+                opcion = -1;
+            } else {
+                opcion = teclado.nextInt();
+            }
+
+            switch (opcion) {
+                case 1:
+                    repasoExcepcionesHabituales();
+                    break;
+                case 2:
+                    repasoVariosCatch();
+                    break;
+                case 3:
+                    repasoFinally();
+                    break;
+                case 4:
+                    repasoThrowUnchecked();
+                    break;
+                case 5:
+                    repasoThrowsChecked();
+                    break;
+                case 6:
+                    repasoExcepcionesYPoo();
+                    break;
+                case 0:
+                    System.out.println("Listo. Suerte con las excepciones.");
+                    continuar = false;
+                    break;
+                default:
+                    System.out.println("Opcion no valida.");
+                    break;
+            }
+        } while (continuar);
+    }
+
+    /**
+     * U02: los cuatro tipos mas habituales.
+     */
+    public static void repasoExcepcionesHabituales() {
+        String texto;
+        int[] numeros;
+
+        System.out.println("--- 1. Excepciones habituales ---");
+        texto = null;
+        numeros = new int[] {10, 20};
+
+        try {
+            Integer.parseInt("abc");
+        } catch (NumberFormatException e) {
+            System.out.println("parseInt(\\"abc\\") -> " + e.getClass().getSimpleName());
+        }
+        try {
+            System.out.println(10 / 0);
+        } catch (ArithmeticException e) {
+            System.out.println("10 / 0 -> " + e.getClass().getSimpleName());
+        }
+        try {
+            System.out.println(texto.length());
+        } catch (NullPointerException e) {
+            System.out.println("null.length() -> " + e.getClass().getSimpleName());
+        }
+        try {
+            System.out.println(numeros[5]);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("numeros[5] -> " + e.getClass().getSimpleName());
+        }
+        System.out.println("TRUCO: compila bien, falla al ejecutar (tiempo de ejecucion).");
+    }
+
+    /**
+     * U03: el primer catch que coincide gana.
+     */
+    public static void repasoVariosCatch() {
+        String[] entradas;
+        int numero;
+        int indice;
+
+        System.out.println("--- 2. Varios catch ---");
+        entradas = new String[] {"5", "0", "x"};
+        for (indice = 0; indice < entradas.length; indice++) {
+            try {
+                numero = 100 / Integer.parseInt(entradas[indice]);
+                System.out.println("100 / " + entradas[indice] + " = " + numero);
+            } catch (NumberFormatException e) {
+                System.out.println("\\"" + entradas[indice] + "\\" no es un numero.");
+            } catch (ArithmeticException e) {
+                System.out.println("\\"" + entradas[indice] + "\\" provoca division entre cero.");
+            }
+        }
+        System.out.println("TRUCO: de lo mas concreto a lo mas general (Exception al final).");
+    }
+
+    /**
+     * U03: finally se ejecuta con o sin error.
+     */
+    public static void repasoFinally() {
+        System.out.println("--- 3. Finally ---");
+        intentarDividir(10, 2);
+        intentarDividir(10, 0);
+        System.out.println("TRUCO: finally cierra recursos y mensajes de fin de operacion.");
+    }
+
+    private static void intentarDividir(int dividendo, int divisor) {
+        System.out.println("Dividir " + dividendo + " entre " + divisor);
+        try {
+            System.out.println("Resultado: " + dividendo / divisor);
+        } catch (ArithmeticException e) {
+            System.out.println("Error: division entre cero.");
+        } finally {
+            System.out.println("finally: fin del intento.");
+        }
+    }
+
+    /**
+     * U04: throw con RuntimeException; no obliga a capturar.
+     */
+    public static void repasoThrowUnchecked() {
+        System.out.println("--- 4. Throw unchecked ---");
+        try {
+            validarDescuento(150);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        System.out.println("TRUCO: throw lanza el objeto; throws solo avisa en la cabecera.");
+    }
+
+    private static void validarDescuento(int descuento) {
+        if (descuento < 0 || descuento > 100) {
+            throw new IllegalArgumentException("El descuento debe estar entre 0 y 100.");
+        }
+    }
+
+    /**
+     * U04: excepcion propia comprobada; el compilador obliga a gestionarla.
+     */
+    public static void repasoThrowsChecked() {
+        System.out.println("--- 5. Throws checked ---");
+        try {
+            validarEdad(-3);
+        } catch (EdadInvalidaException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        System.out.println("TRUCO: extends Exception = checked (try-catch o throws obligatorio).");
+        System.out.println("TRUCO: extends RuntimeException = unchecked.");
+    }
+
+    private static void validarEdad(int edad) throws EdadInvalidaException {
+        if (edad < 0 || edad > 120) {
+            throw new EdadInvalidaException("Edad fuera de rango (0-120).");
+        }
+    }
+
+    /**
+     * U05: la regla de negocio vive en la clase; main solo orquesta.
+     */
+    public static void repasoExcepcionesYPoo() {
+        Cuenta cuenta;
+
+        System.out.println("--- 6. Excepciones y POO ---");
+        cuenta = new Cuenta(100);
+        try {
+            cuenta.retirar(40);
+            System.out.println("Saldo tras retirar 40: " + cuenta.getSaldo());
+            cuenta.retirar(200);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        } finally {
+            System.out.println("finally: operacion cerrada. Saldo: " + cuenta.getSaldo());
+        }
+        System.out.println("TRUCO: el atributo es private; solo retirar() lo cambia.");
+    }
+
+    /** Excepcion propia comprobada. */
     static class EdadInvalidaException extends Exception {
+
         public EdadInvalidaException(String mensaje) {
             super(mensaje);
         }
     }
 
-    public static void validarEdad(int edad) throws EdadInvalidaException {
-        if (edad < 0 || edad > 120) {
-            throw new EdadInvalidaException("Edad fuera de rango (0-120): " + edad);
-        }
-    }
-
-    public static void main(String[] args) {
-        probar(25);
-        probar(-1);
-    }
-
-    private static void probar(int edad) {
-        try {
-            validarEdad(edad);
-            System.out.println("Edad " + edad + " valida.");
-        } catch (EdadInvalidaException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
-    }
-}`,
-        },
-        {
-          kind: "ejercicio",
-          titulo: "E14 CuentaRetirar",
-          dificultad: "Medio",
-          enunciado: "OBJETIVO: Modela una Cuenta con saldo encapsulado y metodo\r\nretirar(double) que lanza IllegalArgumentException si el importe\r\nno es positivo o supera el saldo. En el main, intenta varios retiros con\r\ntry/catch/finally. Enlace: teoria U05_ExcepcionesYPooDemo.",
-          solucion: `public class E14_CuentaRetirar_Resuelto {
-
+    /** Cuenta minima con saldo encapsulado. */
     static class Cuenta {
         private double saldo;
 
@@ -6917,49 +8527,91 @@ public class U03_TryCatchFinallyIntro {
             saldo -= importe;
         }
     }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E01 NumberFormat",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Convierte el texto \"abc\" a entero con Integer.parseInt dentro de un\r\ntry. Captura el fallo con UN solo catch de NumberFormatException y\r\nmuestra un mensaje claro.",
+          solucion: `public class E01_NumberFormat_Resuelto {
 
     public static void main(String[] args) {
-        Cuenta cuenta = new Cuenta(100);
-        intentar(cuenta, 40);
-        intentar(cuenta, -1);
-        intentar(cuenta, 200);
-        System.out.println("Saldo final: " + cuenta.getSaldo());
-    }
+        int numero;
 
-    private static void intentar(Cuenta cuenta, double importe) {
-        System.out.println("\\nRetirar " + importe);
         try {
-            cuenta.retirar(importe);
-            System.out.println("OK. Saldo: " + cuenta.getSaldo());
-        } catch (IllegalArgumentException e) {
-            System.out.println("Error: " + e.getMessage());
-        } finally {
-            System.out.println("finally: operacion cerrada.");
+            numero = Integer.parseInt("abc");
+            System.out.println("Numero leido: " + numero);
+        } catch (NumberFormatException e) {
+            System.out.println("Error controlado: " + e.getClass().getSimpleName());
         }
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio10 TryCatchFinally",
+          titulo: "E02 Aritmetica",
           dificultad: "Medio",
-          enunciado: "Ejercicio 10: Varios catch + finally: null/indice\r\nVersion sin resolver.",
-          solucion: `public class Ejercicio10_TryCatchFinally_RESUELTO {
+          enunciado: "OBJETIVO: Divide 10 entre 0 dentro de un try. Captura ArithmeticException\r\ncon UN solo catch y muestra un mensaje claro.",
+          solucion: `public class E02_Aritmetica_Resuelto {
+
     public static void main(String[] args) {
+        int dividendo;
+        int divisor;
+        int resultado;
+
+        dividendo = 10;
+        divisor = 0;
         try {
-                    String s = "java"; int[] a = {1,2}; System.out.println(s.charAt(1)); System.out.println(a[0]);
-                    System.out.println("Bloque try ejecutado correctamente.");
-                } catch (NumberFormatException e) {
-                    System.out.println("Error de formato numerico.");
-                } catch (ArithmeticException e) {
-                    System.out.println("Error aritmetico.");
-                } catch (ArrayIndexOutOfBoundsException e) {
-                    System.out.println("Indice fuera de rango.");
-                } catch (NullPointerException e) {
-                    System.out.println("Referencia nula.");
-                } finally {
-                    System.out.println("Finally: fin del ejercicio.");
-                }
+            resultado = dividendo / divisor;
+            System.out.println("Resultado: " + resultado);
+        } catch (ArithmeticException e) {
+            System.out.println("Error controlado: no se puede dividir entre cero.");
+        }
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E03 ArrayIndice",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Accede a la posicion 5 de un array de tres elementos dentro de un try.\r\nCaptura ArrayIndexOutOfBoundsException con UN solo catch y muestra un\r\nmensaje claro.",
+          solucion: `public class E03_ArrayIndice_Resuelto {
+
+    public static void main(String[] args) {
+        int[] numeros;
+
+        numeros = new int[] {1, 2, 3};
+        try {
+            System.out.println(numeros[5]);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Indice fuera de rango. Longitud del array: " + numeros.length);
+        }
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 ParseODivision",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Convierte el texto \"0\" a entero y usalo como divisor de 10 dentro de un\r\ntry. Anade VARIOS catch (al menos dos) para NumberFormatException y\r\nArithmeticException, con mensajes distintos.",
+          solucion: `public class E04_ParseODivision_Resuelto {
+
+    public static void main(String[] args) {
+        String texto;
+        int numero;
+        int resultado;
+
+        texto = "0";
+        try {
+            numero = Integer.parseInt(texto);
+            resultado = 10 / numero;
+            System.out.println("Resultado: " + resultado);
+        } catch (NumberFormatException e) {
+            System.out.println("Error de formato numerico.");
+        } catch (ArithmeticException e) {
+            System.out.println("Error aritmetico: division entre cero.");
+        }
     }
 }`,
         },
@@ -6972,20 +8624,20 @@ public class U03_TryCatchFinallyIntro {
       slug: "ficheros-io",
       orden: 17,
       titulo: "Ficheros e I/O",
-      resumen: "entender que es un fichero, como se representa una ruta,\r\nque son los streams, por que se usa try-with-resources y que tipos\r\nde fichero existen antes de entrar",
-      lecturaMin: 12,
+      resumen: "entender que es un fichero, como se representa una ruta,\nque son los streams, por que se usa try-with-resources y que tipos\nde fichero existen antes de entrar e",
+      lecturaMin: 13,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 FicherosIntro",
+          texto: "U01 Ficheros",
         },
         {
           kind: "p",
-          texto: "entender que es un fichero, como se representa una ruta,\r\nque son los streams, por que se usa try-with-resources y que tipos\r\nde fichero existen antes de entrar en texto, objeto y binario.",
+          texto: "entender que es un fichero, como se representa una ruta,\nque son los streams, por que se usa try-with-resources y que tipos\nde fichero existen antes de entrar en texto, objeto y binario.",
         },
         {
           kind: "code",
-          archivo: "U01_FicherosIntro.java",
+          archivo: "U01_Ficheros.java",
           codigo: `import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
@@ -6993,7 +8645,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-public class U01_FicherosIntro {
+public class U01_Ficheros {
 
 	private static final String CARPETA_DEMO =
 			"src/ev2/ut5_pooexcepcionesio/u03ficherosio/teoria/datos_demo";
@@ -7027,6 +8679,9 @@ public class U01_FicherosIntro {
 	}
 
 	private static void consultarRutaConFile() {
+		File fichero;
+		File carpeta;
+
 		System.out.println("2) RUTA Y CLASE File");
 		/*
 		 * La ruta es un String. Puede ser relativa al directorio desde el que ejecutas
@@ -7035,8 +8690,8 @@ public class U01_FicherosIntro {
 		 * File NO lee ni escribe contenido: representa un fichero o carpeta en disco
 		 * y permite consultar exists(), length(), getName(), delete()...
 		 */
-		File fichero = new File(FICHERO_PRUEBA);
-		File carpeta = new File(CARPETA_DEMO);
+		fichero = new File(FICHERO_PRUEBA);
+		carpeta = new File(CARPETA_DEMO);
 
 		System.out.println("   Ruta relativa: " + FICHERO_PRUEBA);
 		System.out.println("   Existe el fichero? " + fichero.exists());
@@ -7047,13 +8702,16 @@ public class U01_FicherosIntro {
 	}
 
 	private static void consultarRutaConPath() {
+		Path carpeta;
+		Path fichero;
+
 		System.out.println("3) CLASE Path Y Files (NIO)");
 		/*
 		 * Path.of(ruta) es la forma moderna de trabajar con rutas.
 		 * Files ofrece utilidades: crear carpetas, borrar, leer todo el fichero...
 		 */
-		Path carpeta = Path.of(CARPETA_DEMO);
-		Path fichero = Path.of(FICHERO_PRUEBA);
+		carpeta = Path.of(CARPETA_DEMO);
+		fichero = Path.of(FICHERO_PRUEBA);
 
 		try {
 			Files.createDirectories(carpeta);
@@ -7066,6 +8724,8 @@ public class U01_FicherosIntro {
 	}
 
 	private static void demostrarTryWithResources() {
+		File creado;
+
 		System.out.println("4) STREAMS, IOException Y try-with-resources");
 		/*
 		 * Al leer/escribir se abre un canal (stream) con el disco.
@@ -7081,7 +8741,7 @@ public class U01_FicherosIntro {
 			System.out.println("   IOException capturada: " + e.getMessage());
 		}
 
-		File creado = new File(FICHERO_PRUEBA);
+		creado = new File(FICHERO_PRUEBA);
 		if (creado.exists()) {
 			System.out.println("   Tamano en bytes: " + creado.length());
 			creado.delete();
@@ -7112,15 +8772,15 @@ public class U01_FicherosIntro {
         },
         {
           kind: "h3",
-          texto: "U02 FicherosTextoIntro",
+          texto: "U02 FicherosTexto",
         },
         {
           kind: "p",
-          texto: "trabajar con archivos legibles por humanos (`.txt`) usando\r\nFileWriter, BufferedWriter, FileReader y BufferedReader.",
+          texto: "trabajar con archivos legibles por humanos (`.txt`) usando\nFileWriter, BufferedWriter, FileReader y BufferedReader.",
         },
         {
           kind: "code",
-          archivo: "U02_FicherosTextoIntro.java",
+          archivo: "U02_FicherosTexto.java",
           codigo: `import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
@@ -7130,7 +8790,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-public class U02_FicherosTextoIntro {
+public class U02_FicherosTexto {
 
 	private static final String CARPETA_DEMO =
 			"src/ev2/ut5_pooexcepcionesio/u03ficherosio/teoria/datos_demo";
@@ -7220,11 +8880,11 @@ public class U02_FicherosTextoIntro {
         },
         {
           kind: "h3",
-          texto: "U03 FicherosObjetoIntro",
+          texto: "U03 FicherosObjeto",
         },
         {
           kind: "p",
-          texto: "guardar un objeto Java en disco con ObjectOutputStream,\r\nrecuperarlo con ObjectInputStream, actualizarlo y eliminar el fichero.",
+          texto: "guardar un objeto Java en disco con ObjectOutputStream,\nrecuperarlo con ObjectInputStream, actualizarlo y eliminar el fichero.",
         },
         {
           kind: "p",
@@ -7232,7 +8892,7 @@ public class U02_FicherosTextoIntro {
         },
         {
           kind: "code",
-          archivo: "U03_FicherosObjetoIntro.java",
+          archivo: "U03_FicherosObjeto.java",
           codigo: `import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -7243,7 +8903,7 @@ import java.io.Serializable;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-public class U03_FicherosObjetoIntro {
+public class U03_FicherosObjeto {
 
 	private static final String CARPETA_DEMO =
 			"src/ev2/ut5_pooexcepcionesio/u03ficherosio/teoria/datos_demo";
@@ -7378,11 +9038,11 @@ public class U03_FicherosObjetoIntro {
         },
         {
           kind: "h3",
-          texto: "U04 FicherosBinariosIntro",
+          texto: "U04 FicherosBinarios",
         },
         {
           kind: "p",
-          texto: "trabajar con bytes en bruto (imagenes, copias, datos primitivos)\r\nusando FileInputStream, FileOutputStream, DataInputStream\r\ny DataOutputStream.",
+          texto: "trabajar con bytes en bruto (imagenes, copias, datos primitivos)\nusando FileInputStream, FileOutputStream, DataInputStream\ny DataOutputStream.",
         },
         {
           kind: "p",
@@ -7398,7 +9058,7 @@ public class U03_FicherosObjetoIntro {
         },
         {
           kind: "code",
-          archivo: "U04_FicherosBinariosIntro.java",
+          archivo: "U04_FicherosBinarios.java",
           codigo: `import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.File;
@@ -7408,7 +9068,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-public class U04_FicherosBinariosIntro {
+public class U04_FicherosBinarios {
 
 	private static final String CARPETA_DEMO =
 			"src/ev2/ut5_pooexcepcionesio/u03ficherosio/teoria/datos_demo";
@@ -7506,90 +9166,166 @@ public class U04_FicherosBinariosIntro {
 }`,
         },
         {
+          kind: "h3",
+          texto: "U05 Repaso",
+        },
+        {
+          kind: "p",
+          texto: "Repaso I/O — escribir y leer un fichero de texto con NIO.",
+        },
+        {
+          kind: "code",
+          archivo: "U05_Repaso.java",
+          codigo: `import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class U05_Repaso {
+
+    public static void main(String[] args) throws IOException {
+        Path ruta = Path.of(System.getProperty("java.io.tmpdir"), "repaso-ficheros-ut5.txt");
+        Files.writeString(ruta, "linea uno\\nlinea dos\\n", StandardCharsets.UTF_8);
+        String contenido = Files.readString(ruta, StandardCharsets.UTF_8);
+        System.out.println(contenido);
+        Files.deleteIfExists(ruta);
+    }
+}`,
+        },
+        {
           kind: "ejercicio",
-          titulo: "Ejercicio10 InputOutputFicheros",
+          titulo: "E01 EscribirUnaLinea",
           dificultad: "Medio",
-          enunciado: "Ejercicio 10: Crear reporte TXT tras copiar JPG\r\nVersion sin resolver.",
+          enunciado: "OBJETIVO: Crea la carpeta de trabajo y un fichero de texto salida_una_linea.txt con\r\nuna sola linea: \"Hola fichero\". Usa BufferedWriter con try-with-resources y\r\ncaptura IOException.",
           solucion: `import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class E01_EscribirUnaLinea_Resuelto {
+
+    private static final String RUTA_BASE =
+            "src/ev2/ut5_pooexcepcionesio/u03ficherosio/ejercicios/datos_demo";
+
+    public static void main(String[] args) {
+        Path carpeta;
+
+        carpeta = Path.of(RUTA_BASE);
+        try {
+            Files.createDirectories(carpeta);
+            try (BufferedWriter escritor =
+                    new BufferedWriter(new FileWriter(RUTA_BASE + "/salida_una_linea.txt"))) {
+                escritor.write("Hola fichero");
+            }
+            System.out.println("Fichero creado en " + RUTA_BASE);
+        } catch (IOException e) {
+            System.out.println("Error de E/S: " + e.getMessage());
+        }
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 EscribirVariasLineas",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Escribe cinco lineas (\"Linea 1\" a \"Linea 5\") en salida_lineas.txt con\r\nBufferedWriter y un bucle. Este fichero lo usaran los ejercicios E03 a E10.",
+          solucion: `import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class E02_EscribirVariasLineas_Resuelto {
+
+    private static final String RUTA_BASE =
+            "src/ev2/ut5_pooexcepcionesio/u03ficherosio/ejercicios/datos_demo";
+
+    public static void main(String[] args) {
+        Path carpeta;
+        int numeroLinea;
+
+        carpeta = Path.of(RUTA_BASE);
+        try {
+            Files.createDirectories(carpeta);
+            try (BufferedWriter escritor =
+                    new BufferedWriter(new FileWriter(RUTA_BASE + "/salida_lineas.txt"))) {
+                for (numeroLinea = 1; numeroLinea <= 5; numeroLinea++) {
+                    escritor.write("Linea " + numeroLinea);
+                    escritor.newLine();
+                }
+            }
+            System.out.println("Cinco lineas escritas.");
+        } catch (IOException e) {
+            System.out.println("Error de E/S: " + e.getMessage());
+        }
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E03 AnadirLineaAppend",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Anade una linea al final de salida_lineas.txt sin borrar lo que ya hay.\r\nUsa el segundo parametro true (modo append) de FileWriter. Ejecuta antes\r\nE02.",
+          solucion: `import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class E03_AnadirLineaAppend_Resuelto {
+
+    private static final String RUTA_BASE =
+            "src/ev2/ut5_pooexcepcionesio/u03ficherosio/ejercicios/datos_demo";
+
+    public static void main(String[] args) {
+        Path carpeta;
+
+        carpeta = Path.of(RUTA_BASE);
+        try {
+            Files.createDirectories(carpeta);
+            try (BufferedWriter escritor =
+                    new BufferedWriter(new FileWriter(RUTA_BASE + "/salida_lineas.txt", true))) {
+                escritor.write("Linea anadida en append");
+                escritor.newLine();
+            }
+            System.out.println("Linea anadida al final.");
+        } catch (IOException e) {
+            System.out.println("Error de E/S: " + e.getMessage());
+        }
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 LeerLineaALinea",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Lee salida_lineas.txt linea a linea con BufferedReader y muestra\r\ncada linea por consola. Comprueba antes que el fichero existe. Ejecuta antes E02.",
+          solucion: `import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileWriter;
+import java.io.FileReader;
 import java.io.IOException;
 
-public class Ejercicio10_InputOutputFicheros_RESUELTO {
+public class E04_LeerLineaALinea_Resuelto {
+
+    private static final String RUTA_BASE =
+            "src/ev2/ut5_pooexcepcionesio/u03ficherosio/ejercicios/datos_demo";
+
     public static void main(String[] args) {
-        String basePath = "src/ev2/ut4_colecciones/inputoutputficheros";
-        File copia = new File(basePath + "/imagen_copia3.jpg");
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(basePath + "/reporte_copia.txt"))) {
-            bw.write("Nombre: " + copia.getName());
-            bw.newLine();
-            bw.write("Tamano bytes: " + copia.length());
-            bw.newLine();
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
+        File fichero;
+        String linea;
+
+        fichero = new File(RUTA_BASE + "/salida_lineas.txt");
+        if (!fichero.exists()) {
+            System.out.println("No existe " + fichero.getName() + ". Ejecuta antes E02.");
+            return;
         }
-    }
-}`,
-        },
-        {
-          kind: "ejercicio",
-          titulo: "Ejercicio1 InputOutputFicheros",
-          dificultad: "Medio",
-          enunciado: "Ejercicio 1: Crear un TXT y escribir una linea\r\nVersion sin resolver.",
-          solucion: `import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
-
-public class Ejercicio1_InputOutputFicheros_RESUELTO {
-    public static void main(String[] args) {
-        String basePath = "src/ev2/ut4_colecciones/inputoutputficheros";
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(basePath + "/salida1.txt"))) {
-            bw.write("Hola fichero");
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
-        }
-    }
-}`,
-        },
-        {
-          kind: "ejercicio",
-          titulo: "Ejercicio2 InputOutputFicheros",
-          dificultad: "Medio",
-          enunciado: "Ejercicio 2: Escribir varias lineas en TXT\r\nVersion sin resolver.",
-          solucion: `import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
-
-public class Ejercicio2_InputOutputFicheros_RESUELTO {
-    public static void main(String[] args) {
-        String basePath = "src/ev2/ut4_colecciones/inputoutputficheros";
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(basePath + "/salida2.txt"))) {
-            for (int n = 1; n <= 5; n++) {
-                bw.write("Linea " + n);
-                bw.newLine();
+        try (BufferedReader lector = new BufferedReader(new FileReader(fichero))) {
+            while ((linea = lector.readLine()) != null) {
+                System.out.println(linea);
             }
         } catch (IOException e) {
-            System.out.println(e.getMessage());
-        }
-    }
-}`,
-        },
-        {
-          kind: "ejercicio",
-          titulo: "Ejercicio3 InputOutputFicheros",
-          dificultad: "Medio",
-          enunciado: "Ejercicio 3: Escribir TXT con append\r\nVersion sin resolver.",
-          solucion: `import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
-
-public class Ejercicio3_InputOutputFicheros_RESUELTO {
-    public static void main(String[] args) {
-        String basePath = "src/ev2/ut4_colecciones/inputoutputficheros";
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(basePath + "/salida2.txt", true))) {
-            bw.write("Linea anadida en append");
-            bw.newLine();
-        } catch (IOException e) {
-            System.out.println(e.getMessage());
+            System.out.println("Error de E/S: " + e.getMessage());
         }
     }
 }`,
@@ -7603,33 +9339,160 @@ public class Ejercicio3_InputOutputFicheros_RESUELTO {
       slug: "gui-eventos-basico",
       orden: 18,
       titulo: "GUI y eventos básicos",
-      resumen: "Teoria: GUI y eventos basicos para E/S (RA5).",
+      resumen: "Puente a JavaFX: eventos y listeners. UI completa en material/javafx/.",
       lecturaMin: 8,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 GuiEventosIntro",
+          texto: "U01 GuiEventos",
         },
         {
           kind: "p",
-          texto: "Teoria: GUI y eventos basicos para E/S (RA5).",
+          texto: "Puente a JavaFX: eventos y listeners. UI completa en material/javafx/.",
         },
         {
           kind: "code",
-          archivo: "U01_GuiEventosIntro.java",
-          codigo: `public class U01_GuiEventosIntro {
+          archivo: "U01_GuiEventos.java",
+          codigo: `public class U01_GuiEventos {
 
-    private U01_GuiEventosIntro() {
+    interface BotonListener {
+        void alPulsar();
+    }
+
+    static class BotonConsola {
+        private BotonListener listener;
+
+        void setOnClick(BotonListener listener) {
+            this.listener = listener;
+        }
+
+        void click() {
+            System.out.println("Evento CLICK");
+            if (listener != null) {
+                listener.alPulsar();
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        BotonConsola boton;
+        boton = new BotonConsola();
+        boton.setOnClick(() -> System.out.println("Reaccion (como setOnAction en JavaFX)"));
+        boton.click();
+        System.out.println("Modulo: material/javafx/");
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "FormularioBasico",
+          titulo: "E01 IdeaDeEvento",
           dificultad: "Medio",
-          enunciado: "Completa FormularioBasico según el enunciado del material.",
-          solucion: `public class FormularioBasico_RESUELTO {
-    // Ejemplo resuelto: pendiente de implementacion GUI segun toolkit elegido.
+          enunciado: "OBJETIVO: BotonConsola, listener, simularClick.",
+          solucion: `public class E01_IdeaDeEvento_Resuelto {
+    interface AccionListener {
+        void alPulsar();
+    }
+
+    static class BotonConsola {
+        private AccionListener listener;
+
+        void setListener(AccionListener listener) {
+            this.listener = listener;
+        }
+
+        void simularClick() {
+            System.out.println("Evento: CLICK");
+            if (listener != null) {
+                listener.alPulsar();
+            }
+        }
+    }
+    public static void main(String[] args) {
+        BotonConsola boton;
+        boton = new BotonConsola();
+        boton.setListener(() -> System.out.println("Listener: accion ejecutada"));
+        boton.simularClick();
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 ListenerRunnable",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: TemporizadorConsola y Runnable.",
+          solucion: `public class E02_ListenerRunnable_Resuelto {
+    static class TemporizadorConsola {
+        void programarTarea(Runnable tarea) {
+            System.out.println("Temporizador: tarea programada");
+            tarea.run();
+        }
+    }
+    public static void main(String[] args) {
+        TemporizadorConsola temporizador;
+        temporizador = new TemporizadorConsola();
+        temporizador.programarTarea(() -> System.out.println("Runnable: tiempo cumplido"));
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E03 FlujoClick",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Vista, Controlador, tres pasos del flujo.",
+          solucion: `public class E03_FlujoClick_Resuelto {
+    static class Controlador {
+        void onClick() {
+            System.out.println("3) Handler: sumar 1 al contador");
+        }
+    }
+
+    static class Vista {
+        void pulsarBoton(Controlador controlador) {
+            System.out.println("1) Vista: boton pulsado");
+            System.out.println("2) Evento: ActionEvent enviado");
+            controlador.onClick();
+        }
+    }
+    public static void main(String[] args) {
+        Vista vista;
+        Controlador controlador;
+        vista = new Vista();
+        controlador = new Controlador();
+        vista.pulsarBoton(controlador);
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 SepararModeloVista",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: ModeloContador y VistaConsola separados.",
+          solucion: `public class E04_SepararModeloVista_Resuelto {
+    static class ModeloContador {
+        private int valor;
+
+        void incrementar() {
+            valor = valor + 1;
+        }
+
+        int getValor() {
+            return valor;
+        }
+    }
+
+    static class VistaConsola {
+        void mostrar(int valor) {
+            System.out.println("Vista muestra: " + valor);
+        }
+    }
+    public static void main(String[] args) {
+        ModeloContador modelo;
+        VistaConsola vista;
+        modelo = new ModeloContador();
+        vista = new VistaConsola();
+        modelo.incrementar();
+        vista.mostrar(modelo.getValor());
+    }
 }`,
         },
       ],
@@ -7641,43 +9504,542 @@ public class Ejercicio3_InputOutputFicheros_RESUELTO {
       slug: "repaso-poo-io",
       orden: 19,
       titulo: "Repaso de POO e I/O",
-      resumen: "punto de entrada del subtema. Ampliar JavaDoc y demos aqui\r\no en mas clases U02_ en la misma carpeta teoria/.",
+      resumen: "unir en un solo programa clases, encapsulacion, static, herencia,\npolimorfismo y excepciones propias con try, catch y finally.",
       lecturaMin: 8,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 Repasout5Intro",
+          texto: "U01 RepasoPooYExcepciones",
         },
         {
           kind: "p",
-          texto: "punto de entrada del subtema. Ampliar JavaDoc y demos aqui\r\no en mas clases U02_ en la misma carpeta teoria/.",
+          texto: "unir en un solo programa clases, encapsulacion, static, herencia,\npolimorfismo y excepciones propias con try, catch y finally.",
         },
         {
           kind: "p",
-          texto: "Ejercicios en ejercicios/pendientes y ejercicios/resueltos.\r\nPracticas (si aplica) en practicas/<proyecto>/.",
+          texto: "Encapsulacion: atributos private y acceso mediante metodos.",
         },
         {
           kind: "p",
-          texto: "Ejercicios en ejercicios/pendientes y ejercicios/resueltos. Practicas (si aplica) en practicas/<proyecto>/.",
+          texto: "static: pertenece a la clase (contadores compartidos).",
+        },
+        {
+          kind: "p",
+          texto: "Herencia: extends, super y @Override.",
         },
         {
           kind: "code",
-          archivo: "U01_Repasout5Intro.java",
-          codigo: `public class U01_Repasout5Intro {
+          archivo: "U01_RepasoPooYExcepciones.java",
+          codigo: `import java.util.ArrayList;
+import java.util.Scanner;
 
-    private U01_Repasout5Intro() {
+public class U01_RepasoPooYExcepciones {
+
+    static class SaldoInsuficienteException extends Exception {
+        public SaldoInsuficienteException(String mensaje) {
+            super(mensaje);
+        }
+    }
+
+    static class Cuenta {
+        private static int totalCuentas = 0;
+        private final String titular;
+        private double saldo;
+
+        public Cuenta(String titular, double saldo) {
+            this.titular = titular;
+            this.saldo = saldo;
+            totalCuentas++;
+        }
+
+        public static int getTotalCuentas() {
+            return totalCuentas;
+        }
+
+        public void ingresar(double cantidad) {
+            if (cantidad > 0) {
+                saldo += cantidad;
+            }
+        }
+
+        public void retirar(double cantidad) throws SaldoInsuficienteException {
+            if (cantidad > saldo) {
+                throw new SaldoInsuficienteException("Faltan " + (cantidad - saldo) + " euros");
+            }
+            saldo -= cantidad;
+        }
+
+        public String describir() {
+            return "Cuenta de " + titular + " con " + saldo + " euros";
+        }
+    }
+
+    static class CuentaJoven extends Cuenta {
+        public CuentaJoven(String titular, double saldo) {
+            super(titular, saldo);
+        }
+
+        @Override
+        public String describir() {
+            return "Cuenta joven. " + super.describir();
+        }
+    }
+
+    private static void demoPooYPolimorfismo() {
+        ArrayList<Cuenta> cuentas = new ArrayList<>();
+
+        System.out.println("--- Clases, herencia y polimorfismo ---");
+        cuentas.add(new Cuenta("Ana", 200));
+        cuentas.add(new CuentaJoven("Luis", 50));
+
+        for (Cuenta cuenta : cuentas) {
+            System.out.println(cuenta.describir());
+        }
+        System.out.println("Cuentas creadas (static): " + Cuenta.getTotalCuentas());
+    }
+
+    private static void demoExcepcionPropia(Scanner teclado) {
+        Cuenta cuenta = new Cuenta("Marta", 100);
+        double retirada;
+
+        System.out.println("\\n--- Excepcion propia y try/catch/finally ---");
+        System.out.print("Cuanto quieres retirar de 100 euros?: ");
+        try {
+            retirada = Double.parseDouble(teclado.nextLine());
+            cuenta.retirar(retirada);
+            System.out.println("Retirada correcta");
+        } catch (SaldoInsuficienteException error) {
+            System.out.println("Rechazada: " + error.getMessage());
+        } catch (NumberFormatException error) {
+            System.out.println("Eso no es un numero");
+        } finally {
+            System.out.println(cuenta.describir());
+        }
+    }
+
+    private static void demoExcepcionesDelSistema() {
+        int[] datos = {10, 20, 30};
+        String texto = "abc";
+        int resultado;
+
+        System.out.println("\\n--- Excepciones del sistema ---");
+        try {
+            resultado = datos[3];
+            System.out.println(resultado);
+        } catch (ArrayIndexOutOfBoundsException error) {
+            System.out.println("Indice fuera de rango: " + error.getMessage());
+        }
+
+        try {
+            resultado = Integer.parseInt(texto);
+            System.out.println(resultado);
+        } catch (NumberFormatException error) {
+            System.out.println("No es un entero: " + texto);
+        }
+
+        try {
+            resultado = datos[0] / (datos[1] - 20);
+            System.out.println(resultado);
+        } catch (ArithmeticException error) {
+            System.out.println("Division entre cero");
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        demoPooYPolimorfismo();
+        demoExcepcionPropia(teclado);
+        demoExcepcionesDelSistema();
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U02 RepasoFicherosIO",
+        },
+        {
+          kind: "p",
+          texto: "practicar el ciclo completo de persistencia (escribir, leer y borrar)\ncon ficheros de texto y con objetos serializados, sin dejar archivos en el proyecto.",
+        },
+        {
+          kind: "p",
+          texto: "File.createTempFile crea un fichero temporal en la carpeta del sistema.",
+        },
+        {
+          kind: "p",
+          texto: "BufferedWriter + FileWriter escriben texto; newLine() salta de linea.",
+        },
+        {
+          kind: "p",
+          texto: "BufferedReader + FileReader leen texto; readLine() devuelve null al final.",
+        },
+        {
+          kind: "code",
+          archivo: "U02_RepasoFicherosIO.java",
+          codigo: `import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
+import java.util.Scanner;
+
+public class U02_RepasoFicherosIO {
+
+    static class Alumno implements Serializable {
+        private static final long serialVersionUID = 1L;
+        private final String nombre;
+        private final int edad;
+
+        public Alumno(String nombre, int edad) {
+            this.nombre = nombre;
+            this.edad = edad;
+        }
+
+        @Override
+        public String toString() {
+            return nombre + " (" + edad + " anios)";
+        }
+    }
+
+    private static void demoFicheroTexto(Scanner teclado) {
+        File fichero = null;
+        String linea;
+        int contador;
+        int lineasLeidas = 0;
+
+        System.out.println("--- Fichero de texto: escribir y leer ---");
+        try {
+            fichero = File.createTempFile("repaso_teoria", ".txt");
+
+            try (BufferedWriter escritor = new BufferedWriter(new FileWriter(fichero))) {
+                for (contador = 1; contador <= 2; contador++) {
+                    System.out.print("Linea " + contador + ": ");
+                    linea = teclado.nextLine();
+                    escritor.write(linea);
+                    escritor.newLine();
+                }
+            }
+
+            try (BufferedReader lector = new BufferedReader(new FileReader(fichero))) {
+                linea = lector.readLine();
+                while (linea != null) {
+                    lineasLeidas++;
+                    System.out.println(lineasLeidas + ": " + linea);
+                    linea = lector.readLine();
+                }
+            }
+        } catch (IOException error) {
+            System.out.println("Error de entrada/salida: " + error.getMessage());
+        } finally {
+            if (fichero != null) {
+                System.out.println("Borrado: " + fichero.delete());
+            }
+        }
+    }
+
+    private static void demoSerializacion() {
+        File fichero = null;
+        Alumno original = new Alumno("Pablo", 19);
+        Alumno copia;
+
+        System.out.println("\\n--- Objetos: serializar y deserializar ---");
+        try {
+            fichero = File.createTempFile("repaso_alumno", ".dat");
+
+            try (ObjectOutputStream salida = new ObjectOutputStream(new FileOutputStream(fichero))) {
+                salida.writeObject(original);
+            }
+            try (ObjectInputStream entrada = new ObjectInputStream(new FileInputStream(fichero))) {
+                copia = (Alumno) entrada.readObject();
+                System.out.println("Original: " + original);
+                System.out.println("Copia leida: " + copia);
+                System.out.println("Son el mismo objeto? " + (original == copia));
+            }
+        } catch (IOException | ClassNotFoundException error) {
+            System.out.println("Error con el objeto: " + error.getMessage());
+        } finally {
+            if (fichero != null) {
+                fichero.delete();
+            }
+        }
+    }
+
+    private static void demoFicheroInexistente() {
+        String ruta = "ruta_que_no_existe.txt";
+
+        System.out.println("\\n--- Fichero inexistente ---");
+        try (BufferedReader lector = new BufferedReader(new FileReader(ruta))) {
+            System.out.println(lector.readLine());
+        } catch (FileNotFoundException error) {
+            System.out.println("No se encuentra el fichero: " + ruta);
+        } catch (IOException error) {
+            System.out.println("Error de lectura: " + error.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        demoFicheroTexto(teclado);
+        demoSerializacion();
+        demoFicheroInexistente();
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio01 Repaso",
+          titulo: "E01 CuentaBancariaEncapsulada",
           dificultad: "Medio",
-          enunciado: "Ejercicio 01 (repaso): plantilla de practica guiada.\r\n\nObjetivo: repaso integrado.\n\r\nCompletar el metodo main.",
-          solucion: `public class Ejercicio01_Repaso_RESUELTO {
+          enunciado: "OBJETIVO:Crea una clase CuentaBancaria con titular y saldo privados, constructor, getters y\nlos metodos ingresar(double) y retirar(double) (este devuelve false si no hay saldo). Lee por\nteclado titular, saldo inicial, un ingreso y una retirada, y muestra el saldo final.",
+          solucion: `import java.util.Scanner;
+
+public class E01_CuentaBancariaEncapsulada_Resuelto {
+    static class CuentaBancaria {
+        private final String titular;
+        private double saldo;
+
+        public CuentaBancaria(String titular, double saldo) {
+            this.titular = titular;
+            this.saldo = saldo;
+        }
+
+        public void ingresar(double cantidad) {
+            if (cantidad > 0) {
+                saldo += cantidad;
+            }
+        }
+
+        public boolean retirar(double cantidad) {
+            boolean hecho = false;
+
+            if (cantidad > 0 && cantidad <= saldo) {
+                saldo -= cantidad;
+                hecho = true;
+            }
+            return hecho;
+        }
+
+        public String getTitular() {
+            return titular;
+        }
+
+        public double getSaldo() {
+            return saldo;
+        }
+    }
 
     public static void main(String[] args) {
-        System.out.println("Ejercicio de ejemplo: repaso");
+        Scanner teclado = new Scanner(System.in);
+        CuentaBancaria cuenta;
+        String titular;
+        double saldoInicial;
+        double ingreso;
+        double retirada;
+        boolean retirado;
+
+        System.out.print("Titular: ");
+        titular = teclado.nextLine();
+        System.out.print("Saldo inicial: ");
+        saldoInicial = Double.parseDouble(teclado.nextLine());
+        System.out.print("Ingreso: ");
+        ingreso = Double.parseDouble(teclado.nextLine());
+        System.out.print("Retirada: ");
+        retirada = Double.parseDouble(teclado.nextLine());
+
+        cuenta = new CuentaBancaria(titular, saldoInicial);
+        cuenta.ingresar(ingreso);
+        retirado = cuenta.retirar(retirada);
+
+        System.out.println(retirado ? "Retirada realizada" : "Saldo insuficiente");
+        System.out.println(cuenta.getTitular() + " tiene " + cuenta.getSaldo() + " euros");
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 ContadorInstanciasStatic",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO:Crea una clase Producto con nombre, precio y un atributo static totalCreados que\naumente en el constructor. Lee tres productos por teclado, guardalos en un array, muestralos\ny escribe cuantos se han creado usando el metodo static.",
+          solucion: `import java.util.Scanner;
+
+public class E02_ContadorInstanciasStatic_Resuelto {
+    static class Producto {
+        private static int totalCreados = 0;
+        private final String nombre;
+        private final double precio;
+
+        public Producto(String nombre, double precio) {
+            this.nombre = nombre;
+            this.precio = precio;
+            totalCreados++;
+        }
+
+        public static int getTotalCreados() {
+            return totalCreados;
+        }
+
+        @Override
+        public String toString() {
+            return nombre + " (" + precio + " euros)";
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        Producto[] productos = new Producto[3];
+        String nombre;
+        double precio;
+        int indice;
+
+        for (indice = 0; indice < productos.length; indice++) {
+            System.out.print("Nombre del producto " + (indice + 1) + ": ");
+            nombre = teclado.nextLine();
+            System.out.print("Precio: ");
+            precio = Double.parseDouble(teclado.nextLine());
+            productos[indice] = new Producto(nombre, precio);
+        }
+
+        for (indice = 0; indice < productos.length; indice++) {
+            System.out.println(productos[indice]);
+        }
+        System.out.println("Productos creados: " + Producto.getTotalCreados());
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E03 HerenciaYPolimorfismoAnimales",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO:Crea una clase Animal con nombre y un metodo hablar(), y dos subclases Perro y Gato\nque lo sobrescriban. Lee por teclado el nombre de un perro y de un gato, guardalos en un\nArrayList y recorre la lista llamando a hablar().",
+          solucion: `import java.util.ArrayList;
+import java.util.Scanner;
+
+public class E03_HerenciaYPolimorfismoAnimales_Resuelto {
+    static class Animal {
+        protected final String nombre;
+
+        public Animal(String nombre) {
+            this.nombre = nombre;
+        }
+
+        public String hablar() {
+            return nombre + " hace un ruido";
+        }
+    }
+
+    static class Perro extends Animal {
+        public Perro(String nombre) {
+            super(nombre);
+        }
+
+        @Override
+        public String hablar() {
+            return nombre + " dice guau";
+        }
+    }
+
+    static class Gato extends Animal {
+        public Gato(String nombre) {
+            super(nombre);
+        }
+
+        @Override
+        public String hablar() {
+            return nombre + " dice miau";
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        ArrayList<Animal> animales = new ArrayList<>();
+        String nombrePerro;
+        String nombreGato;
+
+        System.out.print("Nombre del perro: ");
+        nombrePerro = teclado.nextLine();
+        System.out.print("Nombre del gato: ");
+        nombreGato = teclado.nextLine();
+
+        animales.add(new Perro(nombrePerro));
+        animales.add(new Gato(nombreGato));
+
+        for (Animal animal : animales) {
+            System.out.println(animal.hablar());
+        }
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 PuntoToStringEquals",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO:Crea una clase Punto con x e y que sobrescriba toString (devuelve (x, y)) y equals\n(dos puntos son iguales si coinciden x e y). Lee las coordenadas de dos puntos por teclado y\nmuestra el resultado de comparar con == y con equals.",
+          solucion: `import java.util.Objects;
+import java.util.Scanner;
+
+public class E04_PuntoToStringEquals_Resuelto {
+    static class Punto {
+        private final int x;
+        private final int y;
+
+        public Punto(int x, int y) {
+            this.x = x;
+            this.y = y;
+        }
+
+        @Override
+        public String toString() {
+            return "(" + x + ", " + y + ")";
+        }
+
+        @Override
+        public boolean equals(Object otro) {
+            Punto punto;
+            boolean iguales = false;
+
+            if (otro instanceof Punto) {
+                punto = (Punto) otro;
+                iguales = x == punto.x && y == punto.y;
+            }
+            return iguales;
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(x, y);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        Punto puntoUno;
+        Punto puntoDos;
+        int coordenadaX;
+        int coordenadaY;
+
+        System.out.print("X del primer punto: ");
+        coordenadaX = Integer.parseInt(teclado.nextLine());
+        System.out.print("Y del primer punto: ");
+        coordenadaY = Integer.parseInt(teclado.nextLine());
+        puntoUno = new Punto(coordenadaX, coordenadaY);
+
+        System.out.print("X del segundo punto: ");
+        coordenadaX = Integer.parseInt(teclado.nextLine());
+        System.out.print("Y del segundo punto: ");
+        coordenadaY = Integer.parseInt(teclado.nextLine());
+        puntoDos = new Punto(coordenadaX, coordenadaY);
+
+        System.out.println(puntoUno + " y " + puntoDos);
+        System.out.println("Con ==: " + (puntoUno == puntoDos));
+        System.out.println("Con equals: " + puntoUno.equals(puntoDos));
     }
 }`,
         },
@@ -7690,7 +10052,7 @@ public class Ejercicio3_InputOutputFicheros_RESUELTO {
       slug: "herencia",
       orden: 20,
       titulo: "Herencia",
-      resumen: "ampliar POO basica (UT5) con jerarquias, en este orden:\n\r\n\r\n  u01herencia — extends, super, @Override,\r\n      protected (teoria/Animal/U01_HerenciaIntro)\n\r\n  u0",
+      resumen: "ampliar POO basica (UT5) con jerarquias, en este orden:",
       lecturaMin: 8,
       bloques: [
         {
@@ -7699,11 +10061,19 @@ public class Ejercicio3_InputOutputFicheros_RESUELTO {
         },
         {
           kind: "p",
-          texto: "ampliar POO basica (UT5) con jerarquias, en este orden:\n\r\n\r\n  u01herencia — extends, super, @Override,\r\n      protected (teoria/Animal/U01_HerenciaIntro)\n\r\n  u02polimorfismo — array de supertipo, enlace dinamico,\r\n      instanceof (Figura, Vehiculo, Cuenta, Empleado)\n\r\n  u03abstraccion — abstract class / metodos abstractos\n\r\n  u04interfaces — interface / implements",
+          texto: "ampliar POO basica (UT5) con jerarquias, en este orden:",
         },
         {
           kind: "p",
-          texto: "Despues: u05coleccionesestructuras, u06concurrenciamultihilo,\r\nu07repaso, u08examenes.",
+          texto: "u01herencia — extends, super, @Override,",
+        },
+        {
+          kind: "p",
+          texto: "u02polimorfismo — array de supertipo, enlace dinamico,",
+        },
+        {
+          kind: "p",
+          texto: "u03abstraccion — abstract class / metodos abstractos",
         },
         {
           kind: "code",
@@ -7721,132 +10091,706 @@ public class Ejercicio3_InputOutputFicheros_RESUELTO {
 }`,
         },
         {
-          kind: "ejercicio",
-          titulo: "Animal",
-          dificultad: "Medio",
-          enunciado: "Clase base Animal para el ejercicio de herencia.\r\n\nRequisitos:\r\n - Atributo protegido: nombre (String)\r\n - Constructor que reciba el nombre\r\n - Metodo hacerSonido() (puede ser generico)",
-          solucion: `public class Animal {
-    private String nombre;
-    private String genero;
-    private String color;
-
-    /**
-     * Permite crear nuevos objetos (instanacias) de la clase Animal,
-     * recibiendo en forma de argumentos los siguientes datos:
-     * @param nombre (String)
-     * @param genero (String)
-     * @param color (String)
-     */
-    public Animal (String nombre, String genero, String color) {
-        this.nombre = nombre;
-        this.genero = genero;
-        this.color = color;
+          kind: "h3",
+          texto: "U01 Herencia",
+        },
+        {
+          kind: "p",
+          texto: "Herencia con extends — reutilizar y especializar.",
+        },
+        {
+          kind: "p",
+          texto: "Animal es la base; Perro redefine describir().",
+        },
+        {
+          kind: "code",
+          archivo: "U01_Herencia.java",
+          codigo: `public class U01_Herencia {
+    public static void main(String[] args) {
+        Animal generico = new Animal("criatura");
+        Perro rex = new Perro("Rex");
+        System.out.println(generico.describir());
+        System.out.println(rex.describir());
     }
 
-    /**
-     * Permite ver el color del animal en forma de String.
-     * @return (String) color del animal.
-     */
-    public String getColor() {
-        return color;
+    static class Animal {
+        protected final String nombre;
+
+        Animal(String nombre) {
+            this.nombre = nombre;
+        }
+
+        String describir() {
+            return "Animal: " + nombre;
+        }
     }
 
-    /**
-     * Permite ver el genero del animal en forma de String.
-     * @return (String) genero del animal.
-     */
-    public String getGenero() {
-        return genero;
-    }
+    static class Perro extends Animal {
+        Perro(String nombre) {
+            super(nombre);
+        }
 
-    /**
-     * Permite ver el nombre del animal en forma de String.
-     * @return (String) nombre del animal.
-     */
-    public String getNombre() {
-        return nombre;
-    }
-
-    /**
-     * Permite modificar/actualizar el nombre del animal.
-     * @param nombre (String)
-     */
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    /**
-     * Permite modificar/actualizar el genero del animal
-     * @param genero (String)
-     */
-    public void setGenero(String genero) {
-        this.genero = genero;
-    }
-
-    /**
-     * Permite modificar/actualizar el color del animal
-     * @param color (String)
-     */
-    public void setColor(String color) {
-        this.color = color;
-    }
-
-    /**
-     * Crea un String con la información de un "X" animal en el
-     * formato que nosotros elegimos.
-     * @return (String).
-     */
-    @Override
-    public String toString() {
-        return "¡INFORMACIÓN DEL ANIMAL! \\n" +
-                "Nombre: " + nombre + "\\n" +
-                "Genero: " + genero + "\\n" +
-                "Color: " + color + "\\n";
-    }
-
-    public void hacerSonido () {
-        System.out.println("El animal esta haciendo ruido...");
+        @Override
+        String describir() {
+            return "Perro: " + nombre;
+        }
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio1 HerenciaAnimal",
+          titulo: "E01 ClaseBase",
           dificultad: "Medio",
-          enunciado: "Ejercicio 1: Herencia basica con animales.\r\n\nCompleta ,  y  en sus archivos.\r\nEn el main, crea un Perro y un Gato y llama a hacerSonido() en cada uno.",
-          solucion: `// Solución en material/java (pareja resuelto).`,
-        },
-        {
-          kind: "ejercicio",
-          titulo: "Gato",
-          dificultad: "Medio",
-          enunciado: "Subclase Gato que hereda de Animal.\r\n\nDebe sobrescribir hacerSonido() para imprimir algo como \"Miau\".",
-          solucion: `public class Gato extends Animal {
-
-    public Gato(String nombre) {
-        super(nombre, "Desconocido", "Desconocido");
+          enunciado: "OBJETIVO: Define una clase base Vehiculo con marca y toString.",
+          solucion: `public class E01_ClaseBase_Resuelto {
+    public static void main(String[] args) {
+        Vehiculo coche = new Vehiculo("Seat");
+        System.out.println(coche);
     }
 
-    @Override
-    public void hacerSonido() {
-        System.out.println(getNombre() + " dice: Miau!");
+    static class Vehiculo {
+        private final String marca;
+        Vehiculo(String marca) { this.marca = marca; }
+        @Override public String toString() { return "Vehiculo " + marca; }
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Perro",
+          titulo: "E02 Subclase",
           dificultad: "Medio",
-          enunciado: "Subclase Perro que hereda de Animal.\r\n\nDebe sobrescribir hacerSonido() para imprimir algo como \"Guau\".",
-          solucion: `public class Perro extends Animal {
-
-    public Perro(String nombre) {
-        super(nombre, "Desconocido", "Desconocido");
+          enunciado: "OBJETIVO: Crea Coche que extends Vehiculo y anade puertas.",
+          solucion: `public class E02_Subclase_Resuelto {
+    public static void main(String[] args) {
+        Coche utilitario = new Coche("Renault", 5);
+        System.out.println(utilitario);
     }
 
-    @Override
-    public void hacerSonido() {
-        System.out.println(getNombre() + " dice: Guau!");
+    static class Vehiculo {
+        protected final String marca;
+        Vehiculo(String marca) { this.marca = marca; }
+    }
+
+    static class Coche extends Vehiculo {
+        private final int puertas;
+        Coche(String marca, int puertas) {
+            super(marca);
+            this.puertas = puertas;
+        }
+        @Override public String toString() {
+            return marca + " puertas=" + puertas;
+        }
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E03 SuperConstructor",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Obliga a llamar super(...) en la subclase.",
+          solucion: `public class E03_SuperConstructor_Resuelto {
+    public static void main(String[] args) {
+        Programador ana = new Programador("Ana", "Java");
+        System.out.println(ana.resumen());
+    }
+
+    static class Empleado {
+        protected final String nombre;
+        Empleado(String nombre) { this.nombre = nombre; }
+    }
+
+    static class Programador extends Empleado {
+        private final String lenguaje;
+        Programador(String nombre, String lenguaje) {
+            super(nombre);
+            this.lenguaje = lenguaje;
+        }
+        String resumen() { return nombre + " codea " + lenguaje; }
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 OverrideToString",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Sobrescribe toString en la subclase.",
+          solucion: `public class E04_OverrideToString_Resuelto {
+    public static void main(String[] args) {
+        System.out.println(new Gato("Misu"));
+    }
+
+    static class Animal {
+        protected final String nombre;
+        Animal(String nombre) { this.nombre = nombre; }
+        @Override public String toString() { return "Animal " + nombre; }
+    }
+
+    static class Gato extends Animal {
+        Gato(String nombre) { super(nombre); }
+        @Override public String toString() { return "Gato " + nombre; }
+    }
+}`,
+        },
+      ],
+    },
+    {
+      evaluacion: "EV3",
+      unidad: "UT6 · POO avanzada",
+      nivel: "Avanzado",
+      slug: "polimorfismo",
+      orden: 21,
+      titulo: "Polimorfismo",
+      resumen: "Polimorfismo: referencia de tipo base a objeto de subclase.",
+      lecturaMin: 8,
+      bloques: [
+        {
+          kind: "h3",
+          texto: "U01 Polimorfismo",
+        },
+        {
+          kind: "p",
+          texto: "Polimorfismo: referencia de tipo base a objeto de subclase.",
+        },
+        {
+          kind: "code",
+          archivo: "U01_Polimorfismo.java",
+          codigo: `public class U01_Polimorfismo {
+    abstract static class Figura { abstract double area(); }
+    static class Cuadrado extends Figura {
+        double lado;
+        Cuadrado(double lado) { this.lado = lado; }
+        double area() { return lado * lado; }
+    }
+    public static void main(String[] args) {
+        Figura f = new Cuadrado(4);
+        System.out.println(f.area());
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E01 ListaBase",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Lista Figura con cuadrado y circulo; imprime areas con for-each.",
+          solucion: `import java.util.ArrayList;
+import java.util.List;
+
+public class E01_ListaBase_Resuelto {
+
+    abstract static class Figura {
+        abstract double area();
+    }
+    static class Cuadrado extends Figura {
+        double lado;
+        Cuadrado(double lado) { this.lado = lado; }
+        double area() { return lado * lado; }
+    }
+    static class Circulo extends Figura {
+        double radio;
+        Circulo(double radio) { this.radio = radio; }
+        double area() { return 3.14159 * radio * radio; }
+    }
+
+    public static void main(String[] args) {
+        java.util.List<Figura> figuras;
+        Figura f;
+
+        figuras = new java.util.ArrayList<>();
+        figuras.add(new Cuadrado(2));
+        figuras.add(new Circulo(1));
+        for (Figura figura : figuras) {
+            f = figura;
+            System.out.println(f.area());
+        }
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 OverrideMetodo",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Instrumento con tocar(); Guitarra y Piano sobrescriben.",
+          solucion: `public class E02_OverrideMetodo_Resuelto {
+    static class Instrumento { String tocar() { return "gen"; } }
+    static class Guitarra extends Instrumento {
+        String tocar() { return "guitarra"; }
+    }
+    static class Piano extends Instrumento {
+        String tocar() { return "piano"; }
+    }
+    public static void main(String[] args) {
+        Instrumento ref = new Guitarra();
+        System.out.println(ref.tocar());
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E03 ArrayPolimorfico",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Figura[] y suma de areas.",
+          solucion: `public class E03_ArrayPolimorfico_Resuelto {
+
+    abstract static class Figura {
+        abstract double area();
+    }
+    static class Cuadrado extends Figura {
+        double lado;
+        Cuadrado(double lado) { this.lado = lado; }
+        double area() { return lado * lado; }
+    }
+    static class Circulo extends Figura {
+        double radio;
+        Circulo(double radio) { this.radio = radio; }
+        double area() { return 3.14159 * radio * radio; }
+    }
+
+    public static void main(String[] args) {
+        Figura[] figs = { new Cuadrado(2), new Circulo(1) };
+        double suma = 0;
+        int indice;
+        for (indice = 0; indice < figs.length; indice++) {
+            suma += figs[indice].area();
+        }
+        System.out.println(suma);
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 ParametroBase",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: mostrarArea(Figura f).",
+          solucion: `public class E04_ParametroBase_Resuelto {
+
+    abstract static class Figura {
+        abstract double area();
+    }
+    static class Cuadrado extends Figura {
+        double lado;
+        Cuadrado(double lado) { this.lado = lado; }
+        double area() { return lado * lado; }
+    }
+    static class Circulo extends Figura {
+        double radio;
+        Circulo(double radio) { this.radio = radio; }
+        double area() { return 3.14159 * radio * radio; }
+    }
+
+    static void mostrarArea(Figura f) {
+        System.out.println(f.area());
+    }
+    public static void main(String[] args) {
+        mostrarArea(new Cuadrado(3));
+    }
+}`,
+        },
+      ],
+    },
+    {
+      evaluacion: "EV3",
+      unidad: "UT6 · POO avanzada",
+      nivel: "Avanzado",
+      slug: "abstraccion",
+      orden: 22,
+      titulo: "Abstracción",
+      resumen: "Clase abstracta con metodo abstracto implementado en subclase.",
+      lecturaMin: 8,
+      bloques: [
+        {
+          kind: "h3",
+          texto: "U01 Abstraccion",
+        },
+        {
+          kind: "p",
+          texto: "Clase abstracta con metodo abstracto implementado en subclase.",
+        },
+        {
+          kind: "code",
+          archivo: "U01_Abstraccion.java",
+          codigo: `public class U01_Abstraccion {
+    abstract static class Animal { abstract String sonido(); }
+    static class Perro extends Animal {
+        String sonido() { return "guau"; }
+    }
+    public static void main(String[] args) {
+        Animal a = new Perro();
+        System.out.println(a.sonido());
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E01 ClaseAbstracta",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Declarar Cuenta abstracta con retirar abstracto e imprimir tras operaciones.",
+          solucion: `public class E01_ClaseAbstracta_Resuelto {
+
+    abstract static class Cuenta {
+        protected String titular;
+        protected double saldo;
+
+        Cuenta(String titular, double saldoInicial) {
+            this.titular = titular;
+            this.saldo = saldoInicial;
+        }
+
+        abstract void retirar(double cantidad);
+
+        void mostrar() {
+            System.out.println(titular + " saldo " + saldo);
+        }
+    }
+
+    static class CuentaCorriente extends Cuenta {
+        CuentaCorriente(String titular, double saldo) {
+            super(titular, saldo);
+        }
+
+        @Override
+        void retirar(double cantidad) {
+            if (cantidad > 0 && cantidad <= saldo) {
+                saldo -= cantidad;
+            }
+        }
+    }
+
+    static class CuentaAhorro extends Cuenta {
+        CuentaAhorro(String titular, double saldo) {
+            super(titular, saldo);
+        }
+
+        @Override
+        void retirar(double cantidad) {
+            if (cantidad > 50) {
+                System.out.println("Maximo 50 por operacion");
+                return;
+            }
+            if (cantidad <= saldo) {
+                saldo -= cantidad;
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Cuenta corriente;
+        Cuenta ahorro;
+
+        corriente = new CuentaCorriente("Luis", 200);
+        ahorro = new CuentaAhorro("Marta", 100);
+        corriente.retirar(50);
+        ahorro.retirar(60);
+        corriente.mostrar();
+        ahorro.mostrar();
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 MetodoAbstracto",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Implementa retirar en CuentaCorriente con comprobacion de saldo.",
+          solucion: `public class E02_MetodoAbstracto_Resuelto {
+
+    abstract static class Cuenta {
+        protected String titular;
+        protected double saldo;
+
+        Cuenta(String titular, double saldoInicial) {
+            this.titular = titular;
+            this.saldo = saldoInicial;
+        }
+
+        abstract void retirar(double cantidad);
+
+        void mostrar() {
+            System.out.println(titular + " saldo " + saldo);
+        }
+    }
+
+    static class CuentaCorriente extends Cuenta {
+        CuentaCorriente(String titular, double saldo) {
+            super(titular, saldo);
+        }
+
+        @Override
+        void retirar(double cantidad) {
+            if (cantidad > 0 && cantidad <= saldo) {
+                saldo -= cantidad;
+            }
+        }
+    }
+
+    static class CuentaAhorro extends Cuenta {
+        CuentaAhorro(String titular, double saldo) {
+            super(titular, saldo);
+        }
+
+        @Override
+        void retirar(double cantidad) {
+            if (cantidad > 50) {
+                System.out.println("Maximo 50 por operacion");
+                return;
+            }
+            if (cantidad <= saldo) {
+                saldo -= cantidad;
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Cuenta corriente;
+        Cuenta ahorro;
+
+        corriente = new CuentaCorriente("Luis", 200);
+        ahorro = new CuentaAhorro("Marta", 100);
+        corriente.retirar(50);
+        ahorro.retirar(60);
+        corriente.mostrar();
+        ahorro.mostrar();
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E03 MetodoConcreto",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Anade depositar concreto en Cuenta y usalo antes de retirar.",
+          solucion: `public class E03_MetodoConcreto_Resuelto {
+
+    abstract static class Cuenta {
+        protected String titular;
+        protected double saldo;
+
+        Cuenta(String titular, double saldoInicial) {
+            this.titular = titular;
+            this.saldo = saldoInicial;
+        }
+
+        abstract void retirar(double cantidad);
+
+        void mostrar() {
+            System.out.println(titular + " saldo " + saldo);
+        }
+    }
+
+    static class CuentaCorriente extends Cuenta {
+        CuentaCorriente(String titular, double saldo) {
+            super(titular, saldo);
+        }
+
+        @Override
+        void retirar(double cantidad) {
+            if (cantidad > 0 && cantidad <= saldo) {
+                saldo -= cantidad;
+            }
+        }
+    }
+
+    static class CuentaAhorro extends Cuenta {
+        CuentaAhorro(String titular, double saldo) {
+            super(titular, saldo);
+        }
+
+        @Override
+        void retirar(double cantidad) {
+            if (cantidad > 50) {
+                System.out.println("Maximo 50 por operacion");
+                return;
+            }
+            if (cantidad <= saldo) {
+                saldo -= cantidad;
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Cuenta corriente;
+        Cuenta ahorro;
+
+        corriente = new CuentaCorriente("Luis", 200);
+        ahorro = new CuentaAhorro("Marta", 100);
+        corriente.retirar(50);
+        ahorro.retirar(60);
+        corriente.mostrar();
+        ahorro.mostrar();
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 NoInstanciar",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: En main solo crea CuentaCorriente; no uses new Cuenta.",
+          solucion: `public class E04_NoInstanciar_Resuelto {
+
+    abstract static class Cuenta {
+        protected String titular;
+        protected double saldo;
+
+        Cuenta(String titular, double saldoInicial) {
+            this.titular = titular;
+            this.saldo = saldoInicial;
+        }
+
+        abstract void retirar(double cantidad);
+
+        void mostrar() {
+            System.out.println(titular + " saldo " + saldo);
+        }
+    }
+
+    static class CuentaCorriente extends Cuenta {
+        CuentaCorriente(String titular, double saldo) {
+            super(titular, saldo);
+        }
+
+        @Override
+        void retirar(double cantidad) {
+            if (cantidad > 0 && cantidad <= saldo) {
+                saldo -= cantidad;
+            }
+        }
+    }
+
+    static class CuentaAhorro extends Cuenta {
+        CuentaAhorro(String titular, double saldo) {
+            super(titular, saldo);
+        }
+
+        @Override
+        void retirar(double cantidad) {
+            if (cantidad > 50) {
+                System.out.println("Maximo 50 por operacion");
+                return;
+            }
+            if (cantidad <= saldo) {
+                saldo -= cantidad;
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Cuenta corriente;
+        Cuenta ahorro;
+
+        corriente = new CuentaCorriente("Luis", 200);
+        ahorro = new CuentaAhorro("Marta", 100);
+        corriente.retirar(50);
+        ahorro.retirar(60);
+        corriente.mostrar();
+        ahorro.mostrar();
+    }
+}`,
+        },
+      ],
+    },
+    {
+      evaluacion: "EV3",
+      unidad: "UT6 · POO avanzada",
+      nivel: "Avanzado",
+      slug: "interfaces",
+      orden: 23,
+      titulo: "Interfaces",
+      resumen: "Interfaz y varias implementaciones polimorficas.",
+      lecturaMin: 8,
+      bloques: [
+        {
+          kind: "h3",
+          texto: "U01 Interfaces",
+        },
+        {
+          kind: "p",
+          texto: "Interfaz y varias implementaciones polimorficas.",
+        },
+        {
+          kind: "code",
+          archivo: "U01_Interfaces.java",
+          codigo: `public class U01_Interfaces {
+    interface Sonido { void emitir(); }
+    static class Campana implements Sonido {
+        public void emitir() { System.out.println("ding"); }
+    }
+    static class Alarma implements Sonido {
+        public void emitir() { System.out.println("beep"); }
+    }
+    public static void main(String[] args) {
+        Sonido[] cosas = { new Campana(), new Alarma() };
+        int indice;
+        for (indice = 0; indice < cosas.length; indice++) {
+            cosas[indice].emitir();
+        }
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E01 DefinirInterfaz",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Define interfaz Impuesto con double aplicar(double base). Sin implementar aun en main.",
+          solucion: `public class E01_DefinirInterfaz_Resuelto {
+    interface Impuesto {
+        double aplicar(double baseImponible);
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Interfaz Impuesto lista para implementar");
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 Implementar",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Clase IvaGeneral implements Impuesto con 21%.",
+          solucion: `public class E02_Implementar_Resuelto {
+    interface Impuesto { double aplicar(double base); }
+    static class IvaGeneral implements Impuesto {
+        public double aplicar(double base) { return base * 1.21; }
+    }
+    public static void main(String[] args) {
+        Impuesto iva = new IvaGeneral();
+        System.out.println(iva.aplicar(100));
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E03 VariasInterfaces",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Impuesto y Formateable en la misma clase.",
+          solucion: `public class E03_VariasInterfaces_Resuelto {
+    interface Impuesto { double aplicar(double base); }
+    interface Etiquetable { String etiqueta(); }
+    static class Producto implements Impuesto, Etiquetable {
+        public double aplicar(double base) { return base * 1.10; }
+        public String etiqueta() { return "Producto"; }
+    }
+    public static void main(String[] args) {
+        Producto p = new Producto();
+        System.out.println(p.etiqueta() + " " + p.aplicar(50));
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 DefaultMethod",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Interfaz con default descripcion() y override opcional.",
+          solucion: `public class E04_DefaultMethod_Resuelto {
+    interface Saludo {
+        default void hola() { System.out.println("Hola desde default"); }
+    }
+    static class Alumno implements Saludo { }
+    static class Profesor implements Saludo {
+        public void hola() { System.out.println("Hola, soy profesor"); }
+    }
+    public static void main(String[] args) {
+        Saludo[] personas = { new Alumno(), new Profesor() };
+        int indice;
+        for (indice = 0; indice < personas.length; indice++) {
+            personas[indice].hola();
+        }
     }
 }`,
         },
@@ -7857,44 +10801,397 @@ public class Ejercicio3_InputOutputFicheros_RESUELTO {
       unidad: "UT6 · POO avanzada",
       nivel: "Avanzado",
       slug: "colecciones-estructuras",
-      orden: 21,
+      orden: 24,
       titulo: "Colecciones y estructuras",
-      resumen: "estructuras avanzadas (grafos, tablas hash) en practicas de centro.",
-      lecturaMin: 8,
+      resumen: "Teoria: lista dinamica con ArrayList.",
+      lecturaMin: 20,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 ColeccionesEstructurasIntro",
+          texto: "U01 ArrayList",
         },
         {
           kind: "p",
-          texto: "estructuras avanzadas (grafos, tablas hash) en practicas de centro.",
+          texto: "Teoria: lista dinamica con ArrayList.",
         },
         {
           kind: "p",
-          texto: "Ejercicios genericos en ejercicios/pendientes y ejercicios/resueltos.\r\nMaterial principal en practicas/ (UAX: grafo, tabla hash, feedback estructuras).",
+          texto: "Una lista guarda elementos en orden y permite repetidos. ArrayList crece sola, a diferencia del array fijo. Demo: add, add por posicion, get, set, remove, contains, indexOf y size. Con List se usan las envolventes: remove(int) quita por posicion y remove(Integer.valueOf(x)) quita por valor.",
         },
         {
           kind: "code",
-          archivo: "U01_ColeccionesEstructurasIntro.java",
-          codigo: `public class U01_ColeccionesEstructurasIntro {
+          archivo: "U01_ArrayList.java",
+          codigo: `import java.util.ArrayList;
+import java.util.List;
 
-    private U01_ColeccionesEstructurasIntro() {
+public class U01_ArrayList {
+
+    public static void main(String[] args) {
+        List<String> modulos;
+        List<Integer> notas;
+        int indice;
+        int suma;
+        boolean existe;
+
+        modulos = new ArrayList<>();
+        modulos.add("Programacion");
+        modulos.add("Bases de datos");
+        modulos.add("Entornos");
+        modulos.add(1, "Lenguajes de marcas");
+
+        System.out.println("Modulos (" + modulos.size() + "):");
+        for (indice = 0; indice < modulos.size(); indice++) {
+            System.out.println("  " + indice + " -> " + modulos.get(indice));
+        }
+
+        modulos.set(0, "Programacion Java");
+        modulos.remove("Entornos");
+        existe = modulos.contains("Bases de datos");
+        System.out.println("\\nContiene Bases de datos: " + existe);
+        System.out.println("Posicion de Bases de datos: " + modulos.indexOf("Bases de datos"));
+        System.out.println("Lista final: " + modulos);
+
+        notas = new ArrayList<>();
+        notas.add(7);
+        notas.add(9);
+        notas.add(5);
+        notas.remove(0);
+        notas.remove(Integer.valueOf(9));
+        suma = 0;
+        for (int nota : notas) {
+            suma += nota;
+        }
+        System.out.println("\\nNotas tras quitar por posicion y por valor: " + notas + " (suma " + suma + ")");
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U01 ColeccionesEstructuras",
+        },
+        {
+          kind: "p",
+          texto: "Colecciones y estructuras avanzadas.",
+        },
+        {
+          kind: "code",
+          archivo: "U01_ColeccionesEstructuras.java",
+          codigo: `public class U01_ColeccionesEstructuras {
+    public static void main(String[] args) {
+        System.out.println("Map/Set/Queue y estructuras propias (grafo, hash)");
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U02 LinkedList",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: lista enlazada con LinkedList.",
+        },
+        {
+          kind: "p",
+          texto: "LinkedList guarda cada elemento enlazado al siguiente. Es comoda para insertar o quitar en los extremos con addFirst, addLast, removeFirst y removeLast. Para leer por posicion con get, ArrayList suele ser mejor. La misma clase sirve como cola (Queue) y como lista (List).",
+        },
+        {
+          kind: "code",
+          archivo: "U02_LinkedList.java",
+          codigo: `import java.util.LinkedList;
+
+public class U02_LinkedList {
+
+    public static void main(String[] args) {
+        LinkedList<String> vagones;
+        String primero;
+        String ultimo;
+
+        vagones = new LinkedList<>();
+        vagones.add("Mercancias");
+        vagones.addFirst("Locomotora");
+        vagones.addLast("Cola");
+        vagones.add(2, "Pasajeros");
+
+        System.out.println("Tren: " + vagones);
+        primero = vagones.getFirst();
+        ultimo = vagones.getLast();
+        System.out.println("Primero: " + primero + " | Ultimo: " + ultimo);
+
+        vagones.removeFirst();
+        vagones.removeLast();
+        System.out.println("Tras quitar extremos: " + vagones);
+        System.out.println("Tamano: " + vagones.size());
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U03 Conjuntos",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: conjuntos con HashSet, LinkedHashSet y TreeSet.",
+        },
+        {
+          kind: "p",
+          texto: "Un conjunto (Set) no admite elementos repetidos. HashSet no garantiza orden, LinkedHashSet respeta el orden de insercion y TreeSet ordena de forma natural. El metodo add devuelve false si el elemento ya estaba. Demo con operaciones de conjuntos: union (addAll), interseccion (retainAll) y diferencia (removeAll).",
+        },
+        {
+          kind: "code",
+          archivo: "U03_Conjuntos.java",
+          codigo: `import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.TreeSet;
+
+public class U03_Conjuntos {
+
+    public static void main(String[] args) {
+        Set<String> etiquetas;
+        Set<Integer> pares;
+        Set<Integer> multiplosTres;
+        Set<Integer> union;
+        Set<Integer> interseccion;
+        Set<Integer> diferencia;
+        boolean nuevo;
+        int numero;
+
+        etiquetas = new LinkedHashSet<>();
+        etiquetas.add("java");
+        etiquetas.add("sql");
+        nuevo = etiquetas.add("java");
+        System.out.println("Etiquetas: " + etiquetas + " (java repetida se anade: " + nuevo + ")");
+
+        pares = new TreeSet<>();
+        multiplosTres = new TreeSet<>();
+        for (numero = 1; numero <= 12; numero++) {
+            if (numero % 2 == 0) {
+                pares.add(numero);
+            }
+            if (numero % 3 == 0) {
+                multiplosTres.add(numero);
+            }
+        }
+
+        union = new TreeSet<>(pares);
+        union.addAll(multiplosTres);
+        interseccion = new TreeSet<>(pares);
+        interseccion.retainAll(multiplosTres);
+        diferencia = new TreeSet<>(pares);
+        diferencia.removeAll(multiplosTres);
+
+        System.out.println("\\nPares: " + pares);
+        System.out.println("Multiplos de 3: " + multiplosTres);
+        System.out.println("Union: " + union);
+        System.out.println("Interseccion: " + interseccion);
+        System.out.println("Pares que no son multiplo de 3: " + diferencia);
+        System.out.println("HashSet vacio: " + new HashSet<String>().isEmpty());
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U04 Mapas",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: mapas clave-valor con HashMap y TreeMap.",
+        },
+        {
+          kind: "p",
+          texto: "Un mapa asocia una clave unica a un valor. HashMap no ordena, LinkedHashMap respeta la insercion y TreeMap ordena por clave. Metodos clave: put, get, getOrDefault, containsKey, remove, merge y entrySet para recorrer pares. Demo: contar letras de una palabra y recorrer el resultado ordenado.",
+        },
+        {
+          kind: "code",
+          archivo: "U04_Mapas.java",
+          codigo: `import java.util.HashMap;
+import java.util.Map;
+import java.util.TreeMap;
+
+public class U04_Mapas {
+
+    public static void main(String[] args) {
+        Map<String, Integer> edades;
+        Map<Character, Integer> letras;
+        String palabra;
+        int indice;
+        char letra;
+
+        edades = new HashMap<>();
+        edades.put("Ana", 19);
+        edades.put("Luis", 21);
+        edades.put("Ana", 20);
+        System.out.println("Edad de Ana: " + edades.get("Ana"));
+        System.out.println("Edad de Pedro: " + edades.getOrDefault("Pedro", -1));
+        System.out.println("Existe Luis: " + edades.containsKey("Luis"));
+        edades.remove("Luis");
+        System.out.println("Mapa final: " + edades);
+
+        palabra = "colecciones";
+        letras = new TreeMap<>();
+        for (indice = 0; indice < palabra.length(); indice++) {
+            letra = palabra.charAt(indice);
+            letras.merge(letra, 1, Integer::sum);
+        }
+
+        System.out.println("\\nLetras de " + palabra + ":");
+        for (Map.Entry<Character, Integer> entrada : letras.entrySet()) {
+            System.out.println("  " + entrada.getKey() + " = " + entrada.getValue());
+        }
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U05 ColasPilas",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: colas y pilas con Queue y Deque.",
+        },
+        {
+          kind: "p",
+          texto: "Una cola (FIFO) atiende primero al que llego antes: offer, peek y poll. Una pila (LIFO) saca primero el ultimo que entro: push, peek y pop sobre ArrayDeque. Se recomienda ArrayDeque en lugar de la clase antigua Stack.",
+        },
+        {
+          kind: "code",
+          archivo: "U05_ColasPilas.java",
+          codigo: `import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.LinkedList;
+import java.util.Queue;
+
+public class U05_ColasPilas {
+
+    public static void main(String[] args) {
+        Queue<String> cola;
+        Deque<String> pila;
+        String atendido;
+        String deshecho;
+
+        cola = new LinkedList<>();
+        cola.offer("Cliente 1");
+        cola.offer("Cliente 2");
+        cola.offer("Cliente 3");
+        System.out.println("Primero en la cola: " + cola.peek());
+        while (!cola.isEmpty()) {
+            atendido = cola.poll();
+            System.out.println("Atendido: " + atendido + " (quedan " + cola.size() + ")");
+        }
+
+        pila = new ArrayDeque<>();
+        pila.push("Escribir titulo");
+        pila.push("Anadir parrafo");
+        pila.push("Poner negrita");
+        System.out.println("\\nCima de la pila: " + pila.peek());
+        while (!pila.isEmpty()) {
+            deshecho = pila.pop();
+            System.out.println("Deshecho: " + deshecho);
+        }
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U06 Ordenacion",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: ordenar colecciones con Collections.sort, Comparable y Comparator.",
+        },
+        {
+          kind: "p",
+          texto: "Collections.sort ordena listas de tipos con orden natural (String, Integer). Para tus propias clases hay dos caminos: implementar Comparable y definir compareTo, o pasar un Comparator externo. Con Comparator se pueden encadenar criterios usando thenComparing.",
+        },
+        {
+          kind: "code",
+          archivo: "U06_Ordenacion.java",
+          codigo: `import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+public class U06_Ordenacion {
+
+    static class Alumno implements Comparable<Alumno> {
+        private final String nombre;
+        private final int nota;
+
+        Alumno(String nombre, int nota) {
+            this.nombre = nombre;
+            this.nota = nota;
+        }
+
+        String getNombre() {
+            return nombre;
+        }
+
+        int getNota() {
+            return nota;
+        }
+
+        @Override
+        public int compareTo(Alumno otro) {
+            return nombre.compareTo(otro.nombre);
+        }
+
+        @Override
+        public String toString() {
+            return nombre + "(" + nota + ")";
+        }
+    }
+
+    public static void main(String[] args) {
+        List<String> ciudades;
+        List<Alumno> alumnos;
+
+        ciudades = new ArrayList<>();
+        ciudades.add("Sevilla");
+        ciudades.add("Madrid");
+        ciudades.add("Bilbao");
+        Collections.sort(ciudades);
+        System.out.println("Orden natural: " + ciudades);
+        Collections.reverse(ciudades);
+        System.out.println("Al reves: " + ciudades);
+
+        alumnos = new ArrayList<>();
+        alumnos.add(new Alumno("Marta", 8));
+        alumnos.add(new Alumno("Ana", 8));
+        alumnos.add(new Alumno("Luis", 5));
+
+        Collections.sort(alumnos);
+        System.out.println("\\nComparable (por nombre): " + alumnos);
+
+        alumnos.sort(Comparator.comparingInt(Alumno::getNota).reversed().thenComparing(Alumno::getNombre));
+        System.out.println("Comparator (nota desc, nombre asc): " + alumnos);
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio1 FrecuenciasMap",
+          titulo: "E01 FrecuenciaMap",
           dificultad: "Medio",
-          enunciado: "Ejercicio: conteo de frecuencias con mapas.\r\n\nObjetivo: recorrer un array y acumular ocurrencias por clave.",
+          enunciado: "OBJETIVO: FrecuenciaMap.",
+          solucion: `public class E01_FrecuenciaMap_Resuelto {
+    public static void main(String[] args) {
+        System.out.println("FrecuenciaMap");
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E01 FrecuenciasMap",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Recorre un array de palabras y devuelve un mapa con cuantas veces aparece cada una.\nUsa getOrDefault o containsKey para acumular.",
           solucion: `import java.util.HashMap;
 import java.util.Map;
 
-public class Ejercicio1_FrecuenciasMap_RESUELTO {
+public class E01_FrecuenciasMap_Resuelto {
 
     public static Map<String, Integer> contarFrecuencias(String[] datos) {
-        Map<String, Integer> frecuencias = new HashMap<>();
+        Map<String, Integer> frecuencias;
+
+        frecuencias = new HashMap<>();
         for (String dato : datos) {
             frecuencias.put(dato, frecuencias.getOrDefault(dato, 0) + 1);
         }
@@ -7902,8 +11199,50 @@ public class Ejercicio1_FrecuenciasMap_RESUELTO {
     }
 
     public static void main(String[] args) {
-        String[] palabras = {"java", "sql", "java", "poo", "sql", "java"};
+        String[] palabras;
+
+        palabras = new String[]{"java", "sql", "java", "poo", "sql", "java"};
         System.out.println(contarFrecuencias(palabras));
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 ListaNombres",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Crea un ArrayList de nombres con Ana, Luis, Marta y Pedro. Elimina a Luis, inserta\na Sara en la posicion 1 y muestra el tamano y cada nombre con su posicion.",
+          solucion: `import java.util.ArrayList;
+import java.util.List;
+
+public class E02_ListaNombres_Resuelto {
+
+    public static void main(String[] args) {
+        List<String> nombres;
+        int indice;
+
+        nombres = new ArrayList<>();
+        nombres.add("Ana");
+        nombres.add("Luis");
+        nombres.add("Marta");
+        nombres.add("Pedro");
+        nombres.remove("Luis");
+        nombres.add(1, "Sara");
+
+        System.out.println("Total: " + nombres.size());
+        for (indice = 0; indice < nombres.size(); indice++) {
+            System.out.println(indice + " -> " + nombres.get(indice));
+        }
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 SetUnicos",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: SetUnicos.",
+          solucion: `public class E02_SetUnicos_Resuelto {
+    public static void main(String[] args) {
+        System.out.println("SetUnicos");
     }
 }`,
         },
@@ -7914,59 +11253,446 @@ public class Ejercicio1_FrecuenciasMap_RESUELTO {
       unidad: "UT6 · POO avanzada",
       nivel: "Avanzado",
       slug: "concurrencia",
-      orden: 22,
+      orden: 25,
       titulo: "Concurrencia y multihilo",
-      resumen: "comprender hilos, sincronizacion basica y problemas de carrera.",
-      lecturaMin: 8,
+      resumen: "Crear un hilo con Runnable y esperar con join.",
+      lecturaMin: 20,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 ConcurrenciaMultihiloIntro",
+          texto: "U01 Concurrencia",
         },
         {
           kind: "p",
-          texto: "comprender hilos, sincronizacion basica y problemas de carrera.",
-        },
-        {
-          kind: "p",
-          texto: "Teoria: concurrencia y multihilo en Java.",
+          texto: "Crear un hilo con Runnable y esperar con join.",
         },
         {
           kind: "code",
-          archivo: "U01_ConcurrenciaMultihiloIntro.java",
-          codigo: `public class U01_ConcurrenciaMultihiloIntro {
+          archivo: "U01_Concurrencia.java",
+          codigo: `public class U01_Concurrencia {
+    public static void main(String[] args) throws InterruptedException {
+        Thread hilo = new Thread(() -> System.out.println("Hilo secundario"));
+        hilo.start();
+        hilo.join();
+        System.out.println("Main tras join");
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U01 HiloThread",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: crear un hilo heredando de Thread.",
+        },
+        {
+          kind: "p",
+          texto: "Un hilo es un flujo de ejecucion independiente dentro del mismo programa. La forma mas directa es extender Thread y sobrescribir run. Se arranca con start (nunca con run, que ejecutaria en el hilo principal). El orden de salida entre hilos no esta garantizado, por eso se usa join para esperar al final.",
+        },
+        {
+          kind: "code",
+          archivo: "U01_HiloThread.java",
+          codigo: `public class U01_HiloThread {
 
-    private U01_ConcurrenciaMultihiloIntro() {
+    static class HiloSaludo extends Thread {
+        private final String saludo;
+
+        HiloSaludo(String nombre, String saludo) {
+            super(nombre);
+            this.saludo = saludo;
+        }
+
+        @Override
+        public void run() {
+            int paso;
+
+            for (paso = 1; paso <= 3; paso++) {
+                System.out.println(getName() + ": " + saludo + " " + paso);
+            }
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        HiloSaludo hiloUno;
+        HiloSaludo hiloDos;
+
+        hiloUno = new HiloSaludo("Hilo-A", "hola");
+        hiloDos = new HiloSaludo("Hilo-B", "adios");
+
+        System.out.println("Hilo actual: " + Thread.currentThread().getName());
+        hiloUno.start();
+        hiloDos.start();
+        hiloUno.join();
+        hiloDos.join();
+        System.out.println("\\nLos dos hilos han terminado.");
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U02 Runnable",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: tareas con Runnable y expresiones lambda.",
+        },
+        {
+          kind: "p",
+          texto: "Runnable separa la tarea (que hacer) del hilo (quien lo ejecuta). Es la opcion preferida porque la clase puede heredar de otra. Como Runnable tiene un solo metodo, tambien se puede escribir como lambda. Demo: una clase Runnable con parametros y una tarea lambda.",
+        },
+        {
+          kind: "code",
+          archivo: "U02_Runnable.java",
+          codigo: `public class U02_Runnable {
+
+    static class TablaMultiplicar implements Runnable {
+        private final int numero;
+
+        TablaMultiplicar(int numero) {
+            this.numero = numero;
+        }
+
+        @Override
+        public void run() {
+            int factor;
+
+            for (factor = 1; factor <= 3; factor++) {
+                System.out.println(Thread.currentThread().getName() + ": " + numero + " x " + factor + " = " + (numero * factor));
+            }
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread hiloTabla;
+        Thread hiloLambda;
+        Runnable tareaLambda;
+
+        hiloTabla = new Thread(new TablaMultiplicar(7), "Tabla-7");
+        tareaLambda = () -> System.out.println(Thread.currentThread().getName() + ": tarea escrita como lambda");
+        hiloLambda = new Thread(tareaLambda, "Lambda");
+
+        hiloTabla.start();
+        hiloLambda.start();
+        hiloTabla.join();
+        hiloLambda.join();
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U03 JoinYSleep",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: esperar con sleep y join.",
+        },
+        {
+          kind: "p",
+          texto: "Thread.sleep pausa el hilo actual unos milisegundos y obliga a tratar InterruptedException. join hace que un hilo espere a que otro termine. Demo: un hilo hace una cuenta atras con pausas mientras el principal espera antes de continuar.",
+        },
+        {
+          kind: "code",
+          archivo: "U03_JoinYSleep.java",
+          codigo: `public class U03_JoinYSleep {
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread cuentaAtras;
+
+        cuentaAtras = new Thread(() -> {
+            int segundo;
+
+            try {
+                for (segundo = 3; segundo >= 1; segundo--) {
+                    System.out.println("Faltan " + segundo);
+                    Thread.sleep(300);
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }, "CuentaAtras");
+
+        System.out.println("Principal: lanzo la cuenta atras");
+        cuentaAtras.start();
+        cuentaAtras.join();
+        System.out.println("Principal: despegue");
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U04 Synchronized",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: condicion de carrera y synchronized.",
+        },
+        {
+          kind: "p",
+          texto: "Cuando varios hilos modifican la misma variable sin coordinacion se produce una condicion de carrera: contador++ son tres pasos (leer, sumar, escribir) y se pueden pisar. La palabra clave synchronized garantiza que solo un hilo a la vez ejecuta el bloque. Demo: con 4 hilos y 100000 pasos cada uno, el contador inseguro puede quedar por debajo de 400000 (depende de la maquina) y el seguro siempre llega a 400000.",
+        },
+        {
+          kind: "code",
+          archivo: "U04_Synchronized.java",
+          codigo: `public class U04_Synchronized {
+
+    private static int contadorInseguro = 0;
+    private static int contadorSeguro = 0;
+    private static final Object CERROJO = new Object();
+
+    private static void incrementarSeguro() {
+        synchronized (CERROJO) {
+            contadorSeguro++;
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread[] hilos;
+        int indice;
+        Runnable tarea;
+
+        tarea = () -> {
+            int paso;
+
+            for (paso = 0; paso < 100000; paso++) {
+                contadorInseguro++;
+                incrementarSeguro();
+            }
+        };
+
+        hilos = new Thread[4];
+        for (indice = 0; indice < hilos.length; indice++) {
+            hilos[indice] = new Thread(tarea);
+            hilos[indice].start();
+        }
+        for (indice = 0; indice < hilos.length; indice++) {
+            hilos[indice].join();
+        }
+
+        System.out.println("Inseguro (varia en cada ejecucion): " + contadorInseguro);
+        System.out.println("Seguro con synchronized: " + contadorSeguro);
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U05 AtomicYExecutor",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: AtomicInteger y ExecutorService.",
+        },
+        {
+          kind: "p",
+          texto: "AtomicInteger ofrece operaciones atomicas (incrementAndGet) sin bloquear con synchronized. ExecutorService gestiona un grupo de hilos reutilizables: se le envian tareas con submit o execute, se llama a shutdown y se espera con awaitTermination. Callable es como Runnable pero devuelve un valor que se recoge con Future.get.",
+        },
+        {
+          kind: "code",
+          archivo: "U05_AtomicYExecutor.java",
+          codigo: `import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class U05_AtomicYExecutor {
+
+    public static void main(String[] args) throws InterruptedException, ExecutionException {
+        ExecutorService piscina;
+        AtomicInteger tareasHechas;
+        Callable<Integer> cuadrado;
+        Future<Integer> resultado;
+        int indice;
+
+        piscina = Executors.newFixedThreadPool(3);
+        tareasHechas = new AtomicInteger(0);
+
+        for (indice = 0; indice < 10; indice++) {
+            piscina.execute(() -> tareasHechas.incrementAndGet());
+        }
+
+        cuadrado = () -> 12 * 12;
+        resultado = piscina.submit(cuadrado);
+        System.out.println("Resultado del Callable: " + resultado.get());
+
+        piscina.shutdown();
+        piscina.awaitTermination(5, TimeUnit.SECONDS);
+        System.out.println("Tareas Runnable completadas: " + tareasHechas.get());
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U06 ProductorConsumidor",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: productor y consumidor con BlockingQueue.",
+        },
+        {
+          kind: "p",
+          texto: "BlockingQueue es una cola segura entre hilos: put espera si esta llena y take espera si esta vacia, asi no hace falta wait ni notify a mano. Demo: un productor envia numeros del 1 al 5 y un valor centinela -1 para avisar del final; el consumidor suma lo que recibe.",
+        },
+        {
+          kind: "code",
+          archivo: "U06_ProductorConsumidor.java",
+          codigo: `import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
+
+public class U06_ProductorConsumidor {
+
+    public static void main(String[] args) throws InterruptedException {
+        BlockingQueue<Integer> cola;
+        Thread productor;
+        Thread consumidor;
+        int[] suma;
+
+        cola = new ArrayBlockingQueue<>(2);
+        suma = new int[1];
+
+        productor = new Thread(() -> {
+            int numero;
+
+            try {
+                for (numero = 1; numero <= 5; numero++) {
+                    cola.put(numero);
+                    System.out.println("Produzco " + numero);
+                }
+                cola.put(-1);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }, "Productor");
+
+        consumidor = new Thread(() -> {
+            int recibido;
+
+            try {
+                recibido = cola.take();
+                while (recibido != -1) {
+                    suma[0] += recibido;
+                    System.out.println("Consumo " + recibido);
+                    recibido = cola.take();
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }, "Consumidor");
+
+        productor.start();
+        consumidor.start();
+        productor.join();
+        consumidor.join();
+        System.out.println("Suma consumida: " + suma[0]);
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio1 ContadorHilos",
+          titulo: "E01 ContadorHilos",
           dificultad: "Medio",
-          enunciado: "Ejercicio: contador compartido con dos hilos (sin resolver).",
-          solucion: `public class Ejercicio1_ContadorHilos_RESUELTO {
+          enunciado: "OBJETIVO: Dos hilos incrementan 1000 veces un contador compartido. Protege el incremento para\r\nque el resultado final sea siempre 2000 y muestralo tras esperar a ambos hilos.",
+          solucion: `public class E01_ContadorHilos_Resuelto {
 
     private static int contador = 0;
-    private static final Object lock = new Object();
+    private static final Object CERROJO = new Object();
 
     public static void main(String[] args) throws InterruptedException {
-        Runnable tarea = () -> {
-            for (int numero = 0; numero < 1000; numero++) {
-                synchronized (lock) {
+        Runnable tarea;
+        Thread hiloUno;
+        Thread hiloDos;
+
+        tarea = () -> {
+            int paso;
+
+            for (paso = 0; paso < 1000; paso++) {
+                synchronized (CERROJO) {
                     contador++;
                 }
             }
         };
 
-        Thread h1 = new Thread(tarea);
-        Thread h2 = new Thread(tarea);
-        h1.start();
-        h2.start();
-        h1.join();
-        h2.join();
+        hiloUno = new Thread(tarea);
+        hiloDos = new Thread(tarea);
+        hiloUno.start();
+        hiloDos.start();
+        hiloUno.join();
+        hiloDos.join();
 
         System.out.println("Contador final: " + contador);
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E01 CrearThread",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Crea un Thread con Runnable que imprima su nombre y arrancalo con start.",
+          solucion: `public class E01_CrearThread_Resuelto {
+    public static void main(String[] args) throws InterruptedException {
+        Runnable tarea;
+        Thread hilo;
+
+        tarea = () -> System.out.println("Hilo: " + Thread.currentThread().getName());
+        hilo = new Thread(tarea);
+        hilo.start();
+        hilo.join();
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 HiloExtendsThread",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Clase HiloNombre extends Thread; dos hilos con start/join.",
+          solucion: `public class E02_HiloExtendsThread_Resuelto {
+
+    static class HiloSaludo extends Thread {
+        private final String saludo;
+
+        HiloSaludo(String nombre, String saludo) {
+            super(nombre);
+            this.saludo = saludo;
+        }
+
+        @Override
+        public void run() {
+            int paso;
+
+            for (paso = 1; paso <= 3; paso++) {
+                System.out.println(getName() + ": " + saludo + " " + paso);
+            }
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        HiloSaludo hiloUno;
+        HiloSaludo hiloDos;
+
+        hiloUno = new HiloSaludo("Hilo-A", "hola");
+        hiloDos = new HiloSaludo("Hilo-B", "adios");
+        hiloUno.start();
+        hiloDos.start();
+        hiloUno.join();
+        hiloDos.join();
+        System.out.println("Fin de los dos hilos");
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 RunnableLambda",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Mismo ejercicio con lambda como Runnable.",
+          solucion: `public class E02_RunnableLambda_Resuelto {
+    public static void main(String[] args) throws InterruptedException {
+        Thread hilo;
+
+        hilo = new Thread(() -> System.out.println("Lambda en " + Thread.currentThread().getName()));
+        hilo.start();
+        hilo.join();
     }
 }`,
         },
@@ -7977,45 +11703,392 @@ public class Ejercicio1_FrecuenciasMap_RESUELTO {
       unidad: "UT6 · POO avanzada",
       nivel: "Avanzado",
       slug: "repaso-poo-avanzada",
-      orden: 23,
+      orden: 26,
       titulo: "Repaso de POO avanzada",
-      resumen: "Examenes y convocatorias de centro en practicas/\r\n(p. ej. madrid-iescanaveral-convocatoria2022, madrid-cesjuanpablosegundo-ex-t5).",
-      lecturaMin: 8,
+      resumen: "Teoria: repaso de herencia, clase abstracta e interfaz (UT6).",
+      lecturaMin: 13,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 RepasoUt6Intro",
+          texto: "U01 RepasoPoo",
         },
         {
           kind: "p",
-          texto: "Examenes y convocatorias de centro en practicas/\r\n(p. ej. madrid-iescanaveral-convocatoria2022, madrid-cesjuanpablosegundo-ex-t5).",
+          texto: "Teoria: repaso de herencia, clase abstracta e interfaz (UT6).",
         },
         {
           kind: "p",
-          texto: "Teoria: repaso y evaluacion UT6 (EV3).",
-        },
-        {
-          kind: "p",
-          texto: "Examenes y convocatorias de centro en practicas/ (p. ej. madrid-iescanaveral-convocatoria2022, madrid-cesjuanpablosegundo-ex-t5).",
+          texto: "Resumen en una sola demo de lo visto en u01 a u04: una clase abstracta fija el contrato comun (Figura), una interfaz anade una capacidad (Descriptible), las subclases heredan y sobrescriben, y el polimorfismo permite tratar todas las figuras como Figura dentro de una lista. Antes de examen, revisa tambien las practicas de u08examenes.",
         },
         {
           kind: "code",
-          archivo: "U01_RepasoUt6Intro.java",
-          codigo: `public class U01_RepasoUt6Intro {
+          archivo: "U01_RepasoPoo.java",
+          codigo: `import java.util.ArrayList;
+import java.util.List;
 
-    private U01_RepasoUt6Intro() {
+public class U01_RepasoPoo {
+
+    interface Descriptible {
+        String describir();
+    }
+
+    abstract static class Figura implements Descriptible {
+        protected final String nombre;
+
+        Figura(String nombre) {
+            this.nombre = nombre;
+        }
+
+        abstract double area();
+
+        @Override
+        public String describir() {
+            return nombre + " con area " + String.format("%.2f", area());
+        }
+    }
+
+    static class Circulo extends Figura {
+        private final double radio;
+
+        Circulo(double radio) {
+            super("Circulo");
+            this.radio = radio;
+        }
+
+        @Override
+        double area() {
+            return Math.PI * radio * radio;
+        }
+    }
+
+    static class Rectangulo extends Figura {
+        private final double base;
+        private final double altura;
+
+        Rectangulo(double base, double altura) {
+            super("Rectangulo");
+            this.base = base;
+            this.altura = altura;
+        }
+
+        @Override
+        double area() {
+            return base * altura;
+        }
+    }
+
+    public static void main(String[] args) {
+        List<Figura> figuras;
+        double areaTotal;
+
+        figuras = new ArrayList<>();
+        figuras.add(new Circulo(2));
+        figuras.add(new Rectangulo(3, 4));
+        areaTotal = 0;
+
+        for (Figura figura : figuras) {
+            System.out.println(figura.describir());
+            areaTotal += figura.area();
+        }
+        System.out.println("\\nArea total: " + String.format("%.2f", areaTotal));
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U01 RepasoUt6",
+        },
+        {
+          kind: "p",
+          texto: "Mini repaso: herencia + polimorfismo en una lista.",
+        },
+        {
+          kind: "code",
+          archivo: "U01_RepasoUt6.java",
+          codigo: `public class U01_RepasoUt6 {
+    static class Forma { String nombre; Forma(String n){nombre=n;} }
+    static class Circulo extends Forma { Circulo(String n){super(n);} }
+    public static void main(String[] args) {
+        Forma[] f = { new Circulo("c1"), new Forma("f1") };
+        int indice;
+        for (indice = 0; indice < f.length; indice++) {
+            System.out.println(f[indice].nombre);
+        }
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U02 RepasoColecciones",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: repaso de List, Set, Map y Deque (UT6).",
+        },
+        {
+          kind: "p",
+          texto: "Eleccion rapida de coleccion: List si importa el orden y puede haber repetidos, Set si no debe haber repetidos, Map si hay que buscar por clave, Deque como pila o cola. En la demo se parte de una misma lista de pedidos y se obtiene cada estructura para ver la diferencia de resultado.",
+        },
+        {
+          kind: "code",
+          archivo: "U02_RepasoColecciones.java",
+          codigo: `import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Deque;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+
+public class U02_RepasoColecciones {
+
+    public static void main(String[] args) {
+        List<String> pedidos;
+        Set<String> clientesDistintos;
+        Map<String, Integer> pedidosPorCliente;
+        Deque<String> pendientes;
+        String proximo;
+
+        pedidos = new ArrayList<>(List.of("Ana", "Luis", "Ana", "Marta", "Ana", "Luis"));
+        clientesDistintos = new LinkedHashSet<>(pedidos);
+        pedidosPorCliente = new TreeMap<>();
+        pendientes = new ArrayDeque<>();
+
+        for (String cliente : pedidos) {
+            pedidosPorCliente.merge(cliente, 1, Integer::sum);
+            pendientes.push(cliente);
+        }
+
+        System.out.println("List (con repetidos): " + pedidos);
+        System.out.println("Set (sin repetidos): " + clientesDistintos);
+        System.out.println("Map (pedidos por cliente): " + pedidosPorCliente);
+
+        proximo = pendientes.pop();
+        System.out.println("Deque como pila, sale el ultimo: " + proximo);
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U03 RepasoHilos",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: repaso de hilos y sincronizacion (UT6).",
+        },
+        {
+          kind: "p",
+          texto: "Receta minima para un programa con hilos: definir la tarea (Runnable), crear los Thread, lanzar con start, esperar con join y proteger todo dato compartido con synchronized o con una clase atomica. Demo: dos hilos acumulan en una cuenta compartida y el principal comprueba el total.",
+        },
+        {
+          kind: "code",
+          archivo: "U03_RepasoHilos.java",
+          codigo: `public class U03_RepasoHilos {
+
+    static class Cuenta {
+        private int saldo;
+
+        synchronized void ingresar(int cantidad) {
+            saldo += cantidad;
+        }
+
+        synchronized int getSaldo() {
+            return saldo;
+        }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        Cuenta cuenta;
+        Runnable tarea;
+        Thread hiloUno;
+        Thread hiloDos;
+
+        cuenta = new Cuenta();
+        tarea = () -> {
+            int paso;
+
+            for (paso = 0; paso < 500; paso++) {
+                cuenta.ingresar(2);
+            }
+        };
+
+        hiloUno = new Thread(tarea, "Hilo-1");
+        hiloDos = new Thread(tarea, "Hilo-2");
+        hiloUno.start();
+        hiloDos.start();
+        hiloUno.join();
+        hiloDos.join();
+
+        System.out.println("Saldo esperado: 2000");
+        System.out.println("Saldo obtenido: " + cuenta.getSaldo());
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio01 Repaso",
+          titulo: "E01 AnimalesPolimorfismo",
           dificultad: "Medio",
-          enunciado: "Ejercicio 01 (repaso): plantilla de practica guiada.\r\n\nObjetivo: repaso integrado.\n\r\nCompletar el metodo main.",
-          solucion: `public class Ejercicio01_Repaso_RESUELTO {
+          enunciado: "OBJETIVO: Crea una clase abstracta Animal con un metodo abstracto sonido y las subclases\r\nPerro y Gato. Guarda varios animales en una List y haz que cada uno diga su\r\nsonido.",
+          solucion: `import java.util.ArrayList;
+import java.util.List;
+
+public class E01_AnimalesPolimorfismo_Resuelto {
+
+    abstract static class Animal {
+        protected final String nombre;
+
+        Animal(String nombre) {
+            this.nombre = nombre;
+        }
+
+        abstract String sonido();
+    }
+
+    static class Perro extends Animal {
+        Perro(String nombre) {
+            super(nombre);
+        }
+
+        @Override
+        String sonido() {
+            return "guau";
+        }
+    }
+
+    static class Gato extends Animal {
+        Gato(String nombre) {
+            super(nombre);
+        }
+
+        @Override
+        String sonido() {
+            return "miau";
+        }
+    }
 
     public static void main(String[] args) {
-        System.out.println("Ejercicio de ejemplo: repaso");
+        List<Animal> animales;
+
+        animales = new ArrayList<>();
+        animales.add(new Perro("Toby"));
+        animales.add(new Gato("Misi"));
+        animales.add(new Perro("Rex"));
+
+        for (Animal animal : animales) {
+            System.out.println(animal.nombre + " dice " + animal.sonido());
+        }
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E01 HerenciaRapida",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Clase Forma con color; Circulo extends y muestra color heredado.",
+          solucion: `public class E01_HerenciaRapida_Resuelto {
+    static class Forma {
+        String color;
+        Forma(String color) { this.color = color; }
+    }
+    static class Circulo extends Forma {
+        double radio;
+        Circulo(String color, double radio) {
+            super(color);
+            this.radio = radio;
+        }
+    }
+    public static void main(String[] args) {
+        Circulo c = new Circulo("rojo", 2);
+        System.out.println(c.color + " r=" + c.radio);
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 FigurasAreaMayor",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Define una clase abstracta Figura con area() y las subclases Circulo y Rectangulo.\r\nCon una lista de figuras muestra la suma de areas y cual es la figura de mayor area.",
+          solucion: `import java.util.ArrayList;
+import java.util.List;
+
+public class E02_FigurasAreaMayor_Resuelto {
+
+    abstract static class Figura {
+        protected final String nombre;
+
+        Figura(String nombre) {
+            this.nombre = nombre;
+        }
+
+        abstract double area();
+    }
+
+    static class Circulo extends Figura {
+        private final double radio;
+
+        Circulo(double radio) {
+            super("Circulo");
+            this.radio = radio;
+        }
+
+        @Override
+        double area() {
+            return Math.PI * radio * radio;
+        }
+    }
+
+    static class Rectangulo extends Figura {
+        private final double base;
+        private final double altura;
+
+        Rectangulo(double base, double altura) {
+            super("Rectangulo");
+            this.base = base;
+            this.altura = altura;
+        }
+
+        @Override
+        double area() {
+            return base * altura;
+        }
+    }
+
+    public static void main(String[] args) {
+        List<Figura> figuras;
+        Figura mayor;
+        double suma;
+
+        figuras = new ArrayList<>();
+        figuras.add(new Circulo(1.5));
+        figuras.add(new Rectangulo(3, 4));
+        figuras.add(new Circulo(2));
+        mayor = null;
+        suma = 0;
+
+        for (Figura figura : figuras) {
+            suma += figura.area();
+            if (mayor == null || figura.area() > mayor.area()) {
+                mayor = figura;
+            }
+        }
+
+        System.out.println("Suma de areas: " + String.format("%.2f", suma));
+        System.out.println("Mayor: " + mayor.nombre + " con " + String.format("%.2f", mayor.area()));
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 PoliRapido",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Metodo pintar(Forma f) imprime color.",
+          solucion: `public class E02_PoliRapido_Resuelto {
+    static class Forma { String color; Forma(String c){color=c;} }
+    static void pintar(Forma f) { System.out.println("Color " + f.color); }
+    static class Triangulo extends Forma { Triangulo(String c){super(c);} }
+    public static void main(String[] args) {
+        pintar(new Triangulo("azul"));
     }
 }`,
         },
@@ -8026,78 +12099,134 @@ public class Ejercicio1_FrecuenciasMap_RESUELTO {
       unidad: "UT7 · Persistencia y API",
       nivel: "Avanzado",
       slug: "jdbc",
-      orden: 24,
+      orden: 27,
       titulo: "JDBC",
-      resumen: "centralizar la conexion a MySQL para los SandBoxes del bloque 01-jdbc.",
-      lecturaMin: 15,
+      resumen: "tener el entorno listo antes de escribir la primera linea de JDBC y entender el\nvocabulario basico (driver, URL, conexion, sentencia, resultado).",
+      lecturaMin: 34,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 JdbcTeoriaConnection",
+          texto: "U01 EntornoXampp",
         },
         {
           kind: "p",
-          texto: "centralizar la conexion a MySQL para los SandBoxes del bloque 01-jdbc.",
+          texto: "tener el entorno listo antes de escribir la primera linea de JDBC y entender el\nvocabulario basico (driver, URL, conexion, sentencia, resultado).",
         },
         {
           kind: "p",
-          texto: "Cargar el driver MySQL y abrir  contra JdbcTeoria.",
+          texto: "1. XAMPP: instala XAMPP (https://www.apachefriends.org/), abre el panel de control y arranca MySQL. Apache solo hace falta si quieres phpMyAdmin en http://localhost/phpmyadmin (usuario root, contrasena vacia). Si el puerto 3306 esta ocupado, otro MySQL esta corriendo y hay que pararlo.",
         },
         {
           kind: "p",
-          texto: "Exponer host, puerto, usuario y contrasena configurables (XAMPP).",
+          texto: "2. Conector: MySQL Connector/J es el driver que traduce las llamadas JDBC al protocolo de MySQL. Se descarga de https://dev.mysql.com/downloads/connector/j/ (Platform Independent) y el jar debe estar en el classpath. Sin el jar aparece ClassNotFoundException com.mysql.cj.jdbc.Driver.",
         },
         {
           kind: "p",
-          texto: "Reutilizarse desde los SandBoxes de conexion, SELECT, CRUD y transacciones.",
+          texto: "3. Base de datos de teoria: ejecuta jdbc_teoria.sql (esta carpeta) en phpMyAdmin. Crea la base JdbcTeoria con la tabla libros (id, titulo, autor, precio, stock) y unas filas de ejemplo. Todos los demos y ejercicios de u01jdbc usan esa tabla.",
         },
         {
           kind: "code",
-          archivo: "U01_JdbcTeoriaConnection.java",
+          archivo: "U01_EntornoXampp.java",
+          codigo: `public class U01_EntornoXampp {
+
+    public static void main(String[] args) {
+        String host;
+        int puerto;
+        String baseDatos;
+        String url;
+        String[] pasos;
+        int paso;
+
+        host = "localhost";
+        puerto = 3306;
+        baseDatos = "JdbcTeoria";
+        url = "jdbc:mysql://" + host + ":" + puerto + "/" + baseDatos;
+        pasos = new String[] {
+                "1. DriverManager.getConnection(url, usuario, clave)",
+                "2. conexion.createStatement() o prepareStatement(sql)",
+                "3. executeQuery (SELECT) o executeUpdate (INSERT, UPDATE, DELETE)",
+                "4. while (filas.next()) para recorrer el ResultSet",
+                "5. cerrar ResultSet, Statement y Connection (try-with-resources)"
+        };
+
+        System.out.println("Anatomia de la URL JDBC");
+        System.out.println("  protocolo : jdbc:mysql://");
+        System.out.println("  servidor  : " + host);
+        System.out.println("  puerto    : " + puerto);
+        System.out.println("  base      : " + baseDatos);
+        System.out.println("  URL final : " + url);
+
+        System.out.println("\\nLos cinco pasos de JDBC");
+        for (paso = 0; paso < pasos.length; paso++) {
+            System.out.println("  " + pasos[paso]);
+        }
+
+        System.out.println("\\nChecklist: MySQL activo, jdbc_teoria.sql ejecutado, Connector/J en el classpath.");
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U02 JdbcTeoriaConnection",
+        },
+        {
+          kind: "p",
+          texto: "centralizar URL, usuario y contrasena en un solo sitio (DRY) para que cambiar de\nservidor no obligue a tocar cada ejercicio.",
+        },
+        {
+          kind: "p",
+          texto: "Datos por defecto de XAMPP: host localhost, puerto 3306, usuario root y contrasena vacia. La URL lleva useSSL=false, allowPublicKeyRetrieval=true y serverTimezone=UTC para evitar avisos de MySQL 8.",
+        },
+        {
+          kind: "p",
+          texto: "Class.forName carga el driver de forma explicita. Desde JDBC 4 no es obligatorio, pero se deja por didactica y para dar un mensaje claro si falta el jar.",
+        },
+        {
+          kind: "p",
+          texto: "El constructor es privado porque la clase solo tiene metodos estaticos. El main hace una prueba rapida: abre la conexion, imprime el AutoCommit y la cierra.",
+        },
+        {
+          kind: "code",
+          archivo: "U02_JdbcTeoriaConnection.java",
           codigo: `import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-public class U01_JdbcTeoriaConnection {
+public class U02_JdbcTeoriaConnection {
 
     private static final String HOST = "localhost";
-    private static final int PORT = 3306;
-    private static final String DATABASE = "JdbcTeoria";
-    /** Usuario XAMPP por defecto. */
-    private static final String USER = "root";
-    /** En XAMPP suele ir vacio. */
-    private static final String PASSWORD = "";
+    private static final int PUERTO = 3306;
+    private static final String BASE_DATOS = "JdbcTeoria";
+    private static final String USUARIO = "root";
+    private static final String CLAVE = "";
 
-    private U01_JdbcTeoriaConnection() {
+    private U02_JdbcTeoriaConnection() {
     }
 
-    /**
-     * Abre una conexion a {@code JdbcTeoria}. Carga el driver MySQL explicitamente
-     * (didactica; JDBC 4+ puede omitir {@code Class.forName}).
-     */
     public static Connection getConnection() throws SQLException {
+        String url;
+        Properties propiedades;
+
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
         } catch (ClassNotFoundException e) {
-            throw new SQLException(
-                    "No se encontro el driver MySQL. Anade mysql-connector-j.jar al classpath.", e);
+            throw new SQLException("No se encontro el driver MySQL. Anade mysql-connector-j.jar al classpath.", e);
         }
 
-        String url = "jdbc:mysql://" + HOST + ":" + PORT + "/" + DATABASE
+        url = "jdbc:mysql://" + HOST + ":" + PUERTO + "/" + BASE_DATOS
                 + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
 
-        Properties props = new Properties();
-        props.setProperty("user", USER);
-        props.setProperty("password", PASSWORD);
-        return DriverManager.getConnection(url, props);
+        propiedades = new Properties();
+        propiedades.setProperty("user", USUARIO);
+        propiedades.setProperty("password", CLAVE);
+        return DriverManager.getConnection(url, propiedades);
     }
 
-    /** Prueba rapida de conexion (sesion 2). */
     public static void main(String[] args) {
-        try (Connection cn = getConnection()) {
-            System.out.println("Conexion OK a " + DATABASE + " en " + HOST + ":" + PORT);
-            System.out.println("AutoCommit: " + cn.getAutoCommit());
+        try (Connection conexion = getConnection()) {
+            System.out.println("Conexion OK a " + BASE_DATOS + " en " + HOST + ":" + PUERTO);
+            System.out.println("AutoCommit: " + conexion.getAutoCommit());
         } catch (SQLException e) {
             System.err.println("Error SQL: " + e.getMessage());
             System.err.println("SQLState: " + e.getSQLState() + " | ErrorCode: " + e.getErrorCode());
@@ -8107,64 +12236,70 @@ public class U01_JdbcTeoriaConnection {
         },
         {
           kind: "h3",
-          texto: "U01 SandBox",
+          texto: "U03 ConexionJdbc",
         },
         {
           kind: "p",
-          texto: "Sesion 2 - Primera conexion JDBC y metadatos basicos (RA9 CE a, b).",
+          texto: "abrir y cerrar una Connection con try-with-resources, leer DatabaseMetaData y\nreconocer los fallos tipicos de conexion.",
         },
         {
           kind: "p",
-          texto: "Requisitos: XAMPP/MySQL activo, script jdbc_teoria.sql ejecutado, Connector/J en classpath. Configura credenciales en .",
+          texto: "Requisitos: MySQL activo en XAMPP, jdbc_teoria.sql ejecutado y Connector/J en el classpath. Credenciales en U02_JdbcTeoriaConnection.",
+        },
+        {
+          kind: "p",
+          texto: "Una Connection es la sesion con la base de datos. Es un recurso caro: se abre, se usa y se cierra. try-with-resources la cierra aunque haya excepcion, sin escribir finally.",
+        },
+        {
+          kind: "p",
+          texto: "DatabaseMetaData describe el servidor y el driver (producto, version, URL). Sirve para comprobar a que base te has conectado.",
         },
         {
           kind: "code",
-          archivo: "U01_SandBox.java",
+          archivo: "U03_ConexionJdbc.java",
           codigo: `import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.SQLException;
 
-public class U01_SandBox {
+public class U03_ConexionJdbc {
 
     public static void main(String[] args) {
-        System.out.println("=== SESION 2: CONEXION JDBC ===\\n");
-
+        System.out.println("1) CONEXION BASICA");
         ejemploConexionBasica();
-        System.out.println();
+        System.out.println("\\n2) METADATOS DE LA BASE DE DATOS");
         ejemploMetadatos();
-        System.out.println();
+        System.out.println("\\n3) ERRORES FRECUENTES");
         ejemploErroresComunes();
     }
 
     private static void ejemploConexionBasica() {
-        System.out.println("1) CONEXION BASICA");
-        try (Connection cn = U01_JdbcTeoriaConnection.getConnection()) {
+        try (Connection conexion = U02_JdbcTeoriaConnection.getConnection()) {
             System.out.println("Conectado correctamente.");
-            System.out.println("Cerrada? " + cn.isClosed());
+            System.out.println("Cerrada? " + conexion.isClosed());
         } catch (SQLException e) {
             imprimirError(e);
         }
     }
 
     private static void ejemploMetadatos() {
-        System.out.println("2) METADATOS DE LA BD");
-        try (Connection cn = U01_JdbcTeoriaConnection.getConnection()) {
-            DatabaseMetaData meta = cn.getMetaData();
-            System.out.println("Producto: " + meta.getDatabaseProductName());
-            System.out.println("Version: " + meta.getDatabaseProductVersion());
-            System.out.println("Driver: " + meta.getDriverName());
-            System.out.println("URL: " + meta.getURL());
+        DatabaseMetaData metadatos;
+
+        try (Connection conexion = U02_JdbcTeoriaConnection.getConnection()) {
+            metadatos = conexion.getMetaData();
+            System.out.println("Producto: " + metadatos.getDatabaseProductName());
+            System.out.println("Version: " + metadatos.getDatabaseProductVersion());
+            System.out.println("Driver: " + metadatos.getDriverName());
+            System.out.println("URL: " + metadatos.getURL());
         } catch (SQLException e) {
             imprimirError(e);
         }
     }
 
     private static void ejemploErroresComunes() {
-        System.out.println("3) ERRORES FRECUENTES (referencia)");
-        System.out.println("- Communications link failure -> MySQL parado en XAMPP");
-        System.out.println("- Unknown database -> ejecuta el script SQL de inicializacion de tu BD");
-        System.out.println("- ClassNotFoundException driver -> falta el .jar en -cp");
-        System.out.println("- Access denied -> revisa USER/PASSWORD en U01_JdbcTeoriaConnection");
+        System.out.println("- Communications link failure: MySQL esta parado en XAMPP");
+        System.out.println("- Unknown database: falta ejecutar jdbc_teoria.sql");
+        System.out.println("- ClassNotFoundException del driver: falta el jar en el classpath");
+        System.out.println("- Access denied: revisa USUARIO y CLAVE en U02_JdbcTeoriaConnection");
     }
 
     private static void imprimirError(SQLException e) {
@@ -8175,97 +12310,178 @@ public class U01_SandBox {
         },
         {
           kind: "h3",
-          texto: "U02 EntornoXamppIntro",
+          texto: "U04 StatementSelect",
         },
         {
           kind: "p",
-          texto: "Descarga XAMPP: https://www.apachefriends.org/",
+          texto: "ejecutar consultas de lectura y recorrer el resultado fila a fila.",
         },
         {
           kind: "p",
-          texto: "Instala (Windows: carpeta habitual C:\\xampp).",
+          texto: "Patron: createStatement, executeQuery(sql) y while (filas.next()). El cursor del ResultSet empieza antes de la primera fila; cada next() avanza una fila y devuelve false cuando no quedan mas.",
         },
         {
           kind: "p",
-          texto: "Abre XAMPP Control Panel y pulsa Start en MySQL.",
+          texto: "Se lee por nombre de columna (getString, getInt, getDouble) o por posicion empezando en 1. Es mas legible por nombre.",
         },
         {
           kind: "p",
-          texto: "Apache solo si quieres phpMyAdmin por web.",
+          texto: "COUNT(*) devuelve siempre una fila: se lee con if (filas.next()) y no con while.",
         },
         {
           kind: "code",
-          archivo: "U02_EntornoXamppIntro.java",
-          codigo: `public class U02_EntornoXamppIntro {
+          archivo: "U04_StatementSelect.java",
+          codigo: `import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 
-    private U02_EntornoXamppIntro() {
+public class U04_StatementSelect {
+
+    public static void main(String[] args) {
+        System.out.println("1) LISTAR TODOS LOS LIBROS");
+        listarTodos();
+        System.out.println("\\n2) CONTAR REGISTROS");
+        contarLibros();
+        System.out.println("\\n3) SELECT CON WHERE (precio mayor que 30)");
+        selectConCondicion();
+    }
+
+    private static void listarTodos() {
+        String sql;
+        int id;
+        String titulo;
+        String autor;
+        double precio;
+        int stock;
+
+        sql = "SELECT id, titulo, autor, precio, stock FROM libros ORDER BY id";
+
+        try (Connection conexion = U02_JdbcTeoriaConnection.getConnection();
+             Statement sentencia = conexion.createStatement();
+             ResultSet filas = sentencia.executeQuery(sql)) {
+
+            while (filas.next()) {
+                id = filas.getInt("id");
+                titulo = filas.getString("titulo");
+                autor = filas.getString("autor");
+                precio = filas.getDouble("precio");
+                stock = filas.getInt("stock");
+                System.out.printf("  [%d] %s - %s (%.2f EUR, stock %d)%n", id, titulo, autor, precio, stock);
+            }
+        } catch (SQLException e) {
+            imprimirError(e);
+        }
+    }
+
+    private static void contarLibros() {
+        String sql;
+
+        sql = "SELECT COUNT(*) AS total FROM libros";
+
+        try (Connection conexion = U02_JdbcTeoriaConnection.getConnection();
+             Statement sentencia = conexion.createStatement();
+             ResultSet filas = sentencia.executeQuery(sql)) {
+
+            if (filas.next()) {
+                System.out.println("Total libros: " + filas.getInt("total"));
+            }
+        } catch (SQLException e) {
+            imprimirError(e);
+        }
+    }
+
+    private static void selectConCondicion() {
+        String sql;
+
+        sql = "SELECT titulo, precio FROM libros WHERE precio > 30 ORDER BY precio DESC";
+
+        try (Connection conexion = U02_JdbcTeoriaConnection.getConnection();
+             Statement sentencia = conexion.createStatement();
+             ResultSet filas = sentencia.executeQuery(sql)) {
+
+            while (filas.next()) {
+                System.out.println("  " + filas.getString("titulo") + ": " + filas.getDouble("precio") + " EUR");
+            }
+        } catch (SQLException e) {
+            imprimirError(e);
+        }
+    }
+
+    private static void imprimirError(SQLException e) {
+        System.err.println("SQLException: " + e.getMessage());
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U03 SandBox",
+          texto: "U05 PreparedStatementCrud",
         },
         {
           kind: "p",
-          texto: "Sesion 4 - : INSERT, UPDATE, DELETE (RA9 CE c, e).",
+          texto: "ejecutar el CRUD completo con parametros seguros.",
         },
         {
           kind: "p",
-          texto: "Usa placeholders ? en lugar de concatenar SQL. Incluye demo de riesgo de inyeccion SQL.",
+          texto: "PreparedStatement lleva el SQL con marcadores de posicion (?) y los valores se asignan con setString, setInt, setDouble, etc. La numeracion de los ? empieza en 1.",
+        },
+        {
+          kind: "p",
+          texto: "executeUpdate devuelve el numero de filas afectadas: mayor que 0 significa que el UPDATE o DELETE encontro algo. Con RETURN_GENERATED_KEYS se recupera el id AUTO_INCREMENT del INSERT con getGeneratedKeys.",
+        },
+        {
+          kind: "p",
+          texto: "Inyeccion SQL: si se concatena la entrada del usuario dentro del SQL, un texto como ' OR '1'='1 cambia el significado de la consulta. Con ? el valor viaja aparte y nunca se interpreta como SQL.",
         },
         {
           kind: "code",
-          archivo: "U03_SandBox.java",
-          codigo: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U01_JdbcTeoriaConnection;
-
-import java.sql.Connection;
+          archivo: "U05_PreparedStatementCrud.java",
+          codigo: `import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-public class U03_SandBox {
+public class U05_PreparedStatementCrud {
 
     public static void main(String[] args) {
-        System.out.println("=== SESION 4: PREPAREDSTATEMENT CRUD ===\\n");
+        int idNuevo;
+        boolean actualizado;
+        boolean borrado;
 
-        int idNuevo = insertarLibro("Patrones de diseno", "GoF", 42.00, 3);
+        idNuevo = insertarLibro("Patrones de diseno", "GoF", 42.00, 3);
         System.out.println("Insertado id: " + idNuevo);
-        System.out.println();
 
         if (idNuevo > 0) {
-            boolean ok = actualizarPrecio(idNuevo, 38.50);
-            System.out.println("Precio actualizado? " + ok);
-            System.out.println();
+            actualizado = actualizarPrecio(idNuevo, 38.50);
+            System.out.println("Precio actualizado? " + actualizado);
 
             mostrarLibro(idNuevo);
-            System.out.println();
 
-            boolean borrado = eliminarLibro(idNuevo);
+            borrado = eliminarLibro(idNuevo);
             System.out.println("Eliminado? " + borrado);
         }
 
-        System.out.println();
         demoInyeccionSql();
     }
 
     private static int insertarLibro(String titulo, String autor, double precio, int stock) {
-        System.out.println("1) INSERT con PreparedStatement");
-        String sql = "INSERT INTO libros (titulo, autor, precio, stock) VALUES (?, ?, ?, ?)";
+        String sql;
 
-        try (Connection cn = U01_JdbcTeoriaConnection.getConnection();
-             PreparedStatement ps = cn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        sql = "INSERT INTO libros (titulo, autor, precio, stock) VALUES (?, ?, ?, ?)";
 
-            ps.setString(1, titulo);
-            ps.setString(2, autor);
-            ps.setDouble(3, precio);
-            ps.setInt(4, stock);
-            ps.executeUpdate();
+        try (Connection conexion = U02_JdbcTeoriaConnection.getConnection();
+             PreparedStatement preparada = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            try (ResultSet keys = ps.getGeneratedKeys()) {
-                if (keys.next()) {
-                    return keys.getInt(1);
+            preparada.setString(1, titulo);
+            preparada.setString(2, autor);
+            preparada.setDouble(3, precio);
+            preparada.setInt(4, stock);
+            preparada.executeUpdate();
+
+            try (ResultSet claves = preparada.getGeneratedKeys()) {
+                if (claves.next()) {
+                    return claves.getInt(1);
                 }
             }
         } catch (SQLException e) {
@@ -8275,15 +12491,16 @@ public class U03_SandBox {
     }
 
     private static boolean actualizarPrecio(int id, double nuevoPrecio) {
-        System.out.println("2) UPDATE");
-        String sql = "UPDATE libros SET precio = ? WHERE id = ?";
+        String sql;
 
-        try (Connection cn = U01_JdbcTeoriaConnection.getConnection();
-             PreparedStatement ps = cn.prepareStatement(sql)) {
+        sql = "UPDATE libros SET precio = ? WHERE id = ?";
 
-            ps.setDouble(1, nuevoPrecio);
-            ps.setInt(2, id);
-            return ps.executeUpdate() > 0;
+        try (Connection conexion = U02_JdbcTeoriaConnection.getConnection();
+             PreparedStatement preparada = conexion.prepareStatement(sql)) {
+
+            preparada.setDouble(1, nuevoPrecio);
+            preparada.setInt(2, id);
+            return preparada.executeUpdate() > 0;
         } catch (SQLException e) {
             imprimirError(e);
             return false;
@@ -8291,16 +12508,17 @@ public class U03_SandBox {
     }
 
     private static void mostrarLibro(int id) {
-        System.out.println("3) SELECT por ID");
-        String sql = "SELECT titulo, precio FROM libros WHERE id = ?";
+        String sql;
 
-        try (Connection cn = U01_JdbcTeoriaConnection.getConnection();
-             PreparedStatement ps = cn.prepareStatement(sql)) {
+        sql = "SELECT titulo, precio FROM libros WHERE id = ?";
 
-            ps.setInt(1, id);
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    System.out.println("  " + rs.getString("titulo") + " -> " + rs.getDouble("precio") + " EUR");
+        try (Connection conexion = U02_JdbcTeoriaConnection.getConnection();
+             PreparedStatement preparada = conexion.prepareStatement(sql)) {
+
+            preparada.setInt(1, id);
+            try (ResultSet filas = preparada.executeQuery()) {
+                if (filas.next()) {
+                    System.out.println("  " + filas.getString("titulo") + " cuesta " + filas.getDouble("precio") + " EUR");
                 }
             }
         } catch (SQLException e) {
@@ -8309,14 +12527,15 @@ public class U03_SandBox {
     }
 
     private static boolean eliminarLibro(int id) {
-        System.out.println("4) DELETE");
-        String sql = "DELETE FROM libros WHERE id = ?";
+        String sql;
 
-        try (Connection cn = U01_JdbcTeoriaConnection.getConnection();
-             PreparedStatement ps = cn.prepareStatement(sql)) {
+        sql = "DELETE FROM libros WHERE id = ?";
 
-            ps.setInt(1, id);
-            return ps.executeUpdate() > 0;
+        try (Connection conexion = U02_JdbcTeoriaConnection.getConnection();
+             PreparedStatement preparada = conexion.prepareStatement(sql)) {
+
+            preparada.setInt(1, id);
+            return preparada.executeUpdate() > 0;
         } catch (SQLException e) {
             imprimirError(e);
             return false;
@@ -8324,11 +12543,13 @@ public class U03_SandBox {
     }
 
     private static void demoInyeccionSql() {
-        System.out.println("5) POR QUE NO CONCATENAR SQL");
-        String entradaMaliciosa = "' OR '1'='1";
-        System.out.println("Entrada usuario: " + entradaMaliciosa);
+        String entradaMaliciosa;
+
+        entradaMaliciosa = "' OR '1'='1";
+        System.out.println("\\nPor que no concatenar SQL");
+        System.out.println("Entrada del usuario: " + entradaMaliciosa);
         System.out.println("Mal (concatenacion): SELECT * FROM libros WHERE titulo = '" + entradaMaliciosa + "'");
-        System.out.println("Bien (PreparedStatement): SELECT * FROM libros WHERE titulo = ?  --> parametro escapado");
+        System.out.println("Bien (PreparedStatement): SELECT * FROM libros WHERE titulo = ?  (el valor viaja aparte)");
     }
 
     private static void imprimirError(SQLException e) {
@@ -8338,182 +12559,90 @@ public class U03_SandBox {
         },
         {
           kind: "h3",
-          texto: "U04 SandBox",
+          texto: "U06 Transacciones",
         },
         {
           kind: "p",
-          texto: "Sesion 3 - y recorrido de (RA9 CE d).",
+          texto: "agrupar varias sentencias en una unidad atomica: o se aplican todas o no se aplica\nninguna.",
         },
         {
           kind: "p",
-          texto: "Tabla demo: libros en BD JdbcTeoria. Patron: executeQuery + while(rs.next()).",
+          texto: "Por defecto cada sentencia se confirma sola (autocommit activado). Para agrupar se llama a setAutoCommit(false), se ejecutan las sentencias y se termina con commit(). Si algo falla, rollback() deshace todo desde el ultimo commit.",
+        },
+        {
+          kind: "p",
+          texto: "Buena practica: guardar el valor anterior de autocommit y restaurarlo en el finally, porque la conexion puede reutilizarse.",
+        },
+        {
+          kind: "p",
+          texto: "Ejemplo del demo: transferir stock de un libro a otro. Primero se resta al origen (solo si hay stock suficiente) y despues se suma al destino. Si el origen no tiene stock se lanza una SQLException y el rollback deja la tabla igual que estaba.",
         },
         {
           kind: "code",
-          archivo: "U04_SandBox.java",
-          codigo: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U01_JdbcTeoriaConnection;
-
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
-
-public class U04_SandBox {
-
-    public static void main(String[] args) {
-        System.out.println("=== SESION 3: STATEMENT + SELECT ===\\n");
-
-        listarTodos();
-        System.out.println();
-        contarLibros();
-        System.out.println();
-        selectConCondicion();
-    }
-
-    private static void listarTodos() {
-        System.out.println("1) LISTAR TODOS LOS LIBROS");
-        String sql = "SELECT id, titulo, autor, precio, stock FROM libros ORDER BY id";
-
-        try (Connection cn = U01_JdbcTeoriaConnection.getConnection();
-             Statement st = cn.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
-
-            while (rs.next()) {
-                int id = rs.getInt("id");
-                String titulo = rs.getString("titulo");
-                String autor = rs.getString("autor");
-                double precio = rs.getDouble("precio");
-                int stock = rs.getInt("stock");
-                System.out.printf("  [%d] %s - %s (%.2f EUR, stock %d)%n",
-                        id, titulo, autor, precio, stock);
-            }
-        } catch (SQLException e) {
-            imprimirError(e);
-        }
-    }
-
-    private static void contarLibros() {
-        System.out.println("2) CONTAR REGISTROS");
-        String sql = "SELECT COUNT(*) AS total FROM libros";
-
-        try (Connection cn = U01_JdbcTeoriaConnection.getConnection();
-             Statement st = cn.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
-
-            if (rs.next()) {
-                System.out.println("Total libros: " + rs.getInt("total"));
-            }
-        } catch (SQLException e) {
-            imprimirError(e);
-        }
-    }
-
-    private static void selectConCondicion() {
-        System.out.println("3) SELECT CON WHERE (precio > 30)");
-        String sql = "SELECT titulo, precio FROM libros WHERE precio > 30 ORDER BY precio DESC";
-
-        try (Connection cn = U01_JdbcTeoriaConnection.getConnection();
-             Statement st = cn.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
-
-            while (rs.next()) {
-                System.out.println("  - " + rs.getString("titulo") + ": " + rs.getDouble("precio") + " EUR");
-            }
-        } catch (SQLException e) {
-            imprimirError(e);
-        }
-    }
-
-    private static void imprimirError(SQLException e) {
-        System.err.println("SQLException: " + e.getMessage());
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U05 SandBox",
-        },
-        {
-          kind: "p",
-          texto: "Sesion 5 - Transacciones (setAutoCommit, commit/rollback) y (RA9).",
-        },
-        {
-          kind: "p",
-          texto: "Ejemplo: transferir stock entre dos libros como operacion atomica. Si falla, rollback deshace todo.",
-        },
-        {
-          kind: "code",
-          archivo: "U05_SandBox.java",
-          codigo: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U01_JdbcTeoriaConnection;
-
-import java.sql.Connection;
+          archivo: "U06_Transacciones.java",
+          codigo: `import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.sql.Statement;
 
-public class U05_SandBox {
+public class U06_Transacciones {
 
     public static void main(String[] args) {
-        System.out.println("=== SESION 5: TRANSACCIONES ===\\n");
-
+        System.out.println("1) TRANSFERENCIA CORRECTA");
         transferirStock(1, 2, 2);
-        System.out.println();
-        transferirStockConError(1, 2, 9999);
+        System.out.println("\\n2) TRANSFERENCIA IMPOSIBLE (rollback)");
+        transferirStock(1, 2, 9999);
+        System.out.println("  Los datos no deben haber cambiado por el rollback.");
     }
 
-    /**
-     * Resta stock del libro origen y suma al destino en una sola transaccion.
-     */
     private static void transferirStock(int idOrigen, int idDestino, int cantidad) {
-        System.out.println("1) TRANSFERENCIA OK: " + cantidad + " unidades de id " + idOrigen + " -> " + idDestino);
+        String sqlRestar;
+        String sqlSumar;
+        boolean autoCommitAnterior;
+        int filasRestadas;
 
-        String sqlRestar = "UPDATE libros SET stock = stock - ? WHERE id = ? AND stock >= ?";
-        String sqlSumar = "UPDATE libros SET stock = stock + ? WHERE id = ?";
+        sqlRestar = "UPDATE libros SET stock = stock - ? WHERE id = ? AND stock >= ?";
+        sqlSumar = "UPDATE libros SET stock = stock + ? WHERE id = ?";
 
-        try (Connection cn = U01_JdbcTeoriaConnection.getConnection()) {
-            boolean autoCommitAnterior = cn.getAutoCommit();
-            cn.setAutoCommit(false);
+        try (Connection conexion = U02_JdbcTeoriaConnection.getConnection()) {
+            autoCommitAnterior = conexion.getAutoCommit();
+            conexion.setAutoCommit(false);
 
-            try (PreparedStatement restar = cn.prepareStatement(sqlRestar);
-                 PreparedStatement sumar = cn.prepareStatement(sqlSumar)) {
+            try (PreparedStatement restar = conexion.prepareStatement(sqlRestar);
+                 PreparedStatement sumar = conexion.prepareStatement(sqlSumar)) {
 
                 restar.setInt(1, cantidad);
                 restar.setInt(2, idOrigen);
                 restar.setInt(3, cantidad);
-                int filasRestadas = restar.executeUpdate();
+                filasRestadas = restar.executeUpdate();
 
                 if (filasRestadas == 0) {
-                    throw new SQLException("Stock insuficiente en libro origen");
+                    throw new SQLException("Stock insuficiente en el libro origen");
                 }
 
                 sumar.setInt(1, cantidad);
                 sumar.setInt(2, idDestino);
                 sumar.executeUpdate();
 
-                cn.commit();
+                conexion.commit();
                 System.out.println("  Transaccion confirmada (commit).");
             } catch (SQLException e) {
-                cn.rollback();
+                conexion.rollback();
                 System.out.println("  Transaccion revertida (rollback): " + e.getMessage());
             } finally {
-                cn.setAutoCommit(autoCommitAnterior);
+                conexion.setAutoCommit(autoCommitAnterior);
             }
         } catch (SQLException e) {
             imprimirError(e);
         }
     }
 
-    private static void transferirStockConError(int idOrigen, int idDestino, int cantidad) {
-        System.out.println("2) TRANSFERENCIA FALLIDA (stock imposible): " + cantidad + " unidades");
-        transferirStock(idOrigen, idDestino, cantidad);
-        System.out.println("  (Los datos no deben haber cambiado por el rollback)");
-    }
-
     private static void imprimirError(SQLException e) {
+        SQLException causa;
+
         System.err.println("SQLException: " + e.getMessage());
         System.err.println("SQLState: " + e.getSQLState() + " | ErrorCode: " + e.getErrorCode());
 
-        SQLException causa = e.getNextException();
+        causa = e.getNextException();
         while (causa != null) {
             System.err.println("  Causa encadenada: " + causa.getMessage());
             causa = causa.getNextException();
@@ -8523,48 +12652,142 @@ public class U05_SandBox {
         },
         {
           kind: "h3",
-          texto: "U06 JdbcIntro",
+          texto: "U07 TiposSqlYJava",
         },
         {
           kind: "p",
-          texto: "conectar Java con MySQL, ejecutar SQL y CRUD con JDBC.",
+          texto: "elegir el metodo correcto para leer o escribir cada columna.",
         },
         {
           kind: "p",
-          texto: "- XAMPP, MySQL, Connector/J",
+          texto: "INT se lee con getInt, BIGINT con getLong, DECIMAL con getBigDecimal (o getDouble si no importa la precision), VARCHAR y TEXT con getString, DATE con getDate, TIMESTAMP con getTimestamp y TINYINT(1) o BOOLEAN con getBoolean.",
         },
         {
           kind: "p",
-          texto: "teoria/02-conexion-driver/U05_SandBox.java",
+          texto: "Los tipos primitivos de ResultSet devuelven 0 o false cuando la columna es NULL. Para distinguir un NULL real se llama a wasNull() justo despues del get, o se usa getObject, que devuelve null.",
         },
         {
           kind: "p",
-          texto: "teoria/03-statement-select/U05_SandBox.java",
+          texto: "En PreparedStatement existe el mismo juego de metodos set. Para escribir un NULL se usa setNull(posicion, java.sql.Types.XXX).",
         },
         {
           kind: "code",
-          archivo: "U06_JdbcIntro.java",
-          codigo: `public class U06_JdbcIntro {
+          archivo: "U07_TiposSqlYJava.java",
+          codigo: `import java.util.LinkedHashMap;
+import java.util.Map;
 
-    private U06_JdbcIntro() {
+public class U07_TiposSqlYJava {
+
+    public static void main(String[] args) {
+        Map<String, String> equivalencias;
+        Map<String, Object> fila;
+        Object stock;
+
+        equivalencias = new LinkedHashMap<>();
+        equivalencias.put("INT", "int / getInt / setInt");
+        equivalencias.put("BIGINT", "long / getLong / setLong");
+        equivalencias.put("DECIMAL(8,2)", "BigDecimal / getBigDecimal / setBigDecimal");
+        equivalencias.put("DOUBLE", "double / getDouble / setDouble");
+        equivalencias.put("VARCHAR(100)", "String / getString / setString");
+        equivalencias.put("DATE", "java.sql.Date / getDate / setDate");
+        equivalencias.put("TIMESTAMP", "java.sql.Timestamp / getTimestamp / setTimestamp");
+        equivalencias.put("BOOLEAN", "boolean / getBoolean / setBoolean");
+
+        System.out.println("Tipo SQL -> tipo Java / lectura / escritura");
+        for (String tipoSql : equivalencias.keySet()) {
+            System.out.println("  " + tipoSql + " -> " + equivalencias.get(tipoSql));
+        }
+
+        fila = new LinkedHashMap<>();
+        fila.put("titulo", "Java Basico");
+        fila.put("stock", null);
+
+        stock = fila.get("stock");
+        System.out.println("\\nColumna stock con NULL");
+        System.out.println("  getInt devolveria 0 (no distingue NULL de cero)");
+        System.out.println("  getObject devuelve: " + stock + " (aqui si se distingue)");
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U08 CierreDeRecursos",
+        },
+        {
+          kind: "p",
+          texto: "entender por que Connection, Statement y ResultSet se declaran en el parentesis del\ntry y en que orden se cierran.",
+        },
+        {
+          kind: "p",
+          texto: "Cualquier clase que implemente AutoCloseable puede ir en try-with-resources. Java cierra los recursos automaticamente al salir del bloque, tanto si todo va bien como si hay excepcion, y lo hace en orden inverso al de apertura: primero el ResultSet, despues el Statement y al final la Connection.",
+        },
+        {
+          kind: "p",
+          texto: "Sin try-with-resources habria que escribir un finally con tres close anidados, cada uno dentro de su propio try, para no perder ninguno si el primero falla.",
+        },
+        {
+          kind: "p",
+          texto: "El demo define una clase interna Recurso que imprime al abrirse y al cerrarse. Se simula el patron completo de JDBC, un fallo a mitad de camino y se comprueba que el cierre ocurre igualmente.",
+        },
+        {
+          kind: "code",
+          archivo: "U08_CierreDeRecursos.java",
+          codigo: `public class U08_CierreDeRecursos {
+
+    static class Recurso implements AutoCloseable {
+        private final String nombre;
+
+        Recurso(String nombre) {
+            this.nombre = nombre;
+            System.out.println("  abre " + nombre);
+        }
+
+        @Override
+        public void close() {
+            System.out.println("  cierra " + nombre);
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println("1) FLUJO NORMAL");
+        flujoNormal();
+        System.out.println("\\n2) FALLO A MITAD DE CAMINO");
+        flujoConFallo();
+    }
+
+    private static void flujoNormal() {
+        try (Recurso conexion = new Recurso("Connection");
+             Recurso sentencia = new Recurso("Statement");
+             Recurso filas = new Recurso("ResultSet")) {
+            System.out.println("  usa los tres recursos");
+        }
+    }
+
+    private static void flujoConFallo() {
+        try (Recurso conexion = new Recurso("Connection");
+             Recurso sentencia = new Recurso("Statement")) {
+            System.out.println("  ejecuta la consulta");
+            throw new IllegalStateException("fallo simulado de SQL");
+        } catch (IllegalStateException e) {
+            System.out.println("  capturado: " + e.getMessage());
+        }
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ej1 ProbarConexion",
+          titulo: "E01 ProbarConexion",
           dificultad: "Medio",
-          enunciado: "Ejercicio 1  - Probar conexion a JdbcTeoria (RA9-b).\r\n\r\nDebe imprimir Conexion OK. Configura .\r\nResuelto en ejercicios/resueltos/Ej1_ProbarConexion_RESUELTO.java.",
-          solucion: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U01_JdbcTeoriaConnection;
-
+          enunciado: "OBJETIVO: Abre una conexion a JdbcTeoria con try-with-resources e imprime Conexion OK si no esta\ncerrada. Si falla, imprime getMessage y getSQLState de la SQLException.",
+          solucion: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U02_JdbcTeoriaConnection;
 import java.sql.Connection;
 import java.sql.SQLException;
 
-public class Ej1_ProbarConexion_RESUELTO {
+public class E01_ProbarConexion_Resuelto {
 
     public static void main(String[] args) {
-        try (Connection cn = U01_JdbcTeoriaConnection.getConnection()) {
-            if (!cn.isClosed()) {
+        try (Connection conexion = U02_JdbcTeoriaConnection.getConnection()) {
+            if (!conexion.isClosed()) {
                 System.out.println("Conexion OK");
             }
         } catch (SQLException e) {
@@ -8576,27 +12799,32 @@ public class Ej1_ProbarConexion_RESUELTO {
         },
         {
           kind: "ejercicio",
-          titulo: "Ej2 ListarLibros",
+          titulo: "E02 ListarLibros",
           dificultad: "Medio",
-          enunciado: "Ejercicio 2  - Listar titulos de la tabla libros.\r\n\nObjetivo RA9-d: recuperar y mostrar informacion almacenada.\r\n\nSalida esperada (una linea por libro):\r\n  [id] titulo",
-          solucion: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U01_JdbcTeoriaConnection;
-
+          enunciado: "OBJETIVO: Lista los libros de la tabla libros ordenados por id con el formato [id] titulo, una\nlinea por libro. Usa Statement, ResultSet y while (filas.next()).",
+          solucion: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U02_JdbcTeoriaConnection;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-public class Ej2_ListarLibros_RESUELTO {
+public class E02_ListarLibros_Resuelto {
 
     public static void main(String[] args) {
-        String sql = "SELECT id, titulo FROM libros ORDER BY id";
+        String sql;
+        int id;
+        String titulo;
 
-        try (Connection cn = U01_JdbcTeoriaConnection.getConnection();
-             Statement st = cn.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
+        sql = "SELECT id, titulo FROM libros ORDER BY id";
 
-            while (rs.next()) {
-                System.out.println("[" + rs.getInt("id") + "] " + rs.getString("titulo"));
+        try (Connection conexion = U02_JdbcTeoriaConnection.getConnection();
+             Statement sentencia = conexion.createStatement();
+             ResultSet filas = sentencia.executeQuery(sql)) {
+
+            while (filas.next()) {
+                id = filas.getInt("id");
+                titulo = filas.getString("titulo");
+                System.out.println("[" + id + "] " + titulo);
             }
         } catch (SQLException e) {
             System.err.println("Error: " + e.getMessage());
@@ -8606,38 +12834,67 @@ public class Ej2_ListarLibros_RESUELTO {
         },
         {
           kind: "ejercicio",
-          titulo: "Ej3 InsertarLibro",
+          titulo: "E03 InsertarLibro",
           dificultad: "Medio",
-          enunciado: "Ejercicio 3  - Insertar un libro nuevo.\r\n\nObjetivo RA9-c: almacenar informacion con PreparedStatement.\r\n\nInserta: titulo=\"Introduccion a JDBC\", autor=\"Clase FP\", precio=19.99, stock=10\r\nImprime el id generado o -1 si falla.",
-          solucion: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U01_JdbcTeoriaConnection;
-
+          enunciado: "OBJETIVO: Inserta un libro con PreparedStatement: titulo Introduccion a JDBC, autor Clase FP,\nprecio 19.99 y stock 10. Imprime Nuevo id: X con el id generado, o Nuevo id: -1 si no se\nobtiene.",
+          solucion: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U02_JdbcTeoriaConnection;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-public class Ej3_InsertarLibro_RESUELTO {
+public class E03_InsertarLibro_Resuelto {
 
     public static void main(String[] args) {
-        String sql = "INSERT INTO libros (titulo, autor, precio, stock) VALUES (?, ?, ?, ?)";
+        String sql;
+        int idNuevo;
 
-        try (Connection cn = U01_JdbcTeoriaConnection.getConnection();
-             PreparedStatement ps = cn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        sql = "INSERT INTO libros (titulo, autor, precio, stock) VALUES (?, ?, ?, ?)";
+        idNuevo = -1;
 
-            ps.setString(1, "Introduccion a JDBC");
-            ps.setString(2, "Clase FP");
-            ps.setDouble(3, 19.99);
-            ps.setInt(4, 10);
-            ps.executeUpdate();
+        try (Connection conexion = U02_JdbcTeoriaConnection.getConnection();
+             PreparedStatement preparada = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            try (ResultSet keys = ps.getGeneratedKeys()) {
-                if (keys.next()) {
-                    System.out.println("Nuevo id: " + keys.getInt(1));
-                } else {
-                    System.out.println("Nuevo id: -1");
+            preparada.setString(1, "Introduccion a JDBC");
+            preparada.setString(2, "Clase FP");
+            preparada.setDouble(3, 19.99);
+            preparada.setInt(4, 10);
+            preparada.executeUpdate();
+
+            try (ResultSet claves = preparada.getGeneratedKeys()) {
+                if (claves.next()) {
+                    idNuevo = claves.getInt(1);
                 }
             }
+        } catch (SQLException e) {
+            System.err.println("Error: " + e.getMessage());
+        }
+
+        System.out.println("Nuevo id: " + idNuevo);
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 MetadatosBd",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Imprime el nombre del producto, la version y el nombre del driver de la base de datos\nusando DatabaseMetaData, una linea para cada dato.",
+          solucion: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U02_JdbcTeoriaConnection;
+import java.sql.Connection;
+import java.sql.DatabaseMetaData;
+import java.sql.SQLException;
+
+public class E04_MetadatosBd_Resuelto {
+
+    public static void main(String[] args) {
+        DatabaseMetaData metadatos;
+
+        try (Connection conexion = U02_JdbcTeoriaConnection.getConnection()) {
+            metadatos = conexion.getMetaData();
+            System.out.println("Producto: " + metadatos.getDatabaseProductName());
+            System.out.println("Version: " + metadatos.getDatabaseProductVersion());
+            System.out.println("Driver: " + metadatos.getDriverName());
         } catch (SQLException e) {
             System.err.println("Error: " + e.getMessage());
         }
@@ -8651,41 +12908,528 @@ public class Ej3_InsertarLibro_RESUELTO {
       unidad: "UT7 · Persistencia y API",
       nivel: "Avanzado",
       slug: "bases-de-datos",
-      orden: 25,
+      orden: 28,
       titulo: "Bases de datos",
-      resumen: "aplicaciones multi-capas con persistencia (API REST, JDBC, MVC).",
-      lecturaMin: 8,
+      resumen: "entender como se organizan los datos antes de escribir SQL.",
+      lecturaMin: 22,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 BasesDatosProyectosIntro",
+          texto: "U01 ModeloRelacional",
         },
         {
           kind: "p",
-          texto: "aplicaciones multi-capas con persistencia (API REST, JDBC, MVC).",
+          texto: "entender como se organizan los datos antes de escribir SQL.",
         },
         {
           kind: "p",
-          texto: "Proyectos en practicas/: biblioteca Bili, aplicaciones bancaria y ecommerce (Valladolid).",
+          texto: "Una tabla es un conjunto de filas (registros) con las mismas columnas (campos). La clave primaria (PK) identifica cada fila de forma unica y no se repite ni es nula. La clave foranea (FK) es una columna que apunta a la PK de otra tabla y asi se relacionan las tablas.",
+        },
+        {
+          kind: "p",
+          texto: "Integridad referencial: una FK solo puede tomar valores que existan en la tabla a la que apunta. No puede haber un alumno del curso 9 si no existe el curso 9.",
+        },
+        {
+          kind: "p",
+          texto: "El demo representa dos tablas, cursos y alumnos, con listas de Java. Imprime cada una y resuelve la relacion a mano, que es lo que hace un JOIN en SQL.",
         },
         {
           kind: "code",
-          archivo: "U01_BasesDatosProyectosIntro.java",
-          codigo: `public class U01_BasesDatosProyectosIntro {
+          archivo: "U01_ModeloRelacional.java",
+          codigo: `import java.util.ArrayList;
+import java.util.List;
 
-    private U01_BasesDatosProyectosIntro() {
+public class U01_ModeloRelacional {
+
+    static class Curso {
+        int id;
+        String nombre;
+
+        Curso(int id, String nombre) {
+            this.id = id;
+            this.nombre = nombre;
+        }
+    }
+
+    static class Alumno {
+        int id;
+        String nombre;
+        int idCurso;
+
+        Alumno(int id, String nombre, int idCurso) {
+            this.id = id;
+            this.nombre = nombre;
+            this.idCurso = idCurso;
+        }
+    }
+
+    public static void main(String[] args) {
+        List<Curso> cursos;
+        List<Alumno> alumnos;
+
+        cursos = new ArrayList<>();
+        cursos.add(new Curso(1, "DAM"));
+        cursos.add(new Curso(2, "DAW"));
+
+        alumnos = new ArrayList<>();
+        alumnos.add(new Alumno(1, "Ana", 1));
+        alumnos.add(new Alumno(2, "Luis", 2));
+        alumnos.add(new Alumno(3, "Marta", 1));
+
+        System.out.println("Tabla cursos (PK id)");
+        for (Curso curso : cursos) {
+            System.out.println("  " + curso.id + " | " + curso.nombre);
+        }
+
+        System.out.println("\\nTabla alumnos (PK id, FK idCurso)");
+        for (Alumno alumno : alumnos) {
+            System.out.println("  " + alumno.id + " | " + alumno.nombre + " | " + alumno.idCurso);
+        }
+
+        System.out.println("\\nJOIN a mano: alumno y nombre de su curso");
+        for (Alumno alumno : alumnos) {
+            for (Curso curso : cursos) {
+                if (curso.id == alumno.idCurso) {
+                    System.out.println("  " + alumno.nombre + " -> " + curso.nombre);
+                }
+            }
+        }
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U02 SqlBasico",
+        },
+        {
+          kind: "p",
+          texto: "reconocer las sentencias que despues se enviaran con JDBC.",
+        },
+        {
+          kind: "p",
+          texto: "DDL define la estructura: CREATE TABLE, ALTER TABLE, DROP TABLE. DML modifica los datos: INSERT, UPDATE, DELETE. DQL consulta: SELECT con WHERE, ORDER BY, GROUP BY y JOIN.",
+        },
+        {
+          kind: "p",
+          texto: "Un SELECT con WHERE equivale a recorrer la lista y quedarse con las filas que cumplen una condicion. ORDER BY equivale a ordenar. COUNT(*) equivale a contar.",
+        },
+        {
+          kind: "p",
+          texto: "Criterio del repositorio para borrar: la D de CRUD inactiva (UPDATE alumnos SET activo = 0) y solo se suprime fisicamente si no hay base legal para conservar el dato.",
+        },
+        {
+          kind: "code",
+          archivo: "U02_SqlBasico.java",
+          codigo: `import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class U02_SqlBasico {
+
+    public static void main(String[] args) {
+        String[] nombres;
+        int[] cursos;
+        List<String> resultado;
+        int indice;
+
+        System.out.println("DDL : CREATE TABLE alumnos (id INT PRIMARY KEY, nombre VARCHAR(50), id_curso INT)");
+        System.out.println("DML : INSERT INTO alumnos (id, nombre, id_curso) VALUES (5, 'Eva', 1)");
+        System.out.println("DML : UPDATE alumnos SET nombre = 'Eva Ruiz' WHERE id = 5");
+        System.out.println("DML : UPDATE alumnos SET activo = 0 WHERE id = 5   (baja logica)");
+        System.out.println("DQL : SELECT nombre FROM alumnos WHERE id_curso = 1 ORDER BY nombre");
+
+        nombres = new String[] {"Marta", "Luis", "Ana", "Pablo"};
+        cursos = new int[] {1, 2, 1, 3};
+        resultado = new ArrayList<>();
+
+        for (indice = 0; indice < nombres.length; indice++) {
+            if (cursos[indice] == 1) {
+                resultado.add(nombres[indice]);
+            }
+        }
+        Collections.sort(resultado);
+
+        System.out.println("\\nResultado simulado: " + resultado);
+        System.out.println("COUNT(*) simulado : " + resultado.size());
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U03 Normalizacion",
+        },
+        {
+          kind: "p",
+          texto: "evitar duplicar informacion para que un dato se corrija en un solo sitio.",
+        },
+        {
+          kind: "p",
+          texto: "Primera forma normal (1FN): cada celda contiene un solo valor, sin listas dentro de una columna. Segunda forma normal (2FN): cada columna depende de toda la clave primaria. Tercera forma normal (3FN): ninguna columna depende de otra que no sea la clave.",
+        },
+        {
+          kind: "p",
+          texto: "Ejemplo: una tabla matriculas con alumno, curso y profesor repite el profesor en cada fila del mismo curso. Si el profesor cambia hay que modificar muchas filas y es facil dejar alguna sin tocar. La solucion es una tabla cursos con el profesor una sola vez y una FK desde matriculas.",
+        },
+        {
+          kind: "p",
+          texto: "El demo cuenta cuantas veces se repite el profesor en la tabla sin normalizar y muestra la version normalizada con un Map de curso a profesor.",
+        },
+        {
+          kind: "code",
+          archivo: "U03_Normalizacion.java",
+          codigo: `import java.util.HashMap;
+import java.util.Map;
+
+public class U03_Normalizacion {
+
+    public static void main(String[] args) {
+        String[][] matriculas;
+        Map<String, String> profesorPorCurso;
+        int fila;
+        int repeticiones;
+
+        matriculas = new String[][] {
+                {"Ana", "DAM", "Sr. Lopez"},
+                {"Luis", "DAM", "Sr. Lopez"},
+                {"Marta", "DAW", "Sra. Gil"},
+                {"Pablo", "DAM", "Sr. Lopez"}
+        };
+        profesorPorCurso = new HashMap<>();
+        repeticiones = 0;
+
+        for (fila = 0; fila < matriculas.length; fila++) {
+            if (matriculas[fila][2].equals("Sr. Lopez")) {
+                repeticiones++;
+            }
+            profesorPorCurso.put(matriculas[fila][1], matriculas[fila][2]);
+        }
+
+        System.out.println("Sin normalizar: 'Sr. Lopez' aparece " + repeticiones + " veces");
+        System.out.println("Normalizado, tabla cursos (curso -> profesor): " + profesorPorCurso);
+        System.out.println("Cambiar de profesor ahora es un solo UPDATE sobre cursos.");
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U04 CapasYDao",
+        },
+        {
+          kind: "p",
+          texto: "separar el acceso a datos del resto del programa.",
+        },
+        {
+          kind: "p",
+          texto: "Capa de presentacion: pide y muestra datos (consola, web, API). Capa de servicio: reglas de negocio. Capa de datos: DAO (Data Access Object), la unica que sabe como se guardan los datos.",
+        },
+        {
+          kind: "p",
+          texto: "El DAO se define como interface (contrato) y se implementa con JDBC, con Hibernate o, como aqui, con una lista en memoria. El servicio solo depende de la interface, asi se puede cambiar la implementacion sin tocar el resto (principio D de SOLID).",
+        },
+        {
+          kind: "p",
+          texto: "Operaciones minimas del DAO: insertar, buscar por id, listar y dar de baja. La baja es logica (activo = false), de acuerdo con la regla de CRUD del repositorio.",
+        },
+        {
+          kind: "code",
+          archivo: "U04_CapasYDao.java",
+          codigo: `import java.util.ArrayList;
+import java.util.List;
+
+public class U04_CapasYDao {
+
+    static class Alumno {
+        int id;
+        String nombre;
+        boolean activo = true;
+
+        Alumno(int id, String nombre) {
+            this.id = id;
+            this.nombre = nombre;
+        }
+    }
+
+    interface AlumnoDao {
+        void insertar(Alumno alumno);
+
+        Alumno buscarPorId(int id);
+
+        List<Alumno> listarActivos();
+
+        boolean darDeBaja(int id);
+    }
+
+    static class AlumnoDaoMemoria implements AlumnoDao {
+        private final List<Alumno> tabla = new ArrayList<>();
+
+        @Override
+        public void insertar(Alumno alumno) {
+            tabla.add(alumno);
+        }
+
+        @Override
+        public Alumno buscarPorId(int id) {
+            for (Alumno fila : tabla) {
+                if (fila.id == id) {
+                    return fila;
+                }
+            }
+            return null;
+        }
+
+        @Override
+        public List<Alumno> listarActivos() {
+            List<Alumno> activos = new ArrayList<>();
+            for (Alumno fila : tabla) {
+                if (fila.activo) {
+                    activos.add(fila);
+                }
+            }
+            return activos;
+        }
+
+        @Override
+        public boolean darDeBaja(int id) {
+            Alumno fila = buscarPorId(id);
+            if (fila == null) {
+                return false;
+            }
+            fila.activo = false;
+            return true;
+        }
+    }
+
+    public static void main(String[] args) {
+        AlumnoDao dao;
+
+        dao = new AlumnoDaoMemoria();
+        dao.insertar(new Alumno(1, "Ana"));
+        dao.insertar(new Alumno(2, "Luis"));
+        dao.insertar(new Alumno(3, "Marta"));
+
+        System.out.println("Activos: " + dao.listarActivos().size());
+        System.out.println("Baja del id 2: " + dao.darDeBaja(2));
+        System.out.println("Activos tras la baja: " + dao.listarActivos().size());
+        System.out.println("El alumno 2 sigue existiendo (baja logica): " + (dao.buscarPorId(2) != null));
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U05 ProyectosConBd",
+        },
+        {
+          kind: "p",
+          texto: "ver como encajan las piezas de una aplicacion real que guarda datos.",
+        },
+        {
+          kind: "p",
+          texto: "Una peticion recorre las capas de arriba abajo: el cliente (navegador o app) llama a un controlador, el controlador delega en un servicio, el servicio usa un DAO y el DAO habla con la base de datos con JDBC. La respuesta vuelve por el mismo camino.",
+        },
+        {
+          kind: "p",
+          texto: "MVC separa Modelo (datos y reglas), Vista (lo que se muestra) y Controlador (recibe la accion del usuario). En una API REST la vista es el JSON que se devuelve.",
+        },
+        {
+          kind: "p",
+          texto: "Cada capa solo conoce a la de debajo. Asi se puede probar el servicio con un DAO falso y cambiar MySQL por otra base sin tocar los controladores.",
+        },
+        {
+          kind: "code",
+          archivo: "U05_ProyectosConBd.java",
+          codigo: `public class U05_ProyectosConBd {
+
+    public static void main(String[] args) {
+        String[] capas;
+        String[] acciones;
+        int paso;
+
+        capas = new String[] {"Cliente", "Controlador", "Servicio", "DAO", "Base de datos"};
+        acciones = new String[] {
+                "POST /alumnos con {nombre: Ana}",
+                "valida el cuerpo y llama al servicio",
+                "aplica reglas (nombre no vacio) y llama al DAO",
+                "prepara INSERT INTO alumnos (nombre) VALUES (?)",
+                "guarda la fila y devuelve el id generado"
+        };
+
+        System.out.println("Ida de la peticion");
+        for (paso = 0; paso < capas.length; paso++) {
+            System.out.println("  " + (paso + 1) + ". " + capas[paso] + ": " + acciones[paso]);
+        }
+
+        System.out.println("\\nVuelta: id generado -> DAO -> servicio -> controlador -> JSON 201 Created al cliente");
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio01 Basesdatos",
+          titulo: "E01 TablaEnMemoria",
           dificultad: "Medio",
-          enunciado: "Ejercicio 01 (basesdatos): plantilla de practica guiada.\r\n\nObjetivo: CRUD conceptual.\n\r\nCompletar el metodo main.",
-          solucion: `public class Ejercicio01_Basesdatos_RESUELTO {
+          enunciado: "OBJETIVO: Con la clase Alumno y la lista tabla ya creada, imprime una cabecera id | nombre |\r\ncurso y despues una linea por alumno.",
+          solucion: `import java.util.ArrayList;
+import java.util.List;
+
+public class E01_TablaEnMemoria_Resuelto {
+
+    static class Alumno {
+        int id;
+        String nombre;
+        int idCurso;
+        boolean activo;
+
+        Alumno(int id, String nombre, int idCurso) {
+            this.id = id;
+            this.nombre = nombre;
+            this.idCurso = idCurso;
+            this.activo = true;
+        }
+    }
 
     public static void main(String[] args) {
-        System.out.println("Ejercicio de ejemplo: basesdatos");
+        List<Alumno> tabla;
+
+        tabla = new ArrayList<>();
+        tabla.add(new Alumno(1, "Ana", 1));
+        tabla.add(new Alumno(2, "Luis", 2));
+        tabla.add(new Alumno(3, "Marta", 1));
+        tabla.add(new Alumno(4, "Pablo", 3));
+
+        System.out.println("id | nombre | curso");
+        for (Alumno fila : tabla) {
+            System.out.println(fila.id + " | " + fila.nombre + " | " + fila.idCurso);
+        }
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 BuscarPorId",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Completa buscarPorId para que devuelva el alumno con la clave primaria indicada o null\r\nsi no existe (equivale a SELECT ... WHERE id = ?). Imprime el resultado para el id 3 y para el\r\nid 9.",
+          solucion: `import java.util.ArrayList;
+import java.util.List;
+
+public class E02_BuscarPorId_Resuelto {
+
+    static class Alumno {
+        int id;
+        String nombre;
+        int idCurso;
+        boolean activo;
+
+        Alumno(int id, String nombre, int idCurso) {
+            this.id = id;
+            this.nombre = nombre;
+            this.idCurso = idCurso;
+            this.activo = true;
+        }
+    }
+
+    static Alumno buscarPorId(List<Alumno> tabla, int id) {
+        for (Alumno fila : tabla) {
+            if (fila.id == id) {
+                return fila;
+            }
+        }
+        return null;
+    }
+
+    public static void main(String[] args) {
+        List<Alumno> tabla;
+        Alumno encontrado;
+
+        tabla = new ArrayList<>();
+        tabla.add(new Alumno(1, "Ana", 1));
+        tabla.add(new Alumno(2, "Luis", 2));
+        tabla.add(new Alumno(3, "Marta", 1));
+        tabla.add(new Alumno(4, "Pablo", 3));
+
+        encontrado = buscarPorId(tabla, 3);
+        System.out.println("id 3: " + (encontrado == null ? "no existe" : encontrado.nombre));
+        encontrado = buscarPorId(tabla, 9);
+        System.out.println("id 9: " + (encontrado == null ? "no existe" : encontrado.nombre));
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E03 FiltrarPorCurso",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Completa filtrarPorCurso para que devuelva una lista nueva con los alumnos del curso\r\nindicado (equivale a WHERE id_curso = ?). Imprime los nombres del curso 1.",
+          solucion: `import java.util.ArrayList;
+import java.util.List;
+
+public class E03_FiltrarPorCurso_Resuelto {
+
+    static class Alumno {
+        int id;
+        String nombre;
+        int idCurso;
+        boolean activo;
+
+        Alumno(int id, String nombre, int idCurso) {
+            this.id = id;
+            this.nombre = nombre;
+            this.idCurso = idCurso;
+            this.activo = true;
+        }
+    }
+
+    static List<Alumno> filtrarPorCurso(List<Alumno> tabla, int idCurso) {
+        List<Alumno> resultado = new ArrayList<>();
+        for (Alumno fila : tabla) {
+            if (fila.idCurso == idCurso) {
+                resultado.add(fila);
+            }
+        }
+        return resultado;
+    }
+
+    public static void main(String[] args) {
+        List<Alumno> tabla;
+        List<Alumno> delCursoUno;
+
+        tabla = new ArrayList<>();
+        tabla.add(new Alumno(1, "Ana", 1));
+        tabla.add(new Alumno(2, "Luis", 2));
+        tabla.add(new Alumno(3, "Marta", 1));
+        tabla.add(new Alumno(4, "Pablo", 3));
+
+        delCursoUno = filtrarPorCurso(tabla, 1);
+        System.out.println("Alumnos del curso 1: " + delCursoUno.size());
+        for (Alumno fila : delCursoUno) {
+            System.out.println("  " + fila.nombre);
+        }
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 ClavePrimariaUnica",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Simula la restriccion de clave primaria: insertar(tabla, id, nombre) debe devolver\r\nfalse y no tocar nada si el id ya existe, y true si lo guarda. El Map hace de tabla (clave =\r\nid).",
+          solucion: `import java.util.HashMap;
+import java.util.Map;
+
+public class E04_ClavePrimariaUnica_Resuelto {
+
+    static boolean insertar(Map<Integer, String> tabla, int id, String nombre) {
+        if (tabla.containsKey(id)) {
+            return false;
+        }
+        tabla.put(id, nombre);
+        return true;
+    }
+
+    public static void main(String[] args) {
+        Map<Integer, String> tabla;
+
+        tabla = new HashMap<>();
+        System.out.println("Insertar 1 Ana: " + insertar(tabla, 1, "Ana"));
+        System.out.println("Insertar 2 Luis: " + insertar(tabla, 2, "Luis"));
+        System.out.println("Insertar 1 Eva (duplicado): " + insertar(tabla, 1, "Eva"));
+        System.out.println("Filas: " + tabla.size());
     }
 }`,
         },
@@ -8696,45 +13440,226 @@ public class Ej3_InsertarLibro_RESUELTO {
       unidad: "UT7 · Persistencia y API",
       nivel: "Avanzado",
       slug: "poo-avanzado-persistencia",
-      orden: 26,
+      orden: 29,
       titulo: "POO avanzado y persistencia",
-      resumen: "Practica de examen con Hibernate/JPA en\r\nev3/ut7_persistenciajdbcapi/u05repaso/practicas/examen3evbibliotecacomunidadjdbchibernate/.",
+      resumen: "POO avanzada en persistencia: separar DAO (acceso), DTO (datos) y servicio\n(reglas). Demostracion en memoria sin MySQL.",
       lecturaMin: 8,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 PooAvanzadoIntro",
+          texto: "U01 PooAvanzado",
         },
         {
           kind: "p",
-          texto: "Practica de examen con Hibernate/JPA en\r\nev3/ut7_persistenciajdbcapi/u05repaso/practicas/examen3evbibliotecacomunidadjdbchibernate/.",
-        },
-        {
-          kind: "p",
-          texto: "Teoria: persistencia orientada a objetos (UT7, RA8) - reservado.",
-        },
-        {
-          kind: "p",
-          texto: "Practica de examen con Hibernate/JPA en ev3/ut7_persistenciajdbcapi/u05repaso/practicas/examen3evbibliotecacomunidadjdbchibernate/.",
+          texto: "POO avanzada en persistencia: separar DAO (acceso), DTO (datos) y servicio\n(reglas). Demostracion en memoria sin MySQL.",
         },
         {
           kind: "code",
-          archivo: "U01_PooAvanzadoIntro.java",
-          codigo: `public class U01_PooAvanzadoIntro {
+          archivo: "U01_PooAvanzado.java",
+          codigo: `public class U01_PooAvanzado {
 
-    private U01_PooAvanzadoIntro() {
+    interface AlumnoDao {
+        void guardar(String nombre);
+    }
+
+    static class AlumnoDaoMemoria implements AlumnoDao {
+        private final java.util.List<String> nombres = new java.util.ArrayList<>();
+
+        @Override
+        public void guardar(String nombre) {
+            nombres.add(nombre);
+        }
+    }
+
+    public static void main(String[] args) {
+        AlumnoDao dao;
+        dao = new AlumnoDaoMemoria();
+        dao.guardar("Ana");
+        System.out.println("DAO: acceso a datos desacoplado");
+        System.out.println("DTO: clase solo con datos (ver ejercicios E03)");
+        System.out.println("Servicio: valida antes de llamar al DAO");
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio01 PooAvanzado",
+          titulo: "E01 InterfazDao",
           dificultad: "Medio",
-          enunciado: "Ejercicio 01 (pooavanzado): plantilla de practica guiada.\r\n\nObjetivo: interface minima.\n\r\nCompletar el metodo main.",
-          solucion: `public class Ejercicio01_PooAvanzado_RESUELTO {
+          enunciado: "OBJETIVO: Declara interfaz AlumnoDao con insertar, buscarPorId y listar.",
+          solucion: `import java.util.ArrayList;
+import java.util.List;
+
+public class E01_InterfazDao_Resuelto {
+
+    static class Alumno {
+        int id;
+        String nombre;
+
+        Alumno(int id, String nombre) {
+            this.id = id;
+            this.nombre = nombre;
+        }
+    }
+
+    interface AlumnoDao {
+        void insertar(Alumno alumno);
+
+        Alumno buscarPorId(int id);
+
+        List<Alumno> listar();
+    }
+
+    static class AlumnoDaoMemoria implements AlumnoDao {
+        private final List<Alumno> tabla = new ArrayList<>();
+
+        @Override
+        public void insertar(Alumno alumno) {
+            tabla.add(alumno);
+        }
+
+        @Override
+        public Alumno buscarPorId(int id) {
+            for (Alumno fila : tabla) {
+                if (fila.id == id) {
+                    return fila;
+                }
+            }
+            return null;
+        }
+
+        @Override
+        public List<Alumno> listar() {
+            return new ArrayList<>(tabla);
+        }
+    }
 
     public static void main(String[] args) {
-        System.out.println("Ejercicio de ejemplo: pooavanzado");
+        AlumnoDao dao;
+
+        dao = new AlumnoDaoMemoria();
+        dao.insertar(new Alumno(1, "Ana"));
+        System.out.println("Contrato AlumnoDao: " + dao.listar().size() + " fila(s)");
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 ImplJdbcDao",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Crea AlumnoDaoJdbcSimulado que imprime SQL con ?.",
+          solucion: `public class E02_ImplJdbcDao_Resuelto {
+
+    static class AlumnoJdbc {
+        int id;
+        String nombre;
+
+        AlumnoJdbc(int id, String nombre) {
+            this.id = id;
+            this.nombre = nombre;
+        }
+    }
+
+    static class AlumnoDaoJdbcSimulado {
+        void insertar(AlumnoJdbc alumno) {
+            String sql;
+            sql = "INSERT INTO alumnos (id, nombre) VALUES (?, ?)";
+            System.out.println("Ejecutaria: " + sql);
+            System.out.println("  setInt(1, " + alumno.id + "); setString(2, " + alumno.nombre + ");");
+        }
+
+        void buscarPorId(int id) {
+            String sql;
+            sql = "SELECT id, nombre FROM alumnos WHERE id = ?";
+            System.out.println("Ejecutaria: " + sql);
+            System.out.println("  setInt(1, " + id + ");");
+        }
+    }
+
+    public static void main(String[] args) {
+        AlumnoDaoJdbcSimulado dao;
+        AlumnoJdbc alumno;
+
+        dao = new AlumnoDaoJdbcSimulado();
+        alumno = new AlumnoJdbc(3, "Luis");
+        dao.insertar(alumno);
+        dao.buscarPorId(3);
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E03 DtoAlumno",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Crea AlumnoDto con id, nombre, curso y getters.",
+          solucion: `public class E03_DtoAlumno_Resuelto {
+    static class AlumnoDto {
+        private final int id;
+        private final String nombre;
+        private final String curso;
+        AlumnoDto(int id, String nombre, String curso) {
+            this.id = id;
+            this.nombre = nombre;
+            this.curso = curso;
+        }
+        @Override
+        public String toString() {
+            return id + " | " + nombre + " | " + curso;
+        }
+    }
+    public static void main(String[] args) {
+        AlumnoDto dto;
+        dto = new AlumnoDto(1, "Ana", "DAW");
+        System.out.println("DTO: " + dto);
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 ServicioUsaDao",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Interfaz AlumnoDao e implementacion en memoria.",
+          solucion: `import java.util.ArrayList;
+import java.util.List;
+
+public class E04_ServicioUsaDao_Resuelto {
+    static class Alumno {
+        int id;
+        String nombre;
+        Alumno(int id, String nombre) { this.id = id; this.nombre = nombre; }
+    }
+    interface AlumnoDao {
+        void insertar(Alumno alumno);
+        Alumno buscarPorId(int id);
+    }
+    static class AlumnoDaoMemoria implements AlumnoDao {
+        private final List<Alumno> tabla = new ArrayList<>();
+        public void insertar(Alumno a) { tabla.add(a); }
+        public Alumno buscarPorId(int id) {
+            for (Alumno f : tabla) if (f.id == id) return f;
+            return null;
+        }
+    }
+    static class AlumnoServicio {
+        private final AlumnoDao dao;
+        AlumnoServicio(AlumnoDao dao) { this.dao = dao; }
+        void darDeAlta(int id, String nombre) {
+            if (nombre == null || nombre.isBlank()) {
+                System.out.println("Nombre vacio: no se inserta");
+                return;
+            }
+            dao.insertar(new Alumno(id, nombre.trim()));
+            System.out.println("Alta OK: " + nombre.trim());
+        }
+        void mostrar(int id) {
+            Alumno a = dao.buscarPorId(id);
+            System.out.println(a == null ? "No hay alumno" : "Encontrado: " + a.nombre);
+        }
+    }
+    public static void main(String[] args) {
+        AlumnoServicio s = new AlumnoServicio(new AlumnoDaoMemoria());
+        s.darDeAlta(1, "Ana");
+        s.darDeAlta(2, "   ");
+        s.mostrar(1);
     }
 }`,
         },
@@ -8745,41 +13670,150 @@ public class Ej3_InsertarLibro_RESUELTO {
       unidad: "UT7 · Persistencia y API",
       nivel: "Avanzado",
       slug: "bdoo",
-      orden: 27,
+      orden: 30,
       titulo: "Bases de datos orientadas a objetos",
-      resumen: "Subtema puente entre POO y persistencia con enfoque BDOO.",
+      resumen: "Idea de BDOO frente a tablas: store y retrieve de objetos en un mapa simulado.",
       lecturaMin: 8,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 BdooIntro",
+          texto: "U01 Bdoo",
         },
         {
           kind: "p",
-          texto: "Subtema puente entre POO y persistencia con enfoque BDOO.",
-        },
-        {
-          kind: "p",
-          texto: "Teoria: persistencia en bases de datos orientadas a objetos (RA8).",
+          texto: "Idea de BDOO frente a tablas: store y retrieve de objetos en un mapa simulado.",
         },
         {
           kind: "code",
-          archivo: "U01_BdooIntro.java",
-          codigo: `public class U01_BdooIntro {
+          archivo: "U01_Bdoo.java",
+          codigo: `public class U01_Bdoo {
 
-    private U01_BdooIntro() {
+    static class Alumno {
+        String nombre;
+
+        Alumno(String nombre) {
+            this.nombre = nombre;
+        }
+    }
+
+    public static void main(String[] args) {
+        java.util.Map<Integer, Alumno> bdoo;
+        Alumno alumno;
+        bdoo = new java.util.HashMap<>();
+        alumno = new Alumno("Luis");
+        bdoo.put(1, alumno);
+        System.out.println("BDOO (simulado): " + bdoo.get(1).nombre);
+        System.out.println("SQL equivalente: fila en tabla alumnos");
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio01 Bdoo",
+          titulo: "E01 QueEsBdoo",
           dificultad: "Medio",
-          enunciado: "Ejercicio 01 (bdoo): plantilla de practica guiada.\r\n\nObjetivo: entidad persistente (esqueleto).\n\r\nCompletar el metodo main.",
-          solucion: `public class Ejercicio01_Bdoo_RESUELTO {
+          enunciado: "OBJETIVO: Tres println: definicion BDOO, ejemplo, contraste SQL.",
+          solucion: `public class E01_QueEsBdoo_Resuelto {
 
     public static void main(String[] args) {
-        System.out.println("Ejercicio de ejemplo: bdoo");
+        System.out.println("BDOO: base orientada a objetos; persistes instancias de tus clases.");
+        System.out.println("Ejemplo: guardar un Alumno con sus atributos sin mapear columnas.");
+        System.out.println("SQL/JDBC trabaja con filas; BDOO trabaja con referencias a objetos.");
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 VsRelacional",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Clase Alumno y comparar fila vs objeto.",
+          solucion: `public class E02_VsRelacional_Resuelto {
+    static class Alumno {
+        int id;
+        String nombre;
+        String curso;
+
+        Alumno(int id, String nombre, String curso) {
+            this.id = id;
+            this.nombre = nombre;
+            this.curso = curso;
+        }
+
+        @Override
+        public String toString() {
+            return "Alumno{" + id + ", " + nombre + ", " + curso + "}";
+        }
+    }
+    public static void main(String[] args) {
+        Alumno alumno;
+        alumno = new Alumno(1, "Ana", "DAW");
+        System.out.println("Relacional (fila): 1 | Ana | DAW");
+        System.out.println("BDOO (objeto): " + alumno);
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E03 PersistirObjetoIdea",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Mapa id->objeto y metodo store.",
+          solucion: `public class E03_PersistirObjetoIdea_Resuelto {
+    static class Alumno {
+        int id;
+        String nombre;
+
+        Alumno(int id, String nombre) {
+            this.id = id;
+            this.nombre = nombre;
+        }
+    }
+
+    static class RepositorioBdooSimulado {
+        private final java.util.Map<Integer, Alumno> objetos = new java.util.HashMap<>();
+
+        void store(Alumno alumno) {
+            objetos.put(alumno.id, alumno);
+            System.out.println("store: objeto id " + alumno.id + " persistido");
+        }
+    }
+    public static void main(String[] args) {
+        RepositorioBdooSimulado repo;
+        repo = new RepositorioBdooSimulado();
+        repo.store(new Alumno(1, "Ana"));
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 ConsultarObjetoIdea",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: store y retrieve por id.",
+          solucion: `public class E04_ConsultarObjetoIdea_Resuelto {
+    static class Curso {
+        String nombre;
+
+        Curso(String nombre) {
+            this.nombre = nombre;
+        }
+    }
+
+    static class Almacen {
+        private final java.util.Map<Integer, Curso> datos = new java.util.HashMap<>();
+
+        void store(int id, Curso curso) {
+            datos.put(id, curso);
+        }
+
+        Curso retrieve(int id) {
+            return datos.get(id);
+        }
+    }
+    public static void main(String[] args) {
+        Almacen almacen;
+        Curso curso;
+        almacen = new Almacen();
+        almacen.store(10, new Curso("DAW"));
+        curso = almacen.retrieve(10);
+        System.out.println("retrieve(10): " + (curso == null ? "null" : curso.nombre));
     }
 }`,
         },
@@ -8790,41 +13824,119 @@ public class Ej3_InsertarLibro_RESUELTO {
       unidad: "UT7 · Persistencia y API",
       nivel: "Avanzado",
       slug: "repaso-persistencia",
-      orden: 28,
+      orden: 31,
       titulo: "Repaso de persistencia",
-      resumen: "Hueco para evaluacion integrada de JDBC y proyectos BD.",
+      resumen: "Repaso UT7: JDBC (URL, recursos), DAO, DTO y contraste BDOO.",
       lecturaMin: 8,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 RepasoUt7Intro",
+          texto: "U01 RepasoUt7",
         },
         {
           kind: "p",
-          texto: "Hueco para evaluacion integrada de JDBC y proyectos BD.",
-        },
-        {
-          kind: "p",
-          texto: "Teoria: repaso UT7 (EV3) - reservado.",
+          texto: "Repaso UT7: JDBC (URL, recursos), DAO, DTO y contraste BDOO.",
         },
         {
           kind: "code",
-          archivo: "U01_RepasoUt7Intro.java",
-          codigo: `public class U01_RepasoUt7Intro {
+          archivo: "U01_RepasoUt7.java",
+          codigo: `public class U01_RepasoUt7 {
 
-    private U01_RepasoUt7Intro() {
+    public static void main(String[] args) {
+        System.out.println("JDBC: Connection, Statement, PreparedStatement, try-with-resources");
+        System.out.println("Capas: DAO + DTO + servicio");
+        System.out.println("BDOO: objetos nativos vs filas SQL");
+        try (java.io.StringReader r = new java.io.StringReader("demo")) {
+            System.out.println("Recurso AutoCloseable cerrado al salir del try");
+        }
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio01 Repaso",
+          titulo: "E01 UrlYDriver",
           dificultad: "Medio",
-          enunciado: "Ejercicio 01 (repaso): plantilla de practica guiada.\r\n\nObjetivo: repaso integrado.\n\r\nCompletar el metodo main.",
-          solucion: `public class Ejercicio01_Repaso_RESUELTO {
+          enunciado: "OBJETIVO: Partes de jdbc:mysql://host:puerto/base y nombre driver.",
+          solucion: `public class E01_UrlYDriver_Resuelto {
 
     public static void main(String[] args) {
-        System.out.println("Ejercicio de ejemplo: repaso");
+        String host;
+        int puerto;
+        String base;
+        String url;
+        host = "localhost";
+        puerto = 3306;
+        base = "JdbcTeoria";
+        url = "jdbc:mysql://" + host + ":" + puerto + "/" + base;
+        System.out.println("URL: " + url);
+        System.out.println("Driver: com.mysql.cj.jdbc.Driver");
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 TryWithResources",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: AutoCloseable simulado y try-with-resources.",
+          solucion: `public class E02_TryWithResources_Resuelto {
+    static class ConexionFake implements AutoCloseable {
+        @Override
+        public void close() {
+            System.out.println("Connection.close() llamado");
+        }
+    }
+    public static void main(String[] args) {
+        try (ConexionFake conexion = new ConexionFake()) {
+            System.out.println("Usando conexion");
+        }
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E03 SelectBasico",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: SQL SELECT y lista que simula ResultSet.",
+          solucion: `public class E03_SelectBasico_Resuelto {
+    static class FilaLibro {
+        int id;
+        String titulo;
+
+        FilaLibro(int id, String titulo) {
+            this.id = id;
+            this.titulo = titulo;
+        }
+    }
+    public static void main(String[] args) {
+        String sql;
+        java.util.List<FilaLibro> filas;
+        FilaLibro fila;
+        sql = "SELECT id, titulo FROM libros ORDER BY id";
+        System.out.println("SQL: " + sql);
+        filas = new java.util.ArrayList<>();
+        filas.add(new FilaLibro(1, "Java"));
+        filas.add(new FilaLibro(2, "SQL"));
+        for (FilaLibro elemento : filas) {
+            fila = elemento;
+            System.out.println("[" + fila.id + "] " + fila.titulo);
+        }
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 InsertBasico",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: INSERT con ? y println de parametros.",
+          solucion: `public class E04_InsertBasico_Resuelto {
+
+    public static void main(String[] args) {
+        String sql;
+        sql = "INSERT INTO libros (titulo, autor, precio) VALUES (?, ?, ?)";
+        System.out.println("SQL: " + sql);
+        System.out.println("setString(1, Nuevo titulo);");
+        System.out.println("setString(2, Autor);");
+        System.out.println("setDouble(3, 19.95);");
     }
 }`,
         },
@@ -8835,41 +13947,382 @@ public class Ej3_InsertarLibro_RESUELTO {
       unidad: "UT8 · Frameworks",
       nivel: "Avanzado",
       slug: "spring",
-      orden: 29,
+      orden: 32,
       titulo: "Spring",
-      resumen: "Subtema planificado para IoC, beans y proyectos Spring.",
+      resumen: "entender la idea que hay debajo de Spring antes de usar Spring. Este archivo no\nnecesita Spring ni Spring Boot en el classpath: simula un contenedor muy simple ",
       lecturaMin: 8,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 SpringIntro",
+          texto: "U01 Spring",
         },
         {
           kind: "p",
-          texto: "Subtema planificado para IoC, beans y proyectos Spring.",
+          texto: "entender la idea que hay debajo de Spring antes de usar Spring. Este archivo no\nnecesita Spring ni Spring Boot en el classpath: simula un contenedor muy simple con Java puro\npara ver que hace el framework por dentro.",
         },
         {
           kind: "p",
-          texto: "Teoria: Spring Framework (UT8) - reservado.",
+          texto: "Problema de partida. Una clase que crea sus propias dependencias con new queda pegada a una implementacion concreta. No se puede cambiar el envio de email por SMS sin tocar la clase, y tampoco se puede probar con un doble falso.",
+        },
+        {
+          kind: "p",
+          texto: "Inversion de control (IoC). En vez de que cada clase construya lo que necesita, alguien externo (el contenedor) crea los objetos y decide como se conectan. El control del ciclo de vida se invierte: la clase deja de mandar sobre sus dependencias.",
+        },
+        {
+          kind: "p",
+          texto: "Inyeccion de dependencias (DI). Es la tecnica con la que se aplica IoC. La clase declara lo que necesita (normalmente una interfaz) y se lo entregan desde fuera. Hay tres formas: por constructor (la recomendada, el objeto nace completo y las dependencias pueden ser final), por setter (dependencias opcionales) y por campo (comoda pero dificil de probar, no se recomienda).",
         },
         {
           kind: "code",
-          archivo: "U01_SpringIntro.java",
-          codigo: `public class U01_SpringIntro {
+          archivo: "U01_Spring.java",
+          codigo: `import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Function;
 
-    private U01_SpringIntro() {
+public class U01_Spring {
+
+    /**
+     * Contrato: cualquier forma de enviar un mensaje.
+     */
+    interface Mensajero {
+        String enviar(String destino, String texto);
+    }
+
+    /**
+     * Implementacion concreta: email.
+     */
+    static class EmailMensajero implements Mensajero {
+        @Override
+        public String enviar(String destino, String texto) {
+            return "EMAIL a " + destino + ": " + texto;
+        }
+    }
+
+    /**
+     * Implementacion concreta: SMS.
+     */
+    static class SmsMensajero implements Mensajero {
+        @Override
+        public String enviar(String destino, String texto) {
+            return "SMS a " + destino + ": " + texto;
+        }
+    }
+
+    /**
+     * Doble falso para probar: no envia nada, solo recuerda el ultimo mensaje.
+     */
+    static class MensajeroFalso implements Mensajero {
+        private String ultimoMensaje = "";
+
+        @Override
+        public String enviar(String destino, String texto) {
+            ultimoMensaje = destino + "|" + texto;
+            return "FALSO (guardado)";
+        }
+
+        String getUltimoMensaje() {
+            return ultimoMensaje;
+        }
+    }
+
+    /**
+     * Clase ACOPLADA: crea su dependencia con new. Solo puede usar email.
+     */
+    static class NotificadorAcoplado {
+        private final EmailMensajero mensajero = new EmailMensajero();
+
+        String avisar(String usuario, String texto) {
+            return mensajero.enviar(usuario, texto);
+        }
+    }
+
+    /**
+     * Clase con DI por constructor: recibe la dependencia desde fuera.
+     */
+    static class Notificador {
+        private final Mensajero mensajero;
+
+        Notificador(Mensajero mensajero) {
+            this.mensajero = mensajero;
+        }
+
+        String avisar(String usuario, String texto) {
+            return mensajero.enviar(usuario, texto);
+        }
+    }
+
+    /**
+     * Segunda capa para ver dependencias encadenadas: Servicio depende de Notificador.
+     */
+    static class ServicioPedidos {
+        private final Notificador notificador;
+
+        ServicioPedidos(Notificador notificador) {
+            this.notificador = notificador;
+        }
+
+        String confirmarPedido(String cliente, int numeroPedido) {
+            return notificador.avisar(cliente, "Pedido " + numeroPedido + " confirmado");
+        }
+    }
+
+    /**
+     * Contenedor IoC minimo. Guarda definiciones de beans (nombre, fabrica, alcance) y crea
+     * los objetos cuando alguien los pide. La fabrica recibe el propio contenedor para poder
+     * pedir las dependencias, igual que un metodo {@code @Bean} recibe otros beans.
+     */
+    static class ContenedorSimple {
+        private final Map<String, Function<ContenedorSimple, Object>> fabricas = new HashMap<>();
+        private final Map<String, Boolean> esSingleton = new HashMap<>();
+        private final Map<String, Object> instancias = new HashMap<>();
+
+        void registrarSingleton(String nombre, Function<ContenedorSimple, Object> fabrica) {
+            fabricas.put(nombre, fabrica);
+            esSingleton.put(nombre, true);
+        }
+
+        void registrarPrototype(String nombre, Function<ContenedorSimple, Object> fabrica) {
+            fabricas.put(nombre, fabrica);
+            esSingleton.put(nombre, false);
+        }
+
+        <T> T obtener(String nombre, Class<T> tipo) {
+            Function<ContenedorSimple, Object> fabrica;
+            Object bean;
+
+            fabrica = fabricas.get(nombre);
+            if (fabrica == null) {
+                throw new IllegalStateException("No existe el bean '" + nombre + "'");
+            }
+            if (esSingleton.get(nombre)) {
+                bean = instancias.get(nombre);
+                if (bean == null) {
+                    bean = fabrica.apply(this);
+                    instancias.put(nombre, bean);
+                }
+            } else {
+                bean = fabrica.apply(this);
+            }
+            return tipo.cast(bean);
+        }
+    }
+
+    public static void main(String[] args) {
+        NotificadorAcoplado acoplado;
+        Notificador manualEmail;
+        Notificador manualSms;
+        MensajeroFalso falso;
+        Notificador pruebaConFalso;
+        ContenedorSimple contenedor;
+        ServicioPedidos servicioUno;
+        ServicioPedidos servicioDos;
+        Mensajero mensajeroUno;
+        Mensajero mensajeroDos;
+        Notificador notificadorPrototypeUno;
+        Notificador notificadorPrototypeDos;
+
+        System.out.println("1) Clase acoplada (new dentro de la clase)");
+        acoplado = new NotificadorAcoplado();
+        System.out.println(acoplado.avisar("ana@ejemplo.dev", "Hola"));
+
+        System.out.println("\\n2) DI manual por constructor: cambiamos la pieza sin tocar la clase");
+        manualEmail = new Notificador(new EmailMensajero());
+        manualSms = new Notificador(new SmsMensajero());
+        System.out.println(manualEmail.avisar("ana@ejemplo.dev", "Hola"));
+        System.out.println(manualSms.avisar("600111222", "Hola"));
+
+        System.out.println("\\n3) Pruebas: inyectamos un doble falso");
+        falso = new MensajeroFalso();
+        pruebaConFalso = new Notificador(falso);
+        System.out.println(pruebaConFalso.avisar("luis", "Prueba"));
+        System.out.println("Lo que recibio el falso: " + falso.getUltimoMensaje());
+
+        System.out.println("\\n4) Contenedor simple (IoC): el contenedor crea y conecta");
+        contenedor = new ContenedorSimple();
+        contenedor.registrarSingleton("mensajero", c -> new EmailMensajero());
+        contenedor.registrarSingleton("notificador",
+                c -> new Notificador(c.obtener("mensajero", Mensajero.class)));
+        contenedor.registrarSingleton("servicioPedidos",
+                c -> new ServicioPedidos(c.obtener("notificador", Notificador.class)));
+        servicioUno = contenedor.obtener("servicioPedidos", ServicioPedidos.class);
+        System.out.println(servicioUno.confirmarPedido("marta", 101));
+
+        System.out.println("\\n5) Singleton: dos peticiones, la misma instancia");
+        servicioDos = contenedor.obtener("servicioPedidos", ServicioPedidos.class);
+        mensajeroUno = contenedor.obtener("mensajero", Mensajero.class);
+        mensajeroDos = contenedor.obtener("mensajero", Mensajero.class);
+        System.out.println("Mismo servicio: " + (servicioUno == servicioDos));
+        System.out.println("Mismo mensajero: " + (mensajeroUno == mensajeroDos));
+
+        System.out.println("\\n6) Prototype: una instancia nueva en cada peticion");
+        contenedor.registrarPrototype("notificadorTemporal",
+                c -> new Notificador(c.obtener("mensajero", Mensajero.class)));
+        notificadorPrototypeUno = contenedor.obtener("notificadorTemporal", Notificador.class);
+        notificadorPrototypeDos = contenedor.obtener("notificadorTemporal", Notificador.class);
+        System.out.println("Mismo notificador temporal: " + (notificadorPrototypeUno == notificadorPrototypeDos));
+
+        System.out.println("\\n7) Cambiar de email a SMS tocando solo el registro");
+        contenedor = new ContenedorSimple();
+        contenedor.registrarSingleton("mensajero", c -> new SmsMensajero());
+        contenedor.registrarSingleton("notificador",
+                c -> new Notificador(c.obtener("mensajero", Mensajero.class)));
+        contenedor.registrarSingleton("servicioPedidos",
+                c -> new ServicioPedidos(c.obtener("notificador", Notificador.class)));
+        servicioUno = contenedor.obtener("servicioPedidos", ServicioPedidos.class);
+        System.out.println(servicioUno.confirmarPedido("marta", 102));
+        System.out.println("ServicioPedidos y Notificador no cambiaron ni una linea.");
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio01 Spring",
+          titulo: "E01 DefinirIoC",
           dificultad: "Medio",
-          enunciado: "Ejercicio 01 (spring): plantilla de practica guiada.\r\n\nObjetivo: contexto Spring (esqueleto).\n\r\nCompletar el metodo main.",
-          solucion: `public class Ejercicio01_Spring_RESUELTO {
+          enunciado: "OBJETIVO: Explica IoC imprimiendo quien controla la creacion del objeto.",
+          solucion: `public class E01_DefinirIoC_Resuelto {
+    public static void main(String[] args) {
+        System.out.println("Sin IoC: el cliente hace new Servicio()");
+        System.out.println("Con IoC: el contenedor crea y entrega el Servicio");
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E01 InyeccionConstructor",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Crea la interfaz Saludador con dos implementaciones (formal e informal) y la clase Recepcion, que recibe el Saludador por constructor. Desde main, crea dos recepciones con saludos distintos.",
+          solucion: `public class E01_InyeccionConstructor_Resuelto {
+    interface Saludador {
+        String saludar(String nombre);
+    }
+
+    static class SaludoFormal implements Saludador {
+        @Override
+        public String saludar(String nombre) {
+            return "Buenos dias, " + nombre + ". Bienvenido.";
+        }
+    }
+
+    static class SaludoInformal implements Saludador {
+        @Override
+        public String saludar(String nombre) {
+            return "Hola " + nombre + ", pasa!";
+        }
+    }
+
+    static class Recepcion {
+        private final Saludador saludador;
+
+        Recepcion(Saludador saludador) {
+            this.saludador = saludador;
+        }
+
+        String recibir(String visitante) {
+            return saludador.saludar(visitante);
+        }
+    }
 
     public static void main(String[] args) {
-        System.out.println("Proyecto Spring: ver practicas Maven aparte");
+        Recepcion recepcionFormal;
+        Recepcion recepcionInformal;
+
+        recepcionFormal = new Recepcion(new SaludoFormal());
+        recepcionInformal = new Recepcion(new SaludoInformal());
+
+        System.out.println(recepcionFormal.recibir("Marta"));
+        System.out.println(recepcionInformal.recibir("Marta"));
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 AcopladoVsInyectado",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Compara una clase que crea su impuesto con new (acoplada) con otra que lo recibe de fuera (inyectada). Calcula el precio final de 100 euros con IVA general (21) y con IVA reducido (10).",
+          solucion: `public class E02_AcopladoVsInyectado_Resuelto {
+    interface Impuesto {
+        double calcular(double base);
+    }
+
+    static class IvaGeneral implements Impuesto {
+        @Override
+        public double calcular(double base) {
+            return base * 0.21;
+        }
+    }
+
+    static class IvaReducido implements Impuesto {
+        @Override
+        public double calcular(double base) {
+            return base * 0.10;
+        }
+    }
+
+    static class PrecioAcoplado {
+        private final IvaGeneral impuesto = new IvaGeneral();
+
+        double precioFinal(double base) {
+            return base + impuesto.calcular(base);
+        }
+    }
+
+    static class PrecioInyectado {
+        private final Impuesto impuesto;
+
+        PrecioInyectado(Impuesto impuesto) {
+            this.impuesto = impuesto;
+        }
+
+        double precioFinal(double base) {
+            return base + impuesto.calcular(base);
+        }
+    }
+
+    public static void main(String[] args) {
+        double base;
+        PrecioAcoplado acoplado;
+        PrecioInyectado conGeneral;
+        PrecioInyectado conReducido;
+
+        base = 100;
+        acoplado = new PrecioAcoplado();
+        conGeneral = new PrecioInyectado(new IvaGeneral());
+        conReducido = new PrecioInyectado(new IvaReducido());
+
+        System.out.println("Acoplado (siempre general): " + acoplado.precioFinal(base));
+        System.out.println("Inyectado general: " + conGeneral.precioFinal(base));
+        System.out.println("Inyectado reducido: " + conReducido.precioFinal(base));
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 InyeccionConstructor",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Inyecta un repositorio en un servicio por constructor.",
+          solucion: `public class E02_InyeccionConstructor_Resuelto {
+    public static void main(String[] args) {
+        Repositorio repo = new Repositorio();
+        Servicio servicio = new Servicio(repo);
+        servicio.guardar("dato");
+    }
+
+    static class Repositorio {
+        void guardar(String valor) {
+            System.out.println("repo:" + valor);
+        }
+    }
+
+    static class Servicio {
+        private final Repositorio repositorio;
+
+        Servicio(Repositorio repositorio) {
+            this.repositorio = repositorio;
+        }
+
+        void guardar(String valor) {
+            repositorio.guardar(valor);
+        }
     }
 }`,
         },
@@ -8880,41 +14333,519 @@ public class Ej3_InsertarLibro_RESUELTO {
       unidad: "UT8 · Frameworks",
       nivel: "Avanzado",
       slug: "repaso-spring",
-      orden: 30,
+      orden: 33,
       titulo: "Repaso de Spring",
-      resumen: "Hueco para evaluacion de frameworks / Spring.",
-      lecturaMin: 8,
+      resumen: "repasar con un solo ejemplo las ideas de la UT8 y ver que Spring las automatiza.",
+      lecturaMin: 9,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 RepasoUt8Intro",
+          texto: "U01 RepasoUt8",
         },
         {
           kind: "p",
-          texto: "Hueco para evaluacion de frameworks / Spring.",
+          texto: "repasar con un solo ejemplo las ideas de la UT8 y ver que Spring las automatiza.",
         },
         {
           kind: "p",
-          texto: "Teoria: repaso UT8 (EV3) - reservado.",
+          texto: "Conceptos que se repasan. IoC y DI: el contenedor crea los objetos y entrega las dependencias por constructor. Beans: clases marcadas con @Componente (en Spring serian @Component, @Service o @Repository). Solo el contenedor las instancia. Autowiring por constructor: el contenedor lee los parametros del constructor con reflexion y pide cada tipo de forma recursiva. Contrato frente a implementacion: se pide la interfaz y el contenedor decide la clase concreta (en Spring, el bean que cumple ese tipo). Configuracion externa: valores leidos de un Properties, como application.properties y @Value. Arquitectura por capas: Controlador (entrada y salida), Servicio (reglas de negocio), Repositorio (datos). Cada capa solo conoce a la de debajo, y siempre por su interfaz. Errores del contenedor: bean que falta, clase sin marcar y dependencia circular.",
+        },
+        {
+          kind: "p",
+          texto: "Como lo hace Spring: escanea el classpath en busca de anotaciones (@ComponentScan), construye un grafo de dependencias, lo comprueba y crea los singleton al arrancar. Con Spring Boot, @SpringBootApplication activa todo eso con una sola anotacion.",
+        },
+        {
+          kind: "p",
+          texto: "Esta demo registra las implementaciones, pide el controlador, ejecuta un caso de uso por las tres capas y provoca los errores tipicos del contenedor.",
         },
         {
           kind: "code",
-          archivo: "U01_RepasoUt8Intro.java",
-          codigo: `public class U01_RepasoUt8Intro {
+          archivo: "U01_RepasoUt8.java",
+          codigo: `import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+import java.lang.reflect.Constructor;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Properties;
+import java.util.Set;
 
-    private U01_RepasoUt8Intro() {
+public class U01_RepasoUt8 {
+
+    /**
+     * Anotacion propia equivalente a {@code @Component}. Se conserva en tiempo de ejecucion
+     * para poder leerla con reflexion.
+     */
+    @Retention(RetentionPolicy.RUNTIME)
+    @Target(ElementType.TYPE)
+    @interface Componente {
+    }
+
+    /**
+     * Datos de un producto. La baja es logica: se inactiva, no se borra.
+     */
+    static class Producto {
+        private final String nombre;
+        private final double precioBase;
+        private boolean activo;
+
+        Producto(String nombre, double precioBase) {
+            this.nombre = nombre;
+            this.precioBase = precioBase;
+            this.activo = true;
+        }
+
+        String getNombre() {
+            return nombre;
+        }
+
+        double getPrecioBase() {
+            return precioBase;
+        }
+
+        boolean isActivo() {
+            return activo;
+        }
+
+        void inactivar() {
+            this.activo = false;
+        }
+    }
+
+    /**
+     * Configuracion externa, equivalente a leer {@code application.properties}.
+     */
+    @Componente
+    static class Configuracion {
+        private final Properties propiedades = new Properties();
+
+        Configuracion() {
+            propiedades.setProperty("app.nombre", "Tienda de aula");
+            propiedades.setProperty("app.iva", "21");
+        }
+
+        String get(String clave, String valorPorDefecto) {
+            return propiedades.getProperty(clave, valorPorDefecto);
+        }
+    }
+
+    /**
+     * Contrato de la capa de datos.
+     */
+    interface RepositorioProductos {
+        void guardar(Producto producto);
+
+        Producto buscar(String nombre);
+
+        List<Producto> listarActivos();
+    }
+
+    /**
+     * Implementacion en memoria. Podria cambiarse por JDBC sin tocar el servicio.
+     */
+    @Componente
+    static class RepositorioEnMemoria implements RepositorioProductos {
+        private final Map<String, Producto> productos = new HashMap<>();
+
+        @Override
+        public void guardar(Producto producto) {
+            productos.put(producto.getNombre(), producto);
+        }
+
+        @Override
+        public Producto buscar(String nombre) {
+            return productos.get(nombre);
+        }
+
+        @Override
+        public List<Producto> listarActivos() {
+            List<Producto> activos;
+
+            activos = new ArrayList<>();
+            for (Producto producto : productos.values()) {
+                if (producto.isActivo()) {
+                    activos.add(producto);
+                }
+            }
+            return activos;
+        }
+    }
+
+    /**
+     * Capa de negocio: valida y calcula. Depende del contrato, no de la implementacion.
+     */
+    @Componente
+    static class ServicioProductos {
+        private final RepositorioProductos repositorio;
+        private final Configuracion configuracion;
+
+        ServicioProductos(RepositorioProductos repositorio, Configuracion configuracion) {
+            this.repositorio = repositorio;
+            this.configuracion = configuracion;
+        }
+
+        void alta(String nombre, double precioBase) {
+            if (nombre == null || nombre.trim().isEmpty()) {
+                throw new IllegalArgumentException("El nombre es obligatorio");
+            }
+            if (precioBase <= 0) {
+                throw new IllegalArgumentException("El precio debe ser mayor que cero");
+            }
+            repositorio.guardar(new Producto(nombre, precioBase));
+        }
+
+        double precioConIva(String nombre) {
+            Producto producto;
+            double iva;
+
+            producto = repositorio.buscar(nombre);
+            if (producto == null) {
+                throw new IllegalArgumentException("No existe el producto " + nombre);
+            }
+            iva = Double.parseDouble(configuracion.get("app.iva", "0"));
+            return producto.getPrecioBase() * (1 + iva / 100);
+        }
+
+        void baja(String nombre) {
+            Producto producto;
+
+            producto = repositorio.buscar(nombre);
+            if (producto != null) {
+                producto.inactivar();
+            }
+        }
+
+        List<Producto> catalogo() {
+            return repositorio.listarActivos();
+        }
+    }
+
+    /**
+     * Capa de entrada: formatea la salida para el usuario.
+     */
+    @Componente
+    static class ControladorProductos {
+        private final ServicioProductos servicio;
+        private final Configuracion configuracion;
+
+        ControladorProductos(ServicioProductos servicio, Configuracion configuracion) {
+            this.servicio = servicio;
+            this.configuracion = configuracion;
+        }
+
+        void mostrarCatalogo() {
+            System.out.println("== " + configuracion.get("app.nombre", "Sin nombre") + " ==");
+            for (Producto producto : servicio.catalogo()) {
+                System.out.println(producto.getNombre() + " -> "
+                        + String.format("%.2f", servicio.precioConIva(producto.getNombre())) + " EUR con IVA");
+            }
+        }
+
+        ServicioProductos getServicio() {
+            return servicio;
+        }
+    }
+
+    /**
+     * Dos beans que se piden el uno al otro: el contenedor debe detectar el ciclo.
+     */
+    @Componente
+    static class CicloA {
+        CicloA(CicloB otro) {
+        }
+    }
+
+    @Componente
+    static class CicloB {
+        CicloB(CicloA otro) {
+        }
+    }
+
+    /**
+     * Clase sin anotar: el contenedor no debe crearla.
+     */
+    static class SinAnotar {
+    }
+
+    /**
+     * Contenedor con reflexion: resuelve el constructor, pide cada parametro y cachea
+     * singletons. Detecta clases sin marcar y dependencias circulares.
+     */
+    static class ContenedorReflexivo {
+        private final Map<Class<?>, Class<?>> implementaciones = new HashMap<>();
+        private final Map<Class<?>, Object> singletons = new HashMap<>();
+        private final Set<Class<?>> enCreacion = new HashSet<>();
+
+        void registrar(Class<?> contrato, Class<?> implementacion) {
+            implementaciones.put(contrato, implementacion);
+        }
+
+        <T> T obtener(Class<T> tipo) {
+            Class<?> clase;
+            Constructor<?> constructor;
+            Class<?>[] tiposParametros;
+            Object[] argumentos;
+            Object bean;
+            int posicion;
+
+            bean = singletons.get(tipo);
+            if (bean != null) {
+                return tipo.cast(bean);
+            }
+            clase = implementaciones.getOrDefault(tipo, tipo);
+            if (!clase.isAnnotationPresent(Componente.class)) {
+                throw new IllegalStateException(clase.getSimpleName() + " no esta anotada con @Componente");
+            }
+            if (!enCreacion.add(clase)) {
+                throw new IllegalStateException("Dependencia circular en " + clase.getSimpleName());
+            }
+            try {
+                constructor = clase.getDeclaredConstructors()[0];
+                constructor.setAccessible(true);
+                tiposParametros = constructor.getParameterTypes();
+                argumentos = new Object[tiposParametros.length];
+                for (posicion = 0; posicion < tiposParametros.length; posicion++) {
+                    argumentos[posicion] = obtener(tiposParametros[posicion]);
+                }
+                bean = constructor.newInstance(argumentos);
+            } catch (ReflectiveOperationException ex) {
+                throw new IllegalStateException("No se pudo crear " + clase.getSimpleName(), ex);
+            } finally {
+                enCreacion.remove(clase);
+            }
+            singletons.put(tipo, bean);
+            return tipo.cast(bean);
+        }
+    }
+
+    public static void main(String[] args) {
+        ContenedorReflexivo contenedor;
+        ControladorProductos controlador;
+        ControladorProductos controladorDos;
+        ServicioProductos servicio;
+
+        contenedor = new ContenedorReflexivo();
+        contenedor.registrar(RepositorioProductos.class, RepositorioEnMemoria.class);
+
+        System.out.println("1) El contenedor crea la cadena Controlador -> Servicio -> Repositorio");
+        controlador = contenedor.obtener(ControladorProductos.class);
+        servicio = controlador.getServicio();
+
+        System.out.println("\\n2) Caso de uso por las tres capas");
+        servicio.alta("Cuaderno", 3.50);
+        servicio.alta("Mochila", 25.00);
+        servicio.alta("Boligrafo", 1.20);
+        servicio.baja("Boligrafo");
+        controlador.mostrarCatalogo();
+
+        System.out.println("\\n3) Singleton: el contenedor devuelve el mismo controlador");
+        controladorDos = contenedor.obtener(ControladorProductos.class);
+        System.out.println("Mismo controlador: " + (controlador == controladorDos));
+
+        System.out.println("\\n4) Regla de negocio: el servicio rechaza datos invalidos");
+        try {
+            servicio.alta("", 10);
+        } catch (IllegalArgumentException ex) {
+            System.out.println("Rechazado: " + ex.getMessage());
+        }
+
+        System.out.println("\\n5) Errores tipicos del contenedor");
+        try {
+            contenedor.obtener(SinAnotar.class);
+        } catch (IllegalStateException ex) {
+            System.out.println("Error: " + ex.getMessage());
+        }
+        try {
+            contenedor.obtener(CicloA.class);
+        } catch (IllegalStateException ex) {
+            System.out.println("Error: " + ex.getMessage());
+        }
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio01 Repaso",
+          titulo: "E01 CapasManuales",
           dificultad: "Medio",
-          enunciado: "Ejercicio 01 (repaso): plantilla de practica guiada.\r\n\nObjetivo: repaso integrado.\n\r\nCompletar el metodo main.",
-          solucion: `public class Ejercicio01_Repaso_RESUELTO {
+          enunciado: "OBJETIVO: Monta a mano una aplicacion por capas: RepositorioTareas guarda, ServicioTareas valida (no acepta textos vacios) y ControladorTareas muestra. Conecta las tres capas desde main con new, de dentro hacia fuera.",
+          solucion: `import java.util.ArrayList;
+import java.util.List;
+
+public class E01_CapasManuales_Resuelto {
+    static class RepositorioTareas {
+        private final List<String> tareas = new ArrayList<>();
+
+        void guardar(String tarea) {
+            tareas.add(tarea);
+        }
+
+        List<String> listar() {
+            return tareas;
+        }
+    }
+
+    static class ServicioTareas {
+        private final RepositorioTareas repositorio;
+
+        ServicioTareas(RepositorioTareas repositorio) {
+            this.repositorio = repositorio;
+        }
+
+        void anotar(String tarea) {
+            if (tarea == null || tarea.trim().isEmpty()) {
+                throw new IllegalArgumentException("La tarea no puede estar vacia");
+            }
+            repositorio.guardar(tarea.trim());
+        }
+
+        List<String> pendientes() {
+            return repositorio.listar();
+        }
+    }
+
+    static class ControladorTareas {
+        private final ServicioTareas servicio;
+
+        ControladorTareas(ServicioTareas servicio) {
+            this.servicio = servicio;
+        }
+
+        void anotarYMostrar(String tarea) {
+            try {
+                servicio.anotar(tarea);
+                System.out.println("Pendientes: " + servicio.pendientes());
+            } catch (IllegalArgumentException ex) {
+                System.out.println("Error: " + ex.getMessage());
+            }
+        }
+    }
 
     public static void main(String[] args) {
-        System.out.println("Ejercicio de ejemplo: repaso");
+        RepositorioTareas repositorio;
+        ServicioTareas servicio;
+        ControladorTareas controlador;
+
+        repositorio = new RepositorioTareas();
+        servicio = new ServicioTareas(repositorio);
+        controlador = new ControladorTareas(servicio);
+
+        controlador.anotarYMostrar("Repasar IoC");
+        controlador.anotarYMostrar("   ");
+        controlador.anotarYMostrar("Hacer ejercicios de DI");
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E01 ChecklistIoC",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Imprime un checklist de IoC (3 puntos).",
+          solucion: `public class E01_ChecklistIoC_Resuelto {
+    public static void main(String[] args) {
+        System.out.println("Imprime un checklist de IoC (3 puntos).");
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 BajaLogica",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Crea un repositorio de clientes con baja logica: dar de baja no borra el cliente, lo marca como inactivo. Debe poder listar solo los activos y contar los inactivos.",
+          solucion: `import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class E02_BajaLogica_Resuelto {
+    static class Cliente {
+        private final String nombre;
+        private boolean activo = true;
+
+        Cliente(String nombre) {
+            this.nombre = nombre;
+        }
+
+        String getNombre() {
+            return nombre;
+        }
+
+        boolean isActivo() {
+            return activo;
+        }
+
+        void inactivar() {
+            activo = false;
+        }
+    }
+
+    static class RepositorioClientes {
+        private final Map<String, Cliente> clientes = new HashMap<>();
+
+        void guardar(Cliente cliente) {
+            clientes.put(cliente.getNombre(), cliente);
+        }
+
+        void darDeBaja(String nombre) {
+            Cliente cliente;
+
+            cliente = clientes.get(nombre);
+            if (cliente != null) {
+                cliente.inactivar();
+            }
+        }
+
+        List<String> listarActivos() {
+            List<String> activos;
+
+            activos = new ArrayList<>();
+            for (Cliente cliente : clientes.values()) {
+                if (cliente.isActivo()) {
+                    activos.add(cliente.getNombre());
+                }
+            }
+            return activos;
+        }
+
+        int contarInactivos() {
+            int contador;
+
+            contador = 0;
+            for (Cliente cliente : clientes.values()) {
+                if (!cliente.isActivo()) {
+                    contador++;
+                }
+            }
+            return contador;
+        }
+    }
+
+    public static void main(String[] args) {
+        RepositorioClientes repositorio;
+
+        repositorio = new RepositorioClientes();
+        repositorio.guardar(new Cliente("Ana"));
+        repositorio.guardar(new Cliente("Luis"));
+        repositorio.guardar(new Cliente("Sara"));
+
+        repositorio.darDeBaja("Luis");
+
+        System.out.println("Activos: " + repositorio.listarActivos());
+        System.out.println("Inactivos conservados: " + repositorio.contarInactivos());
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 DiVsNew",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Contrasta DI frente a new directo.",
+          solucion: `public class E02_DiVsNew_Resuelto {
+    public static void main(String[] args) {
+        System.out.println("Contrasta DI frente a new directo.");
     }
 }`,
         },
@@ -8925,22 +14856,201 @@ public class Ej3_InsertarLibro_RESUELTO {
       unidad: "UT9 · Programación funcional",
       nivel: "Avanzado",
       slug: "lambdas",
-      orden: 31,
+      orden: 34,
       titulo: "Lambdas",
-      resumen: "Interfaz SAM en otro archivo del mismo paquete (divide).",
-      lecturaMin: 14,
+      resumen: "Teoria: indice de UT9, programacion funcional en Java (EV3).",
+      lecturaMin: 21,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 InterfacesFuncionalesIntro",
+          texto: "U01 ProgramacionFuncional",
         },
         {
           kind: "p",
-          texto: "Interfaz SAM en otro archivo del mismo paquete (divide).",
+          texto: "Teoria: indice de UT9, programacion funcional en Java (EV3).",
+        },
+        {
+          kind: "p",
+          texto: "Que es la programacion funcional: un estilo donde el calculo se expresa como composicion de funciones y transformaciones sobre datos, en lugar de ir modificando variables paso a paso con bucles. No significa \"sin clases ni objetos\": en Java convive con la orientacion a objetos.",
+        },
+        {
+          kind: "p",
+          texto: "Por que la vemos: desde Java 8 el lenguaje incorpora lambda, interfaces funcionales, Optional y Stream API para escribir codigo mas expresivo al filtrar, transformar, sumar, buscar u ordenar colecciones. El BOE (RA6 j) pide dominar operaciones agregadas sobre colecciones y los streams encajan con ese objetivo.",
+        },
+        {
+          kind: "p",
+          texto: "Por que no sustituye todo lo que ya sabes: Java sigue siendo hibrido. Los bucles for, los ArrayList mutables y los if/else siguen siendo validos y a veces mas claros. La programacion funcional aporta valor cuando reduces ruido mecanico (indices, listas temporales) y cuando quieres codigo mas facil de razonar y de testear.",
         },
         {
           kind: "code",
-          archivo: "U01_InterfacesFuncionalesIntro.java",
+          archivo: "U01_ProgramacionFuncional.java",
+          codigo: `public class U01_ProgramacionFuncional {
+
+    private U01_ProgramacionFuncional() {
+    }
+
+    public static void main(String[] args) {
+        System.out.println("=== UT9 Programacion funcional en Java ===");
+        System.out.println("Diapos del modulo: src/ev3/ut9_programacionfuncional/pf/teoria/01_functional_prog.pdf");
+        System.out.println();
+        System.out.println("1. u01lambda    -> ev3/ut9_programacionfuncional/pf/u01lambda/teoria/");
+        System.out.println("2. u02streams   -> ev3/ut9_programacionfuncional/pf/u02streams/teoria/");
+        System.out.println("3. u03optional  -> ev3/ut9_programacionfuncional/pf/u03optional/teoria/");
+        System.out.println("4. u04principios -> ev3/ut9_programacionfuncional/pf/u04principios/teoria/");
+        System.out.println("5. u05repaso    -> ev3/ut9_programacionfuncional/pf/u05repaso/ejercicios/");
+        System.out.println();
+        System.out.println("Practicas TPP (paquete = ruta bajo src/):");
+        System.out.println("  Sesion 1   -> pf/u01lambda/practicas/valencianaepigtppsesion1/");
+        System.out.println("  Sesion 2+4 -> pf/u02streams/practicas/valencianaepigtppsesion2 y sesion4/");
+        System.out.println("  Sesion 3   -> pf/u03optional/practicas/valencianaepigtppsesion3/");
+        System.out.println("  Sesion 5   -> pf/u05repaso/practicas/valencianaepigtppsesion5/");
+        System.out.println();
+        System.out.println("Lee el JavaDoc de cada archivo de teoria antes de ejecutar la demo.");
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U02 Lambda",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: expresiones lambda (PDF diapos 7-9).",
+        },
+        {
+          kind: "p",
+          texto: "Que es una lambda: una funcion anonima, un trozo de comportamiento con parametros y cuerpo, sin declarar una clase nueva. Sintaxis tipica: (param1, param2) -> expresion o param -> { bloque; }.",
+        },
+        {
+          kind: "p",
+          texto: "Por que se usa: muchas APIs de Java (Comparator, Runnable, streams) piden \"algo que haga X\" una sola vez. Antes se escribia una clase anonima entera; la lambda dice lo mismo en una linea cuando la logica es corta.",
+        },
+        {
+          kind: "p",
+          texto: "Demo en este archivo, en orden: 1. Contar pares: bucle for frente a stream().filter().count(). 2. Sumar pares por diez: bucle frente a filter + map + reduce. 3. Ordenar palabras: clase anonima frente a lambda en Comparator.",
+        },
+        {
+          kind: "code",
+          archivo: "U02_Lambda.java",
+          codigo: `import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+public class U02_Lambda {
+
+    public static void main(String[] args) {
+        demostrarContarParesTradicionalVsFuncional();
+        demostrarSumaParesPorDiezTradicionalVsFuncional();
+        demostrarComparatorClaseAnonimaVsLambda();
+    }
+
+    /**
+     * Primera introduccion: mismo resultado, distinto estilo.
+     * Lista de ejemplo (1, 3, 5, 7, 9, 2, 4, 6, 8): pares (2, 4, 6, 8), total 4.
+     */
+    private static void demostrarContarParesTradicionalVsFuncional() {
+        List<Integer> listaNumeros;
+        int totalParesTradicional;
+        int posicion;
+        long totalParesFuncional;
+
+        listaNumeros = List.of(1, 3, 5, 7, 9, 2, 4, 6, 8);
+        totalParesTradicional = 0;
+
+        System.out.println("EJEMPLO: contar numeros pares");
+        System.out.println("Enfoque tradicional:");
+
+        for (posicion = 0; posicion < listaNumeros.size(); posicion++) {
+            if (listaNumeros.get(posicion) % 2 == 0) {
+                totalParesTradicional++;
+            }
+        }
+        System.out.println("En la lista hay " + totalParesTradicional + " pares.\\n");
+
+        System.out.println("Enfoque funcional (lambda + stream):");
+
+        // Flujo mental: (1, 3, 5, 7, 9, 2, 4, 6, 8) --filter par--> (2, 4, 6, 8) --count--> 4
+        // La lambda de filter solo pregunta: "es este numero par?".
+        totalParesFuncional = listaNumeros.stream()
+                .filter(numero -> numero % 2 == 0)
+                .count();
+
+        System.out.println("En la lista hay " + totalParesFuncional + " pares.\\n");
+    }
+
+    /** PDF diapos 4-5: sumar pares por diez con bucle frente a stream. */
+    private static void demostrarSumaParesPorDiezTradicionalVsFuncional() {
+        List<Integer> listaNumeros;
+        int resultadoImperativo;
+        int resultadoFuncional;
+        int posicion;
+
+        listaNumeros = List.of(1, 2, 3, 4, 5, 6, 7, 8);
+        resultadoImperativo = 0;
+
+        System.out.println("EJEMPLO: sumar (pares * 10)");
+        System.out.println("Enfoque tradicional:");
+
+        for (posicion = 0; posicion < listaNumeros.size(); posicion++) {
+            if (listaNumeros.get(posicion) % 2 == 0) {
+                resultadoImperativo += listaNumeros.get(posicion) * 10;
+            }
+        }
+        System.out.println("Resultado: " + resultadoImperativo);
+
+        System.out.println("Enfoque funcional:");
+
+        // Misma idea que contar pares, pero encadenando transformacion (map) y acumulacion (reduce).
+        // filter -> se quedan los pares; map -> cada par pasa a par * 10; reduce -> los suma.
+        // Integer::sum es una referencia a metodo, se ve en U04_ReferenciasMetodo.
+        resultadoFuncional = listaNumeros.stream()
+                .filter(numero -> numero % 2 == 0)
+                .map(numero -> numero * 10)
+                .reduce(0, Integer::sum);
+
+        System.out.println("Resultado: " + resultadoFuncional + "\\n");
+    }
+
+    /** PDF diapos 9: Comparator con clase anonima frente a lambda. */
+    private static void demostrarComparatorClaseAnonimaVsLambda() {
+        List<String> palabras;
+
+        palabras = new ArrayList<>(List.of("java", "lambda", "stream", "pf"));
+
+        System.out.println("EJEMPLO: ordenar por longitud de palabra");
+
+        // Tradicional: clase anonima solo para implementar compare().
+        // Mucho codigo para una regla simple (longitud de String).
+        Collections.sort(palabras, new Comparator<String>() {
+            @Override
+            public int compare(String primeraPalabra, String segundaPalabra) {
+                return primeraPalabra.length() - segundaPalabra.length();
+            }
+        });
+        System.out.println("Orden con clase anonima: " + palabras);
+
+        palabras = new ArrayList<>(List.of("java", "lambda", "stream", "pf"));
+
+        // Lambda: misma regla de negocio, menos ceremonia.
+        // El compilador sabe que implementa Comparator porque compare es su unico metodo abstracto (SAM).
+        Collections.sort(palabras, (primeraPalabra, segundaPalabra) ->
+                primeraPalabra.length() - segundaPalabra.length());
+        System.out.println("Orden con lambda: " + palabras);
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U03 InterfacesFuncionales",
+        },
+        {
+          kind: "p",
+          texto: "Interfaz SAM de apoyo en el mismo paquete (divide).",
+        },
+        {
+          kind: "code",
+          archivo: "U03_InterfacesFuncionales.java",
           codigo: `import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -8954,22 +15064,23 @@ interface CalculadoraDivide {
 /**
  * Teoria: interfaces funcionales SAM (PDF diapos 10-11).
  *
- * <p><b>Que es SAM?</b> Single Abstract Method: una interfaz con exactamente un metodo
- * abstracto. La lambda es la implementacion de ese metodo sin escribir {@code new ... { }}.</p>
+ * Que es SAM: Single Abstract Method, una interfaz con exactamente un metodo abstracto.
+ * La lambda es la implementacion de ese metodo sin escribir {@code new ... { }}.
  *
- * <p><b>Demo en este archivo (en orden):</b></p>
- * <ol>
- *   <li>Calculadoras propias (suma, resta, divide) como en la primera clase.</li>
- *   <li>Tipos estandar del JDK: Predicate, Function, Consumer, Supplier.</li>
- * </ol>
+ * Demo en este archivo, en orden:
+ * 1. Calculadoras propias (suma, resta, divide) como en la primera clase.
+ * 2. Tipos estandar del JDK: Predicate, Function, Consumer y Supplier.
  *
- * <p><b>Guion de clase:</b> primero "contrato + lambda = comportamiento". Despues los tipos
- * del JDK que reutilizaras en filter, map, forEach y streams.</p>
+ * Guion de clase: primero "contrato + lambda = comportamiento". Despues los tipos del
+ * JDK que reutilizaras en filter, map, forEach y streams.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026
+ * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
+ * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
-public class U01_InterfacesFuncionalesIntro {
+public class U03_InterfacesFuncionales {
 
     @FunctionalInterface
     interface CalculadoraSuma {
@@ -8986,54 +15097,55 @@ public class U01_InterfacesFuncionalesIntro {
         demostrarTiposDelJdk();
     }
 
-    /**
-     * Parte 1: SAM con interfaces que tu defines (metáfora de la calculadora).
-     */
+    /** Parte 1: SAM con interfaces que defines tu (metafora de la calculadora). */
     private static void demostrarCalculadorasPropias() {
+        CalculadoraSuma calculadoraSuma;
+        CalculadoraResta calculadoraResta;
+        CalculadoraDivide calculadoraDivide;
+        int resultadoSuma;
+        int numero1;
+        int numero2;
+        int resultadoTradicional;
+
+        // Se instancia la interfaz con una lambda: se definen las reglas de la operacion.
+        // Desde aqui se puede llamar a sumar, resta y dividir como a un objeto util.
+        calculadoraSuma = (primero, segundo) -> primero + segundo;
+        calculadoraResta = (primero, segundo) -> primero - segundo;
+        calculadoraDivide = (primero, segundo) -> primero / segundo;
+        numero1 = 2;
+        numero2 = 4;
+
         System.out.println("=== Interfaces propias (SAM) ===");
 
-        /**
-         * Instancio la interfaz con una lambda: defino las reglas de la operacion.
-         * Desde aqui puedo llamar a sumar / resta / dividir como si fuera un objeto util.
-         */
-        CalculadoraSuma calculadoraSuma = (numero1, numero2) -> numero1 + numero2;
-        CalculadoraResta calculadoraResta = (numero1, numero2) -> numero1 - numero2;
-        CalculadoraDivide calculadoraDivide = (numero1, numero2) -> numero1 / numero2;
-
-        int resultadoSuma = calculadoraSuma.sumar(2, 6);
+        resultadoSuma = calculadoraSuma.sumar(2, 6);
         System.out.println("Resultado suma (guardado en variable): " + resultadoSuma);
-
         System.out.println("Resultado resta: " + calculadoraResta.resta(10, 5));
         System.out.println("Resultado division: " + calculadoraDivide.dividir(100, 10));
 
-        /**
-         * Enfoque tradicional sin interfaz funcional: variables sueltas por operacion.
-         * Funciona, pero si repites el patron muchas veces generas codigo similar (rompe D.R.Y).
-         */
-        int numero1 = 2;
-        int numero2 = 4;
-        int resultadoTradicional = numero1 + numero2;
+        // Enfoque tradicional sin interfaz funcional: variables sueltas por operacion.
+        // Funciona, pero si repites el patron muchas veces generas codigo similar (rompe DRY).
+        resultadoTradicional = numero1 + numero2;
         System.out.println("Resultado tradicional de suma: " + resultadoTradicional);
         System.out.println();
     }
 
-    /**
-     * Parte 2: Java ya trae interfaces funcionales para casos comunes (java.util.function).
-     */
+    /** Parte 2: Java ya trae interfaces funcionales para casos comunes (java.util.function). */
     private static void demostrarTiposDelJdk() {
+        Predicate<String> esLarga;
+        Function<String, Integer> longitud;
+        Consumer<String> imprimir;
+        Supplier<Double> aleatorio;
+
+        // Predicate<T>: pregunta si cumple una condicion (test). Uso: filter, removeIf.
+        // Function<T,R>: transforma T en R (apply). Uso: map.
+        // Consumer<T>: recibe T y no devuelve nada (accept). Uso: forEach.
+        // Supplier<T>: no recibe nada y produce T (get). Uso: fabricas y valores perezosos.
+        esLarga = texto -> texto.length() > 5;
+        longitud = String::length;
+        imprimir = texto -> System.out.println(">> " + texto);
+        aleatorio = Math::random;
+
         System.out.println("=== Tipos del JDK (java.util.function) ===");
-
-        /**
-         * Predicate<T>  -> pregunta si cumple condicion (test). Uso: filter, removeIf.
-         * Function<T,R> -> transforma T en R (apply). Uso: map.
-         * Consumer<T>   -> recibe T y no devuelve nada (accept). Uso: forEach.
-         * Supplier<T>   -> no recibe nada, produce T (get). Uso: fabricas, valores lazy.
-         */
-        Predicate<String> esLarga = texto -> texto.length() > 5;
-        Function<String, Integer> longitud = String::length;
-        Consumer<String> imprimir = texto -> System.out.println(">> " + texto);
-        Supplier<Double> aleatorio = Math::random;
-
         System.out.println("esLarga('lambda'): " + esLarga.test("lambda"));
         System.out.println("longitud('stream'): " + longitud.apply("stream"));
         imprimir.accept("Consumer de ejemplo");
@@ -9043,212 +15155,34 @@ public class U01_InterfacesFuncionalesIntro {
         },
         {
           kind: "h3",
-          texto: "U01 LambdaIntro",
+          texto: "U04 ReferenciasMetodo",
         },
         {
           kind: "p",
-          texto: "Que es una lambda? Una funcion anonima: un trozo de comportamiento con\r\nparametros y cuerpo, sin declarar una clase nueva. Sintaxis tipica:\r\n(param1, param2) -> expresion o param -> { bloque; }.",
+          texto: "Teoria: referencias a metodos (PDF diapos 12).",
         },
         {
           kind: "p",
-          texto: "Contar pares: bucle for vs stream().filter().count() (primera clase).",
+          texto: "Que es: una forma corta de escribir una lambda cuando el cuerpo solo llama a un metodo o constructor que ya existe. Sintaxis: Clase::metodo, objeto::metodo o Clase::new.",
         },
         {
           kind: "p",
-          texto: "Sumar pares * 10: bucle vs filter + map + reduce (PDF diapos 4-5).",
+          texto: "Regla practica: si la lambda solo reenvia el parametro a un metodo existente, se puede usar ::. Si anade logica (concatenar texto, condiciones, etc.), se queda como lambda.",
         },
         {
           kind: "p",
-          texto: "Ordenar palabras: clase anonima vs lambda en Comparator (PDF diapos 9).",
+          texto: "Demo en este archivo, en orden: 1. Tipo 1, metodo estatico (Integer::parseInt). 2. Tipo 2, objeto concreto y escalera for, for-each, forEach y ::. 3. Tipo 3, instancia generica (String::length). 4. Tipo 4, constructor (ArrayList::new). 5. Usos habituales en sort y stream. 6. Cuando NO usar referencia.",
         },
         {
           kind: "code",
-          archivo: "U01_LambdaIntro.java",
-          codigo: `import java.util.Collections;
-import java.util.Comparator;
-import java.util.List;
-
-public class U01_LambdaIntro {
-
-    public static void main(String[] args) {
-        demostrarContarParesTradicionalVsFuncional();
-        demostrarSumaParesPorDiezTradicionalVsFuncional();
-        demostrarComparatorClaseAnonimaVsLambda();
-    }
-
-    /**
-     * Primera introduccion: mismo resultado, distinto estilo.
-     * Lista de ejemplo: (1, 3, 5, 7, 9, 2, 4, 6, 8) -> pares: (2, 4, 6, 8) -> total: 4.
-     */
-    private static void demostrarContarParesTradicionalVsFuncional() {
-        List<Integer> listaNumeros = List.of(1, 3, 5, 7, 9, 2, 4, 6, 8);
-
-        System.out.println("EJEMPLO: contar numeros pares");
-        System.out.println("Enfoque tradicional:");
-
-        int totalParesTradicional = 0;
-        for (int posicion = 0; posicion < listaNumeros.size(); posicion++) {
-            if (listaNumeros.get(posicion) % 2 == 0) {
-                totalParesTradicional++;
-            }
-        }
-        System.out.println("En la lista hay " + totalParesTradicional + " pares.\\n");
-
-        System.out.println("Enfoque funcional (lambda + stream):");
-
-        /**
-         * Flujo mental del stream:
-         * (1, 3, 5, 7, 9, 2, 4, 6, 8) --filter par--> (2, 4, 6, 8) --count--> 4
-         *
-         * La lambda en filter solo pregunta: "es este numero par?".
-         */
-        long totalParesFuncional = listaNumeros.stream()
-                .filter(numero -> numero % 2 == 0)
-                .count();
-
-        System.out.println("En la lista hay " + totalParesFuncional + " pares.\\n");
-    }
-
-    /** PDF diapos 4-5: sumar pares * 10 con bucle vs stream. */
-    private static void demostrarSumaParesPorDiezTradicionalVsFuncional() {
-        List<Integer> listaNumeros = List.of(1, 2, 3, 4, 5, 6, 7, 8);
-
-        System.out.println("EJEMPLO: sumar (pares * 10)");
-        System.out.println("Enfoque tradicional:");
-
-        int resultadoImperativo = 0;
-        for (int indice = 0; indice < listaNumeros.size(); indice++) {
-            if (listaNumeros.get(indice) % 2 == 0) {
-                resultadoImperativo += listaNumeros.get(indice) * 10;
-            }
-        }
-        System.out.println("Resultado: " + resultadoImperativo);
-
-        System.out.println("Enfoque funcional:");
-
-        /**
-         * Misma idea que contar pares, pero encadenamos transformacion (map) y acumulacion (reduce).
-         * filter  -> se quedan los pares
-         * map     -> cada par pasa a par * 10
-         * reduce  -> los suma (Integer::sum es referencia a metodo; se ve en U01_ReferenciasMetodoIntro)
-         */
-        int resultadoFuncional = listaNumeros.stream()
-                .filter(numero -> numero % 2 == 0)
-                .map(numero -> numero * 10)
-                .reduce(0, Integer::sum);
-
-        System.out.println("Resultado: " + resultadoFuncional + "\\n");
-    }
-
-    /** PDF diapos 9: Comparator con clase anonima vs lambda. */
-    private static void demostrarComparatorClaseAnonimaVsLambda() {
-        List<String> palabras = new java.util.ArrayList<>(List.of("java", "lambda", "stream", "pf"));
-
-        System.out.println("EJEMPLO: ordenar por longitud de palabra");
-
-        /**
-         * Tradicional: clase anonima solo para implementar compare().
-         * Mucho codigo para una regla simple (longitud de String).
-         */
-        Collections.sort(palabras, new Comparator<String>() {
-            @Override
-            public int compare(String primeraPalabra, String segundaPalabra) {
-                return primeraPalabra.length() - segundaPalabra.length();
-            }
-        });
-        System.out.println("Orden con clase anonima: " + palabras);
-
-        palabras = new java.util.ArrayList<>(List.of("java", "lambda", "stream", "pf"));
-
-        /**
-         * Lambda: misma regla de negocio, menos ceremonia.
-         * El compilador entiende que esto implementa Comparator porque compare es el unico metodo abstracto (SAM).
-         */
-        Collections.sort(palabras, (primeraPalabra, segundaPalabra) ->
-                primeraPalabra.length() - segundaPalabra.length());
-        System.out.println("Orden con lambda: " + palabras);
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U01 ProgramacionFuncionalIntro",
-        },
-        {
-          kind: "p",
-          texto: "Que es la programacion funcional? Un estilo de programacion donde el calculo\r\nse expresa como composicion de funciones y transformaciones sobre datos, en lugar de\r\nir modificando variables paso a paso con bucles e instrucciones imperativas. No es\r\n\"sin clases ni objetos\": en Java convive con el paradigma orientado a objetos.",
-        },
-        {
-          kind: "p",
-          texto: "01-lambda-y-sam/ - expresiones lambda e interfaces funcionales (PDF 6-12)",
-        },
-        {
-          kind: "p",
-          texto: "02-streams-api/ - pipelines sobre colecciones (PDF 16-26)",
-        },
-        {
-          kind: "p",
-          texto: "03-optional-y-composicion/ - Optional y encadenar funciones (PDF 13-15)",
-        },
-        {
-          kind: "code",
-          archivo: "U01_ProgramacionFuncionalIntro.java",
-          codigo: `public class U01_ProgramacionFuncionalIntro {
-
-    private U01_ProgramacionFuncionalIntro() {
-    }
-
-    public static void main(String[] args) {
-        System.out.println("=== UT9 Programacion funcional en Java ===");
-        System.out.println("PDF UT9 (repaso): src/ev3/ut9_programacionfuncional/pf/repaso/teoria/01_functional_prog.pdf");
-        System.out.println("PDF universidad: src/ev3/ut9_programacionfuncional/pf/repaso/teoria/universidad/");
-        System.out.println();
-        System.out.println("1. Lambda   -> ev3/ut9_programacionfuncional/pf/lambda/teoria/");
-        System.out.println("2. Streams  -> ev3/ut9_programacionfuncional/pf/streams/teoria/");
-        System.out.println("3. Optional -> ev3/ut9_programacionfuncional/pf/optional/teoria/");
-        System.out.println("4. Principios -> ev3/ut9_programacionfuncional/pf/principios/teoria/");
-        System.out.println("5. Repaso   -> ev3/ut9_programacionfuncional/pf/repaso/ejercicios/");
-        System.out.println();
-        System.out.println("Practicas TPP (paquete = ruta bajo src/):");
-        System.out.println("  Sesion1 -> pf/lambda/practicas/valencianaepigtppsesion1/");
-        System.out.println("  Sesion2+4 -> pf/streams/practicas/valencianaepigtppsesion2|4/");
-        System.out.println("  Sesion3 -> pf/optional/practicas/valencianaepigtppsesion3/");
-        System.out.println("  Sesion5 -> pf/repaso/practicas/valencianaepigtppsesion5/");
-        System.out.println();
-        System.out.println("Lee el JavaDoc de cada *Intro.java antes de ejecutar la demo.");
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U01 ReferenciasMetodoIntro",
-        },
-        {
-          kind: "p",
-          texto: "Que es? Forma corta de escribir una lambda cuando el cuerpo solo llama a un\r\nmetodo o constructor que ya existe. Sintaxis: Clase::metodo, objeto::metodo\r\no Clase::new.",
-        },
-        {
-          kind: "p",
-          texto: "Tipo 1 - metodo estatico (Integer::parseInt).",
-        },
-        {
-          kind: "p",
-          texto: "Tipo 2 - objeto concreto + escalera for / for-each / forEach / ::.",
-        },
-        {
-          kind: "p",
-          texto: "Tipo 3 - instancia generica (String::length).",
-        },
-        {
-          kind: "code",
-          archivo: "U01_ReferenciasMetodoIntro.java",
+          archivo: "U04_ReferenciasMetodo.java",
           codigo: `import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
-public class U01_ReferenciasMetodoIntro {
+public class U04_ReferenciasMetodo {
 
     public static void main(String[] args) {
         demostrarTipo1MetodoEstatico();
@@ -9260,157 +15194,134 @@ public class U01_ReferenciasMetodoIntro {
     }
 
     /**
-     * TIPO 1 - Metodo estatico.
+     * TIPO 1: metodo estatico.
      * Lambda simple: texto -> Integer.parseInt(texto)
-     * Referencia:     Integer::parseInt
+     * Referencia:    Integer::parseInt
      */
     private static void demostrarTipo1MetodoEstatico() {
+        String numeroTexto;
+        Integer numeroTradicional;
+        Function<String, Integer> convertidorConCondicion;
+        Function<String, Integer> convertidorReferencia;
+
+        numeroTexto = "1406";
+        convertidorConCondicion = texto -> (texto.length() < 10) ? Integer.parseInt(texto) : null;
+        convertidorReferencia = Integer::parseInt;
+
         System.out.println();
         System.out.println("TIPO 1: metodo estatico (Integer::parseInt)");
 
-        String numeroTexto = "1406";
-
-        /**
-         * Tradicional: llamo al metodo estatico parseInt y uso el Integer resultante.
-         */
-        Integer numeroTradicional = Integer.parseInt(numeroTexto);
+        // Tradicional: se llama al metodo estatico parseInt y se usa el Integer resultante.
+        numeroTradicional = Integer.parseInt(numeroTexto);
         numeroTradicional += 1406;
         System.out.println("Tradicional (parseInt + suma): " + numeroTradicional);
 
-        /**
-         * Tradicional con metodo propio: mismo parseInt, pero con nombre reutilizable.
-         */
+        // Tradicional con metodo propio: mismo parseInt, pero con nombre reutilizable.
         System.out.println("Tradicional (metodo convertirTextoNumero): " + convertirTextoNumero("2000"));
 
-        /**
-         * Lambda con condicion: aqui NO se puede usar :: porque hay logica extra (length < 10).
-         * Contrasta con la referencia pura de abajo.
-         */
-        Function<String, Integer> convertidorConCondicion = texto ->
-                (texto.length() < 10) ? Integer.parseInt(texto) : null;
-
+        // Lambda con condicion: aqui NO se puede usar :: porque hay logica extra (length < 10).
         System.out.println("Lambda con condicion (2000): " + convertidorConCondicion.apply("2000"));
         System.out.println("Lambda con condicion (1500): " + convertidorConCondicion.apply("1500"));
 
-        /**
-         * Referencia: solo delega en parseInt, sin condiciones. Es el atajo de:
-         * texto -> Integer.parseInt(texto)
-         */
-        Function<String, Integer> convertidorReferencia = Integer::parseInt;
-
+        // Referencia: solo delega en parseInt, sin condiciones. Es el atajo de texto -> Integer.parseInt(texto).
         System.out.println("Referencia (2000): " + convertidorReferencia.apply("2000"));
         System.out.println("Referencia (1500): " + convertidorReferencia.apply("1500"));
 
-        /**
-         * Salida esperada:
-         * TIPO 1: metodo estatico (Integer::parseInt)
-         * Tradicional (parseInt + suma): 2812
-         * Tradicional (metodo convertirTextoNumero): 2000
-         * Lambda con condicion (2000): 2000
-         * Lambda con condicion (1500): 1500
-         * Referencia (2000): 2000
-         * Referencia (1500): 1500
-         */
+        // Salida esperada:
+        // TIPO 1: metodo estatico (Integer::parseInt)
+        // Tradicional (parseInt + suma): 2812
+        // Tradicional (metodo convertirTextoNumero): 2000
+        // Lambda con condicion (2000): 2000
+        // Lambda con condicion (1500): 1500
+        // Referencia (2000): 2000
+        // Referencia (1500): 1500
     }
 
     static Integer convertirTextoNumero(String texto) {
         return Integer.parseInt(texto);
     }
 
-    /**
-     * TIPO 2 - Objeto concreto (System.out::println) y escalera de recorridos.
-     */
+    /** TIPO 2: objeto concreto (System.out::println) y escalera de recorridos. */
     private static void demostrarTipo2RecorridoDeLista() {
-        System.out.println();
-        System.out.println("TIPO 2: recorrer lista (for -> for-each -> forEach -> ::)");
+        List<String> listaNombres;
+        int posicion;
 
-        List<String> listaNombres = List.of("Alice", "Bob", "John");
+        listaNombres = List.of("Alice", "Bob", "John");
+
+        System.out.println();
+        System.out.println("TIPO 2: recorrer lista (for, for-each, forEach, ::)");
 
         System.out.println("--- for con indice (control total) ---");
 
-        /**
-         * Enfoque tradicional junior: controlas indice, condicion de parada y acceso con get().
-         */
-        for (int posicion = 0; posicion < listaNombres.size(); posicion++) {
+        // Enfoque tradicional: controlas el indice, la condicion de parada y el acceso con get().
+        for (posicion = 0; posicion < listaNombres.size(); posicion++) {
             System.out.println("Posicion " + posicion + " - nombre: " + listaNombres.get(posicion));
         }
 
         System.out.println("--- for-each (menos ruido, misma idea) ---");
 
-        /**
-         * for-each: recorre cada elemento sin manejar el indice manualmente.
-         *
-         * IMPORTANTE: la variable "nombre" es una COPIA de cada String de la lista.
-         * Aunque hagas nombre = nombre + " sufijo", NO modificas la lista ni los textos
-         * originales (String es inmutable y la lista es inmutable con List.of).
-         */
+        // for-each recorre cada elemento sin manejar el indice a mano.
+        // La variable nombre es una COPIA de cada String: aunque se reasigne, no modifica la lista
+        // (String es inmutable y List.of crea una lista inmutable).
         for (String nombre : listaNombres) {
             System.out.println("Nombre: " + nombre);
         }
 
         System.out.println("--- forEach con lambda ---");
 
-        /**
-         * Enfoque funcional: la coleccion aplica una accion por elemento (Consumer).
-         * Sacrificas control fino del indice a cambio de codigo mas declarativo (DRY).
-         */
+        // Enfoque funcional: la coleccion aplica una accion por elemento (Consumer).
+        // Se pierde control fino del indice a cambio de codigo mas declarativo.
         listaNombres.forEach(nombre -> System.out.println(nombre));
 
         System.out.println("--- forEach con referencia (maxima simplificacion) ---");
 
-        /**
-         * System.out::println = "usa println de este objeto concreto".
-         * Equivalente a la lambda de arriba cuando solo imprimes el parametro tal cual.
-         */
+        // System.out::println significa "usa println de este objeto concreto".
+        // Equivale a la lambda anterior cuando solo se imprime el parametro tal cual.
         listaNombres.forEach(System.out::println);
 
-        /**
-         * Salida esperada (resumen):
-         * Posicion 0 - nombre: Alice
-         * Posicion 1 - nombre: Bob
-         * Posicion 2 - nombre: John
-         * Nombre: Alice
-         * Nombre: Bob
-         * Nombre: John
-         * Alice, Bob, John (lambda)
-         * Alice, Bob, John (referencia)
-         */
+        // Salida esperada (resumen):
+        // Posicion 0 - nombre: Alice
+        // Posicion 1 - nombre: Bob
+        // Posicion 2 - nombre: John
+        // Nombre: Alice / Nombre: Bob / Nombre: John
+        // Alice, Bob, John (lambda)
+        // Alice, Bob, John (referencia)
     }
 
-    /**
-     * TIPO 3 - Instancia generica: String::length
-     */
+    /** TIPO 3: instancia generica, String::length. */
     private static void demostrarTipo3InstanciaGenerica() {
+        Function<String, Integer> conLambda;
+        Function<String, Integer> conReferencia;
+        String palabra;
+
+        conLambda = texto -> texto.length();
+        conReferencia = String::length;
+        palabra = "stream";
+
         System.out.println();
         System.out.println("TIPO 3: instancia generica (String::length)");
-
-        Function<String, Integer> conLambda = texto -> texto.length();
-        Function<String, Integer> conReferencia = String::length;
-
-        String palabra = "stream";
-
         System.out.println("Con lambda:     " + conLambda.apply(palabra));
         System.out.println("Con referencia: " + conReferencia.apply(palabra));
 
-        /**
-         * Salida esperada:
-         * Con lambda:     6
-         * Con referencia: 6
-         */
+        // Salida esperada:
+        // Con lambda:     6
+        // Con referencia: 6
     }
 
-    /**
-     * TIPO 4 - Constructor: ArrayList::new
-     */
+    /** TIPO 4: constructor, ArrayList::new. */
     private static void demostrarTipo4Constructor() {
+        Supplier<ArrayList<String>> conLambda;
+        Supplier<ArrayList<String>> conReferencia;
+        ArrayList<String> listaLambda;
+        ArrayList<String> listaReferencia;
+
+        conLambda = () -> new ArrayList<>();
+        conReferencia = ArrayList::new;
+        listaLambda = conLambda.get();
+        listaReferencia = conReferencia.get();
+
         System.out.println();
         System.out.println("TIPO 4: constructor (ArrayList::new)");
-
-        Supplier<ArrayList<String>> conLambda = () -> new ArrayList<>();
-        Supplier<ArrayList<String>> conReferencia = ArrayList::new;
-
-        ArrayList<String> listaLambda = conLambda.get();
-        ArrayList<String> listaReferencia = conReferencia.get();
 
         listaLambda.add("creada con lambda");
         listaReferencia.add("creada con ::new");
@@ -9418,149 +15329,225 @@ public class U01_ReferenciasMetodoIntro {
         System.out.println("Con lambda:     " + listaLambda);
         System.out.println("Con referencia: " + listaReferencia);
 
-        /**
-         * Salida esperada:
-         * Con lambda:     [creada con lambda]
-         * Con referencia: [creada con ::new]
-         */
+        // Salida esperada:
+        // Con lambda:     [creada con lambda]
+        // Con referencia: [creada con ::new]
     }
 
-    /** Reutiliza tipos 1 y 3 en sort y stream (lo veras en ejercicios y en U01_LambdaIntro). */
+    /** Reutiliza los tipos 1 y 3 en sort y stream (se ve tambien en U02_Lambda y en los ejercicios). */
     private static void demostrarUsosEnSortYStream() {
+        List<String> palabras;
+        List<String> textos;
+        List<String> normalizados;
+        int suma;
+
+        palabras = new ArrayList<>(List.of("stream", "java", "lambda", "pf"));
+        textos = List.of("  hola ", "  mundo ");
+
         System.out.println();
         System.out.println("USOS HABITUALES: sort y stream");
 
-        List<String> palabras = new ArrayList<>(List.of("stream", "java", "lambda", "pf"));
         palabras.sort(Comparator.comparing(String::length));
         System.out.println("Orden por longitud: " + palabras);
 
-        List<String> textos = List.of("  hola ", "  mundo ");
-        List<String> normalizados = textos.stream()
+        normalizados = textos.stream()
                 .map(String::trim)
                 .map(String::toUpperCase)
                 .toList();
         System.out.println("Textos normalizados: " + normalizados);
 
-        int suma = List.of(1, 2, 3, 4).stream().reduce(0, Integer::sum);
+        suma = List.of(1, 2, 3, 4).stream().reduce(0, Integer::sum);
         System.out.println("Suma con Integer::sum: " + suma);
 
-        /**
-         * Salida esperada:
-         * Orden por longitud: [pf, java, stream, lambda]
-         * Textos normalizados: [HOLA, MUNDO]
-         * Suma con Integer::sum: 10
-         */
+        // Salida esperada:
+        // Orden por longitud: [pf, java, stream, lambda]
+        // Textos normalizados: [HOLA, MUNDO]
+        // Suma con Integer::sum: 10
     }
 
-    /** Contraejemplo: logica extra -> lambda obligatoria. */
+    /** Contraejemplo: con logica extra la lambda es obligatoria. */
     private static void demostrarCuandoNoUsarReferencia() {
+        List<String> nombres;
+        Comparator<String> criterioExtra;
+        List<String> copia;
+
+        nombres = List.of("Ana", "Luis", "Eva");
+        criterioExtra = (primera, segunda) -> (primera.length() + 1) - (segunda.length() + 1);
+        copia = new ArrayList<>(nombres);
+
         System.out.println();
         System.out.println("CUANDO NO USAR :: (quedarse con lambda)");
 
-        List<String> nombres = List.of("Ana", "Luis", "Eva");
-
         nombres.forEach(nombre -> System.out.println(">> " + nombre));
 
-        Comparator<String> criterioExtra = (primera, segunda) ->
-                (primera.length() + 1) - (segunda.length() + 1);
-
-        List<String> copia = new ArrayList<>(nombres);
         copia.sort(criterioExtra);
         System.out.println("Orden con logica extra: " + copia);
 
-        /**
-         * Salida esperada:
-         * >> Ana
-         * >> Luis
-         * >> Eva
-         * Orden con logica extra: [Ana, Eva, Luis]
-         */
+        // Salida esperada:
+        // >> Ana
+        // >> Luis
+        // >> Eva
+        // Orden con logica extra: [Ana, Eva, Luis]
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U05 Repaso",
+        },
+        {
+          kind: "p",
+          texto: "consolidar lambda, interfaces funcionales y referencias a metodos antes de\npasar a los ejercicios del subtema y a los streams de u02streams.",
+        },
+        {
+          kind: "p",
+          texto: "Que repasar, en orden: 1. U02_Lambda: sintaxis (parametros) -> cuerpo y por que sustituye la clase anonima. 2. U03_InterfacesFuncionales: Predicate, Function, Consumer y Supplier. 3. U04_ReferenciasMetodo: cuando Clase::metodo sustituye a la lambda.",
+        },
+        {
+          kind: "p",
+          texto: "Esta demo junta los cuatro tipos del JDK sobre una misma lista de ciudades y ordena con lambda y con referencia.",
+        },
+        {
+          kind: "code",
+          archivo: "U05_Repaso.java",
+          codigo: `import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+
+public class U05_Repaso {
+
+    public static void main(String[] args) {
+        List<String> ciudades;
+        Predicate<String> empiezaPorM;
+        Function<String, Integer> longitud;
+        Consumer<String> imprimir;
+        Supplier<List<String>> fabricaListas;
+        List<String> nuevaLista;
+
+        ciudades = new ArrayList<>(List.of("Madrid", "Cadiz", "Malaga", "Almeria", "Lugo"));
+        empiezaPorM = ciudad -> ciudad.startsWith("M");
+        longitud = String::length;
+        imprimir = ciudad -> System.out.println(">> " + ciudad);
+        fabricaListas = ArrayList::new;
+        nuevaLista = fabricaListas.get();
+
+        System.out.println("Repaso u01lambda");
+
+        System.out.println("Predicate (empieza por M):");
+        for (String ciudad : ciudades) {
+            if (empiezaPorM.test(ciudad)) {
+                nuevaLista.add(ciudad);
+            }
+        }
+        System.out.println(nuevaLista);
+
+        System.out.println("Function (longitud de Cadiz): " + longitud.apply("Cadiz"));
+
+        System.out.println("Consumer con forEach:");
+        ciudades.forEach(imprimir);
+
+        // Ordenar con lambda y despues con referencia a metodo.
+        Collections.sort(ciudades, (primera, segunda) -> primera.length() - segunda.length());
+        System.out.println("Orden con lambda por longitud: " + ciudades);
+        ciudades.sort(String::compareTo);
+        System.out.println("Orden con referencia alfabetico: " + ciudades);
+
+        System.out.println("\\nCuando lo domines, pasa a ejercicios/ y despues a u02streams.");
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio10 SortIgnoreCase",
+          titulo: "E01 OrdenarPorLongitud",
           dificultad: "Medio",
-          enunciado: "Ejercicio 10 (Lambda y SAM): orden sin distinguir mayusculas.\r\n\r\nProposito:\r\nAplicar compareToIgnoreCase para ordenacion alfabetica case-insensitive, comun en listas de nombres propios o etiquetas.\r\n\r\nObjetivos de aprendizaje:\r\n  - Usar compareToIgnoreCase en lambda Comparator.\r\n  - Ordenar ciudades con distinta capitalizacion.\r\n  - Verificar orden alfabetico real (Almeria antes que barcelona).\r\n\r\nTu tarea:\r\nOrdena ciudades ignorando mayusculas con Collections.sort y compareToIgnoreCase. Imprime",
-          solucion: `// ArrayList importada porque removeIf y sort modifican la lista original, no una copia.
+          enunciado: "OBJETIVO: Completa el TODO en main: ordena la lista palabras de menor a mayor numero de\ncaracteres usando Collections.sort y una expresion lambda. Imprime el resultado.\nSalida esperada al ejecutar main:\n[pf, java, funcional, programacion]",
+          solucion: `// ArrayList: coleccion que permite cambiar tamano y orden; necesaria para sort in-place.
+import java.util.ArrayList;
+// Collections aporta sort, que ordena listas mutables usando un Comparator (aqui, lambda).
+import java.util.Collections;
+// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
+import java.util.List;
+
+public class E01_OrdenarPorLongitud_Resuelto {
+    public static void main(String[] args) {
+        // Datos de partida en ArrayList para poder reordenarlos con Collections.sort.
+        List<String> palabras = new ArrayList<>(List.of("programacion", "funcional", "java", "pf"));
+        // Comparator lambda: resta de longitudes ordena de la palabra mas corta a la mas larga.
+        Collections.sort(palabras, (primeraPalabra, segundaPalabra) -> primeraPalabra.length() - segundaPalabra.length());
+        // Imprime la lista ya ordenada; comprueba visualmente el orden por numero de caracteres.
+        System.out.println(palabras);
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 OrdenAlfabetico",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Ordena la lista nombres alfabeticamente con Collections.sort y una lambda que use\ncompareTo. Imprime la lista resultante.\nSalida esperada al ejecutar main:\n[Ana, Luis, Marta, Zoe]",
+          solucion: `// ArrayList: coleccion que permite cambiar tamano y orden; necesaria para sort in-place.
 import java.util.ArrayList;
 // Collections.sort ordena in-place; la lambda define el criterio de comparacion entre elementos.
 import java.util.Collections;
 // List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
 import java.util.List;
 
-public class Ejercicio10_SortIgnoreCase_RESUELTO {
+public class E02_OrdenAlfabetico_Resuelto {
     public static void main(String[] args) {
-        // Nombres con mayusculas distintas; el sort debe ignorar capitalizacion al comparar.
-        List<String> ciudades = new ArrayList<>(List.of("barcelona", "Almeria", "cadiz"));
-        // compareToIgnoreCase compara letras sin distinguir mayusculas/minusculas.
-        Collections.sort(ciudades, (ciudadA, ciudadB) -> ciudadA.compareToIgnoreCase(ciudadB));
-        // Imprime ciudades ya ordenadas alfabeticamente de forma case-insensitive.
-        System.out.println(ciudades);
+        // Cuatro nombres en orden aleatorio; la lambda los reordenara alfabeticamente.
+        List<String> nombres = new ArrayList<>(List.of("Zoe", "Ana", "Luis", "Marta"));
+        // compareTo implementa orden lexicografico Unicode entre dos String.
+        Collections.sort(nombres, (nombreA, nombreB) -> nombreA.compareTo(nombreB));
+        // Salida final en consola para contrastar con la respuesta esperada del ejercicio.
+        System.out.println(nombres);
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio11 UniPredicateStringIsEmpty",
+          titulo: "E03 RunnableLambda",
           dificultad: "Medio",
-          enunciado: "Ejercicio universidad (TPP Hoja2 ej.1): Predicate String isEmpty.\r\n\r\nProposito:\r\nElegir referencia compatible con Predicate y contrastar con lambda.\r\n\r\nOrigen:\r\n  TPP Hoja2 ej.1\r\n\r\nTu tarea:\r\nDeclara Predicate con String::isEmpty y lambda; test con cadena vacia y no vacia.\r\n\r\nSalida esperada al ejecutar main:\r\nfalse\r\ntrue",
-          solucion: `// interfaz SAM booleana
-import java.util.function.Predicate;
-
-public class Ejercicio11_UniPredicateStringIsEmpty_RESUELTO {
+          enunciado: "OBJETIVO: Crea un Thread cuya tarea (Runnable lambda) imprima \"Hola desde lambda\". Arranca el\nhilo, espera con join e imprime el mensaje desde el hilo secundario.\nSalida esperada al ejecutar main:\nHola desde lambda",
+          solucion: `public class E03_RunnableLambda_Resuelto {
     public static void main(String[] args) {
-        // referencia a metodo de instancia
-        Predicate<String> conReferencia = String::isEmpty;
-        // lambda equivalente
-        Predicate<String> conLambda = texto -> texto.isEmpty();
-        // cadena vacia
-        System.out.println(conReferencia.test(""));
-        // cadena no vacia
-        System.out.println(conLambda.test("java"));
+        // Thread recibe Runnable lambda: tarea sin parametros que se ejecuta en hilo nuevo.
+        Thread hilo = new Thread(() -> System.out.println("Hola desde lambda"));
+        // start() lanza el hilo; el metodo run (lambda) se ejecuta en paralelo al main.
+        hilo.start();
+        // join puede lanzar InterruptedException; try/catch evita que el main termine sin esperar.
+        try {
+            // join bloquea el hilo principal hasta que la lambda del hilo secundario acaba.
+            hilo.join();
+        // Si otro hilo interrumpe join, capturamos la excepcion en lugar de ignorarla.
+        } catch (InterruptedException e) {
+            // interrupt() deja constancia de la interrupcion para quien consulte el hilo.
+            Thread.currentThread().interrupt();
+        // Cierre del bloque try/catch que envuelve la espera al hilo secundario.
+        }
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio12 UniPredicateCharacterMayus",
+          titulo: "E04 RemoveIfPredicate",
           dificultad: "Medio",
-          enunciado: "Ejercicio universidad (TPP Hoja2 ej.2): Predicate Character mayuscula.\r\n\r\nProposito:\r\nMetodo estatico Character::isUpperCase como Predicate.\r\n\r\nOrigen:\r\n  TPP Hoja2 ej.2\r\n\r\nTu tarea:\r\nReferencia y lambda; probar 'A' y 'a'.\r\n\r\nSalida esperada al ejecutar main:\r\ntrue\r\nfalse",
-          solucion: `// Predicate sobre Character
-import java.util.function.Predicate;
+          enunciado: "OBJETIVO: Elimina de palabras todas las cadenas que empiecen por \"x\" (sin distinguir mayusculas).\nUsa removeIf con lambda e imprime lo que queda.\nSalida esperada al ejecutar main:\n[casa, sol]",
+          solucion: `// ArrayList importada porque removeIf y sort modifican la lista original, no una copia.
+import java.util.ArrayList;
+// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
+import java.util.List;
 
-public class Ejercicio12_UniPredicateCharacterMayus_RESUELTO {
+public class E04_RemoveIfPredicate_Resuelto {
     public static void main(String[] args) {
-        // metodo estatico
-        Predicate<Character> ref = Character::isUpperCase;
-        // lambda
-        Predicate<Character> lam = c -> Character.isUpperCase(c);
-        // mayuscula
-        System.out.println(ref.test('A'));
-        // minuscula
-        System.out.println(lam.test('a'));
-    }
-}`,
-        },
-        {
-          kind: "ejercicio",
-          titulo: "Ejercicio13 UniFunctionStringLength",
-          dificultad: "Medio",
-          enunciado: "Ejercicio universidad (TPP Hoja2 ej.3): Function String length.\r\n\r\nProposito:\r\nString::length como Function<String,Integer>.\r\n\r\nOrigen:\r\n  TPP Hoja2 ej.3\r\n\r\nTu tarea:\r\nAmbas formas; apply a dos cadenas.\r\n\r\nSalida esperada al ejecutar main:\r\n4\r\n10",
-          solucion: `// Function String a Integer
-import java.util.function.Function;
-
-public class Ejercicio13_UniFunctionStringLength_RESUELTO {
-    public static void main(String[] args) {
-        // referencia
-        Function<String, Integer> ref = String::length;
-        // lambda
-        Function<String, Integer> lam = t -> t.length();
-        // java
-        System.out.println(ref.apply("java"));
-        // functional
-        System.out.println(lam.apply("functional"));
+        // Cuatro palabras de prueba; algunas empiezan por x en distintas capitalizaciones.
+        List<String> palabras = new ArrayList<>(List.of("xilofono", "casa", "Xeno", "sol"));
+        // removeIf con Predicate lambda elimina in-place las cadenas cuyo prefijo es x (ignore case).
+        palabras.removeIf(texto -> texto.toLowerCase().startsWith("x"));
+        // Imprime la lista tras removeIf; solo deben quedar elementos que no empiezan por x.
+        System.out.println(palabras);
     }
 }`,
         },
@@ -9571,72 +15558,14 @@ public class Ejercicio13_UniFunctionStringLength_RESUELTO {
       unidad: "UT9 · Programación funcional",
       nivel: "Avanzado",
       slug: "streams",
-      orden: 32,
+      orden: 35,
       titulo: "Streams",
-      resumen: "Que son? Operaciones terminales que preguntan algo sobre el stream sin\r\nconstruir necesariamente una lista nueva:",
-      lecturaMin: 25,
+      resumen: "Menos listas temporales y menos indices manuales.",
+      lecturaMin: 26,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 StreamsBusquedaIntro",
-        },
-        {
-          kind: "p",
-          texto: "Que son? Operaciones terminales que preguntan algo sobre el stream sin\r\nconstruir necesariamente una lista nueva:",
-        },
-        {
-          kind: "p",
-          texto: "findFirst / findAny - devuelven Optional con un elemento.",
-        },
-        {
-          kind: "p",
-          texto: "anyMatch - existe al menos uno que cumple?",
-        },
-        {
-          kind: "p",
-          texto: "allMatch - todos cumplen?",
-        },
-        {
-          kind: "code",
-          archivo: "U01_StreamsBusquedaIntro.java",
-          codigo: `import java.util.List;
-import java.util.Optional;
-import java.util.Random;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
-
-public class U01_StreamsBusquedaIntro {
-
-    public static void main(String[] args) {
-        Random rnd = new Random(0);
-        List<Integer> muestra = Stream.generate(() -> rnd.nextInt(10))
-                .limit(20)
-                .collect(Collectors.toList());
-
-        System.out.println("Muestra: " + muestra);
-
-        Optional<Integer> primero = muestra.stream()
-                .filter(numero -> numero > 5)
-                .findFirst();
-        System.out.println("findFirst > 5: " + primero);
-
-        boolean alguno = muestra.stream().anyMatch(numero -> numero > 5);
-        boolean todosNegativos = muestra.stream().allMatch(numero -> numero < 0);
-        boolean ningunoNegativo = muestra.stream().noneMatch(numero -> numero < 0);
-
-        System.out.println("anyMatch > 5: " + alguno);
-        System.out.println("allMatch < 0: " + todosNegativos);
-        System.out.println("noneMatch < 0: " + ningunoNegativo);
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U01 StreamsFundamentosIntro",
-        },
-        {
-          kind: "p",
-          texto: "Que es un Stream? Una secuencia de elementos sobre la que encadenas\r\noperaciones (filtrar, transformar, ordenar...) sin escribir bucles explicitos. No\r\nalmacena datos como una List: es un pipeline que recorre la fuente bajo demanda.",
+          texto: "U01 StreamsFundamentos",
         },
         {
           kind: "p",
@@ -9644,24 +15573,30 @@ public class U01_StreamsBusquedaIntro {
         },
         {
           kind: "p",
-          texto: "Cada operacion tiene nombre (filter, map, sorted): el codigo se lee como frase.",
+          texto: "Cada operacion tiene nombre (filter, map, sorted) y el codigo se lee como una frase.",
         },
         {
           kind: "p",
-          texto: "Facilita reutilizar patrones y reducir errores off-by-one en bucles.",
+          texto: "Facilita reutilizar patrones y reducir errores de limites en bucles.",
+        },
+        {
+          kind: "p",
+          texto: "Es la base del paralelismo (parallelStream) y de las operaciones agregadas del BOE.",
         },
         {
           kind: "code",
-          archivo: "U01_StreamsFundamentosIntro.java",
+          archivo: "U01_StreamsFundamentos.java",
           codigo: `import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class U01_StreamsFundamentosIntro {
+public class U01_StreamsFundamentos {
 
     public static void main(String[] args) {
-        List<String> nombres = List.of("Alice", "Bob", "John", "Jane");
+        List<String> nombres;
+
+        nombres = List.of("Alice", "Bob", "John", "Jane");
 
         System.out.println("--- Imperativo ---");
         System.out.println(filtrarImperativo(nombres));
@@ -9671,14 +15606,18 @@ public class U01_StreamsFundamentosIntro {
     }
 
     private static List<String> filtrarImperativo(List<String> nombres) {
-        List<String> nombresFiltrados = new ArrayList<>();
+        List<String> nombresFiltrados;
+        List<String> listaResultado;
+
+        nombresFiltrados = new ArrayList<>();
+        listaResultado = new ArrayList<>();
+
         for (String nombre : nombres) {
             if (nombre.startsWith("J")) {
                 nombresFiltrados.add(nombre);
             }
         }
         Collections.sort(nombresFiltrados);
-        List<String> listaResultado = new ArrayList<>();
         for (String nombreFiltrado : nombresFiltrados) {
             listaResultado.add(nombreFiltrado.toUpperCase());
         }
@@ -9696,41 +15635,45 @@ public class U01_StreamsFundamentosIntro {
         },
         {
           kind: "h3",
-          texto: "U01 StreamsGeneracionIntro",
+          texto: "U02 StreamsGeneracion",
         },
         {
           kind: "p",
-          texto: "Que es la fuente de un stream? Cualquier origen de datos de la que obtienes\r\nun Stream: una coleccion (list.stream()), valores sueltos\r\n(Stream.of), un array (Arrays.stream), o secuencias generadas\r\n(iterate, generate).",
+          texto: "Stream.of: cantidad finita y conocida de elementos.",
         },
         {
           kind: "p",
-          texto: "Stream.of - cantidad finita conocida de elementos.",
+          texto: "Arrays.stream: partir de un array primitivo o de objetos.",
         },
         {
           kind: "p",
-          texto: "Arrays.stream - partir de array primitivo u objeto.",
+          texto: "Stream.iterate: secuencia por regla (n, n+1, n+2); suele ir con limit.",
         },
         {
           kind: "p",
-          texto: "Stream.iterate - secuencia por regla (ej. n, n+1, n+2...); suele ir con limit.",
+          texto: "Stream.generate: valores producidos bajo demanda (aleatorios, ids); siempre con limit.",
         },
         {
           kind: "code",
-          archivo: "U01_StreamsGeneracionIntro.java",
+          archivo: "U02_StreamsGeneracion.java",
           codigo: `import java.util.Arrays;
 import java.util.stream.Stream;
 
-public class U01_StreamsGeneracionIntro {
+public class U02_StreamsGeneracion {
 
     public static void main(String[] args) {
-        Stream<Integer> deValores = Stream.of(1, 2, 3, 4, 5);
+        Stream<Integer> deValores;
+        int[] numeros;
+
+        deValores = Stream.of(1, 2, 3, 4, 5);
+        numeros = new int[] {1, 2, 3, 4, 5};
+
         System.out.print("Stream.of: ");
         deValores.forEach(numero -> System.out.print(numero + " "));
         System.out.println();
 
-        int[] numbers = {1, 2, 3, 4, 5};
         System.out.print("Arrays.stream: ");
-        Arrays.stream(numbers).forEach(numero -> System.out.print(numero + " "));
+        Arrays.stream(numeros).forEach(numero -> System.out.print(numero + " "));
         System.out.println();
 
         System.out.print("Stream.iterate (5 numeros): ");
@@ -9738,59 +15681,65 @@ public class U01_StreamsGeneracionIntro {
         System.out.println();
 
         System.out.print("Stream.generate (3 aleatorios): ");
-        Stream.generate(Math::random).limit(3).forEach(r -> System.out.printf("%.3f ", r));
+        Stream.generate(Math::random).limit(3).forEach(valor -> System.out.printf("%.3f ", valor));
         System.out.println();
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U01 StreamsOperacionesIntermediasIntro",
+          texto: "U03 StreamsOperacionesIntermedias",
         },
         {
           kind: "p",
-          texto: "Que son? Pasos del pipeline que transforman el stream pero no lo cierran:\r\ndevuelven otro Stream. Son lazy (perezosas): no hacen trabajo hasta una terminal.",
+          texto: "filter: se queda con los elementos que cumplen una condicion.",
         },
         {
           kind: "p",
-          texto: "filter - se queda con elementos que cumplen condicion.",
+          texto: "map: transforma cada elemento (uno a uno).",
         },
         {
           kind: "p",
-          texto: "map - transforma cada elemento (uno a uno).",
+          texto: "flatMap: aplana estructuras anidadas (List de List a un stream plano).",
         },
         {
           kind: "p",
-          texto: "flatMap - aplana estructuras anidadas (List de List -> stream plano).",
+          texto: "distinct: elimina duplicados segun equals.",
         },
         {
           kind: "code",
-          archivo: "U01_StreamsOperacionesIntermediasIntro.java",
+          archivo: "U03_StreamsOperacionesIntermedias.java",
           codigo: `import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class U01_StreamsOperacionesIntermediasIntro {
+public class U03_StreamsOperacionesIntermedias {
 
     public static void main(String[] args) {
-        List<String> nombres = List.of("Ana Lopez", "Bob", "Ana Garcia", "Carlos", "Ana");
+        List<String> nombres;
+        List<String> troceado;
+        List<Integer> longitudes;
+        List<List<Integer>> anidadas;
+        List<Integer> cuadrados;
 
-        List<String> troceado = nombres.stream()
+        nombres = List.of("Ana Lopez", "Bob", "Ana Garcia", "Carlos", "Ana");
+        anidadas = Arrays.asList(
+                Arrays.asList(1, 5, 9),
+                Arrays.asList(6, 8, 11));
+
+        troceado = nombres.stream()
                 .filter(texto -> texto.contains(" "))
                 .distinct()
                 .limit(2)
                 .collect(Collectors.toList());
         System.out.println("filter + distinct + limit: " + troceado);
 
-        List<Integer> longitudes = nombres.stream()
+        longitudes = nombres.stream()
                 .map(String::length)
                 .collect(Collectors.toList());
         System.out.println("map length: " + longitudes);
 
-        List<List<Integer>> anidadas = Arrays.asList(
-                Arrays.asList(1, 5, 9),
-                Arrays.asList(6, 8, 11));
-        List<Integer> cuadrados = anidadas.stream()
+        cuadrados = anidadas.stream()
                 .flatMap(listaInterna -> listaInterna.stream())
                 .map(numero -> numero * numero)
                 .collect(Collectors.toList());
@@ -9800,11 +15749,166 @@ public class U01_StreamsOperacionesIntermediasIntro {
         },
         {
           kind: "h3",
-          texto: "U01 StreamsParalelosIntro",
+          texto: "U04 StreamsPereza",
         },
         {
           kind: "p",
-          texto: "Que es? Un stream que puede procesar trozos de datos en paralelo usando\r\nel ForkJoinPool interno de Java. La API es casi identica a stream().",
+          texto: "Teoria: evaluacion perezosa o lazy (PDF diapos 20).",
+        },
+        {
+          kind: "p",
+          texto: "Que es la pereza en streams: las operaciones intermedias (filter, map, peek) no recorren datos al definirlas. Solo cuando llamas a una operacion terminal (count, collect, forEach) Java ejecuta el pipeline completo.",
+        },
+        {
+          kind: "p",
+          texto: "Por que existe: permite fusionar pasos y evitar trabajo innecesario. Si buscas el primer elemento que cumple una condicion, no hace falta procesar el resto de la lista (short-circuit).",
+        },
+        {
+          kind: "p",
+          texto: "Frente al enfoque tradicional: en un for cada linea se ejecuta en el momento en que se escribe. En un stream puedes creer que filter ya corrio cuando aun no ha pasado nada. Recuerda: sin terminal, no hay recorrido.",
+        },
+        {
+          kind: "code",
+          archivo: "U04_StreamsPereza.java",
+          codigo: `import java.util.List;
+import java.util.stream.Stream;
+
+public class U04_StreamsPereza {
+
+    public static void main(String[] args) {
+        List<String> nombres;
+        Stream<String> pipeline;
+        long total;
+
+        nombres = List.of("Ana", "Bob", "Carlos", "Diana");
+
+        System.out.println("Cadena perezosa (sin terminal aun no ejecuta efectos):");
+        pipeline = nombres.stream()
+                .peek(nombre -> System.out.println("  peek: " + nombre))
+                .filter(nombre -> nombre.length() > 3);
+
+        System.out.println("Llamando a la terminal count...");
+        total = pipeline.count();
+        System.out.println("count = " + total);
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U05 StreamsBusqueda",
+        },
+        {
+          kind: "p",
+          texto: "findFirst y findAny: devuelven un Optional con un elemento.",
+        },
+        {
+          kind: "p",
+          texto: "anyMatch: existe al menos uno que cumpla?",
+        },
+        {
+          kind: "p",
+          texto: "allMatch: cumplen todos?",
+        },
+        {
+          kind: "p",
+          texto: "noneMatch: no cumple ninguno?",
+        },
+        {
+          kind: "code",
+          archivo: "U05_StreamsBusqueda.java",
+          codigo: `import java.util.List;
+import java.util.Optional;
+import java.util.Random;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+public class U05_StreamsBusqueda {
+
+    public static void main(String[] args) {
+        Random generador;
+        List<Integer> muestra;
+        Optional<Integer> primero;
+        boolean alguno;
+        boolean todosNegativos;
+        boolean ningunoNegativo;
+
+        generador = new Random(0);
+        muestra = Stream.generate(() -> generador.nextInt(10))
+                .limit(20)
+                .collect(Collectors.toList());
+
+        System.out.println("Muestra: " + muestra);
+
+        primero = muestra.stream()
+                .filter(numero -> numero > 5)
+                .findFirst();
+        System.out.println("findFirst > 5: " + primero);
+
+        alguno = muestra.stream().anyMatch(numero -> numero > 5);
+        todosNegativos = muestra.stream().allMatch(numero -> numero < 0);
+        ningunoNegativo = muestra.stream().noneMatch(numero -> numero < 0);
+
+        System.out.println("anyMatch > 5: " + alguno);
+        System.out.println("allMatch < 0: " + todosNegativos);
+        System.out.println("noneMatch < 0: " + ningunoNegativo);
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U06 StreamsReduce",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: reduce y collect (PDF diapos 26).",
+        },
+        {
+          kind: "p",
+          texto: "Que son las operaciones terminales de agregacion: cierran el pipeline y producen un resultado concreto, como un numero, un boolean, una List o un String.",
+        },
+        {
+          kind: "p",
+          texto: "reduce: combina todos los elementos en un solo valor acumulando (suma, producto, maximo). Recibe una identidad inicial y una funcion acumuladora (acumulador, elemento) -> ....",
+        },
+        {
+          kind: "p",
+          texto: "collect: materializa el stream en una estructura con toList(), joining(\"-\"), groupingBy y similares. Es la forma idiomatica de guardar resultados sin mutar listas externas con forEach y add.",
+        },
+        {
+          kind: "code",
+          archivo: "U06_StreamsReduce.java",
+          codigo: `import java.util.List;
+import java.util.stream.Collectors;
+
+public class U06_StreamsReduce {
+
+    public static void main(String[] args) {
+        List<Integer> numeros;
+        int suma;
+        int sumaParesPorDiez;
+        String unidos;
+
+        numeros = List.of(1, 2, 3, 4, 5, 6, 7, 8);
+
+        suma = numeros.stream().reduce(0, (acumulador, elemento) -> acumulador + elemento);
+        System.out.println("Suma reduce: " + suma);
+
+        sumaParesPorDiez = numeros.stream()
+                .filter(numero -> numero % 2 == 0)
+                .map(numero -> numero * 10)
+                .reduce(0, Integer::sum);
+        System.out.println("Suma pares * 10: " + sumaParesPorDiez);
+
+        unidos = numeros.stream()
+                .map(String::valueOf)
+                .collect(Collectors.joining("-"));
+        System.out.println("joining: " + unidos);
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U07 StreamsParalelos",
         },
         {
           kind: "p",
@@ -9812,27 +15916,35 @@ public class U01_StreamsOperacionesIntermediasIntro {
         },
         {
           kind: "p",
-          texto: "Si map/reduce mutan estado compartido, hay condiciones de carrera.",
+          texto: "Si map o reduce mutan estado compartido, hay condiciones de carrera.",
         },
         {
           kind: "p",
-          texto: "El orden puede no ser determinista si dependes de side effects.",
+          texto: "El orden puede no ser determinista si dependes de efectos secundarios.",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: parallelStream (puente con UT6).",
         },
         {
           kind: "code",
-          archivo: "U01_StreamsParalelosIntro.java",
+          archivo: "U07_StreamsParalelos.java",
           codigo: `import java.util.List;
 
-public class U01_StreamsParalelosIntro {
+public class U07_StreamsParalelos {
 
     public static void main(String[] args) {
-        List<Integer> numeros = List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
+        List<Integer> numeros;
+        int sumaSecuencial;
+        int sumaParalela;
 
-        int sumaSecuencial = numeros.stream()
+        numeros = List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
+
+        sumaSecuencial = numeros.stream()
                 .map(numero -> numero * numero)
                 .reduce(0, Integer::sum);
 
-        int sumaParalela = numeros.parallelStream()
+        sumaParalela = numeros.parallelStream()
                 .map(numero -> numero * numero)
                 .reduce(0, Integer::sum);
 
@@ -9843,175 +15955,166 @@ public class U01_StreamsParalelosIntro {
         },
         {
           kind: "h3",
-          texto: "U01 StreamsPerezaIntro",
+          texto: "U08 Repaso",
         },
         {
           kind: "p",
-          texto: "Que es la pereza en streams? Las operaciones intermedias (filter, map, peek)\r\nno recorren datos al definirlas. Solo cuando llamas una operacion terminal (count,\r\ncollect, forEach...) Java ejecuta el pipeline completo.",
+          texto: "consolidar el recorrido completo de un pipeline (fuente, intermedias,\nterminal) antes de pasar a los ejercicios del subtema y a Optional.",
         },
         {
           kind: "p",
-          texto: "Por que existe? Permite fusionar pasos y evitar trabajo innecesario: si\r\nbuscas el primer elemento que cumple condicion, no hace falta procesar el resto de\r\nla lista (short-circuit).",
+          texto: "Que repasar, en orden: 1. U01_StreamsFundamentos: stream frente a bucles. 2. U02_StreamsGeneracion: of, Arrays.stream, iterate y generate. 3. U03_StreamsOperacionesIntermedias: filter, map, flatMap, distinct, sorted, limit. 4. U04_StreamsPereza: sin terminal no hay recorrido. 5. U05_StreamsBusqueda: findFirst, anyMatch, allMatch, noneMatch. 6. U06_StreamsReduce: reduce y collect. 7. U07_StreamsParalelos: parallelStream y sus limites.",
         },
         {
           kind: "p",
-          texto: "Frente al enfoque tradicional: en un for, cada linea se ejecuta en el\r\nmomento en que la escribes. En un stream mal construido puedes pensar que ya corrio\r\nfilter cuando aun no ha pasado nada; hay que recordar: sin terminal, no hay recorrido.",
-        },
-        {
-          kind: "p",
-          texto: "peek: operacion intermedia de depuracion; observa elementos cuando el\r\nstream realmente se ejecuta (al llegar la terminal).",
+          texto: "Esta demo recorre el pipeline completo sobre una lista de ciudades.",
         },
         {
           kind: "code",
-          archivo: "U01_StreamsPerezaIntro.java",
+          archivo: "U08_Repaso.java",
           codigo: `import java.util.List;
-
-public class U01_StreamsPerezaIntro {
-
-    public static void main(String[] args) {
-        List<String> nombres = List.of("Ana", "Bob", "Carlos", "Diana");
-
-        System.out.println("Cadena perezosa (sin terminal aun no ejecuta efectos):");
-        var stream = nombres.stream()
-                .peek(nombre -> System.out.println("  peek: " + nombre))
-                .filter(nombre -> nombre.length() > 3);
-
-        System.out.println("Llamando terminal count...");
-        long total = stream.count();
-        System.out.println("count = " + total);
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U01 StreamsReduceIntro",
-        },
-        {
-          kind: "p",
-          texto: "Que son operaciones terminales? Cierran el pipeline y producen un resultado\r\nconcreto: un numero, un boolean, una List, un String...",
-        },
-        {
-          kind: "p",
-          texto: "reduce: combina todos los elementos en un solo valor acumulando (suma,\r\nproducto, max...). Recibe identidad inicial y funcion acumuladora\r\n(acumulador, elemento) -> ....",
-        },
-        {
-          kind: "p",
-          texto: "collect: materializa el stream en una estructura: toList(),\r\njoining(\"-\"), groupingBy... Es la forma idiomatica de \"guardar\r\nresultados\" sin mutar listas externas con forEach+add.",
-        },
-        {
-          kind: "p",
-          texto: "Por que reduce/collect frente a un acumulador manual? Expresas la agregacion\r\nen una linea; menos variables mutables; alinea con RA6 (operaciones agregadas).",
-        },
-        {
-          kind: "code",
-          archivo: "U01_StreamsReduceIntro.java",
-          codigo: `import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
-public class U01_StreamsReduceIntro {
+public class U08_Repaso {
 
     public static void main(String[] args) {
-        List<Integer> numeros = List.of(1, 2, 3, 4, 5, 6, 7, 8);
+        List<String> ciudades;
+        List<String> resultado;
+        Optional<String> primeraLarga;
+        long totalConA;
+        int sumaLongitudes;
+        String unidas;
+        List<Integer> cuadrados;
 
-        int suma = numeros.stream().reduce(0, (acumulador, elemento) -> acumulador + elemento);
-        System.out.println("Suma reduce: " + suma);
+        ciudades = List.of("Madrid", "Cadiz", "Malaga", "Almeria", "Lugo", "Madrid");
 
-        int sumaParesX10 = numeros.stream()
-                .filter(numero -> numero % 2 == 0)
-                .map(numero -> numero * 10)
-                .reduce(0, Integer::sum);
-        System.out.println("Suma pares*10: " + sumaParesX10);
+        resultado = ciudades.stream()
+                .distinct()
+                .filter(ciudad -> ciudad.length() > 4)
+                .sorted()
+                .map(String::toUpperCase)
+                .collect(Collectors.toList());
+        System.out.println("distinct + filter + sorted + map: " + resultado);
 
-        String unidos = numeros.stream()
-                .map(String::valueOf)
-                .collect(Collectors.joining("-"));
-        System.out.println("joining: " + unidos);
+        primeraLarga = ciudades.stream().filter(ciudad -> ciudad.length() > 6).findFirst();
+        System.out.println("findFirst (mas de 6 letras): " + primeraLarga.orElse("ninguna"));
+
+        totalConA = ciudades.stream().filter(ciudad -> ciudad.contains("a")).count();
+        System.out.println("Ciudades con a minuscula: " + totalConA);
+
+        sumaLongitudes = ciudades.stream().map(String::length).reduce(0, Integer::sum);
+        System.out.println("Suma de longitudes: " + sumaLongitudes);
+
+        unidas = ciudades.stream().distinct().collect(Collectors.joining(", "));
+        System.out.println("joining: " + unidas);
+
+        cuadrados = Stream.iterate(1, numero -> numero + 1).limit(5).map(numero -> numero * numero)
+                .collect(Collectors.toList());
+        System.out.println("iterate + limit + map: " + cuadrados);
+
+        System.out.println("\\nCuando lo domines, pasa a ejercicios/ y despues a u03optional.");
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio10 MapUpperAll",
+          titulo: "E01 NombresConJ",
           dificultad: "Medio",
-          enunciado: "Ejercicio 10 (Streams API): map toUpperCase a todos.\r\n\r\nProposito:\r\nTransformacion uniforme de coleccion de strings a mayusculas preservando estructura de lista.\r\n\r\nObjetivos de aprendizaje:\r\n  - map(String::toUpperCase).\r\n  - collect nueva lista.\r\n  - Imprimir resultado.\r\n\r\nTu tarea:\r\nConvierte todos los nombres a mayusculas con stream e imprime la nueva lista.\r\n\r\nSalida esperada al ejecutar main:\r\n[ANA, BOB, CARA]",
+          enunciado: "OBJETIVO: A partir de nombres, obtiene con stream solo los que empiezan por J, ordenados\nalfabeticamente y en MAYUSCULAS. Imprime la lista resultante.\nSalida esperada al ejecutar main:\n[JACK, JANE, JOHN]",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
 import java.util.List;
 // Collectors materializa el stream en coleccion, String u otro tipo segun el terminal elegido.
 import java.util.stream.Collectors;
 
-public class Ejercicio10_MapUpperAll_RESUELTO {
+public class E01_NombresConJ_Resuelto {
     public static void main(String[] args) {
-        // Tres nombres en minusculas; map toUpperCase los transformara todos.
-        List<String> nombres = List.of("ana", "bob", "cara");
-        // map(String::toUpperCase) aplica transformacion uniforme a cada elemento del stream.
-        List<String> upper = nombres.stream().map(String::toUpperCase).collect(Collectors.toList());
-        // Muestra en consola la lista resultante completa para contrastar con la salida esperada.
-        System.out.println(upper);
+        // Cinco nombres; tres empiezan por J y seran los unicos que pasen el filter.
+        List<String> nombres = List.of("Alice", "Bob", "John", "Jane", "Jack");
+        // stream() convierte la List en pipeline lazy de operaciones encadenables.
+        List<String> listaResultado = nombres.stream()
+        // filter conserva elementos que cumplen startsWith("J"); descarta el resto.
+        .filter(nombre -> nombre.startsWith("J"))
+        // sorted() aplica orden natural de String sobre los elementos que quedaron en el stream.
+        .sorted()
+        // map(String::toUpperCase) transforma cada nombre filtrado sin bucle explicito.
+        .map(String::toUpperCase)
+        // collect(toList()) materializa el pipeline en ArrayList; la fuente no cambia.
+        .collect(Collectors.toList());
+        // Salida final en consola para contrastar con la respuesta esperada del ejercicio.
+        System.out.println(listaResultado);
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio11 UniNoneMatchSinPares",
+          titulo: "E02 SumaParesMultiplicados",
           dificultad: "Medio",
-          enunciado: "Ejercicio universidad (TPP Hoja2 bloque2 ej.3): noneMatch sin pares.\r\n\r\nProposito:\r\nnoneMatch sobre lista solo impares.\r\n\r\nOrigen:\r\n  TPP Hoja2 bloque2 ej.3\r\n\r\nTu tarea:\r\nComprobar si ningun elemento es par.\r\n\r\nSalida esperada al ejecutar main:\r\ntrue",
-          solucion: `// asList
-import java.util.Arrays;
-// lista
+          enunciado: "OBJETIVO: Calcula la suma de todos los pares de listaNumeros, cada uno multiplicado por 10,\nusando stream. Imprime el resultado (2*10 + 4*10 + 6*10 + 8*10).\nSalida esperada al ejecutar main:\n200",
+          solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
 import java.util.List;
 
-public class Ejercicio11_UniNoneMatchSinPares_RESUELTO {
+public class E02_SumaParesMultiplicados_Resuelto {
     public static void main(String[] args) {
-        // impares
-        java.util.List<Integer> nums = java.util.Arrays.asList(1, 3, 5, 7);
-        // noneMatch
-        boolean noneEven = nums.stream().noneMatch(n -> n % 2 == 0);
-        // lista
-        System.out.println(nums);
-        // true
-        System.out.println(noneEven);
+        // Ocho enteros consecutivos; cuatro son pares y entraran en el filter.
+        List<Integer> listaNumeros = List.of(1, 2, 3, 4, 5, 6, 7, 8);
+        // Abre pipeline numerico sobre listNum para encadenar filter, map y reduce.
+        int resultado = listaNumeros.stream()
+        // filter con numero % 2 == 0 descarta impares antes de multiplicar y sumar.
+        .filter(numero -> numero % 2 == 0)
+        // map escala cada par restante (2,4,6,8) multiplicandolo por 10.
+        .map(numero -> numero * 10)
+        // reduce(0, Integer::sum) acumula: 20+40+60+80 = 200 con identidad cero.
+        .reduce(0, Integer::sum);
+        // Muestra 200: suma de pares multiplicados por diez segun el enunciado.
+        System.out.println(resultado);
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio12 UniDistinctFilterCountPares",
+          titulo: "E03 FlatMapCuadrados",
           dificultad: "Medio",
-          enunciado: "Ejercicio universidad (TPP Hoja2 bloque2 ej.6): distinct filter count pares.\r\n\r\nProposito:\r\ndistinct + filter pares + count.\r\n\r\nOrigen:\r\n  TPP Hoja2 bloque2 ej.6\r\n\r\nTu tarea:\r\nContar pares distintos en lista con repetidos.\r\n\r\nSalida esperada al ejecutar main:\r\nCantidad de numeros pares distintos: 2",
-          solucion: `// asList
-import java.util.Arrays;
-// lista
+          enunciado: "OBJETIVO: A partir de grupos (listas anidadas), aplana todos los enteros, eleva cada uno al\ncuadrado y recolecta en lista que debes imprimir.\nSalida esperada al ejecutar main:\n[1, 4, 9, 16, 25]",
+          solucion: `// List y Collectors: estructura de datos y utilidades para cerrar pipelines stream.
 import java.util.List;
+// Collectors materializa el stream en coleccion, String u otro tipo segun el terminal elegido.
+import java.util.stream.Collectors;
 
-public class Ejercicio12_UniDistinctFilterCountPares_RESUELTO {
+public class E03_FlatMapCuadrados_Resuelto {
     public static void main(String[] args) {
-        // datos
-        java.util.List<Integer> values = java.util.Arrays.asList(1, 2, 2, 3, 4, 4, 5);
-        // pipeline
-        long total = values.stream().distinct().filter(n -> n % 2 == 0).count();
-        // salida
-        System.out.println("Cantidad de numeros pares distintos: " + total);
+        // Estructura anidada List<List<Integer>>; flatMap la aplanara a un solo nivel.
+        List<List<Integer>> grupos = List.of(List.of(1, 2), List.of(3), List.of(4, 5));
+        // Primer stream contiene sublistas; cada una se abrira con flatMap(List::stream).
+        List<Integer> cuadrados = grupos.stream()
+        // flatMap convierte stream de listas en stream plano de enteros 1..5.
+        .flatMap(List::stream)
+        // map(n -> n*n) transforma cada entero aplanado en su cuadrado.
+        .map(numero -> numero * numero)
+        // collect(toList()) guarda todos los cuadrados en una nueva lista ordenada por pipeline.
+        .collect(Collectors.toList());
+        // Muestra [1, 4, 9, 16, 25]: cuadrados de 1, 2, 3, 4 y 5.
+        System.out.println(cuadrados);
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio13 UniFilterSortedCiudades",
+          titulo: "E04 CountMayorQueCinco",
           dificultad: "Medio",
-          enunciado: "Ejercicio universidad (TPP Hoja2 bloque2 ej.5): filter sorted ciudades.\r\n\r\nProposito:\r\nCiudades que empiezan por A o G, ordenadas.\r\n\r\nOrigen:\r\n  TPP Hoja2 bloque2 ej.5\r\n\r\nTu tarea:\r\nfilter + sorted + forEach.\r\n\r\nSalida esperada al ejecutar main:\r\nAviles\r\nGijon",
-          solucion: `// asList
-import java.util.Arrays;
-// lista
+          enunciado: "OBJETIVO: Cuenta cuantos enteros de la lista son estrictamente mayores que 5 e imprime el total.\nSalida esperada al ejecutar main:\n3",
+          solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
 import java.util.List;
 
-public class Ejercicio13_UniFilterSortedCiudades_RESUELTO {
+public class E04_CountMayorQueCinco_Resuelto {
     public static void main(String[] args) {
-        // ciudades
-        java.util.List<String> cities = java.util.Arrays.asList("Oviedo", "Gijon", "Aviles", "Mieres");
-        // cabecera
-        System.out.println("Ciudades que empiezan por A o G, ordenadas:");
-        // pipeline
-        cities.stream().filter(c -> c.startsWith("A") || c.startsWith("G")).sorted().forEach(System.out::println);
+        // Mezcla de valores; algunos superan 5 y seran contados por el filter.
+        List<Integer> numeros = List.of(2, 6, 9, 4, 7);
+        // filter(>5) + count() devuelve long sin crear lista intermedia.
+        long cant = numeros.stream().filter(numero -> numero > 5).count();
+        // Muestra 3: hay tres valores (6, 9, 7) estrictamente mayores que cinco.
+        System.out.println(cant);
     }
 }`,
         },
@@ -10022,39 +16125,101 @@ public class Ejercicio13_UniFilterSortedCiudades_RESUELTO {
       unidad: "UT9 · Programación funcional",
       nivel: "Avanzado",
       slug: "optional",
-      orden: 33,
+      orden: 36,
       titulo: "Optional",
-      resumen: "Que es composicion? Unir funciones, comparadores o predicados pequenos en\r\nreglas mas grandes sin reescribir la logica entera cada vez.",
-      lecturaMin: 9,
+      resumen: "El tipo de retorno documenta que el valor puede faltar.",
+      lecturaMin: 12,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 ComposicionFuncionalIntro",
+          texto: "U01 Optional",
         },
         {
           kind: "p",
-          texto: "Que es composicion? Unir funciones, comparadores o predicados pequenos en\r\nreglas mas grandes sin reescribir la logica entera cada vez.",
+          texto: "El tipo de retorno documenta que el valor puede faltar.",
         },
         {
           kind: "p",
-          texto: "Function: andThen aplica f despues de g (f(g(x)));\r\ncompose aplica g antes de f. Orden distinto: conviene nombrarlos en voz alta.",
+          texto: "Encadenas transformaciones sin if (null) anidados.",
         },
         {
           kind: "p",
-          texto: "Comparator: comparing elige clave; thenComparing desempata;\r\nreversed invierte orden. Sustituye comparadores manuales largos en sort.",
+          texto: "Hay menos olvidos de comprobar null antes de usar un resultado.",
         },
         {
           kind: "p",
-          texto: "Predicate: and, or, negate combinan condiciones\r\nreutilizables (ej. \"blanco\" y \"barato\").",
+          texto: "Teoria: clase Optional (PDF diapos 15).",
         },
         {
           kind: "code",
-          archivo: "U01_ComposicionFuncionalIntro.java",
-          codigo: `import java.util.Comparator;
+          archivo: "U01_Optional.java",
+          codigo: `import java.util.Optional;
+
+public class U01_Optional {
+
+    public static void main(String[] args) {
+        Optional<String> conValor;
+        Optional<String> vacio;
+        Optional<Integer> longitud;
+        Optional<String> email;
+
+        conValor = Optional.of("hello");
+        vacio = Optional.empty();
+
+        System.out.println("isPresent: " + conValor.isPresent());
+        if (conValor.isPresent()) {
+            System.out.println("get: " + conValor.get());
+        }
+
+        System.out.println("orElse en vacio: " + vacio.orElse("Default value"));
+
+        longitud = conValor.map(String::length);
+        System.out.println("map length: " + longitud.orElse(-1));
+
+        email = buscarEmail("ana");
+        System.out.println("email ana: " + email.orElse("sin email"));
+        System.out.println("email desconocido: " + buscarEmail("zzz").orElse("sin email"));
+    }
+
+    private static Optional<String> buscarEmail(String usuario) {
+        if ("ana".equals(usuario)) {
+            return Optional.of("ana@mail.com");
+        }
+        return Optional.empty();
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U02 ComposicionFuncional",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: composicion funcional (PDF diapos 13-14).",
+        },
+        {
+          kind: "p",
+          texto: "Que es composicion: unir funciones, comparadores o predicados pequenos en reglas mas grandes sin reescribir la logica entera cada vez.",
+        },
+        {
+          kind: "p",
+          texto: "Function: f.andThen(g) aplica f y despues g, es decir g(f(x)). f.compose(g) aplica g antes de f, es decir f(g(x)). El orden es distinto, conviene nombrarlos en voz alta.",
+        },
+        {
+          kind: "p",
+          texto: "Comparator: comparing elige la clave, thenComparing desempata y reversed invierte el orden. Sustituye comparadores manuales largos en sort.",
+        },
+        {
+          kind: "code",
+          archivo: "U02_ComposicionFuncional.java",
+          codigo: `import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
-public class U01_ComposicionFuncionalIntro {
+public class U02_ComposicionFuncional {
 
     static final class Coche {
         private final String color;
@@ -10078,33 +16243,46 @@ public class U01_ComposicionFuncionalIntro {
         int hp() {
             return hp;
         }
+
+        @Override
+        public String toString() {
+            return color + " " + precio + " EUR " + hp + " hp";
+        }
     }
 
     public static void main(String[] args) {
-        Function<Integer, Integer> incrementar = valor -> valor + 1;
-        Function<Integer, Integer> duplicar = valor -> valor * 2;
-        Function<Integer, Integer> incrementarDespuesDuplicar = incrementar.andThen(duplicar);
-        Function<Integer, Integer> duplicarDespuesIncrementar = incrementar.compose(duplicar);
+        Function<Integer, Integer> incrementar;
+        Function<Integer, Integer> duplicar;
+        Function<Integer, Integer> incrementarDespuesDuplicar;
+        Function<Integer, Integer> duplicarDespuesIncrementar;
+        Coche cocheBlancoBarato;
+        Coche cocheNegroCaro;
+        Coche cocheBlancoMedio;
+        Comparator<Coche> porPrecioYHp;
+        List<Coche> ordenados;
+        Predicate<Coche> esBlanco;
+        Predicate<Coche> noBlancoBarato;
+
+        incrementar = valor -> valor + 1;
+        duplicar = valor -> valor * 2;
+        incrementarDespuesDuplicar = incrementar.andThen(duplicar);
+        duplicarDespuesIncrementar = incrementar.compose(duplicar);
+        cocheBlancoBarato = new Coche("white", 15000, 90);
+        cocheNegroCaro = new Coche("black", 25000, 120);
+        cocheBlancoMedio = new Coche("white", 18000, 100);
+        porPrecioYHp = Comparator
+                .comparing(Coche::precio)
+                .reversed()
+                .thenComparing(Coche::hp);
+        ordenados = new ArrayList<>(Arrays.asList(cocheBlancoBarato, cocheNegroCaro, cocheBlancoMedio));
+        esBlanco = coche -> "white".equals(coche.color());
+        noBlancoBarato = esBlanco.negate().and(coche -> coche.precio() < 20000);
 
         System.out.println("andThen duplicar(incrementar(1)): " + incrementarDespuesDuplicar.apply(1));
         System.out.println("compose incrementar(duplicar(1)): " + duplicarDespuesIncrementar.apply(1));
 
-        Coche cocheBlancoBarato = new Coche("white", 15000, 90);
-        Coche cocheNegroCaro = new Coche("black", 25000, 120);
-        Coche cocheBlancoMedio = new Coche("white", 18000, 100);
-
-        Comparator<Coche> porPrecioYHp = Comparator
-                .comparing(Coche::precio)
-                .reversed()
-                .thenComparing(Coche::hp);
-
-        java.util.List<Coche> coches = java.util.Arrays.asList(cocheBlancoBarato, cocheNegroCaro, cocheBlancoMedio);
-        java.util.List<Coche> ordenados = new java.util.ArrayList<>(coches);
         ordenados.sort(porPrecioYHp);
-        System.out.println("Orden coche: " + ordenados);
-
-        Predicate<Coche> esBlanco = coche -> "white".equals(coche.color());
-        Predicate<Coche> noBlancoBarato = esBlanco.negate().and(coche -> coche.precio() < 20000);
+        System.out.println("Orden coche (precio descendente, luego hp): " + ordenados);
 
         System.out.println("cocheBlancoBarato cumple noBlancoBarato: " + noBlancoBarato.test(cocheBlancoBarato));
         System.out.println("cocheNegroCaro cumple noBlancoBarato: " + noBlancoBarato.test(cocheNegroCaro));
@@ -10113,53 +16291,77 @@ public class U01_ComposicionFuncionalIntro {
         },
         {
           kind: "h3",
-          texto: "U01 OptionalIntro",
+          texto: "U03 Repaso",
         },
         {
           kind: "p",
-          texto: "Que es Optional? Un contenedor que puede llevar un valor o estar vacio.\r\nRepresenta explicitamente \"puede que no haya dato\" sin usar null en APIs publicas.",
+          texto: "consolidar Optional y composicion funcional antes de pasar a los ejercicios\r\ndel subtema y a los principios de u04principios.",
         },
         {
           kind: "p",
-          texto: "El tipo de retorno documenta que el valor puede faltar.",
+          texto: "Que repasar, en orden: 1. U01_Optional: of, empty, ofNullable, orElse, map y por que evita el null. 2. U02_ComposicionFuncional: andThen, compose, Comparator.comparing y Predicate.and.",
         },
         {
           kind: "p",
-          texto: "Encadenas transformaciones sin if (null) anidados.",
-        },
-        {
-          kind: "p",
-          texto: "Menos olvidos de comprobar null antes de usar un resultado.",
+          texto: "Esta demo busca un telefono dentro de un mapa simulado con Optional, transforma el resultado con map y compone funciones, comparadores y predicados sobre una lista de nombres.",
         },
         {
           kind: "code",
-          archivo: "U01_OptionalIntro.java",
-          codigo: `import java.util.Optional;
+          archivo: "U03_Repaso.java",
+          codigo: `import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Function;
+import java.util.function.Predicate;
 
-public class U01_OptionalIntro {
+public class U03_Repaso {
 
     public static void main(String[] args) {
-        Optional<String> conValor = Optional.of("hello");
-        Optional<String> vacio = Optional.empty();
+        Optional<String> telefonoAna;
+        Optional<String> telefonoZoe;
+        Function<String, String> quitarEspacios;
+        Function<String, String> aMayusculas;
+        Function<String, String> normalizar;
+        List<String> nombres;
+        Comparator<String> porLongitudYAlfabeto;
+        Predicate<String> empiezaPorA;
+        Predicate<String> corto;
+        Predicate<String> empiezaPorAYCorto;
+        List<String> filtrados;
 
-        System.out.println("isPresent: " + conValor.isPresent());
-        if (conValor.isPresent()) {
-            System.out.println("get: " + conValor.get());
+        telefonoAna = buscarTelefono("ana");
+        telefonoZoe = buscarTelefono("zoe");
+        quitarEspacios = texto -> texto.replace(" ", "");
+        aMayusculas = String::toUpperCase;
+        normalizar = quitarEspacios.andThen(aMayusculas);
+        nombres = new ArrayList<>(List.of("Eva", "Ana", "Alberto", "Luis", "Al"));
+        porLongitudYAlfabeto = Comparator.comparing(String::length).thenComparing(Comparator.naturalOrder());
+        empiezaPorA = nombre -> nombre.startsWith("A");
+        corto = nombre -> nombre.length() <= 3;
+        empiezaPorAYCorto = empiezaPorA.and(corto);
+        filtrados = new ArrayList<>();
+
+        System.out.println("Optional con valor: " + telefonoAna.map(String::length).orElse(0));
+        System.out.println("Optional vacio: " + telefonoZoe.orElse("sin telefono"));
+        System.out.println("andThen: " + normalizar.apply(" hola mundo "));
+
+        nombres.sort(porLongitudYAlfabeto);
+        System.out.println("Orden por longitud y alfabeto: " + nombres);
+
+        for (String nombre : nombres) {
+            if (empiezaPorAYCorto.test(nombre)) {
+                filtrados.add(nombre);
+            }
         }
+        System.out.println("Predicate and (empieza por A y corto): " + filtrados);
 
-        System.out.println("orElse en vacio: " + vacio.orElse("Default value"));
-
-        Optional<Integer> longitud = conValor.map(String::length);
-        System.out.println("map length: " + longitud.orElse(-1));
-
-        Optional<String> email = buscarEmail("ana");
-        System.out.println("email ana: " + email.orElse("sin email"));
-        System.out.println("email desconocido: " + buscarEmail("zzz").orElse("sin email"));
+        System.out.println("\\nCuando lo domines, pasa a ejercicios/ y despues a u04principios.");
     }
 
-    private static Optional<String> buscarEmail(String usuario) {
+    private static Optional<String> buscarTelefono(String usuario) {
         if ("ana".equals(usuario)) {
-            return Optional.of("ana@mail.com");
+            return Optional.of("600123456");
         }
         return Optional.empty();
     }
@@ -10167,101 +16369,87 @@ public class U01_OptionalIntro {
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio10 IfPresentOrElse",
+          titulo: "E01 BuscarEmail",
           dificultad: "Medio",
-          enunciado: "Ejercicio 10 (Optional): ifPresentOrElse.\r\n\r\nProposito:\r\nEjecutar accion distinta segun presencia o ausencia de valor sin if/else explicito sobre isPresent.\r\n\r\nObjetivos de aprendizaje:\r\n  - Optional con valor.\r\n  - ifPresentOrElse Consumer, Runnable.\r\n  - Probar tambien Optional empty.\r\n\r\nTu tarea:\r\nCon dato presente imprime \"Valor: PF\"; con empty imprime \"vacio\". Usa ifPresentOrElse en ambos casos.\r\n\r\nSalida esperada al ejecutar main:\r\nValor: PF\r\nvacio",
+          enunciado: "OBJETIVO: Implementa buscarEmail(usuario): devuelve email si usuario es \"ana\", si no empty. En\nmain imprime orElse(\"sin email\") para \"ana\" y para un usuario inexistente.\nSalida esperada al ejecutar main:\nana@test.com\nsin email",
+          solucion: `// Optional evita null explicito al modelar resultados de busqueda que pueden no existir.
+import java.util.Optional;
+
+public class E01_BuscarEmail_Resuelto {
+    // Metodo auxiliar que simula una API: devuelve Optional en lugar de null.
+    static Optional<String> buscarEmail(String usuario) {
+        // equals seguro con literal primero evita NPE si usuario fuera null.
+        if ("ana".equals(usuario)) {
+            // Optional.of envuelve el email cuando el usuario "ana" existe en el sistema simulado.
+            return Optional.of("ana@test.com");
+        }
+        // Optional.empty() indica ausencia de dato sin usar null como valor de retorno.
+        return Optional.empty();
+    }
+
+
+    public static void main(String[] args) {
+        // orElse solo se usa si empty; aqui imprime ana@test.com directamente.
+        System.out.println(buscarEmail("ana").orElse("sin email"));
+        // Usuario desconocido produce empty; orElse imprime el texto sustituto sin email.
+        System.out.println(buscarEmail("zzz").orElse("sin email"));
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E02 OrElse",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Crea Optional vacio, obtiene texto con orElse(\"defecto\") e imprimelo.\nSalida esperada al ejecutar main:\ndefecto",
           solucion: `// Clase Optional para encadenar map/filter/flatMap sin NullPointerException.
 import java.util.Optional;
 
-public class Ejercicio10_IfPresentOrElse_RESUELTO {
+public class E02_OrElse_Resuelto {
     public static void main(String[] args) {
-        // Optional.of("PF") tiene contenido; ifPresentOrElse ejecutara rama presente.
-        Optional<String> dato = Optional.of("PF");
-        // ifPresentOrElse: Consumer si hay valor, Runnable si Optional esta vacio.
-        dato.ifPresentOrElse(v -> System.out.println("Valor: " + v), () -> System.out.println("vacio"));
-        // Segunda llamada con Optional.empty() demuestra rama del mensaje vacio.
-        Optional.<String>empty().ifPresentOrElse(v -> System.out.println(v), () -> System.out.println("vacio"));
+        // Optional.empty() modela contenedor vacio: no hay String presente.
+        Optional<String> vacio = Optional.empty();
+        // orElse("defecto") desenvuelve o devuelve literal cuando no hay valor.
+        String texto = vacio.orElse("defecto");
+        // Muestra "defecto" porque el Optional estaba vacio desde el inicio.
+        System.out.println(texto);
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio11 UniPredicateDeMorgan",
+          titulo: "E03 MapOptionalLength",
           dificultad: "Medio",
-          enunciado: "Ejercicio universidad (TPP Hoja3 ej.3): Predicate De Morgan.\r\n\r\nProposito:\r\nComprobar leyes De Morgan con Predicate.\r\n\r\nOrigen:\r\n  TPP Hoja3 ej.3\r\n\r\nTu tarea:\r\np: x>5, q: par; mostrar equivalencias para varios x.\r\n\r\nSalida esperada al ejecutar main:\r\n(tabla booleana)",
-          solucion: `// Predicate
-import java.util.function.Predicate;
+          enunciado: "OBJETIVO: Dado Optional con \"Java\", obtiene longitud con map u orElse 0 e imprime.\nSalida esperada al ejecutar main:\n4",
+          solucion: `// Clase Optional para encadenar map/filter/flatMap sin NullPointerException.
+import java.util.Optional;
 
-public class Ejercicio11_UniPredicateDeMorgan_RESUELTO {
+public class E03_MapOptionalLength_Resuelto {
     public static void main(String[] args) {
-        // p
-        java.util.function.Predicate<Integer> p = x -> x > 5;
-        // q
-        java.util.function.Predicate<Integer> q = x -> x % 2 == 0;
-        // casos
-        int[] valores = {3, 4, 6, 9, 10};
-        // bucle
-        for (int x : valores) {
-        // ley1
-            System.out.println("x=" + x + " !(p&&q)= " + p.and(q).negate().test(x) + " !p||!q= " + (p.negate().or(q.negate()).test(x)));
-        // ley2
-            System.out.println("x=" + x + " !(p||q)= " + p.or(q).negate().test(x) + " !p&&!q= " + (p.negate().and(q.negate()).test(x)));
-        // fin bucle
-        }
+        // Optional.of("Java") contiene valor presente; map operara sobre el String interno.
+        Optional<String> nombre = Optional.of("Java");
+        // map(String::length) convierte a Integer; orElse(0) solo actua si vacio.
+        int len = nombre.map(String::length).orElse(0);
+        // Muestra 4: numero de letras de "Java" obtenido via map en Optional.
+        System.out.println(len);
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio12 UniConsumerAndThenOrden",
+          titulo: "E04 FilterOptional",
           dificultad: "Medio",
-          enunciado: "Ejercicio universidad (TPP Hoja3 ej.4): Consumer andThen orden.\r\n\r\nProposito:\r\nOrden importa en Consumer.andThen.\r\n\r\nOrigen:\r\n  TPP Hoja3 ej.4\r\n\r\nTu tarea:\r\nprint con prefijo y upper; comparar orden.\r\n\r\nSalida esperada al ejecutar main:\r\n(dos salidas distintas)",
-          solucion: `// Consumer
-import java.util.function.Consumer;
+          enunciado: "OBJETIVO: Si la palabra tiene mas de 3 letras devuelvela; si no, imprime \"corta\" usando filter y\norElse.\nSalida esperada al ejecutar main:\ncorta",
+          solucion: `// Clase Optional para encadenar map/filter/flatMap sin NullPointerException.
+import java.util.Optional;
 
-public class Ejercicio12_UniConsumerAndThenOrden_RESUELTO {
+public class E04_FilterOptional_Resuelto {
     public static void main(String[] args) {
-        // print
-        java.util.function.Consumer<String> print = s -> System.out.print("<<" + s + ">>");
-        // upper
-        java.util.function.Consumer<String> upper = s -> System.out.println(s.toUpperCase());
-        // dato
-        String texto = "hola";
-        // cabecera
-        System.out.println("printThenUpper:");
-        // orden1
-        print.andThen(upper).accept(texto);
-        // cabecera2
-        System.out.println("upperThenPrint:");
-        // orden2
-        upper.andThen(print).accept(texto);
-    }
-}`,
-        },
-        {
-          kind: "ejercicio",
-          titulo: "Ejercicio13 UniComparatorNullsLast",
-          dificultad: "Medio",
-          enunciado: "Ejercicio universidad (TPP Hoja3 ej.7): Comparator nullsLast.\r\n\r\nProposito:\r\nOrdenar cadenas por longitud con null al final.\r\n\r\nOrigen:\r\n  TPP Hoja3 ej.7\r\n\r\nTu tarea:\r\nComparator.nullsLast(byLength).\r\n\r\nSalida esperada al ejecutar main:\r\n[pf, java, stream, null]",
-          solucion: `// mutable
-import java.util.ArrayList;
-// Comparator
-import java.util.Comparator;
-// List
-import java.util.List;
-
-public class Ejercicio13_UniComparatorNullsLast_RESUELTO {
-    public static void main(String[] args) {
-        // lista
-        java.util.ArrayList<String> palabras = new java.util.ArrayList<>();
-        // datos
-        palabras.add("stream"); palabras.add(null); palabras.add("java"); palabras.add("pf");
-        // by length
-        java.util.Comparator<String> porLongitud = java.util.Comparator.comparing(s -> s.length());
-        // nulls last
-        palabras.sort(java.util.Comparator.nullsLast(porLongitud));
-        // salida
-        System.out.println(palabras);
+        // "sol" tiene 3 letras; no pasara filter que exige longitud > 3.
+        Optional<String> palabra = Optional.of("sol");
+        // filter descarta valor presente que no cumple; orElse devuelve "corta".
+        String textoResultado = palabra.filter(texto -> texto.length() > 3).orElse("corta");
+        // Muestra "corta" porque "sol" no supera tres caracteres y el filter descarto el valor.
+        System.out.println(textoResultado);
     }
 }`,
         },
@@ -10272,140 +16460,87 @@ public class Ejercicio13_UniComparatorNullsLast_RESUELTO {
       unidad: "UT9 · Programación funcional",
       nivel: "Avanzado",
       slug: "principios-funcionales",
-      orden: 34,
+      orden: 37,
       titulo: "Principios funcionales",
-      resumen: "Que es currying? Transformar una funcion de varios argumentos f(a,b) en\r\nuna cadena de funciones de un argumento: f(a) devuelve una funcion que recibe b.\r\nEn no",
-      lecturaMin: 27,
+      resumen: "Funciones puras: misma entrada, misma salida, sin sorpresas globales.",
+      lecturaMin: 30,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 CurrificacionIntro",
+          texto: "U01 ParadigmaFuncional",
         },
         {
           kind: "p",
-          texto: "Que es currying? Transformar una funcion de varios argumentos f(a,b) en\r\nuna cadena de funciones de un argumento: f(a) devuelve una funcion que recibe b.\r\nEn notacion: f(A,B) -> C se escribe f(A) -> (B -> C).",
+          texto: "Funciones puras: misma entrada, misma salida, sin sorpresas globales.",
         },
         {
           kind: "p",
-          texto: "Por que se usa en lenguajes funcionales? Todas las funciones tienen un\r\nsolo parametro; facilita composicion y reutilizacion parcial (fijar a y obtener\r\nuna funcion que solo falta b).",
+          texto: "Inmutabilidad: preferir datos que no cambian (List.of, final).",
         },
         {
           kind: "p",
-          texto: "En Java: no hay currying nativo; se simula con Function anidadas\r\no metodos que devuelven funciones (sumarN).",
+          texto: "Transparencia referencial: una expresion se puede sustituir por su valor.",
         },
         {
           kind: "p",
-          texto: "Ventaja pedagogica: conecta con HOF y con patrones como \"sumarUno =\r\nsumarN.apply(1)\".",
+          texto: "Funciones de primera clase: se pasan como argumentos (lambda).",
         },
         {
           kind: "code",
-          archivo: "U01_CurrificacionIntro.java",
-          codigo: `import java.util.function.Function;
+          archivo: "U01_ParadigmaFuncional.java",
+          codigo: `public class U01_ParadigmaFuncional {
 
-public class U01_CurrificacionIntro {
-
-    public static int suma(int sumandoA, int sumandoB) {
-        return sumandoA + sumandoB;
-    }
-
-    public static Function<Integer, Function<Integer, Integer>> sumaCurry() {
-        return sumandoA -> sumandoB -> sumandoA + sumandoB;
+    private U01_ParadigmaFuncional() {
     }
 
     public static void main(String[] args) {
-        System.out.println("suma(2,3): " + suma(2, 3));
-
-        Function<Integer, Integer> suma2 = sumaCurry().apply(2);
-        System.out.println("sumaCurry apply 2 then 3: " + suma2.apply(3));
-
-        Function<Integer, Function<Integer, Integer>> sumarN = incremento -> valor -> valor + incremento;
-        Function<Integer, Integer> sumarUno = sumarN.apply(1);
-        System.out.println("sumarUno(5): " + sumarUno.apply(5));
+        System.out.println("=== Principios del paradigma funcional ===");
+        System.out.println("Funciones puras e inmutabilidad -> U02_FuncionesPurasyInmutabilidad.java");
+        System.out.println("Transparencia referencial        -> U03_TransparenciaReferencial.java");
+        System.out.println("Funciones de orden superior      -> U04_FuncionesOrdenSuperior.java");
+        System.out.println("Currying                         -> U05_Currificacion.java");
+        System.out.println("Recursion declarativa            -> U06_RecursionFuncional.java");
+        System.out.println("Monadas (Optional, Future)       -> U07_Monadas.java");
+        System.out.println("Repaso del subtema               -> U08_Repaso.java");
+        System.out.println();
+        System.out.println("Lee el JavaDoc de cada archivo antes de ejecutar la demo.");
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U01 FuncionesOrdenSuperiorIntro",
+          texto: "U02 FuncionesPurasyInmutabilidad",
         },
         {
           kind: "p",
-          texto: "Que es una funcion de orden superior (HOF)? Una funcion que recibe otra\r\nfuncion como parametro, o que devuelve una funcion como resultado.",
+          texto: "Teoria: funciones puras e inmutabilidad (PDF diapos 28-29).",
         },
         {
           kind: "p",
-          texto: "Que es \"funcion de primera clase\"? Las funciones se tratan como valores:\r\nlas guardas en variables, las pasas a metodos, las devuelves. En Java esto llego\r\nde forma explicita con lambda e interfaces funcionales.",
+          texto: "Que es una funcion pura: depende solo de sus parametros, no lee ni modifica estado global y no produce efectos secundarios (imprimir, escribir un fichero, mutar listas externas). Misma entrada, misma salida siempre.",
         },
         {
           kind: "p",
-          texto: "Por que se usa? Parametrizas comportamiento: un mismo metodo\r\ncheckNumberFor puede probar \"mayor que 3\", \"par\", etc. cambiando solo el\r\nPredicate que le pasas.",
+          texto: "Que es la inmutabilidad: datos que no cambian despues de crearse. List.of devuelve una lista inmutable y transformar con stream y collect crea otra lista en lugar de alterar la original.",
         },
         {
           kind: "p",
-          texto: "Ventaja frente a copiar-pegar ifs: menos duplicacion; reglas reutilizables;\r\ncodigo alineado con streams (filter recibe Predicate).",
+          texto: "Por que importa: el codigo es mas facil de razonar, de testear y de paralelizar. Si no hay estado compartido que cambie, dos hilos no se pisan.",
         },
         {
           kind: "code",
-          archivo: "U01_FuncionesOrdenSuperiorIntro.java",
-          codigo: `import java.util.function.Function;
-import java.util.function.Predicate;
-
-public class U01_FuncionesOrdenSuperiorIntro {
-
-    public static boolean checkNumberFor(double valor, Predicate<Double> pred) {
-        return pred.test(valor);
-    }
-
-    public static void main(String[] args) {
-        System.out.println("checkNumberFor(3.5, n>3): "
-                + checkNumberFor(3.5, valor -> valor > 3.0));
-
-        Function<Integer, Function<Integer, Integer>> sumarN = incremento -> valor -> valor + incremento;
-        Function<Integer, Integer> sumarUno = sumarN.apply(1);
-
-        Function<String, Integer> textoAEntero = Integer::parseInt;
-        Function<Integer, Integer> incrementarUno = numero -> numero + 1;
-
-        System.out.println("textoAEntero: " + textoAEntero.apply("3"));
-        System.out.println("sumarUno: " + sumarUno.apply(6));
-        System.out.println("incrementarUno: " + incrementarUno.apply(6));
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U01 FuncionesPurasyInmutabilidadIntro",
-        },
-        {
-          kind: "p",
-          texto: "Que es una funcion pura? Depende solo de sus parametros, no lee ni modifica\r\nestado global, y no produce efectos secundarios (imprimir, escribir fichero, mutar\r\nlistas externas). Misma entrada -> misma salida siempre.",
-        },
-        {
-          kind: "p",
-          texto: "Que es inmutabilidad? Datos que no cambian despues de crearse. List.of\r\ndevuelve lista inmutable; transformar con stream+collect crea otra lista en lugar\r\nde alterar la original.",
-        },
-        {
-          kind: "p",
-          texto: "Por que importa en PF? Codigo mas facil de razonar, testear y paralelizar.\r\nSi no hay estado compartido mutando, dos hilos no se pisan.",
-        },
-        {
-          kind: "p",
-          texto: "Anti-patron mostrado: forEach que hace add en lista externa. Funciona en\r\nsecuencial pero es fragil y incorrecto en parallelStream.",
-        },
-        {
-          kind: "code",
-          archivo: "U01_FuncionesPurasyInmutabilidadIntro.java",
+          archivo: "U02_FuncionesPurasyInmutabilidad.java",
           codigo: `import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class U01_FuncionesPurasyInmutabilidadIntro {
-
-    public static int cuadrado(int x) {
-        return x * x;
-    }
+public class U02_FuncionesPurasyInmutabilidad {
 
     private static int contadorGlobal = 0;
+
+    public static int cuadrado(int numero) {
+        return numero * numero;
+    }
 
     public static int fImpura() {
         return 2 * contadorGlobal;
@@ -10416,130 +16551,207 @@ public class U01_FuncionesPurasyInmutabilidadIntro {
     }
 
     public static void main(String[] args) {
+        List<String> nombres;
+        List<String> mal;
+        List<String> bien;
+        List<String> inmutable;
+
+        nombres = List.of("ana", "bob");
+        mal = new ArrayList<>();
+        inmutable = List.of("John");
+
         System.out.println("Pura cuadrado(5): " + cuadrado(5));
 
-        List<String> nombres = List.of("ana", "bob");
-        List<String> mal = new ArrayList<>();
         nombres.stream()
                 .map(String::toUpperCase)
                 .forEach(mal::add);
         System.out.println("Impuro (forEach + add externo): " + mal);
 
-        List<String> bien = nombres.stream()
+        bien = nombres.stream()
                 .map(String::toUpperCase)
                 .collect(Collectors.toList());
         System.out.println("Preferible collect: " + bien);
 
-        final List<String> inmutable = List.of("John");
         System.out.println("List.of es inmutable: " + inmutable);
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U01 MonadasIntro",
+          texto: "U03 TransparenciaReferencial",
         },
         {
           kind: "p",
-          texto: "Que es una monada (idea practica)? Un patron para encadenar computaciones\r\ncuando cada paso puede \"fallar\" o producir un contexto especial: valor opcional,\r\nasincronia, error... Sin anidar if-null o callbacks infinitos.",
+          texto: "Teoria: transparencia referencial (PDF diapos 32).",
         },
         {
           kind: "p",
-          texto: "- valor que puede faltar.",
+          texto: "Que es: si una expresion es pura, puedes reemplazarla por su valor calculado sin cambiar el comportamiento del programa. Ejemplo: sumaPura(3, 4) es intercambiable por 7 en cualquier sitio.",
         },
         {
           kind: "p",
-          texto: "- valor que llegara mas tarde (async).",
+          texto: "Por que importa: facilita la optimizacion del compilador, el razonamiento humano y el paralelismo. No dependes de \"cuando\" se evaluo si el resultado es fijo.",
         },
         {
           kind: "p",
-          texto: "Operaciones tipicas: \"envolver\" un valor, \"map\" transformarlo dentro del\r\ncontexto, \"flatMap\" encadenar otro paso que tambien devuelve el contexto.",
+          texto: "Contraejemplo: Math.random() no es transparente. Dos llamadas no producen el mismo valor y no puedes sustituir la llamada por una constante.",
         },
         {
           kind: "code",
-          archivo: "U01_MonadasIntro.java",
-          codigo: `import java.util.Optional;
-import java.util.concurrent.CompletableFuture;
+          archivo: "U03_TransparenciaReferencial.java",
+          codigo: `public class U03_TransparenciaReferencial {
 
-public class U01_MonadasIntro {
+    public static int sumaPura(int sumandoA, int sumandoB) {
+        return sumandoA + sumandoB;
+    }
+
+    public static int aleatorioImpuro() {
+        return (int) (Math.random() * 100);
+    }
 
     public static void main(String[] args) {
-        Optional<String> nombre = Optional.of("Ana");
-        Optional<String> saludo = nombre.map(texto -> "Hola, " + texto);
-        System.out.println("Optional map: " + saludo.orElse("?"));
+        int sumandoA;
+        int sumandoB;
+        int resultadoLlamada;
+        int resultadoEsperado;
 
-        CompletableFuture<String> futuro = CompletableFuture
-                .supplyAsync(() -> "datos")
-                .thenApply(d -> d.toUpperCase());
-        System.out.println("CompletableFuture: " + futuro.join());
+        sumandoA = 3;
+        sumandoB = 4;
+        resultadoLlamada = sumaPura(sumandoA, sumandoB);
+        resultadoEsperado = 7;
+
+        System.out.println("sumaPura(3, 4) == 7 (intercambiable): " + (resultadoLlamada == resultadoEsperado));
+
+        System.out.println("aleatorioImpuro cambia en cada llamada (no transparente): "
+                + aleatorioImpuro() + " frente a " + aleatorioImpuro());
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U01 ParadigmaFuncionalIntro",
+          texto: "U04 FuncionesOrdenSuperior",
         },
         {
           kind: "p",
-          texto: "Que es el paradigma funcional? Un enfoque donde el programa se entiende\r\ncomo evaluacion de funciones y transformacion de datos inmutables, minimizando\r\nestado mutable y efectos secundarios ocultos.",
+          texto: "Teoria: funciones de orden superior (PDF diapos 33-34).",
         },
         {
           kind: "p",
-          texto: "Funciones puras - misma entrada, misma salida; sin sorpresas globales.",
+          texto: "Que es una funcion de orden superior (HOF): una funcion que recibe otra funcion como parametro o que devuelve una funcion como resultado.",
         },
         {
           kind: "p",
-          texto: "Inmutabilidad - preferir datos que no cambian (List.of, final).",
+          texto: "Que es una funcion de primera clase: las funciones se tratan como valores. Se guardan en variables, se pasan a metodos y se devuelven. En Java esto llego de forma explicita con lambda e interfaces funcionales.",
         },
         {
           kind: "p",
-          texto: "Transparencia referencial - puedo sustituir una expresion por su valor.",
+          texto: "Por que se usa: parametrizas el comportamiento. Un mismo metodo checkNumberFor puede probar \"mayor que 3\", \"par\", etc. cambiando solo el Predicate que le pasas.",
         },
         {
           kind: "code",
-          archivo: "U01_ParadigmaFuncionalIntro.java",
-          codigo: `public class U01_ParadigmaFuncionalIntro {
+          archivo: "U04_FuncionesOrdenSuperior.java",
+          codigo: `import java.util.function.Function;
+import java.util.function.Predicate;
 
-    private U01_ParadigmaFuncionalIntro() {
+public class U04_FuncionesOrdenSuperior {
+
+    public static boolean checkNumberFor(double valor, Predicate<Double> condicion) {
+        return condicion.test(valor);
     }
 
     public static void main(String[] args) {
-        System.out.println("=== Principios del paradigma funcional ===");
-        System.out.println("Funciones puras e inmutabilidad -> U01_FuncionesPurasyInmutabilidadIntro.java");
-        System.out.println("Transparencia referencial        -> U01_TransparenciaReferencialIntro.java");
-        System.out.println("Funciones de orden superior      -> U01_FuncionesOrdenSuperiorIntro.java");
-        System.out.println("Monadas (Optional, Future)       -> U01_MonadasIntro.java");
-        System.out.println("Currying                         -> U01_CurrificacionIntro.java");
-        System.out.println("Recursion declarativa            -> U01_RecursionFuncionalIntro.java");
-        System.out.println();
-        System.out.println("Lee el JavaDoc de cada archivo antes de ejecutar la demo.");
+        Function<Integer, Function<Integer, Integer>> sumarN;
+        Function<Integer, Integer> sumarUno;
+        Function<String, Integer> textoAEntero;
+        Function<Integer, Integer> incrementarUno;
+
+        sumarN = incremento -> valor -> valor + incremento;
+        sumarUno = sumarN.apply(1);
+        textoAEntero = Integer::parseInt;
+        incrementarUno = numero -> numero + 1;
+
+        System.out.println("checkNumberFor(3.5, n > 3): "
+                + checkNumberFor(3.5, valor -> valor > 3.0));
+        System.out.println("textoAEntero: " + textoAEntero.apply("3"));
+        System.out.println("sumarUno: " + sumarUno.apply(6));
+        System.out.println("incrementarUno: " + incrementarUno.apply(6));
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U01 RecursionFuncionalIntro",
+          texto: "U05 Currificacion",
         },
         {
           kind: "p",
-          texto: "Que es? Resolver un problema describiendo el caso base y el caso recursivo\r\n(el problema se reduce a una version mas pequena del mismo problema). En PF puro\r\nsustituye muchos bucles while/for.",
+          texto: "Teoria: currying o currificacion (PDF diapos 36).",
         },
         {
           kind: "p",
-          texto: "Por que se usa? Expresividad sobre estructuras recursivas (arboles, listas\r\nenlazadas conceptuales) y definiciones matematicas directas (factorial, fibonacci).",
+          texto: "Que es currying: transformar una funcion de varios argumentos f(a, b) en una cadena de funciones de un argumento. f(a) devuelve una funcion que recibe b. En notacion, f(A, B) -> C se escribe f(A) -> (B -> C).",
         },
         {
           kind: "p",
-          texto: "En Java vs Haskell: Java no garantiza tail-call optimization (TCO). Recursion\r\nprofunda puede lanzar StackOverflowError; para n grande usa bucle o stream.",
+          texto: "Por que se usa en lenguajes funcionales: todas las funciones tienen un solo parametro, lo que facilita la composicion y la aplicacion parcial (fijas a y obtienes una funcion a la que solo le falta b).",
         },
         {
           kind: "p",
-          texto: "Demo: factorial y suma de array por recursion con indice.",
+          texto: "En Java: no hay currying nativo. Se simula con Function anidadas o con metodos que devuelven funciones (sumarN).",
         },
         {
           kind: "code",
-          archivo: "U01_RecursionFuncionalIntro.java",
-          codigo: `public class U01_RecursionFuncionalIntro {
+          archivo: "U05_Currificacion.java",
+          codigo: `import java.util.function.Function;
+
+public class U05_Currificacion {
+
+    public static int suma(int sumandoA, int sumandoB) {
+        return sumandoA + sumandoB;
+    }
+
+    public static Function<Integer, Function<Integer, Integer>> sumaCurry() {
+        return sumandoA -> sumandoB -> sumandoA + sumandoB;
+    }
+
+    public static void main(String[] args) {
+        Function<Integer, Integer> suma2;
+        Function<Integer, Function<Integer, Integer>> sumarN;
+        Function<Integer, Integer> sumarUno;
+
+        suma2 = sumaCurry().apply(2);
+        sumarN = incremento -> valor -> valor + incremento;
+        sumarUno = sumarN.apply(1);
+
+        System.out.println("suma(2, 3): " + suma(2, 3));
+        System.out.println("sumaCurry apply 2 y despues 3: " + suma2.apply(3));
+        System.out.println("sumarUno(5): " + sumarUno.apply(5));
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U06 RecursionFuncional",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: recursion funcional (PDF diapos 37).",
+        },
+        {
+          kind: "p",
+          texto: "Que es: resolver un problema describiendo el caso base y el caso recursivo (el problema se reduce a una version mas pequena del mismo problema). En programacion funcional pura sustituye a muchos bucles while y for.",
+        },
+        {
+          kind: "p",
+          texto: "Por que se usa: da expresividad sobre estructuras recursivas (arboles, listas enlazadas conceptuales) y definiciones matematicas directas (factorial, fibonacci).",
+        },
+        {
+          kind: "p",
+          texto: "En Java frente a Haskell: Java no garantiza la optimizacion de llamadas en cola (TCO). Una recursion muy profunda puede lanzar StackOverflowError. Para n grande usa un bucle o un stream.",
+        },
+        {
+          kind: "code",
+          archivo: "U06_RecursionFuncional.java",
+          codigo: `public class U06_RecursionFuncional {
 
     public static int factorial(int numero) {
         if (numero <= 1) {
@@ -10556,92 +16768,133 @@ public class U01_MonadasIntro {
     }
 
     public static void main(String[] args) {
+        int[] numeros;
+
+        numeros = new int[] {1, 2, 3, 4};
+
         System.out.println("factorial(5): " + factorial(5));
-        System.out.println("sumaLista: " + sumaLista(new int[] {1, 2, 3, 4}, 0));
+        System.out.println("sumaLista: " + sumaLista(numeros, 0));
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U01 TransparenciaReferencialIntro",
+          texto: "U07 Monadas",
         },
         {
           kind: "p",
-          texto: "Que es? Si una expresion es pura, puedes reemplazarla por su valor calculado\r\nsin cambiar el comportamiento del programa. Ejemplo: sumaPura(3,4) es\r\nintercambiable por 7 en cualquier sitio.",
+          texto: ": valor que puede faltar.",
         },
         {
           kind: "p",
-          texto: "Por que importa? Facilita optimizacion del compilador, razonamiento humano\r\ny paralelismo: no dependes de \"cuando\" se evaluo si el resultado es fijo.",
+          texto: ": valor que llegara mas tarde (asincrono).",
         },
         {
           kind: "p",
-          texto: "Contraejemplo: Math.random() no es transparente: dos llamadas no\r\nproducen el mismo valor; no puedes sustituir la llamada por una constante.",
+          texto: "Teoria: monadas (PDF diapos 35).",
         },
         {
           kind: "p",
-          texto: "Relacion con pureza: las funciones puras suelen ser transparentes; las\r\nimpuras (I/O, reloj, random, estado global) no.",
+          texto: "Que es una monada (idea practica): un patron para encadenar computaciones cuando cada paso puede fallar o producir un contexto especial (valor opcional, asincronia, error) sin anidar if-null ni callbacks infinitos.",
         },
         {
           kind: "code",
-          archivo: "U01_TransparenciaReferencialIntro.java",
-          codigo: `public class U01_TransparenciaReferencialIntro {
+          archivo: "U07_Monadas.java",
+          codigo: `import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 
-    public static int sumaPura(int sumandoA, int sumandoB) {
-        return sumandoA + sumandoB;
-    }
-
-    public static int aleatorioImpuro() {
-        return (int) (Math.random() * 100);
-    }
+public class U07_Monadas {
 
     public static void main(String[] args) {
-        int sumandoA = 3;
-        int sumandoB = 4;
-        int resultadoLlamada = sumaPura(sumandoA, sumandoB);
-        int resultadoEsperado = 7;
-        System.out.println("sumaPura(3,4) == 7 (intercambiable): " + (resultadoLlamada == resultadoEsperado));
+        Optional<String> nombre;
+        Optional<String> saludo;
+        CompletableFuture<String> futuro;
 
-        System.out.println("aleatorioImpuro cambia en cada llamada (no transparente): "
-                + aleatorioImpuro() + " vs " + aleatorioImpuro());
+        nombre = Optional.of("Ana");
+        saludo = nombre.map(texto -> "Hola, " + texto);
+        futuro = CompletableFuture
+                .supplyAsync(() -> "datos")
+                .thenApply(dato -> dato.toUpperCase());
+
+        System.out.println("Optional map: " + saludo.orElse("?"));
+        System.out.println("CompletableFuture: " + futuro.join());
     }
 }`,
         },
         {
-          kind: "ejercicio",
-          titulo: "Ejercicio10 PredicateCompuesto",
-          dificultad: "Medio",
-          enunciado: "Ejercicio 10 (Principios): Predicate compuesto.\r\n\r\nProposito:\r\nFiltrar con condicion compuesta reutilizando predicados unidos por and, aplicado en stream sobre lista de palabras.\r\n\r\nObjetivos de aprendizaje:\r\n  - Predicados largo y empiezaA.\r\n  - and para combinar.\r\n  - filter en stream e imprimir matches.\r\n\r\nTu tarea:\r\nFiltra palabras con al menos 3 letras que empiecen por \"a\" usando predicado compuesto e imprime resultado.\r\n\r\nSalida esperada al ejecutar main:\r\n[ana, arte]",
-          solucion: `// Tipo List y factory List.of para crear secuencias fijas de elementos.
-import java.util.List;
-// Predicate<T> devuelve boolean; se usa en filter, removeIf y composicion con and/or.
+          kind: "h3",
+          texto: "U08 Repaso",
+        },
+        {
+          kind: "p",
+          texto: "consolidar los principios del paradigma funcional antes de los ejercicios del\r\nsubtema y del repaso final de UT9.",
+        },
+        {
+          kind: "p",
+          texto: "Que repasar, en orden: 1. U01_ParadigmaFuncional: que es y por que aparece en Java. 2. U02_FuncionesPurasyInmutabilidad: pureza, collect frente a forEach mas add. 3. U03_TransparenciaReferencial: sustituir una expresion por su valor. 4. U04_FuncionesOrdenSuperior: funciones que reciben o devuelven funciones. 5. U05_Currificacion: f(a, b) convertida en f(a)(b). 6. U06_RecursionFuncional: caso base y caso recursivo. 7. U07_Monadas: encadenar con map sobre Optional y CompletableFuture.",
+        },
+        {
+          kind: "p",
+          texto: "Esta demo junta una funcion pura, una HOF, una funcion currificada y recursion en un mismo main.",
+        },
+        {
+          kind: "code",
+          archivo: "U08_Repaso.java",
+          codigo: `import java.util.List;
+import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
-public class Ejercicio10_PredicateCompuesto_RESUELTO {
+public class U08_Repaso {
+
+    private static int cuadrado(int numero) {
+        return numero * numero;
+    }
+
+    private static List<Integer> filtrarPor(List<Integer> numeros, Predicate<Integer> condicion) {
+        return numeros.stream().filter(condicion).collect(Collectors.toList());
+    }
+
+    private static int sumaRecursiva(List<Integer> numeros, int indice) {
+        if (indice >= numeros.size()) {
+            return 0;
+        }
+        return numeros.get(indice) + sumaRecursiva(numeros, indice + 1);
+    }
+
     public static void main(String[] args) {
-        // Cuatro palabras con distintas longitudes e iniciales; base para predicados compuestos.
-        List<String> palabras = List.of("sol", "ana", "arte", "b");
-        // Predicate largo: length >= 3 descarta cadenas demasiado cortas como "b".
-        Predicate<String> largo = texto -> texto.length() >= 3;
-        // Predicate empiezaA: startsWith("a") selecciona ana y arte entre otras.
-        Predicate<String> empiezaA = texto -> texto.startsWith("a");
-        // largo.and(empiezaA) exige cumplir ambos criterios a la vez.
-        Predicate<String> comp = largo.and(empiezaA);
-        // stream.filter(comp).collect imprime [ana, arte]: unica combinacion valida.
-        System.out.println(palabras.stream().filter(comp).collect(java.util.stream.Collectors.toList()));
+        List<Integer> numeros;
+        List<Integer> cuadrados;
+        List<Integer> pares;
+        Function<Integer, Function<Integer, Integer>> multiplicarPor;
+        Function<Integer, Integer> triple;
+
+        numeros = List.of(1, 2, 3, 4, 5, 6);
+        cuadrados = numeros.stream().map(U08_Repaso::cuadrado).collect(Collectors.toList());
+        pares = filtrarPor(numeros, numero -> numero % 2 == 0);
+        multiplicarPor = factor -> valor -> valor * factor;
+        triple = multiplicarPor.apply(3);
+
+        System.out.println("Funcion pura (cuadrados): " + cuadrados + " y la fuente sigue igual: " + numeros);
+        System.out.println("HOF (filtrarPor pares): " + pares);
+        System.out.println("Currying (triple de 7): " + triple.apply(7));
+        System.out.println("Recursion (suma 1..6): " + sumaRecursiva(numeros, 0));
+
+        System.out.println("\\nCuando lo domines, pasa a ejercicios/ y despues al repaso final de u05repaso.");
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio1 CollectSinEfectosSecundarios",
+          titulo: "E01 CollectSinEfectosSecundarios",
           dificultad: "Medio",
-          enunciado: "Ejercicio 1 (Principios): collect sin efectos secundarios.\r\n\r\nProposito:\r\nTransformar datos produciendo nueva coleccion sin mutar fuente ni usar variables externas en forEach, principio central del estilo funcional en Java.\r\n\r\nObjetivos de aprendizaje:\r\n  - stream + map + collect toList.\r\n  - No modificar lista original names.\r\n  - Imprimir resultado y verificar original intacta.\r\n\r\nTu tarea:\r\nPasa nombres a mayusculas con stream/collect (NO forEach con add externo). Imprime mayusculas y luego l",
+          enunciado: "OBJETIVO: Pasa nombres a mayusculas con stream/collect (NO forEach con add externo). Imprime\nmayusculas y luego la lista original sin cambios.\nSalida esperada al ejecutar main:\n[ANA, BOB, CARLOS]\n[ana, bob, carlos]",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
 import java.util.List;
 // Collectors materializa el stream en coleccion, String u otro tipo segun el terminal elegido.
 import java.util.stream.Collectors;
 
-public class Ejercicio1_CollectSinEfectosSecundarios_RESUELTO {
+public class E01_CollectSinEfectosSecundarios_Resuelto {
     public static void main(String[] args) {
         // Lista fuente en minusculas; no debe modificarse durante la transformacion funcional.
         List<String> nombres = List.of("ana", "bob", "carlos");
@@ -10656,10 +16909,10 @@ public class Ejercicio1_CollectSinEfectosSecundarios_RESUELTO {
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio2 FuncionPuraCuadrado",
+          titulo: "E02 FuncionPuraCuadrado",
           dificultad: "Medio",
-          enunciado: "Ejercicio 2 (Principios): funcion pura cuadrado.\r\n\r\nProposito:\r\nIdentificar funcion pura: mismo argumento siempre mismo resultado, sin leer ni modificar estado externo ni producir efectos secundarios.\r\n\r\nObjetivos de aprendizaje:\r\n  - Metodo estatico cuadrado(int numero).\r\n  - Solo return numero * numero.\r\n  - Llamar dos veces con mismo argumento.\r\n\r\nTu tarea:\r\nImplementa cuadrado(int) puro e imprime cuadrado(4) dos veces (debe salir 16 ambas).\r\n\r\nSalida esperada al ejecutar main:\r\n16\r\n16",
-          solucion: `public class Ejercicio2_FuncionPuraCuadrado_RESUELTO {
+          enunciado: "OBJETIVO: Implementa cuadrado(int) puro e imprime cuadrado(4) dos veces (debe salir 16 ambas).\nSalida esperada al ejecutar main:\n16\n16",
+          solucion: `public class E02_FuncionPuraCuadrado_Resuelto {
     // cuadrado(int) no lee estado global ni imprime; solo calcula numero*numero.
     static int cuadrado(int numero) { return numero * numero; }
 
@@ -10674,9 +16927,9 @@ public class Ejercicio1_CollectSinEfectosSecundarios_RESUELTO {
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio3 ForEachMaloACollect",
+          titulo: "E03 ForEachMaloACollect",
           dificultad: "Medio",
-          enunciado: "Ejercicio 3 (Principios): reescribir forEach malo a collect.\r\n\r\nProposito:\r\nAnti-patron: usar forEach para llenar lista externa; solucion idiomatica con map + collect expresando transformacion.\r\n\r\nObjetivos de aprendizaje:\r\n  - Evitar dst.add dentro de forEach.\r\n  - map toUpperCase + collect.\r\n  - Imprimir lista destino.\r\n\r\nTu tarea:\r\nTransforma src a mayusculas creando dst solo con map+collect (sin forEach que muta dst).\r\n\r\nSalida esperada al ejecutar main:\r\n[A, B]",
+          enunciado: "OBJETIVO: Transforma src a mayusculas creando dst solo con map+collect (sin forEach que muta\ndst).\nSalida esperada al ejecutar main:\n[A, B]",
           solucion: `// ArrayList mutable: permite sort in-place y reordenar elementos en memoria.
 import java.util.ArrayList;
 // Tipo List y factory List.of para crear secuencias fijas de elementos.
@@ -10684,7 +16937,7 @@ import java.util.List;
 // Collectors materializa el stream en coleccion, String u otro tipo segun el terminal elegido.
 import java.util.stream.Collectors;
 
-public class Ejercicio3_ForEachMaloACollect_RESUELTO {
+public class E03_ForEachMaloACollect_Resuelto {
     public static void main(String[] args) {
         // Lista src inmutable de dos caracteres; punto de partida del pipeline map/collect.
         List<String> src = List.of("a", "b");
@@ -10695,6 +16948,25 @@ public class Ejercicio3_ForEachMaloACollect_RESUELTO {
     }
 }`,
         },
+        {
+          kind: "ejercicio",
+          titulo: "E04 ListOf",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Crea lista fija con List.of, imprimela, intenta add(\"z\") y captura excepcion\nimprimiendo \"inmutable\".\nSalida esperada al ejecutar main:\n[x, y]\ninmutable",
+          solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
+import java.util.List;
+
+public class E04_ListOf_Resuelto {
+    public static void main(String[] args) {
+        // List.of("x","y") no permite add; intentarlo lanza UnsupportedOperationException.
+        List<String> fija = List.of("x", "y");
+        // Imprime [x, y] antes de demostrar que la lista no admite modificacion.
+        System.out.println(fija);
+        // try/catch captura excepcion al mutar lista fija e imprime mensaje inmutable.
+        try { fija.add("z"); } catch (UnsupportedOperationException e) { System.out.println("inmutable"); }
+    }
+}`,
+        },
       ],
     },
     {
@@ -10702,84 +16974,61 @@ public class Ejercicio3_ForEachMaloACollect_RESUELTO {
       unidad: "UT9 · Programación funcional",
       nivel: "Avanzado",
       slug: "repaso-funcional",
-      orden: 35,
+      orden: 38,
       titulo: "Repaso de programación funcional",
-      resumen: "Para que sirve este archivo? Checklist de conceptos antes de\r\n05-repaso/ejercicios/. Los PDF de toda la UT9 (diapos EV3 y hojas TPP) estan en\r\n05-repaso/teoria/",
+      resumen: "Teoria: repaso final de UT9 antes de los ejercicios de u05repaso.",
       lecturaMin: 8,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 RepasoProgramacionFuncionalIntro",
+          texto: "U01 RepasoProgramacionFuncional",
         },
         {
           kind: "p",
-          texto: "Para que sirve este archivo? Checklist de conceptos antes de\r\n05-repaso/ejercicios/. Los PDF de toda la UT9 (diapos EV3 y hojas TPP) estan en\r\n05-repaso/teoria/ (01_functional_prog.pdf, universidad/).\r\nEl indice general de la UT esta en 01-lambda-y-sam/teoria/ProgramacionFuncionalIntro.java.",
+          texto: "Teoria: repaso final de UT9 antes de los ejercicios de u05repaso.",
         },
         {
           kind: "p",
-          texto: "Lambda - que es, sintaxis, por que sustituye clase anonima.",
+          texto: "Para que sirve este archivo: es un checklist de conceptos antes de ejercicios/. Las diapos de UT9 estan en pf/teoria/01_functional_prog.pdf. El indice general de la unidad esta en u01lambda/teoria/U01_ProgramacionFuncional.java.",
         },
         {
           kind: "p",
-          texto: "Streams - pipeline, intermedias vs terminales, pereza, collect.",
+          texto: "Que repasar en cada subtema: 1. u01lambda: que es una lambda, su sintaxis y por que sustituye a la clase anonima. 2. u02streams: pipeline, intermedias frente a terminales, pereza y collect. 3. u03optional: evitar null, orElse y map. 4. u04principios: pureza, collect frente a forEach mas add, List.of inmutable.",
         },
         {
           kind: "p",
-          texto: "Optional - evitar null, orElse, map.",
+          texto: "Extra recomendado: reduce, composicion (andThen, Predicate.and) y parallelStream si viste UT6.",
         },
         {
           kind: "code",
-          archivo: "U01_RepasoProgramacionFuncionalIntro.java",
-          codigo: `public class U01_RepasoProgramacionFuncionalIntro {
+          archivo: "U01_RepasoProgramacionFuncional.java",
+          codigo: `public class U01_RepasoProgramacionFuncional {
 
-    private U01_RepasoProgramacionFuncionalIntro() {
+    private U01_RepasoProgramacionFuncional() {
     }
 
     public static void main(String[] args) {
         System.out.println("=== Repaso UT9 Programacion funcional ===");
-        System.out.println("[ ] LambdaIntro.java              - que es lambda y por que");
-        System.out.println("[ ] StreamsFundamentosIntro.java  - stream vs bucles");
-        System.out.println("[ ] OptionalIntro.java              - Optional vs null");
-        System.out.println("[ ] FuncionesPurasyInmutabilidadIntro - pureza y collect");
+        System.out.println("[ ] u01lambda/teoria/U02_Lambda.java                       - que es lambda y por que");
+        System.out.println("[ ] u02streams/teoria/U01_StreamsFundamentos.java          - stream frente a bucles");
+        System.out.println("[ ] u03optional/teoria/U01_Optional.java                   - Optional frente a null");
+        System.out.println("[ ] u04principios/teoria/U02_FuncionesPurasyInmutabilidad.java - pureza y collect");
         System.out.println();
-        System.out.println("Extra: StreamsReduceIntro, ComposicionFuncionalIntro, StreamsParalelosIntro");
+        System.out.println("Extra: U06_StreamsReduce, U02_ComposicionFuncional, U07_StreamsParalelos");
         System.out.println();
-        System.out.println("Cuando marques todo, pasa a 05-repaso/ejercicios/");
+        System.out.println("Cuando marques todo, pasa a u05repaso/ejercicios/");
     }
 }`,
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio10 RepasoFinalCombinado2",
+          titulo: "E01 RepasoMixto",
           dificultad: "Medio",
-          enunciado: "Repaso 10: combinado Optional + stream.\r\n\r\nProposito:\r\nIntegrar busqueda en lista con stream/findFirst/orElse y posterior Optional sobre longitud de cadena.\r\n\r\nObjetivos de aprendizaje:\r\n  - stream filter findFirst orElse.\r\n  - Optional map length.\r\n  - Dos println en main.\r\n\r\nTu tarea:\r\nBusca usuario \"car\" en lista (no existe -> \"?\"). Imprime usuario y longitud o 0 si no hay valor util.\r\n\r\nSalida esperada al ejecutar main:\r\n?\r\n0",
-          solucion: `// Tipo List y factory List.of para crear secuencias fijas de elementos.
-import java.util.List;
-// Clase Optional para encadenar map/filter/flatMap sin NullPointerException.
-import java.util.Optional;
-
-public class Ejercicio10_RepasoFinalCombinado2_RESUELTO {
-    public static void main(String[] args) {
-        // Lista de usuarios ana y bob; buscaremos "car" que no existe.
-        List<String> users = List.of("ana", "bob");
-        // stream filter findFirst orElse devuelve ? cuando no hay coincidencia exacta.
-        String usuarioEncontrado = users.stream().filter(usuario -> usuario.equals("car")).findFirst().orElse("?");
-        // Muestra ?: usuario buscado no esta en la lista de usuarios.
-        System.out.println(usuarioEncontrado);
-        // Optional map length sobre null devuelve 0 via orElse cuando no hay valor util.
-        System.out.println(Optional.ofNullable(usuarioEncontrado.equals("?") ? null : usuarioEncontrado).map(String::length).orElse(0));
-    }
-}`,
-        },
-        {
-          kind: "ejercicio",
-          titulo: "Ejercicio1 RepasoMixto",
-          dificultad: "Medio",
-          enunciado: "Repaso 1: pipeline mixto filter, map y reduce.\r\n\r\nProposito:\r\nIntegrar tres operaciones stream en un ejercicio de repaso: filtrar, transformar y agregar numericamente.\r\n\r\nObjetivos de aprendizaje:\r\n  - filter numeros > 5.\r\n  - map cuadrado n*n.\r\n  - reduce suma e imprimir.\r\n\r\nTu tarea:\r\nCalcula suma de cuadrados de numeros mayores que 5 de la lista e imprime (6^2 + 8^2 + 9^2 = 36+64+81=181).\r\n\r\nSalida esperada al ejecutar main:\r\n181",
+          enunciado: "OBJETIVO: Calcula suma de cuadrados de numeros mayores que 5 de la lista e imprime (6^2 + 8^2 +\n9^2 = 36+64+81=181).\nSalida esperada al ejecutar main:\n181",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
 import java.util.List;
 
-public class Ejercicio1_RepasoMixto_RESUELTO {
+public class E01_RepasoMixto_Resuelto {
     public static void main(String[] args) {
         // Mezcla de valores; algunos superan 5 y seran contados por el filter.
         List<Integer> numeros = List.of(1, 3, 6, 8, 2, 9);
@@ -10792,9 +17041,9 @@ public class Ejercicio1_RepasoMixto_RESUELTO {
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio2 LambdaSort",
+          titulo: "E02 LambdaSort",
           dificultad: "Medio",
-          enunciado: "Repaso 2: ordenacion con lambda.\r\n\r\nProposito:\r\nRepasar Collections.sort con lambda en enteros en orden ascendente.\r\n\r\nObjetivos de aprendizaje:\r\n  - ArrayList mutable.\r\n  - Comparator lambda a - b.\r\n  - Imprimir ordenado.\r\n\r\nTu tarea:\r\nOrdena nums ascendente con Collections.sort y lambda; imprime [1, 5, 9].\r\n\r\nSalida esperada al ejecutar main:\r\n[1, 5, 9]",
+          enunciado: "OBJETIVO: Ordena nums ascendente con Collections.sort y lambda; imprime [1, 5, 9].\nSalida esperada al ejecutar main:\n[1, 5, 9]",
           solucion: `// ArrayList mutable: permite sort in-place y reordenar elementos en memoria.
 import java.util.ArrayList;
 // Collections.sort ordena in-place; la lambda define el criterio de comparacion entre elementos.
@@ -10802,7 +17051,7 @@ import java.util.Collections;
 // Tipo List y factory List.of para crear secuencias fijas de elementos.
 import java.util.List;
 
-public class Ejercicio2_LambdaSort_RESUELTO {
+public class E02_LambdaSort_Resuelto {
     public static void main(String[] args) {
         // ArrayList mutable con tres enteros desordenados lista para Collections.sort.
         List<Integer> numeros = new ArrayList<>(List.of(5, 1, 9));
@@ -10815,13 +17064,13 @@ public class Ejercicio2_LambdaSort_RESUELTO {
         },
         {
           kind: "ejercicio",
-          titulo: "Ejercicio3 StreamCount",
+          titulo: "E03 StreamCount",
           dificultad: "Medio",
-          enunciado: "Repaso 3: contar palabras largas.\r\n\r\nProposito:\r\nUsar count tras filter sobre Stream de String por criterio de longitud.\r\n\r\nObjetivos de aprendizaje:\r\n  - filter length >= 5.\r\n  - count terminal.\r\n  - Imprimir conteo.\r\n\r\nTu tarea:\r\nCuenta palabras con al menos 5 caracteres e imprime (programacion cumple).\r\n\r\nSalida esperada al ejecutar main:\r\n1",
+          enunciado: "OBJETIVO: Cuenta palabras con al menos 5 caracteres e imprime (programacion cumple).\nSalida esperada al ejecutar main:\n1",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
 import java.util.List;
 
-public class Ejercicio3_StreamCount_RESUELTO {
+public class E03_StreamCount_Resuelto {
     public static void main(String[] args) {
         // Tres palabras de distinta longitud; solo programacion tiene >= 5 caracteres.
         List<String> palabras = List.of("sol", "programacion", "pf");
@@ -10829,6 +17078,23 @@ public class Ejercicio3_StreamCount_RESUELTO {
         long c = palabras.stream().filter(texto -> texto.length() >= 5).count();
         // Muestra 1: una sola palabra (programacion) cumple el criterio de longitud.
         System.out.println(c);
+    }
+}`,
+        },
+        {
+          kind: "ejercicio",
+          titulo: "E04 OptionalOrElse",
+          dificultad: "Medio",
+          enunciado: "OBJETIVO: Obtiene valor de Optional creado desde null con orElse \"NA\" e imprime.\nSalida esperada al ejecutar main:\nNA",
+          solucion: `// Clase Optional para encadenar map/filter/flatMap sin NullPointerException.
+import java.util.Optional;
+
+public class E04_OptionalOrElse_Resuelto {
+    public static void main(String[] args) {
+        // ofNullable(null).orElse("NA") sustituye ausencia de referencia por NA.
+        String r = Optional.<String>ofNullable(null).orElse("NA");
+        // Muestra NA: valor por defecto cuando no hay String presente en el Optional.
+        System.out.println(r);
     }
 }`,
         },

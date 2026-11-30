@@ -9,13 +9,13 @@ package ev1.ut1_fundamentosjava.u03comentariosestilo.teoria;
  * Este mismo comentario es un ejemplo: se usa para documentar los fragmentos
  * de codigo mas importantes de un programa.
  *
- * <p>Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, el E01.</p>
+ * Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, de E01 a E10.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U01_Comentarios {
     public static void main(String[] args) {

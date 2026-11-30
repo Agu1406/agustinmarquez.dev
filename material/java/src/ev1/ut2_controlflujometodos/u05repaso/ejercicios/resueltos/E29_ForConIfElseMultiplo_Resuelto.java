@@ -1,22 +1,22 @@
 package ev1.ut2_controlflujometodos.u05repaso.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Del 1 al 40 muestra multiplo de 4 o no con if-else.</p>
+ * OBJETIVO: Con un for recorre del 1 al 40 y muestra si cada numero es multiplo de 4 o no con if-else.
  *
- * <br>
- *
- * <p><b>SOLUCIÓN:</b> El main del 1 al 40 muestra multiplo de 4 o no con if-else.</p>
+ * SOLUCIÓN: Un for recorre del 1 al 40; un if-else con numero % 4 == 0 elige la frase.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 29/05/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
-
 public class E29_ForConIfElseMultiplo_Resuelto {
+
     public static void main(String[] args) {
-        for (int numero = 1; numero <= 40; numero++) {
+        int numero;
+
+        for (numero = 1; numero <= 40; numero++) {
             if (numero % 4 == 0) {
                 System.out.println(numero + " multiplo de 4");
             } else {

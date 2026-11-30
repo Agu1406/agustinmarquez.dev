@@ -1,26 +1,30 @@
 package ev1.ut2_controlflujometodos.u05repaso.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Recorre un String y cuenta vocales usando if.</p>
+ * OBJETIVO: Recorre con un for el String "programacion", cuenta las vocales con if y muestra el total.
  *
- * <br>
- *
- * <p><b>SOLUCIÓN:</b> El main recorre un String y cuenta vocales usando if.</p>
+ * SOLUCIÓN: Un for recorre cada posicion del texto con charAt; un if compara la letra (en minuscula) con a, e, i, o, u y suma al contador de vocales.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 29/05/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
-
 public class E08_ForConIfVocales_Resuelto {
+
     public static void main(String[] args) {
-        String texto = "programacion";
-        int vocales = 0;
-        for (int posicion = 0; posicion < texto.length(); posicion++) {
-            char c = Character.toLowerCase(texto.charAt(posicion));
-            if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {
+        String texto;
+        int vocales;
+        int posicion;
+        char letra;
+
+        texto = "programacion";
+        vocales = 0;
+
+        for (posicion = 0; posicion < texto.length(); posicion++) {
+            letra = Character.toLowerCase(texto.charAt(posicion));
+            if (letra == 'a' || letra == 'e' || letra == 'i' || letra == 'o' || letra == 'u') {
                 vocales++;
             }
         }

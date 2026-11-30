@@ -3,26 +3,25 @@ package ev2.ut5_pooexcepcionesio.u02excepciones.teoria;
 /**
  * Teoria: {@code throw}, {@code throws} y excepciones propias.
  *
- * <p><b>Objetivo:</b> lanzar excepciones cuando una regla de negocio no se cumple y
- * declarar metodos que pueden fallar con {@code throws}.</p>
+ * OBJETIVO: lanzar excepciones cuando una regla de negocio no se cumple y declarar metodos
+ * que pueden fallar con {@code throws}.
  *
- * <ul>
- *   <li><b>Unchecked</b> ({@link RuntimeException} y subclases, p. ej.
- *       {@link IllegalArgumentException}): no obligan a {@code throws} ni a capturar.</li>
- *   <li><b>Checked</b> (extienden {@link Exception} pero no RuntimeException):
- *       el compilador exige {@code try-catch} o {@code throws} en la cabecera.</li>
- * </ul>
+ * Unchecked ({@link RuntimeException} y subclases, por ejemplo
+ * {@link IllegalArgumentException}): no obligan a {@code throws} ni a capturar.
  *
- * <p>Indice: {@link U01_ExcepcionesIntro}. Anterior: {@link U03_TryCatchFinallyIntro}.
- * Siguiente: {@link U05_ExcepcionesYPooDemo}.</p>
+ * Checked (extienden {@link Exception} pero no {@code RuntimeException}): el compilador exige
+ * {@code try-catch} o {@code throws} en la cabecera del metodo.
+ *
+ * Indice: {@link U01_Excepciones}. Anterior: {@link U03_TryCatchFinally}.
+ * Siguiente: {@link U05_ExcepcionesYPooDemo}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 06/09/2026
- * @see U03_TryCatchFinallyIntro
+ * @see U03_TryCatchFinally
  * @see U05_ExcepcionesYPooDemo
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U04_ThrowThrowsYExcepcionesPropias {
 
@@ -76,10 +75,12 @@ public class U04_ThrowThrowsYExcepcionesPropias {
     }
 
     private static void ejemploDivisionConReglas(int dividendo, int divisor) {
-        System.out.println("3) Varias reglas con throw (como ejercicio 11)");
+        double resultado;
+
+        System.out.println("3) Varias reglas con throw (como E11)");
         System.out.println("   Operacion: " + dividendo + " / " + divisor);
         try {
-            double resultado = dividirConReglas(dividendo, divisor);
+            resultado = dividirConReglas(dividendo, divisor);
             System.out.println("   Resultado: " + resultado);
         } catch (IllegalArgumentException e) {
             System.out.println("   Error de validacion: " + e.getMessage());

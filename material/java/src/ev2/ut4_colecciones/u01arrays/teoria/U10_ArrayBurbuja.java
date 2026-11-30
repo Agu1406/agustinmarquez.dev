@@ -5,16 +5,16 @@ import java.util.Random;
 /**
  * Teoria: ordenar un array con el algoritmo de burbuja.
  *
- * <p><b>Objetivo:</b> recorrer el array varias veces intercambiando pares
+ * Objetivo: recorrer el array varias veces intercambiando pares
  * adyacentes desordenados hasta dejarlo ascendente. Practica en
  * {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, el E12
- * ({@code E12_ArrayOrdenarBurbuja}).</p>
+ * ({@code E12_ArrayOrdenarBurbuja}).
  *
  * @author Agustin. A. Marquez. Pina
  * @since 05/09/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U10_ArrayBurbuja {
 

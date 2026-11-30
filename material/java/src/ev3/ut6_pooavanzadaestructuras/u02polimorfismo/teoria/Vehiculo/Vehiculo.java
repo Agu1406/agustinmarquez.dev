@@ -3,8 +3,8 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Vehiculo;
 /**
  * Superclase abstracta de vehiculos (datos comunes + {@code acelerar()} polimorfico).
  *
- * <p>Los constructores ilustran tres patrones habituales: todos los argumentos,
- * algunos (con valor por defecto) y ninguno.</p>
+ * Los constructores ilustran tres patrones habituales: todos los argumentos,
+ * algunos (con valor por defecto) y ninguno.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 11/10/2026
@@ -13,7 +13,7 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Vehiculo;
  * @see Main
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public abstract class Vehiculo {
 
@@ -25,7 +25,7 @@ public abstract class Vehiculo {
     private Boolean motorEncendido;
 
     /**
-     * AllArgsConstructor: pide <b>todos</b> los datos/argumentos de la clase
+     * AllArgsConstructor: pide todos los datos/argumentos de la clase
      * para instanciar un objeto nuevo.
      */
     public Vehiculo(String matricula, String color, String marca,
@@ -39,7 +39,7 @@ public abstract class Vehiculo {
     }
 
     /**
-     * AnyArgsConstructor: pide <b>algunos</b> datos/argumentos (no todos).
+     * AnyArgsConstructor: pide algunos datos/argumentos (no todos).
      * Aqui {@code motorEncendido} recibe un valor por defecto ({@code false}).
      */
     public Vehiculo(String matricula, String color, String marca,

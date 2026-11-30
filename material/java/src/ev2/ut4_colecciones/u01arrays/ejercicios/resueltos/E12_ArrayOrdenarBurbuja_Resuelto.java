@@ -1,17 +1,21 @@
 package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Ordena un array de menor a mayor usando dos bucles for anidados y comparando elementos contiguos. int[] ejemplo = {5, 2, 8, 1, 9, 3} Antes: [5][2][8][1][9][3] Despues: [1][2][3][5][8][9]</p>
+ * OBJETIVO: Ordena un array de menor a mayor usando dos bucles for anidados y comparando elementos
+ * contiguos.
  *
- * <br>
+ * int[] ejemplo = {5, 2, 8, 1, 9, 3}
+ * Antes: [5][2][8][1][9][3]
+ * Despues: [1][2][3][5][8][9]
  *
- * <p><b>SOLUCIÓN:</b> Dos for anidados comparan vecinos de {5, 2, 8, 1, 9, 3} y los intercambian si estan desordenados.</p>
+ * SOLUCIÓN: Dos for anidados comparan vecinos de {5, 2, 8, 1, 9, 3} y los intercambian si estan
+ * desordenados.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 14/06/2025
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E12_ArrayOrdenarBurbuja_Resuelto {
     
@@ -20,10 +24,12 @@ public class E12_ArrayOrdenarBurbuja_Resuelto {
      * @param array Array a ordenar (se modifica)
      */
     public static void ordenarBurbuja(int[] array) {
+        int auxiliar;
+
         for (int pasada = 0; pasada < array.length - 1; pasada++) {
             for (int indice = 0; indice < array.length - 1 - pasada; indice++) {
                 if (array[indice] > array[indice + 1]) {
-                    int auxiliar = array[indice];
+                    auxiliar = array[indice];
                     array[indice] = array[indice + 1];
                     array[indice + 1] = auxiliar;
                 }

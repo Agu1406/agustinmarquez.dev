@@ -1,17 +1,20 @@
 package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Devuelve un nuevo array con cada valor una sola vez, en el orden en que aparece por primera vez en el array original. Original = [4][6][5][4][2][6][8][5] Sin duplicados = [4][6][5][2][8]</p>
+ * OBJETIVO: Devuelve un nuevo array con cada valor una sola vez, en el orden en que aparece por
+ * primera vez en el array original.
  *
- * <br>
+ * Original = [4][6][5][4][2][6][8][5]
+ * Sin duplicados = [4][6][5][2][8]
  *
- * <p><b>SOLUCIÓN:</b> eliminarDuplicados recorre {4, 6, 5, 4, 2, 6, 8, 5} y copia un valor solo si aun no esta en el resultado.</p>
+ * SOLUCIÓN: eliminarDuplicados recorre {4, 6, 5, 4, 2, 6, 8, 5} y copia un valor solo si aun no
+ * esta en el resultado.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 14/06/2025
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E14_ArrayEliminarDuplicados_Resuelto {
     
@@ -41,6 +44,7 @@ public class E14_ArrayEliminarDuplicados_Resuelto {
     public static int[] eliminarDuplicados(int[] array) {
         int[] auxiliar = new int[array.length];
         int cantidadUnicos = 0;
+        int[] resultado;
         
         for (int indice = 0; indice < array.length; indice++) {
             if (!contiene(auxiliar, cantidadUnicos, array[indice])) {
@@ -49,7 +53,7 @@ public class E14_ArrayEliminarDuplicados_Resuelto {
             }
         }
         
-        int[] resultado = new int[cantidadUnicos];
+        resultado = new int[cantidadUnicos];
         for (int indice = 0; indice < cantidadUnicos; indice++) {
             resultado[indice] = auxiliar[indice];
         }

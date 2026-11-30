@@ -3,11 +3,11 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Cuenta;
 /**
  * Superclase abstracta de cuentas bancarias (enfoque polimorfismo).
  *
- * <p><b>Objetivo:</b> contrato comun {@code retirar(double)} para tratar
- * {@link CuentaAhorro} y {@link CuentaCredito} de forma uniforme.</p>
+ * Objetivo: contrato comun {@code retirar(double)} para tratar
+ * {@link CuentaAhorro} y {@link CuentaCredito} de forma uniforme.
  *
- * <p>Misma idea de dominio que {@code U01_Abstraccion/Cuenta/}, aqui usada para
- * practicar array de supertipo y enlace dinamico.</p>
+ * Misma idea de dominio que {@code U01_Abstraccion/Cuenta/}, aqui usada para
+ * practicar array de supertipo y enlace dinamico.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 11/10/2026
@@ -16,7 +16,7 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Cuenta;
  * @see Main
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public abstract class Cuenta {
 

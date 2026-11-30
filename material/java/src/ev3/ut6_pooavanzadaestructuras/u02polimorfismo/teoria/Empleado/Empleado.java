@@ -3,8 +3,8 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Empleado;
 /**
  * Superclase abstracta de empleados.
  *
- * <p>Constructores AllArgs / AnyArgs (edad desconocida) / NoArgs.
- * Contrato polimorfico: {@link #calcularNomina()}.</p>
+ * Constructores AllArgs / AnyArgs (edad desconocida) / NoArgs.
+ * Contrato polimorfico: {@link #calcularNomina()}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 11/10/2026
@@ -13,7 +13,7 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Empleado;
  * @see Main
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public abstract class Empleado {
 

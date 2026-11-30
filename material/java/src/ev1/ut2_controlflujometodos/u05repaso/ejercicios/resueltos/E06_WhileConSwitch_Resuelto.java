@@ -1,22 +1,22 @@
 package ev1.ut2_controlflujometodos.u05repaso.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Recorre meses 1..12 y muestra nombre de mes con switch.</p>
+ * OBJETIVO: Con un while recorre los meses 1..12 y muestra el nombre de cada mes con switch.
  *
- * <br>
- *
- * <p><b>SOLUCIÓN:</b> El main recorre meses 1..12 y muestra nombre de mes con switch.</p>
+ * SOLUCIÓN: Un while recorre los codigos de mes; un switch devuelve el nombre y el default marca un mes invalido. El contador sube al final de cada vuelta.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 29/05/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
-
 public class E06_WhileConSwitch_Resuelto {
+
     public static void main(String[] args) {
-        int mes = 1;
+        int mes;
+
+        mes = 1;
         while (mes <= 12) {
             switch (mes) {
                 case 1 -> System.out.println("Enero");

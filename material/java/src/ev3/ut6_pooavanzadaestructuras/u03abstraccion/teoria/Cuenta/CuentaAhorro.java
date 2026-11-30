@@ -2,10 +2,10 @@ package ev3.ut6_pooavanzadaestructuras.u03abstraccion.teoria.Cuenta;
 
 /**
  * Cuenta de ahorro: hereda de {@link Cuenta} e implementa {@code retirar} con
- * <b>limite diario</b> y sin permitir saldo negativo.
+ * limite diario y sin permitir saldo negativo.
  *
- * <p>Todo lo comun (titular, cotitular, depositar, toString) ya viene de la abstracta.
- * Aqui solo anadimos lo propio del ahorro y cumplimos el contrato abstracto.</p>
+ * Todo lo comun (titular, cotitular, depositar, toString) ya viene de la abstracta.
+ * Aqui solo anadimos lo propio del ahorro y cumplimos el contrato abstracto.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 18/09/2026
@@ -14,7 +14,7 @@ package ev3.ut6_pooavanzadaestructuras.u03abstraccion.teoria.Cuenta;
  * @see U01_AbstraccionIntro
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class CuentaAhorro extends Cuenta {
 

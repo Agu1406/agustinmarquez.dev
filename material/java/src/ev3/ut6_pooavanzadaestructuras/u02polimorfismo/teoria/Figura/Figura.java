@@ -3,8 +3,8 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Figura;
 /**
  * Superclase abstracta de figuras geometricas.
  *
- * <p><b>Objetivo:</b> contrato comun {@code calcularArea()} para tratar Circulo y
- * Rectangulo de forma uniforme (polimorfismo).</p>
+ * Objetivo: contrato comun {@code calcularArea()} para tratar Circulo y
+ * Rectangulo de forma uniforme (polimorfismo).
  *
  * @author Agustin. A. Marquez. Pina
  * @since 18/09/2026
@@ -13,7 +13,7 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Figura;
  * @see Main
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public abstract class Figura {
 

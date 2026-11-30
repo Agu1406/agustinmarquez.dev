@@ -3,8 +3,8 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Cuenta;
 /**
  * Teoria: polimorfismo con cuentas bancarias.
  *
- * <p>Misma llamada {@code retirar(100)} sobre un array de {@link Cuenta}: ahorro
- * aplica limite diario; credito permite descubierto. Eso es enlace dinamico.</p>
+ * Misma llamada {@code retirar(100)} sobre un array de {@link Cuenta}: ahorro
+ * aplica limite diario; credito permite descubierto. Eso es enlace dinamico.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 11/10/2026
@@ -13,7 +13,7 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Cuenta;
  * @see CuentaCredito
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Main {
 

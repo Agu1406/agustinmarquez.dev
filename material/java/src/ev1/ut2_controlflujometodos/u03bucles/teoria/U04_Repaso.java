@@ -1,22 +1,13 @@
 package ev1.ut2_controlflujometodos.u03bucles.teoria;
 
 /**
- * Teoria: cuando usar {@code while}, {@code do-while} o {@code for}.
+ * OBJETIVO: Elegir while, do-while o for según el problema.
  *
- * Objetivo: elegir el bucle adecuado segun el problema, no memorizar un solo tipo.
+ * - while: la condición puede no cumplirse nunca.
+ * - do-while: al menos una ejecución.
+ * - for: repeticiones con índice o rango conocido.
  *
- * 
- *   - while - repeticiones dependientes de una condicion que puede no ejecutarse nunca.
- *   - do-while - al menos una ejecucion obligatoria antes de comprobar la condicion.
- *   - for - repeticiones conocidas o indice sobre un rango (0..n, recorridos fijos).
- * 
- *
- * Control de flujo dentro del bucle: {@code break} (salir del bucle),
- * {@code continue} (saltar a la siguiente iteracion).
- *
- * Ejercicios en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}:
- * while del E01 al E10, do-while del E11 al E20 y for del E21 al E30.
- * Demos: {@link U01_While}, {@link U02_DoWhile}, {@link U03_For}.
+ * También {@code break} y {@code continue}. Demos: {@link U01_While}, {@link U02_DoWhile}, {@link U03_For}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 02/06/2026
@@ -26,6 +17,24 @@ package ev1.ut2_controlflujometodos.u03bucles.teoria;
  */
 public class U04_Repaso {
 
-    private U04_Repaso() {
+    public static void main(String[] args) {
+        int contador = 1;
+        while (contador <= 3) {
+            System.out.println("while " + contador);
+            contador++;
+        }
+
+        int intento = 0;
+        do {
+            intento++;
+            System.out.println("do-while intento " + intento);
+        } while (intento < 2);
+
+        for (int indice = 0; indice < 3; indice++) {
+            if (indice == 1) {
+                continue;
+            }
+            System.out.println("for indice " + indice);
+        }
     }
 }

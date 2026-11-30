@@ -1,17 +1,28 @@
 package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Calcula la transpuesta, la suma de la diagonal y la suma de dos matrices cuadradas. matrizA = transpuesta(matrizA) = [1][2][3] [1][4][7] [4][5][6] [2][5][8] [7][8][9] [3][6][9] Diagonal principal de matrizA: 1 + 5 + 9 = 15 matrizB = matrizA + matrizB = [9][8][7] [10][10][10] [6][5][4] [10][10][10] [3][2][1] [10][10][10]</p>
+ * OBJETIVO: Calcula la transpuesta, la suma de la diagonal y la suma de dos matrices cuadradas.
  *
- * <br>
+ * matrizA:      transpuesta(matrizA):
+ * [1][2][3]     [1][4][7]
+ * [4][5][6]     [2][5][8]
+ * [7][8][9]     [3][6][9]
  *
- * <p><b>SOLUCIÓN:</b> transpuesta cambia fila por columna, sumaDiagonalPrincipal suma la diagonal y sumarMatrices suma dos matrices celda a celda.</p>
+ * Diagonal principal de matrizA: 1 + 5 + 9 = 15
+ *
+ * matrizB:      matrizA + matrizB:
+ * [9][8][7]     [10][10][10]
+ * [6][5][4]     [10][10][10]
+ * [3][2][1]     [10][10][10]
+ *
+ * SOLUCIÓN: transpuesta cambia fila por columna, sumaDiagonalPrincipal suma la diagonal y
+ * sumarMatrices suma dos matrices celda a celda.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 14/06/2025
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E26_ArrayBidimensionalOperaciones_Resuelto {
     
@@ -36,7 +47,7 @@ public class E26_ArrayBidimensionalOperaciones_Resuelto {
     }
     
     /**
-     * Suma los elementos de la diagonal principal (posiciones [i][i]).
+     * Suma los elementos de la diagonal principal (posiciones [fila][fila]).
      * @param matriz Matriz cuadrada de entrada
      * @return Suma de la diagonal principal
      */

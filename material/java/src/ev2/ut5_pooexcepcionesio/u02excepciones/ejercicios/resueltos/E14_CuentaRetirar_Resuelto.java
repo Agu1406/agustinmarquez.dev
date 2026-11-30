@@ -1,22 +1,20 @@
 package ev2.ut5_pooexcepcionesio.u02excepciones.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Modela una {@code Cuenta} con saldo encapsulado y metodo
- * {@code retirar(double)} que lanza {@code IllegalArgumentException} si el importe
- * no es positivo o supera el saldo. En el {@code main}, intenta varios retiros con
- * {@code try/catch/finally}. Enlace: teoria {@code U05_ExcepcionesYPooDemo}.</p>
+ * OBJETIVO: Modela una {@code Cuenta} con saldo encapsulado y un metodo
+ * {@code retirar(double)} que lance {@code IllegalArgumentException} si el importe no es
+ * positivo o supera el saldo. En el {@code main}, intenta varios retiros con
+ * {@code try-catch-finally}. Teoria: {@code U05_ExcepcionesYPooDemo}.
  *
- * <br>
- *
- * <p><b>SOLUCIÓN:</b> La regla de negocio vive en el metodo de la clase (POO +
- * {@code throw}). El {@code main} solo orquesta y muestra el error; {@code finally}
- * confirma el cierre de cada operacion.</p>
+ * SOLUCIÓN: La regla de negocio vive en el metodo de la clase (POO mas {@code throw}). El
+ * {@code main} solo orquesta y muestra el error; el {@code finally} confirma el cierre de cada
+ * operacion.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 06/09/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E14_CuentaRetirar_Resuelto {
 
@@ -43,11 +41,13 @@ public class E14_CuentaRetirar_Resuelto {
     }
 
     public static void main(String[] args) {
-        Cuenta cuenta = new Cuenta(100);
+        Cuenta cuenta;
+
+        cuenta = new Cuenta(100);
         intentar(cuenta, 40);
         intentar(cuenta, -1);
         intentar(cuenta, 200);
-        System.out.println("Saldo final: " + cuenta.getSaldo());
+        System.out.println("\nSaldo final: " + cuenta.getSaldo());
     }
 
     private static void intentar(Cuenta cuenta, double importe) {
@@ -58,7 +58,7 @@ public class E14_CuentaRetirar_Resuelto {
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         } finally {
-            System.out.println("finally: operacion cerrada.");
+            System.out.println("Finally: operacion cerrada.");
         }
     }
 }

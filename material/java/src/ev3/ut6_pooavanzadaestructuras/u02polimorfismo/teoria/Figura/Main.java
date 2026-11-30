@@ -3,10 +3,10 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Figura;
 /**
  * Teoria: polimorfismo (misma llamada, distinto comportamiento).
  *
- * <p><b>Objetivo:</b> usar una referencia de supertipo ({@link Figura}) que apunta a
+ * Objetivo: usar una referencia de supertipo ({@link Figura}) que apunta a
  * objetos de subtipos ({@link Circulo}, {@link Rectangulo}). El metodo que se ejecuta
  * es el de la clase real del objeto (enlace dinamico). Utilizar {@code instanceof}
- * cuando haga falta bajar al tipo concreto.</p>
+ * cuando haga falta bajar al tipo concreto.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 18/09/2026
@@ -15,7 +15,7 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Figura;
  * @see Rectangulo
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Main {
 

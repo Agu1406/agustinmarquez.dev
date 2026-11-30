@@ -3,24 +3,24 @@ package ev3.ut6_pooavanzadaestructuras.u01herencia.teoria;
 /**
  * Indice UT6 POO avanzada: cada tema en su unidad (orden de estudio).
  *
- * <p><b>Objetivo:</b> ampliar POO basica (UT5) con jerarquias, en este orden:</p>
+ * Objetivo: ampliar POO basica (UT5) con jerarquias, en este orden:
  * <ol>
- *   <li>{@code u01herencia} — {@code extends}, {@code super}, {@code @Override},
- *       {@code protected} ({@code teoria/Animal/U01_HerenciaIntro})</li>
- *   <li>{@code u02polimorfismo} — array de supertipo, enlace dinamico,
- *       {@code instanceof} (Figura, Vehiculo, Cuenta, Empleado)</li>
- *   <li>{@code u03abstraccion} — {@code abstract class} / metodos abstractos</li>
- *   <li>{@code u04interfaces} — {@code interface} / {@code implements}</li>
+ *   - {@code u01herencia} — {@code extends}, {@code super}, {@code @Override},
+ *       {@code protected} ({@code teoria/Animal/U01_HerenciaIntro})
+ *   - {@code u02polimorfismo} — array de supertipo, enlace dinamico,
+ *       {@code instanceof} (Figura, Vehiculo, Cuenta, Empleado)
+ *   - {@code u03abstraccion} — {@code abstract class} / metodos abstractos
+ *   - {@code u04interfaces} — {@code interface} / {@code implements}
  * </ol>
  *
- * <p>Despues: {@code u05coleccionesestructuras}, {@code u06concurrenciamultihilo},
- * {@code u07repaso}, {@code u08examenes}.</p>
+ * Despues: {@code u05coleccionesestructuras}, {@code u06concurrenciamultihilo},
+ * {@code u07repaso}, {@code u08examenes}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 18/09/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U00_HerenciaPolimorfismoIndice {
 

@@ -1,22 +1,22 @@
 package ev3.ut6_pooavanzadaestructuras.u03abstraccion.teoria.Cuenta;
 
 /**
- * Clase <b>abstracta</b>: modelo comun de una cuenta bancaria.
+ * Clase abstracta: modelo comun de una cuenta bancaria.
  *
- * <p><b>Que significa abstract:</b></p>
- * <ul>
- *   <li>Representa la idea de "cuenta", no un producto concreto del banco.</li>
- *   <li>Puede tener atributos y metodos <em>completos</em> (constructores, getters,
- *       {@code depositar}, {@code toString}) compartidos por todas las cuentas.</li>
- *   <li>Declara metodos <em>abstractos</em> ({@link #retirar(double)}) sin cuerpo:
+ * Que significa abstract: 
+ * 
+ *   - Representa la idea de "cuenta", no un producto concreto del banco.
+ *   - Puede tener atributos y metodos completos (constructores, getters,
+ *       {@code depositar}, {@code toString}) compartidos por todas las cuentas.
+ *   - Declara metodos abstractos ({@link #retirar(double)}) sin cuerpo:
  *       cada subclase ({@link CuentaAhorro}, {@link CuentaCredito}) escribe su propia
- *       regla de negocio.</li>
- *   <li><b>No se puede</b> hacer {@code new Cuenta(...)}: el compilador lo impide.
- *       Solo se crean objetos de clases concretas hijas.</li>
- * </ul>
+ *       regla de negocio.
+ *   - No se puede hacer {@code new Cuenta(...)}: el compilador lo impide.
+ *       Solo se crean objetos de clases concretas hijas.
+ * 
  *
- * <p>Analogia: el plano generico "vehiculo" no se fabrica; se fabrican coches y motos
- * que cumplen el plano. Aqui el plano es {@code Cuenta}.</p>
+ * Analogia: el plano generico "vehiculo" no se fabrica; se fabrican coches y motos
+ * que cumplen el plano. Aqui el plano es {@code Cuenta}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 18/09/2026
@@ -25,7 +25,7 @@ package ev3.ut6_pooavanzadaestructuras.u03abstraccion.teoria.Cuenta;
  * @see U01_AbstraccionIntro
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public abstract class Cuenta {
 
@@ -81,7 +81,7 @@ public abstract class Cuenta {
     }
 
     /**
-     * Metodo <b>abstracto</b>: no tiene cuerpo aqui.
+     * Metodo abstracto: no tiene cuerpo aqui.
      * Ahorro y credito retiran con reglas distintas, por eso cada hija lo implementa.
      */
     public abstract void retirar(double cantidad);

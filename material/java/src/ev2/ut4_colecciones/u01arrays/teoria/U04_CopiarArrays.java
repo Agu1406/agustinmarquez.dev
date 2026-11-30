@@ -1,16 +1,16 @@
 package ev2.ut4_colecciones.u01arrays.teoria;
 
 /**
- * <p><b>OBJETIVO:</b> copiar un array en otro independiente (mismo tamano y valores)
- * y entender por que {@code destino = origen} no duplica el array.</p>
+ * OBJETIVO: copiar un array en otro independiente (mismo tamano y valores)
+ * y entender por que {@code destino = origen} no duplica el array.
  *
- * <p>Practica en {@code E13_ArrayCopiarFusionar}.</p>
+ * Practica en {@code E13_ArrayCopiarFusionar}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 17/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U04_CopiarArrays {
 

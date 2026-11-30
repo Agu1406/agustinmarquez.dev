@@ -3,8 +3,8 @@ package ev3.ut6_pooavanzadaestructuras.u01herencia.teoria.Animal;
 /**
  * Superclase de la jerarquia de animales.
  *
- * <p><b>Objetivo:</b> atributos {@code protected} (visibles en subclases), constructor
- * y metodo {@code hacerSonido()} pensado para sobrescribirse.</p>
+ * Objetivo: atributos {@code protected} (visibles en subclases), constructor
+ * y metodo {@code hacerSonido()} pensado para sobrescribirse.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 18/09/2026
@@ -13,7 +13,7 @@ package ev3.ut6_pooavanzadaestructuras.u01herencia.teoria.Animal;
  * @see U01_HerenciaIntro
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Animal {
 

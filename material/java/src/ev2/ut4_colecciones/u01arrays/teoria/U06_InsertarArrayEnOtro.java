@@ -1,16 +1,16 @@
 package ev2.ut4_colecciones.u01arrays.teoria;
 
 /**
- * <p><b>OBJETIVO:</b> copiar un array pequeno dentro de uno mas grande a partir
- * de una posicion de inicio, sin salirse y dejando el resto del destino intacto.</p>
+ * OBJETIVO: copiar un array pequeno dentro de uno mas grande a partir
+ * de una posicion de inicio, sin salirse y dejando el resto del destino intacto.
  *
- * <p>Practica en {@code E31_ArrayInsertarEnDestino}.</p>
+ * Practica en {@code E31_ArrayInsertarEnDestino}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 17/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U06_InsertarArrayEnOtro {
 

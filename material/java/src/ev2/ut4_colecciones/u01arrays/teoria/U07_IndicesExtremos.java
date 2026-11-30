@@ -1,17 +1,17 @@
 package ev2.ut4_colecciones.u01arrays.teoria;
 
 /**
- * <p><b>OBJETIVO:</b> localizar la primera posicion del minimo y la ultima del
- * maximo, y calcular una media saltando esas dos posiciones (estilo U2A9).</p>
+ * OBJETIVO: localizar la primera posicion del minimo y la ultima del
+ * maximo, y calcular una media saltando esas dos posiciones (estilo U2A9).
  *
- * <p>Practica en {@code E32_ArrayPrimeraMinUltimaMax} y en la practica
- * Galicia CIFP JudgesScore (U2A9).</p>
+ * Practica en {@code E32_ArrayPrimeraMinUltimaMax} y en la practica
+ * Galicia CIFP JudgesScore (U2A9).
  *
  * @author Agustin. A. Marquez. Pina
  * @since 17/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U07_IndicesExtremos {
 

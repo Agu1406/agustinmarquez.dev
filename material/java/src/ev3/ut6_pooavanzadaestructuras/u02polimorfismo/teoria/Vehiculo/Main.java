@@ -3,10 +3,10 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Vehiculo;
 /**
  * Teoria: polimorfismo con vehiculos (misma llamada, distinto comportamiento).
  *
- * <p><b>Objetivo:</b> usar una referencia de supertipo ({@link Vehiculo}) que apunta a
+ * Objetivo: usar una referencia de supertipo ({@link Vehiculo}) que apunta a
  * objetos de subtipos ({@link Coche}, {@link Moto}). Al llamar {@code acelerar()} se
  * ejecuta la version de la clase real (enlace dinamico). Utilizar {@code instanceof}
- * cuando haga falta bajar al tipo concreto.</p>
+ * cuando haga falta bajar al tipo concreto.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 11/10/2026
@@ -15,7 +15,7 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Vehiculo;
  * @see Moto
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Main {
 

@@ -1,16 +1,16 @@
 package ev2.ut4_colecciones.u01arrays.teoria;
 
 /**
- * <p><b>OBJETIVO:</b> sumar dos arrays de la misma longitud posicion a posicion
- * y guardar el resultado en un tercer array.</p>
+ * OBJETIVO: sumar dos arrays de la misma longitud posicion a posicion
+ * y guardar el resultado en un tercer array.
  *
- * <p>Practica en {@code E10_ArraySumarArrays}.</p>
+ * Practica en {@code E10_ArraySumarArrays}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 17/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U05_SumarArrays {
 

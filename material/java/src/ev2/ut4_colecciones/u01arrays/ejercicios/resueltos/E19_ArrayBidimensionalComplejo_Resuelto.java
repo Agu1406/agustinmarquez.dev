@@ -1,17 +1,27 @@
 package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Crea un array bidimensional de numeros enteros de 4 filas y 4 columnas y asignales valores. Crea una funcion llamada contarPares que reciba el array como parametro, use bucles for anidados y un if para contar cuantos numeros pares hay en todo el array y retorne ese numero. Llamala desde el main y muestra el resultado Array bidimensional de 4x4: Columnas [0][1][2][3] Fila [0] [ ][ ][ ][ ] Fila [1] [ ][ ][ ][ ] Fila [2] [ ][ ][ ][ ] Fila [3] [ ][ ][ ][ ] Para acceder a una posicion: array[fila][columna] Ejemplo: array[0][1] es la posicion fila 0, columna 1</p>
+ * OBJETIVO: Crea un array bidimensional de numeros enteros de 4 filas y 4 columnas y asignales
+ * valores. Crea una funcion llamada contarPares que reciba el array como parametro, use bucles for
+ * anidados y un if para contar cuantos numeros pares hay en todo el array y retorne ese numero.
+ * Llamala desde el main y muestra el resultado.
  *
- * <br>
+ * Array bidimensional de 4x4:
+ * Columnas    [0][1][2][3]
+ * Fila [0]    [ ][ ][ ][ ]
+ * Fila [1]    [ ][ ][ ][ ]
+ * Fila [2]    [ ][ ][ ][ ]
+ * Fila [3]    [ ][ ][ ][ ]
+ * Para acceder a una posicion: array[fila][columna]
+ * Ejemplo: array[0][1] es la posicion fila 0, columna 1.
  *
- * <p><b>SOLUCIÓN:</b> contarPares recorre la matriz 4x4 y suma 1 cuando la celda es par.</p>
+ * SOLUCIÓN: contarPares recorre la matriz 4x4 y suma 1 cuando la celda es par.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 14/06/2025
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E19_ArrayBidimensionalComplejo_Resuelto {
     
@@ -33,6 +43,8 @@ public class E19_ArrayBidimensionalComplejo_Resuelto {
     }
     
     public static void main(String[] args) {
+        int cantidadPares;
+
         // Crear array bidimensional de 4 filas y 4 columnas y asignar valores
         int[][] tablaNumeros = {
             {1, 2, 3, 4},
@@ -42,7 +54,7 @@ public class E19_ArrayBidimensionalComplejo_Resuelto {
         };
         
         // Llamar a la funcion y mostrar el resultado
-        int cantidadPares = contarPares(tablaNumeros);
+        cantidadPares = contarPares(tablaNumeros);
         System.out.println("La cantidad de numeros pares es: " + cantidadPares);
     }
 }

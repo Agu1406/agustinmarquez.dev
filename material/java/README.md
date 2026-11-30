@@ -257,7 +257,7 @@ En cada clase principal de una practica, documentar con **objetivo pedagogico**,
 |----|----------|-----------|
 | `ev1/ut1_fundamentosjava` | `u01entornojvmjdk`, `u02tiposvariablesconversion`, `u03comentariosestilo` | JVM/JDK, sintaxis, tipos, casteo, comentarios |
 | `ev1/ut2_controlflujometodos` | `u01operadoresybasicos`, `u02condicionales`, `u03bucles`, `u04metodos`, `u05repaso`, `u06depuracionaserciones` | Operadores, condicionales, bucles, metodos, depuracion |
-| `ev1/ut3_stringsyenvolventes` | *(estructura plana)* `teoria/`, `ejercicios/`, `practicas/` | String + envolventes (`U01_` inmutabilidad, `U02_` metodos, `U03_` StringBuilder, `U04_` envolventes; ejercicios 1–11 / E14 / 12–13) |
+| `ev1/ut3_stringsyenvolventes` | *(estructura plana)* `teoria/`, `ejercicios/`, `practicas/` | String + envolventes (`U01_` inmutabilidad, `U02_` metodos, `U03_` StringBuilder, `U04_` envolventes, `U05_` equals, `U06_` repaso; ejercicios E01–E50 en pares P/R: E01–10 inmutabilidad, E11–20 metodos, E21–30 StringBuilder, E31–40 envolventes, E41–50 equals) |
 
 ### EV2 - POO y colecciones (RA4, RA5, RA6)
 

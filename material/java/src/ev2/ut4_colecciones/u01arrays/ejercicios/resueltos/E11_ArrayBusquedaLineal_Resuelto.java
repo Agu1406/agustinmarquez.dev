@@ -1,17 +1,25 @@
 package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Crea un array de numeros enteros con 8 elementos y asignales valores (puede haber valores repetidos a proposito). Funciones: - buscarPosicion: devuelve el indice de la primera aparicion, o -1. - contarOcurrencias: devuelve cuantas veces aparece el valor. int[] ejemplo = {4, 6, 5, 7, 2, 6, 8, 6} Busqueda del 6: posicion 1 Ocurrencias del 6: 3 Busqueda del 99: -1</p>
+ * OBJETIVO: Crea un array de numeros enteros con 8 elementos y asignales valores (puede haber
+ * valores repetidos a proposito). Crea dos funciones:
  *
- * <br>
+ * - buscarPosicion: devuelve el indice de la primera aparicion, o -1.
+ * - contarOcurrencias: devuelve cuantas veces aparece el valor.
  *
- * <p><b>SOLUCIÓN:</b> buscarPosicion devuelve el primer indice del 6, que es 1, y -1 para el 99. contarOcurrencias cuenta las 3 apariciones del 6.</p>
+ * Ejemplo: int[] ejemplo = {4, 6, 5, 7, 2, 6, 8, 6}
+ * Busqueda del 6: posicion 1
+ * Ocurrencias del 6: 3
+ * Busqueda del 99: -1
+ *
+ * SOLUCIÓN: buscarPosicion devuelve el primer indice del 6, que es 1, y -1 para el 99.
+ * contarOcurrencias cuenta las 3 apariciones del 6.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 14/06/2025
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E11_ArrayBusquedaLineal_Resuelto {
     
@@ -50,14 +58,18 @@ public class E11_ArrayBusquedaLineal_Resuelto {
         int[] numeros = {4, 6, 5, 7, 2, 6, 8, 6};
         
         int buscado = 6;
-        int posicion = buscarPosicion(numeros, buscado);
-        int ocurrencias = contarOcurrencias(numeros, buscado);
+        int posicion;
+        int ocurrencias;
+        int inexistente = 99;
+        int posicionInexistente;
+
+        posicion = buscarPosicion(numeros, buscado);
+        ocurrencias = contarOcurrencias(numeros, buscado);
         
         System.out.println("El valor " + buscado + " esta en la posicion: " + posicion);
         System.out.println("El valor " + buscado + " aparece " + ocurrencias + " veces");
         
-        int inexistente = 99;
-        int posicionInexistente = buscarPosicion(numeros, inexistente);
+        posicionInexistente = buscarPosicion(numeros, inexistente);
         System.out.println("El valor " + inexistente + " esta en la posicion: " + posicionInexistente);
     }
 }

@@ -3,8 +3,8 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Empleado;
 /**
  * Teoria: polimorfismo con empleados y nominas.
  *
- * <p>Misma llamada {@code calcularNomina()} sobre un array de {@link Empleado}:
- * asalariado devuelve sueldo fijo; por horas multiplica horas × precio.</p>
+ * Misma llamada {@code calcularNomina()} sobre un array de {@link Empleado}:
+ * asalariado devuelve sueldo fijo; por horas multiplica horas × precio.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 11/10/2026
@@ -13,7 +13,7 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Empleado;
  * @see EmpleadoPorHoras
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Main {
 
