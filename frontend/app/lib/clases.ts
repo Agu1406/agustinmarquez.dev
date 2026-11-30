@@ -32,8 +32,8 @@ export type Clase = {
 /** Copy del hero de /clases (SEO + bio). */
 export const CLASES_HUB = {
   title: "Clases de programación online en Madrid",
-  description: `Me llamo ${LEGAL.titular}. Cursé DAW, DAM e Ingeniería Industrial y doy clases particulares online desde Madrid. Trabajo temario de Grado Superior y universitario: lenguajes, móvil, bases de datos y materias de apoyo. Hay apuntes, tests y reserva de hora; elige la asignatura abajo o entra ya en la ficha.`,
-  metaDescription: `Clases particulares de programación online en Madrid (España): Grado Superior y universitario. Apuntes, tests y reserva con ${LEGAL.titular}.`,
+  description: `Me llamo ${LEGAL.titular}. Cursé DAW, DAM e Ingeniería Industrial y doy clases particulares online desde Madrid. Trabajo temario de Grado Superior y universitario: lenguajes, móvil, bases de datos, materias de apoyo y TFG. Hay apuntes, tests y reserva de hora: pulsa Reservar en la asignatura (o en TFG si es proyecto); los logos solo identifican. Si no ves tu materia exacta, usa TFG o la más cercana.`,
+  metaDescription: `Clases particulares de programación online en Madrid (España): Grado Superior, universitario y TFG. Apuntes, tests y reserva con ${LEGAL.titular}.`,
 } as const;
 
 /** FAQ del hub /clases. Sin tarifas numéricas. Respuesta primero (AEO). */
@@ -44,15 +44,27 @@ export const CLASES_FAQ = [
   },
   {
     q: "¿Cómo reservo una hora?",
-    a: "Reservas en esta web con el botón Reservar (calendario embebido, vista mensual) o con la barra inferior del móvil. También puedes escribir por WhatsApp.",
+    a: "Pulsa el botón Reservar en la asignatura que toque (o en TFG). Los logos solo identifican; no son el botón. También sirve la barra inferior del móvil o WhatsApp.",
+  },
+  {
+    q: "¿Qué pasa con las clases que ya teníamos acordadas?",
+    a: "Siguen en pie. La web es para reservar horas nuevas; lo ya quedado por WhatsApp u otro canal no se cancela al usar el calendario.",
+  },
+  {
+    q: "¿Cuál es el horario?",
+    a: "La base habitual es por la mañana (hora de Madrid). Algunos días hay más horas, también por la tarde: salen en la página de reserva bajo «Días con más huecos». Si acabas de ver un hueco nuevo y no aparece, recarga en unos minutos.",
+  },
+  {
+    q: "¿Qué elijo si no veo mi asignatura?",
+    a: "Elige TFG si es proyecto fin de grado o similar, o la materia más cercana del catálogo. En la reserva queda como etiqueta; el contenido de la clase lo adaptamos.",
   },
   {
     q: "¿Qué incluye?",
-    a: "Apuntes, tests y reserva de hora según la asignatura. En cada ficha ves qué hay listo.",
+    a: "Apuntes, tests y reserva de hora según la asignatura. En cada ficha ves qué hay listo. En TFG el foco es mentoring del proyecto, no un temario fijo.",
   },
   {
     q: "¿Qué materias das?",
-    a: "Las del catálogo de esta página: lenguajes, móvil, bases de datos y materias de apoyo de Grado Superior y universidad.",
+    a: "Las del catálogo de esta página: lenguajes, móvil, bases de datos, materias de apoyo de Grado Superior y universidad, y TFG / proyectos.",
   },
   {
     q: "¿Cuánto cuesta?",
@@ -211,6 +223,14 @@ export const CLASES: readonly Clase[] = [
       etiqueta: "Simulacro de ejercicios con soluciones (PDF)",
       archivo: "simulacro-ejercicios-soluciones.pdf",
     },
+  },
+  {
+    slug: "tfg",
+    nombre: "TFG",
+    grupo: "Materia",
+    descripcion:
+      "Mentoring de trabajo fin de grado y proyectos similares: dudas de diseño, código, despliegue y cómo presentar lo que ya tienes. No hay temario cerrado: venimos del enunciado o del repo. Ideal si no encajas en una asignatura del catálogo.",
+    image: typeMark("tfg", "Marca tipográfica de TFG"),
   },
 ];
 

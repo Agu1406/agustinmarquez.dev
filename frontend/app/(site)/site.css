@@ -13,6 +13,7 @@
   --s-line: #2a3140;
   --s-ko: #f07178;
   --s-ok: #7fd99a;
+  --s-warn: #e0a15a;
   --s-logo-well: #e8eaed;
   --s-header-bg: #14181f;
   --s-header-fg: #e8eaed;
@@ -669,6 +670,23 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--s-accent);
+}
+
+/* Semántica solo en el título; borde/fondo siguen neutros (DESIGN.md). */
+.site-theme .s-aviso--info .s-aviso-titulo {
+  color: var(--s-accent);
+}
+
+.site-theme .s-aviso--warn .s-aviso-titulo {
+  color: var(--s-warn);
+}
+
+.site-theme .s-aviso--error .s-aviso-titulo {
+  color: var(--s-ko);
+}
+
+.site-theme .s-aviso--ok .s-aviso-titulo {
+  color: var(--s-ok);
 }
 
 .site-theme .s-aviso p {

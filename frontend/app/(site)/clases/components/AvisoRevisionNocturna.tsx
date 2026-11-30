@@ -4,7 +4,7 @@
 export function AvisoRevisionNocturna() {
   return (
     <aside
-      className="s-aviso"
+      className="s-aviso s-aviso--warn"
       role="status"
       aria-labelledby="aviso-revision-nocturna"
     >

@@ -23,8 +23,9 @@ Portfolio y clases particulares en **modo oscuro fijo** (sin toggle claro/oscuro
 | `--s-accent` | `#5b8cff` | Enlaces al pasar, botones, foco |
 | `--s-accent-hover` | `#7aa3ff` | Hover de botones (texto sobre acento: oscuro `#0b0d10`) |
 | `--s-line` | `#2a3140` | Filetes |
-| `--s-ko` | `#f07178` | Error / fallo en tests |
-| `--s-ok` | `#7fd99a` | Acierto en tests |
+| `--s-ko` | `#f07178` | Error / fallo en tests; título `.s-aviso--error` |
+| `--s-ok` | `#7fd99a` | Acierto en tests; título `.s-aviso--ok` |
+| `--s-warn` | `#e0a15a` | Aviso / precaución; título `.s-aviso--warn` |
 | `--s-logo-well` | `#e8eaed` | Fondo de cajas de logo (marcas legibles) |
 | `--s-panel-gutter` | `1px` | Separación entre franjas |
 
@@ -45,7 +46,7 @@ Sin degradados de adorno. Sin sombras difusas de plantilla. Sin orbes. Sin neón
 - En portada el nombre/dominio es señal hero: no lo tape el titular.
 - Botón primario (`.s-btn`): fondo `--s-accent`, texto `#0b0d10`, borde `--s-line`. Hover: `--s-accent-hover`.
 - Botón secundario (`.s-btn-secondary`): fondo transparente, texto `--s-text`, borde `--s-line`. Hover: fondo `--s-surface` (en franja dark, `--s-bg`).
-- Callouts (`.s-aviso`): borde `--s-line`, no borde de acento; el acento solo en el título mono.
+- Callouts (`.s-aviso`): borde `--s-line`, no borde de color; semántica solo en el título mono (default/`--info` → `--s-accent`; `--warn` → `--s-warn`; `--error` → `--s-ko`; `--ok` → `--s-ok`).
 - Radio de borde: 4 px. Objetivos táctiles de 44 px. Foco: outline `--s-accent`.
 - Sin tarjetas con borde de color. Sin tres cajas con icono en fila. Sin bento. Sin badge sobre el titular.
 - Iconos: solo si hacen falta, SVG propio. No Lucide. No emojis.
