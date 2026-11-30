@@ -257,7 +257,7 @@ export function pathReserva(
     params.set("date", opts.date);
   }
   const q = params.toString();
-  return q ? `/clases/reservar?${q}#calendario` : "/clases/reservar#calendario";
+  return q ? `/clases/reservar?${q}` : "/clases/reservar";
 }
 
 /** calLink del embed (usuario/evento), sin dominio. */

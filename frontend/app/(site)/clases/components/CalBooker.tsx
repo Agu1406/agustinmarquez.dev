@@ -94,9 +94,10 @@ export function CalBooker({
   return (
     <div id="calendario">
       <p className="s-muted max-w-xl">
-        Marca un día libre en el calendario, elige la hora y deja tu nombre y
-        correo. El calendario lo gestiona Cal.com; al usarlo se aplican su
-        tratamiento de datos y las{" "}
+        Marca un día libre en el calendario, elige la hora y deja tu nombre (o
+        seudónimo) y tu correo: así sé de quién es la reserva.
+        El calendario lo gestiona Cal.com; al usarlo se aplican su tratamiento
+        de datos y las{" "}
         <Link href="/privacidad" className="s-link">
           políticas de privacidad
         </Link>{" "}
