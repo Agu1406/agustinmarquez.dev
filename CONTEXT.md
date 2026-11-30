@@ -111,4 +111,4 @@ Detalle: `material/README.md`.
 | Horario | schedule «Horas laborables» (`CAL.scheduleId`): base 10:00–14:00; días libres = overrides más largos |
 | Reserva en web | `/clases/reservar` (embed) |
 | Aviso días libres | `DiasLibresAviso` + `lib/cal/diasLibres.ts` (overrides &gt; 6 h y/o top huecos) |
-| Secret | `CAL_API_KEY` solo servidor (`.env.local` + **variable en el hosting**; plantilla `frontend/.env.example`). Sin clave en el alojamiento el booker sigue y el aviso de días libres es genérico; tras añadirla, redeploy |
+| Secret | `CAL_API_KEY` solo servidor: local → `frontend/.env.local`; producción → **Vercel → Settings → Environment Variables** (Production; Preview opcional) + **redeploy**. Plantilla `frontend/.env.example`. Sin clave en Vercel el booker sigue y el aviso de días libres es genérico |

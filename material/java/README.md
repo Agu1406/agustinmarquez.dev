@@ -183,7 +183,8 @@ Indice detallado: [`src/recuperacionordinaria/README.md`](src/recuperacionordina
 | Practicas / examenes de centro | `{comunidad}-{centro}-{nombre}.pdf` | `madrid-iesrosachacel-condicionales-ejercicios.pdf` |
 | Teoria / apunte de centro | `{comunidad}-{centro}-{tema}-teoria.pdf` | `santiago-usc-herencia-teoria.pdf` |
 | Materiales / autoaval / anexos | `{comunidad}-{centro}-{codigo-o-tema}.pdf` | `galicia-cifprodolfouchapineiro-t1z-autoaval.pdf` |
-| Material propio del titular | `interno-{tema}.pdf` (o `.md`) | `interno-ejemplo-condicionales.md` |
+| Centro desconocido (CCAA/centro no identificado) | `madrid-iesarquitectoventurarodriguez-{tema}.pdf` | `madrid-iesarquitectoventurarodriguez-string-referencia-breve-teoria.pdf` |
+| Plantilla interna (`ejemplointerno…`, sinteticos del repo) | `interno-ejemplo-…` / `interno-tpp-…` (`.md`) | `interno-ejemplo-condicionales.md` |
 
 Web publica (`frontend/public/clases/{slug}/`): kebab del producto (p. ej. `simulacro-ejercicios-soluciones.pdf`). PDFs de otras asignaturas fuera de `material/java` no usan este prefijo CCAA-centro.
 

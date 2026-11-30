@@ -34,8 +34,8 @@ Patron obligatorio en `practicas/`:
 |-----|--------|
 | Teoria | `{comunidad}-{centro}-{tema}-teoria.pdf` |
 | Materiales / autoaval | `{comunidad}-{centro}-{codigo-o-tema}.pdf` |
-| Propio (plantillas `ejemplointerno…`) | `interno-{tema}.pdf` / `.md` |
 | Centro desconocido | `madrid-iesarquitectoventurarodriguez-{tema}.pdf` |
+| Plantilla interna (`ejemplointerno…`) | `interno-ejemplo-…` / `interno-tpp-…` (`.md`) |
 
 ## Estructura plana (carpeta practica)
 
