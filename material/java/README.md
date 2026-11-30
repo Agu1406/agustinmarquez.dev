@@ -38,17 +38,26 @@ java/
 └── src/                    # Sources Root en IntelliJ
     ├── diagnostico/        # 38 ejercicios de nivel + DiagnosticoNivelIntro
     ├── recuperacionordinaria/   # examen ordinario (ej. 1, 2, 4, 5); ej. 3 en javafx/
-    ├── ev1/                RA1-RA3  (ut1, ut2, ut3)
-    ├── ev2/                RA4-RA6  (ut4, ut5)
-    ├── ev3/                RA7-RA9  (ut6, ut7, ut8, ut9/pf)
-    └── ev4/                Solo examenes / simulacros (RA2 1EV; RA2+RA4+RA6 2EV)
+    ├── ev1/                RA1-RA3  (EX1, ut1, ut2, ut3)
+    ├── ev2/                RA4-RA6  (EX2, ut4, ut5)
+    └── ev3/                RA7-RA9  (EX3, ut6, ut7, ut8, ut9/pf)
 ```
+
+### Simulacros por evaluacion (`EXN`)
+
+Dentro de cada `evN`, la carpeta **`EX1` / `EX2` / `EX3`** (3 caracteres, hermana de las `ut*`) concentra los **simulacros de evaluacion**. Por orden alfabetico queda **antes** que las UT.
+
+- `ev1/EX1/` — `ExamenRA2` (`E01`–`E07`, `E10`): 1.ª eval
+- `ev2/EX2/` — `ExamenRA246` (`E08`, `E09`, `E11`): 2.ª eval
+- `ev3/EX3/` — stub documentado; examenes de centro de 3EV siguen en `u08examenes` / practicas de UT
+
+En cada ejercicio: `Main.java` (sin resolver) y `Done.java` (resuelto). Fuentes: `EXN/FUENTES.md`.
 
 ### Convencion por subtema (EV1, EV2, EV3)
 
 Cada **UT** lleva prefijo de orden y nombre: `ut{N}_{nombre}` (p. ej. `ut1_fundamentosjava`, `ut2_controlflujometodos`). Cada **subtema** bajo la UT: `u{NN}{nombre}` (p. ej. `u01entornojvmjdk`, `u02condicionales`).
 
-**Ultimo subtema de cada UT (objetivo):** `u{NN}examenes` (p. ej. `u05examenes`). Ahi van simulacros y examenes de centro. Hoy solo UT6 lo implementa; el resto usa `u04repaso` / `u05repaso` como **legacy** hasta migrarlo.
+**Ultimo subtema de cada UT (objetivo):** `u{NN}examenes` (p. ej. `u05examenes`). Ahi van examenes de centro (distintos del banco `EXN`). Hoy solo UT6 lo implementa; el resto usa `u04repaso` / `u05repaso` como **legacy** hasta migrarlo.
 
 **Excepcion UT3:** `ut3_stringsyenvolventes` no tiene subtemas `u01…`; lleva `teoria/`, `ejercicios/` y `practicas/` directamente bajo la UT (bloques `U01_`, `U02_`… en teoria).
 
@@ -275,25 +284,25 @@ En cada clase principal de una practica, documentar con **objetivo pedagogico**,
 | `ev3/ut8_frameworksspring` | `u01spring`, `u02repaso` | **Reservado** — placeholder sin codigo Spring implementado |
 | `ev3/ut9_programacionfuncional/pf` | `u01lambda`, `u02streams`, `u03optional`, `u04principios`, `u05repaso` (legacy) | Lambda, Stream API, Optional, principios PF, TPP EPIG |
 
-### EV4 - Solo examenes (nomenclatura por RA del alumno)
-
-Sin UTs ni teoria: cada examen es una carpeta al estilo del alumno.
-En cada ejercicio: `Main.java` (sin resolver) y `Done.java` (resuelto).
+### Simulacros `EXN` (nomenclatura por RA del alumno)
 
 Sufijo del examen = RA que entran (mapa catalan del centro: RA2 programas sencillos; RA4 clases; RA6 arrays).
 
 | Examen | RA | Ejercicios |
 |--------|-----|------------|
-| `ev4/E01_ExamenRA2` | RA2 (1.ª eval) | `E01_TicketIVA`, `E02_Centinela`, `E03_MenuApp` |
-| `ev4/E02_ExamenRA2` | RA2 (1.ª eval) | `E01_ConversorTemperatura`, `E02_CajeroAparcamiento`, `E03_EntrenamientoNumerico` |
-| `ev4/E03_ExamenRA2` | RA2 (1.ª eval) | `E01_ConversorMonedas`, `E02_TerminadosEn3`, `E03_AprenderASumar` |
-| `ev4/E04_ExamenRA2` | RA2 (1.ª eval) | `E01_FacturaDescuento`, `E02_RegistroEdades`, `E03_MenuCajero` |
-| `ev4/E05_ExamenRA2` | RA2 (1.ª eval) | `E01_CalculadoraIMC`, `E02_MultiplosEnRango`, `E03_AdivinaNumero` |
-| `ev4/E06_ExamenRA2` | RA2 (1.ª eval) | `E01_NominaSimple`, `E02_SumaHastaLimite`, `E03_MenuEstadisticas` |
-| `ev4/E07_ExamenRA2` | RA2 (1.ª eval) | `E01_FacturaLuz`, `E02_ContadorPasos`, `E03_SimplificarFracciones`, `E04_DiaDelAno` (2 h / 10 pts; permite métodos) |
-| `ev4/E08_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_ButacasCine`, `E02_CifradoCesar`, `E03_InventarioTienda`, `E04_SociosGimnasio` |
+| `ev1/EX1/E01_ExamenRA2` | RA2 (1.ª eval) | `E01_TicketIVA`, `E02_Centinela`, `E03_MenuApp` |
+| `ev1/EX1/E02_ExamenRA2` | RA2 (1.ª eval) | `E01_ConversorTemperatura`, `E02_CajeroAparcamiento`, `E03_EntrenamientoNumerico` |
+| `ev1/EX1/E03_ExamenRA2` | RA2 (1.ª eval) | `E01_ConversorMonedas`, `E02_TerminadosEn3`, `E03_AprenderASumar` |
+| `ev1/EX1/E04_ExamenRA2` | RA2 (1.ª eval) | `E01_FacturaDescuento`, `E02_RegistroEdades`, `E03_MenuCajero` |
+| `ev1/EX1/E05_ExamenRA2` | RA2 (1.ª eval) | `E01_CalculadoraIMC`, `E02_MultiplosEnRango`, `E03_AdivinaNumero` |
+| `ev1/EX1/E06_ExamenRA2` | RA2 (1.ª eval) | `E01_NominaSimple`, `E02_SumaHastaLimite`, `E03_MenuEstadisticas` |
+| `ev1/EX1/E07_ExamenRA2` | RA2 (1.ª eval) | `E01_FacturaLuz`, `E02_ContadorPasos`, `E03_SimplificarFracciones`, `E04_DiaDelAno` (2 h / 10 pts; permite metodos) |
+| `ev1/EX1/E10_ExamenRA2` | RA2 (1.ª eval) | `E01_TarifaAparcamiento`, `E02_RegistroTemperaturas`, `E03_PrimosGemelos`, `E04_CajeroAutomatico` |
+| `ev2/EX2/E08_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_ButacasCine`, `E02_CifradoCesar`, `E03_InventarioTienda`, `E04_SociosGimnasio` |
+| `ev2/EX2/E09_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_NotasGrupo`, `E02_ContrasenaSegura`, `E03_CuentaBanco`, `E04_NominasEmpresa` |
+| `ev2/EX2/E11_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_JavaPaint` |
 
-Indice de enlaces a examenes/materiales publicos de otros centros: `ev4/FUENTES.md` (no se copian enunciados ajenos por copyright; E04–E06 son originales al estilo 1.ª eval).
+Indice de enlaces: `ev1/EX1/FUENTES.md` y `ev2/EX2/FUENTES.md` (no se copian enunciados ajenos por copyright; E04–E06 son originales al estilo 1.ª eval).
 
 ## Requisitos y ejecucion
 
