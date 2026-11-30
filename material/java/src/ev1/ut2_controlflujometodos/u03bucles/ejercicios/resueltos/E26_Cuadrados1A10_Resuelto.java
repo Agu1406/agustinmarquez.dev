@@ -1,17 +1,16 @@
 package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Usa un for para mostrar el cuadrado de cada numero del 1 al 10, con el formato numero^2 = resultado.</p>
+ * OBJETIVO: Usa un for para mostrar el cuadrado de cada numero del 1 al 10, con el formato numero^2 = resultado.
  *
- * <br>
  *
- * <p><b>SOLUCIÓN:</b> Cada vuelta imprime numero * numero.</p>
+ * SOLUCIÓN: Cada vuelta imprime numero * numero.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 29/04/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 
 public class E26_Cuadrados1A10_Resuelto {

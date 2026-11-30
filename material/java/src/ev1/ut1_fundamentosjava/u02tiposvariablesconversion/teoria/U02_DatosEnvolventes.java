@@ -1,21 +1,21 @@
 package ev1.ut1_fundamentosjava.u02tiposvariablesconversion.teoria;
 
 /**
- * <p><b>OBJETIVO:</b> Conocer las clases envolventes de los ocho primitivos
+ * OBJETIVO: Conocer las clases envolventes de los ocho primitivos
  * ({@code Byte}, {@code Short}, {@code Integer}, {@code Long}, {@code Float},
  * {@code Double}, {@code Character} y {@code Boolean}), que son objetos y no tipos
- * primitivos, y ver de pasada un {@code String}.</p>
+ * primitivos, y ver de pasada un {@code String}.
  *
- * <p>Todo lo de {@code String} (metodos, comparacion, inmutabilidad) se estudia
- * con detalle en UT3; aqui solo se declara y se imprime.</p>
+ * Todo lo de {@code String} (metodos, comparacion, inmutabilidad) se estudia
+ * con detalle en UT3; aqui solo se declara y se imprime.
  *
- * <p>Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, E04 y E05.</p>
+ * Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, E04 y E05.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U02_DatosEnvolventes {
     public static void main(String[] args) {

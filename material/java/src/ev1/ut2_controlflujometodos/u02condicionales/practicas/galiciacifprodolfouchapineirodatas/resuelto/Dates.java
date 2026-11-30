@@ -1,20 +1,19 @@
 package ev1.ut2_controlflujometodos.u02condicionales.practicas.galiciacifprodolfouchapineirodatas.resuelto;
 
 /**
- * <p><b>OBJETIVO:</b> completar U2T2 (datas): probar y corregir
+ * OBJETIVO: completar U2T2 (datas): probar y corregir
  * {@code daysInMonth}; reescribirlo con switch expresion; implementar
- * {@code dateText}.</p>
+ * {@code dateText}.
  *
- * <br>
  *
- * <p><b>SOLUCION:</b> switch expresion por mes; {@code dateText} con nombres
- * en galego y validacion via {@code daysInMonth}.</p>
+ * SOLUCION: switch expresion por mes; {@code dateText} con nombres
+ * en galego y validacion via {@code daysInMonth}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 18/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Dates {
 

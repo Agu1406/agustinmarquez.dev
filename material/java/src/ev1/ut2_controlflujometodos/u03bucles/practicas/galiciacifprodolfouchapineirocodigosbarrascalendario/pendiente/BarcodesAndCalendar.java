@@ -4,22 +4,22 @@ import java.util.Locale;
 import java.util.Scanner;
 
 /**
- * <p><b>OBJETIVO:</b> completar U2T4 (codigos de barras EAN-13 y calendario):
+ * OBJETIVO: completar U2T4 (codigos de barras EAN-13 y calendario):
  * corregir {@code isValidEan} y {@code printMonth}, implementar {@code readCode}
- * y, como ampliacion, {@code firstWeekday} / {@code checkWeekday}.</p>
+ * y, como ampliacion, {@code firstWeekday} / {@code checkWeekday}.
  *
- * <p>Enunciado: {@code galicia-cifprodolfouchapineiro-codigos-barras-calendario.pdf}
+ * Enunciado: {@code galicia-cifprodolfouchapineiro-codigos-barras-calendario.pdf}
  * (carpeta de la practica). Documento de trabajo de alumna:
- * {@code galicia-cifprodolfouchapineiro-codigos-barras-calendario-sandramd.odt}.</p>
+ * {@code galicia-cifprodolfouchapineiro-codigos-barras-calendario-sandramd.odt}.
  *
- * <p>Partida del centro: {@code isValidEan} y {@code printMonth} tienen errores a proposito;
- * {@code readCode} todavia no lee (devuelve 0).</p>
+ * Partida del centro: {@code isValidEan} y {@code printMonth} tienen errores a proposito;
+ * {@code readCode} todavia no lee (devuelve 0).
  *
  * @author Agustin. A. Marquez. Pina
  * @since 04/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class BarcodesAndCalendar {
 

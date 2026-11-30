@@ -209,7 +209,7 @@ interno-ejemplo-enunciado.md
 **En JavaDoc** citar el nombre canonico:
 
 ```java
- * <p>Enunciado: {@code madrid-iesrosachacel-practica-libros.pdf} (carpeta de la practica).</p>
+ * Enunciado: {@code madrid-iesrosachacel-practica-libros.pdf} (carpeta de la practica).
 ```
 
 **Patron legacy (deprecated):** `{nombre}--{comunidad}-{centro}.pdf` (p. ej. `quiniela-i--madrid-iescalderonbarca.pdf`).  
@@ -225,14 +225,16 @@ Practicas TPP EPIG: `…/u01lambda/practicas/valencianaepigtppsesion1/` … `…
 
 ## JavaDoc (pie de clase)
 
+Cuerpo en **texto plano** (sin `<p>`, `<b>`, `<br>`, `<ul>`). En ejercicios: `OBJETIVO:` / `SOLUCIÓN:`. Se permiten `{@code}` y `{@link}`. Detalle: `.cursor/rules/ejercicios-javadoc.mdc`.
+
 Al final del bloque JavaDoc de cada clase, convencion habitual:
 
 ```
- * @author Agustín. A. Marquez. Piña
+ * @author Agustin. A. Marquez. Pina
  * @since dd/MM/yyyy
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
 ```
 
 El contenido didactico va antes de estas etiquetas; el resto en comentarios de linea o multilinea.
@@ -312,7 +314,9 @@ Detalle normativo: `.cursor/rules/estilo-codigo-aula.mdc`. Skill de agente: `.cu
 - Variables descriptivas en camelCase; **prohibido** `i`, `j`, `k` (usar `indice`, `contador`, …).
 - Todas las variables locales al **inicio** del metodo (bajo la firma).
 - Sin banners `¡INICIO/FIN DEL PROGRAMA!`; si hace falta aire, un `println` con `\n`.
+- JavaDoc sin HTML de adorno; sitio en pie: `https://agustinmarquez.dev`.
 - Teoria: `U{NN}_{Nombre}` sin sufijo `Intro`. Ejercicios: pares `E{NN}_…_Pendiente` / `_Resuelto`.
+- Pendientes de `u01entornojvmjdk`: solo package + JavaDoc (sin class/main).
 
 ## Nomenclatura
 

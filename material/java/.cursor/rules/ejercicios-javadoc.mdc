@@ -21,38 +21,46 @@ Legacy a migrar al tocar: `Ejercicio1_…`, `Ejercicio01_…_SIN_RESOLVER`, `…
 
 ## JavaDoc — pendiente
 
-Solo bloque **OBJETIVO**. Pie fijo al final (fuera del `<p>`):
+Solo bloque **OBJETIVO** en texto plano (sin `<p>`, `<b>`, `<br>`, `<ul>`). Pie fijo al final:
 
 ```java
 /**
- * <p><b>OBJETIVO:</b> Texto para el alumno.</p>
+ * OBJETIVO: Texto para el alumno.
  *
  * @author Agustin. A. Marquez. Pina
  * @since dd/MM/yyyy
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 ```
 
 ## JavaDoc — resuelto
 
-**OBJETIVO** + `<br>` + **SOLUCIÓN** + mismo pie:
+**OBJETIVO** + línea en blanco + **SOLUCIÓN** + mismo pie:
 
 ```java
 /**
- * <p><b>OBJETIVO:</b> …</p>
+ * OBJETIVO: …
  *
- * <br>
+ * SOLUCIÓN: …
  *
- * <p><b>SOLUCIÓN:</b> …</p>
- *
- * @author …
+ * @author Agustin. A. Marquez. Pina
+ * @since dd/MM/yyyy
+ * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
+ * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 ```
 
+## Esqueleto del pendiente
+
+- **Solo** `u01entornojvmjdk`: `package` + JavaDoc (sin `public class` ni `main`; el alumno los escribe).
+- **Resto de subtemas**: `package` + JavaDoc + `public class` + `main` (TODO o cuerpo vacío).
+
 ## Reglas
 
-- No meter `@author`, `@since` ni `@see` dentro del `<p>` de OBJETIVO o SOLUCIÓN.
-- No usar scripts masivos para reescribir JavaDoc: cada ejercicio tiene texto distinto; migrar **subtema a subtema** leyendo el codigo.
+- No meter `@author`, `@since` ni `@see` dentro del texto de OBJETIVO o SOLUCIÓN.
+- `{@code …}` y `{@link …}` sí se permiten en el cuerpo.
+- No usar scripts masivos para reescribir JavaDoc a ciegas: migrar **subtema a subtema**.
 - Plantilla de referencia: `src/ev1/ut1_fundamentosjava/u01entornojvmjdk/ejercicios/`.

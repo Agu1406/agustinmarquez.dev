@@ -5,29 +5,29 @@ import java.util.Scanner;
 /**
  * Prog 3.1 - Estructuras de control condicionales (IES Rosa Chacel, Madrid).
  *
- * <p>Enunciados en la carpeta: {@code madrid-iesrosachacel-condicionales-ejercicios.docx},
- * {@code madrid-iesrosachacel-condicionales-extra.docx} y {@code madrid-iesrosachacel-condicionales-if-oct2025.docx}.</p>
+ * Enunciados en la carpeta: {@code madrid-iesrosachacel-condicionales-ejercicios.docx},
+ * {@code madrid-iesrosachacel-condicionales-extra.docx} y {@code madrid-iesrosachacel-condicionales-if-oct2025.docx}.
  *
- * <p><b>Objetivo:</b> practicar {@code if}, {@code if-else}, {@code switch} y validaciones con teclado.</p>
+ * Objetivo: practicar {@code if}, {@code if-else}, {@code switch} y validaciones con teclado.
  *
- * <p>Implementa y prueba desde {@code main} (usa {@code Scanner teclado} y variables al inicio de cada metodo):</p>
+ * Implementa y prueba desde {@code main} (usa {@code Scanner teclado} y variables al inicio de cada metodo):
  * <ol>
- *   <li>Ecuacion de 2o grado: pedir a, b, c; mostrar soluciones reales o avisar si no existen.</li>
- *   <li>Area y longitud de circulo a partir del radio ({@code Math.PI}, {@code Math.pow}).</li>
- *   <li>Comparar dos numeros: iguales, mayor, ordenados, multiplo.</li>
- *   <li>Signo de un numero y conteo de cifras de un entero 0..99999.</li>
- *   <li>Nota 0..10 a texto (Insuficiente, Suficiente, Bien, Notable, Sobresaliente).</li>
- *   <li>Validar fechas (30 dias fijos, luego meses reales, luego dia siguiente).</li>
- *   <li>Dias entre dos fechas y nota escrita con palabras (0..10).</li>
+ *   - Ecuacion de 2o grado: pedir a, b, c; mostrar soluciones reales o avisar si no existen.
+ *   - Area y longitud de circulo a partir del radio ({@code Math.PI}, {@code Math.pow}).
+ *   - Comparar dos numeros: iguales, mayor, ordenados, multiplo.
+ *   - Signo de un numero y conteo de cifras de un entero 0..99999.
+ *   - Nota 0..10 a texto (Insuficiente, Suficiente, Bien, Notable, Sobresaliente).
+ *   - Validar fechas (30 dias fijos, luego meses reales, luego dia siguiente).
+ *   - Dias entre dos fechas y nota escrita con palabras (0..10).
  * </ol>
  *
- * <p>Cada ejercicio del Word puede ir en su propio metodo {@code static void ejercicioN(Scanner teclado)}.</p>
+ * Cada ejercicio del Word puede ir en su propio metodo {@code static void ejercicioN(Scanner teclado)}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 08/06/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class EjerciciosCondicionales_SIN_RESOLVER {
 

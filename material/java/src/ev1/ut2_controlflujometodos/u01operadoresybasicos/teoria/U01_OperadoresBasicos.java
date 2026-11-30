@@ -1,26 +1,26 @@
 package ev1.ut2_controlflujometodos.u01operadoresybasicos.teoria;
 
 /**
- * <p><b>OBJETIVO:</b> recorrer los operadores que vas a usar antes de los
- * condicionales: aritméticos, comparación, lógicos y ternario.</p>
+ * OBJETIVO: recorrer los operadores que vas a usar antes de los
+ * condicionales: aritméticos, comparación, lógicos y ternario.
  *
- * <p>Una expresión es cualquier trozo de código que produce un valor
+ * Una expresión es cualquier trozo de código que produce un valor
  * ({@code 3 + 4}, {@code a > b}, {@code a = 5}). Una sentencia termina en
  * {@code ;} y ejecuta algo. Por eso se puede escribir {@code a = b = 7}:
- * la asignación también es una expresión y vale lo que acaba de guardar.</p>
+ * la asignación también es una expresión y vale lo que acaba de guardar.
  *
- * <p>Java no tiene operador {@code sizeof}: cada primitivo ocupa un tamaño fijo
+ * Java no tiene operador {@code sizeof}: cada primitivo ocupa un tamaño fijo
  * ({@code int} 32 bits, {@code double} 64 bits). La coma como operador general
- * tampoco existe; solo puedes usarla en la cabecera de un {@code for}.</p>
+ * tampoco existe; solo puedes usarla en la cabecera de un {@code for}.
  *
- * <p>Ejercicios de esta parte: E01 a E10 (aritméticos, comparación, lógicos
- * y ternario).</p>
+ * Ejercicios de esta parte: E01 a E10 (aritméticos, comparación, lógicos
+ * y ternario).
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U01_OperadoresBasicos {
 

@@ -1,18 +1,18 @@
 package ev1.ut2_controlflujometodos.u02condicionales.teoria;
 
 /**
- * <p><b>OBJETIVO:</b> juntar en un solo programa lo visto en condicionales:
- * {@code if}, {@code else if}, {@code switch}, ternario y condiciones compuestas.</p>
+ * OBJETIVO: juntar en un solo programa lo visto en condicionales:
+ * {@code if}, {@code else if}, {@code switch}, ternario y condiciones compuestas.
  *
- * <p>Aqui se usa el {@code switch} clasico de {@link U03_Switch}, con {@code break},
+ * Aqui se usa el {@code switch} clasico de {@link U03_Switch}, con {@code break},
  * el de los examenes: sin {@code break}, la ejecucion sigue en el {@code case}
- * de debajo. La version con flechas esta en {@link U04_SwitchExpresion}.</p>
+ * de debajo. La version con flechas esta en {@link U04_SwitchExpresion}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 26/10/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U05_Repaso {
 

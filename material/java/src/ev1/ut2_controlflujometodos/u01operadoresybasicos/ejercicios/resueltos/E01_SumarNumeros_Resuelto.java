@@ -1,17 +1,16 @@
 package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Crea dos enteros, asígnales valores y muestra su suma.</p>
+ * OBJETIVO: Crea dos enteros, asígnales valores y muestra su suma.
  *
- * <br>
  *
- * <p><b>SOLUCIÓN:</b> {@code a + b} con los valores 8 y 5.</p>
+ * SOLUCIÓN: {@code a + b} con los valores 8 y 5.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E01_SumarNumeros_Resuelto {
     public static void main(String[] args) {

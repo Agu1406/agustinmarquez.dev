@@ -3,31 +3,31 @@ package ev1.ut2_controlflujometodos.u03bucles.teoria;
 /**
  * Teoria: bucle {@code for} en Java.
  *
- * <p><b>Objetivo:</b> entender la sintaxis y el uso del {@code for} cuando conoces
- * de antemano cuantas veces debe repetirse un bloque.</p>
+ * Objetivo: entender la sintaxis y el uso del {@code for} cuando conoces
+ * de antemano cuantas veces debe repetirse un bloque.
  *
- * <p>El {@code for} agrupa en una sola linea:</p>
- * <ul>
- *   <li><b>Inicializacion</b> - suele declarar el contador (ej. {@code int numero = 0}).</li>
- *   <li><b>Condicion</b> - se evalua antes de cada vuelta; si es falsa, el bucle termina.</li>
- *   <li><b>Actualizacion</b> - se ejecuta al final de cada vuelta (ej. {@code numero++}).</li>
- * </ul>
+ * El {@code for} agrupa en una sola linea:
+ * 
+ *   - Inicializacion - suele declarar el contador (ej. {@code int numero = 0}).
+ *   - Condicion - se evalua antes de cada vuelta; si es falsa, el bucle termina.
+ *   - Actualizacion - se ejecuta al final de cada vuelta (ej. {@code numero++}).
+ * 
  *
- * <p>Sintaxis:</p>
- * <pre>{@code
+ * Sintaxis:
+ * {@code
  * for (inicializacion; condicion; actualizacion) {
  *     // cuerpo del bucle
  * }
- * }</pre>
+ * }
  *
- * <p>Ejemplos tipicos: recorrer un rango de numeros, tablas de multiplicar, sumar acumuladores.
- * Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, del E21 al E30.</p>
+ * Ejemplos tipicos: recorrer un rango de numeros, tablas de multiplicar, sumar acumuladores.
+ * Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, del E21 al E30.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 02/06/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U03_For {
 

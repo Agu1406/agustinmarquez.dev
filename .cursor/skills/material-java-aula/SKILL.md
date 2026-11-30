@@ -25,13 +25,14 @@ Al añadir o reescribir `.java` bajo `material/java/src/`, sobre todo `teoria/` 
 - [ ] Sin `¡INICIO/FIN DEL PROGRAMA!`; usar `\n` si hace falta.
 - [ ] Variables al inicio de cada método; contadores descriptivos.
 - [ ] Si hay `Scanner`: solo `teclado`, sin `close`.
-- [ ] Pie JavaDoc del titular (`@author` / `@since` / `@see`).
+- [ ] JavaDoc en texto plano (sin `<p>`/`<b>`/`<br>`/`<ul>`); pie con `https://agustinmarquez.dev`.
 
 ## Checklist ejercicios
 
 - [ ] Par `E{NN}_…_Pendiente` + `E{NN}_…_Resuelto` (mismo nombre base).
 - [ ] Volumen: ≥10 por carpeta sencilla; en subtemas ricos, **10 por concepto/bloque** de teoría.
-- [ ] Pendiente: solo OBJETIVO (+ esqueleto o TODO). Resuelto: OBJETIVO + SOLUCIÓN.
+- [ ] Pendiente: `OBJETIVO:` en texto plano. Resuelto: `OBJETIVO:` + `SOLUCIÓN:`.
+- [ ] `u01entornojvmjdk` pendiente: **sin** `class`/`main`. Resto: `package` + `class` + `main`.
 - [ ] Mismo estilo de código que la rule de aula.
 - [ ] Sin Scanner en u01 entorno; en bucles/condicionales, `teclado` sin cerrar.
 
@@ -41,6 +42,7 @@ Desde `frontend/`: `node scripts/material-to-teoria-java.mjs`. No inventar tests
 
 ## Anti-patrones
 
-- Renombrar con scripts ciegos de JavaDoc.
+- HTML de presentación en el cuerpo del JavaDoc (`<p>`, `<b>`, `<br>`).
+- URL con `www.agustinmarquez.dev` (usar `https://agustinmarquez.dev`).
 - Propagar a Python/C#/C++ en la misma oleada (README Fase B).
 - Usar `i`/`j`/`k`, declarar variables a mitad de método, o `scanner.close()`.

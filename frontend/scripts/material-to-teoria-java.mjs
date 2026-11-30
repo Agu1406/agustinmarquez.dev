@@ -311,7 +311,9 @@ function parseJavaFile(filePath) {
       .join("\n");
   }
 
-  const objetivoMatch = javadoc.match(/OBJETIVO:?\s*<\/?b>?\s*:?\s*([\s\S]*?)(?:<\/p>|<br|$)/i)
+  // Plantilla nueva (texto plano) y legacy (HTML <p>/<b>/<ul>).
+  const objetivoMatch = javadoc.match(/OBJETIVO:\s*([\s\S]*?)(?=\n\s*\n|\n\s*-\s|\n\s*CONTENIDO:|\n\s*SOLUCIÓN:|$)/i)
+    || javadoc.match(/OBJETIVO:?\s*<\/?b>?\s*:?\s*([\s\S]*?)(?:<\/p>|<br|$)/i)
     || javadoc.match(/<p><b>OBJETIVO:<\/b>\s*([\s\S]*?)<\/p>/i)
     || javadoc.match(/OBJETIVO:<\/b>\s*([\s\S]*?)(?:<\/p>|<ul)/i);
 
@@ -325,7 +327,14 @@ function parseJavaFile(filePath) {
 
   const paragraphs = [];
   if (objetivo) paragraphs.push(objetivo);
-  const rest = javadoc.replace(/OBJETIVO[\s\S]*?(?:<\/p>|<ul)/i, "<ul");
+
+  let rest = javadoc.replace(/^[\s\S]*?OBJETIVO:\s*[\s\S]*?(?=\n\s*\n|\n\s*-\s|\n\s*CONTENIDO:)/i, "\n");
+  rest = rest.replace(/OBJETIVO[\s\S]*?(?:<\/p>|<ul)/i, "<ul");
+
+  for (const m of rest.matchAll(/^\s*-\s+(.+)$/gm)) {
+    const t = stripHtml(m[1]);
+    if (t && t.length > 8) paragraphs.push(t);
+  }
   for (const m of rest.matchAll(/<li>([\s\S]*?)<\/li>/gi)) {
     const t = stripHtml(m[1]);
     if (t && t.length > 8) paragraphs.push(t);
@@ -333,6 +342,18 @@ function parseJavaFile(filePath) {
   for (const m of rest.matchAll(/<p>([\s\S]*?)<\/p>/gi)) {
     const t = stripHtml(m[1]);
     if (t && t.length > 20 && !/^OBJETIVO/i.test(t)) paragraphs.push(t);
+  }
+  // Párrafos planos separados por línea en blanco (tras OBJETIVO / listas).
+  const plainBody = stripHtml(
+    rest
+      .replace(/^\s*-\s+.+$/gm, "")
+      .replace(/<\/?(ul|li|p|br)[^>]*>/gi, "\n"),
+  );
+  for (const chunk of plainBody.split(/\n\s*\n/)) {
+    const t = chunk.replace(/\s+/g, " ").trim();
+    if (t.length > 20 && !/^OBJETIVO/i.test(t) && !/^SOLUCIÓN/i.test(t)) {
+      paragraphs.push(t);
+    }
   }
   if (paragraphs.length === 0 && javadoc) {
     const plain = stripHtml(javadoc);

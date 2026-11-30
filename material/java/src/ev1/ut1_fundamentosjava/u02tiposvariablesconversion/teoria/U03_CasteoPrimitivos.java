@@ -1,19 +1,19 @@
 package ev1.ut1_fundamentosjava.u02tiposvariablesconversion.teoria;
 
 /**
- * <p><b>OBJETIVO:</b> Convertir un tipo primitivo en otro con casteo {@code (tipo)} y ver que
- * ocurre (agregar decimales, truncar, desbordar o pasar de {@code char} a su codigo numerico).</p>
+ * OBJETIVO: Convertir un tipo primitivo en otro con casteo {@code (tipo)} y ver que
+ * ocurre (agregar decimales, truncar, desbordar o pasar de {@code char} a su codigo numerico).
  *
- * <p>Debes conocer ya los ocho primitivos ({@code U01_DatosPrimitivos}) y las envolventes
- * ({@code U02_DatosEnvolventes}).</p>
+ * Debes conocer ya los ocho primitivos ({@code U01_DatosPrimitivos}) y las envolventes
+ * ({@code U02_DatosEnvolventes}).
  *
- * <p>Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, E06, E07 y E08.</p>
+ * Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, E06, E07 y E08.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U03_CasteoPrimitivos {
     public static void main(String[] args) {

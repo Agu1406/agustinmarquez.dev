@@ -1,18 +1,17 @@
 package ev1.ut1_fundamentosjava.u01entornojvmjdk.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Seguimos practicando escribir y declarar la clase y el main de memoria y aprovechamos de imprimir mensajes y ejecutar el código para comprobar que ambos, el JVM y el JDK han sido instalados y están funcionando correctamente</p>
+ * OBJETIVO: Seguimos practicando escribir y declarar la clase y el main de memoria y aprovechamos de imprimir mensajes y ejecutar el código para comprobar que ambos, el JVM y el JDK han sido instalados y están funcionando correctamente
  *
- * <br>
  *
- * <p><b>SOLUCIÓN:</b> Declaramos la clase, el main y para aumentar la curva de aprendizaje imprimimos
+ * SOLUCIÓN: Declaramos la clase, el main y para aumentar la curva de aprendizaje imprimimos
  * un mensaje con {@code System.out.println("mensaje");} escribiendo lo que queremos dentro del
- * parentesis y entre comillas dobles.</p>
+ * parentesis y entre comillas dobles.
  *
  * @author Agustin. A. Marquez. Pina
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  * @since 03/06/2026
  *
  */

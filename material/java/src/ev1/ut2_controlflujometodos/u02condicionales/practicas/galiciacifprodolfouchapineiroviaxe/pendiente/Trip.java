@@ -4,21 +4,21 @@ import java.util.Locale;
 import java.util.Scanner;
 
 /**
- * <p><b>OBJETIVO:</b> completar U2T3 (viaxe): corregir lectura/validacion;
- * implementar {@code durationText} y usarlo en el resumen.</p>
+ * OBJETIVO: completar U2T3 (viaxe): corregir lectura/validacion;
+ * implementar {@code durationText} y usarlo en el resumen.
  *
- * <p>Enunciado: {@code galicia-cifprodolfouchapineiro-viaxe.odt}
- * (carpeta de la practica). Autoaval: {@code ...-viaxe-aa.pdf}.</p>
+ * Enunciado: {@code galicia-cifprodolfouchapineiro-viaxe.odt}
+ * (carpeta de la practica). Autoaval: {@code ...-viaxe-aa.pdf}.
  *
- * <p>Partida del centro: faltan comprobaciones de tipo en el tiempo;
+ * Partida del centro: faltan comprobaciones de tipo en el tiempo;
  * {@code nextLine} del destino se come mal tras {@code nextInt};
- * {@code durationText} esta vacio.</p>
+ * {@code durationText} esta vacio.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 18/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Trip {
 

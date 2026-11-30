@@ -1,16 +1,16 @@
 package ev1.ut1_fundamentosjava.u02tiposvariablesconversion.ejercicios.pendientes;
 
 /**
- * <p><b>OBJETIVO:</b> Con los textos "2026", "19.95", "true", "20" y "22" ya declarados,
+ * OBJETIVO: Con los textos "2026", "19.95", "true", "20" y "22" ya declarados,
  * conviertelos con {@code parseInt}, {@code parseDouble} y {@code parseBoolean}. Despues
  * suma los textos "20" y "22" ya convertidos a numero. Imprime el entero, el decimal, el
- * logico y la suma, uno por linea.</p>
+ * logico y la suma, uno por linea.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E10_ParseTextos_Pendiente {
     public static void main(String[] args) {

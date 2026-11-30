@@ -1,16 +1,16 @@
 package ev1.ut1_fundamentosjava.u02tiposvariablesconversion.teoria;
 
 /**
- * <p><b>OBJETIVO:</b> Declarar los ocho tipos primitivos de Java mostrando el rango
- * de los numericos (minimo y maximo) y un ejemplo de {@code char} y {@code boolean}.</p>
+ * OBJETIVO: Declarar los ocho tipos primitivos de Java mostrando el rango
+ * de los numericos (minimo y maximo) y un ejemplo de {@code char} y {@code boolean}.
  *
- * <p>Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, E01, E02 y E03.</p>
+ * Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, E01, E02 y E03.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U01_DatosPrimitivos {
     public static void main(String[] args) {

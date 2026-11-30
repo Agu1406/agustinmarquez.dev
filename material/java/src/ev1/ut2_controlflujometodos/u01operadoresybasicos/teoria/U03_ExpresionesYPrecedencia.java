@@ -1,11 +1,11 @@
 package ev1.ut2_controlflujometodos.u01operadoresybasicos.teoria;
 
 /**
- * <p><b>OBJETIVO:</b> saber en qué orden Java agrupa los operadores
- * (precedencia) y cuándo hace falta un paréntesis.</p>
+ * OBJETIVO: saber en qué orden Java agrupa los operadores
+ * (precedencia) y cuándo hace falta un paréntesis.
  *
- * <p>De mayor a menor precedencia, lo que más vas a usar:</p>
- * <pre>
+ * De mayor a menor precedencia, lo que más vas a usar:
+ * 
  *   ()  []  .   x++  x--
  *   ++x  --x  +x  -x  !  ~  (tipo)
  *   *  /  %
@@ -20,24 +20,24 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.teoria;
  *   ||
  *   ? :
  *   =  +=  -=  *=  /=  %=
- * </pre>
+ * 
  *
- * <p>Con la misma precedencia, casi todos se agrupan de izquierda a derecha.
+ * Con la misma precedencia, casi todos se agrupan de izquierda a derecha.
  * La asignación y el ternario se agrupan de derecha a izquierda:
- * {@code a = b = 4} es {@code a = (b = 4)}.</p>
+ * {@code a = b = 4} es {@code a = (b = 4)}.
  *
- * <p>En Java, {@code flags & 4 == 4} no compila: {@code ==} devuelve
+ * En Java, {@code flags & 4 == 4} no compila: {@code ==} devuelve
  * {@code boolean} y {@code &} entre un {@code int} y un {@code boolean} no
  * existe. La forma que sí compila y hace lo que quieres es
- * {@code (flags & 4) == 4}.</p>
+ * {@code (flags & 4) == 4}.
  *
- * <p>Ejercicios de esta parte: E21 a E30 (precedencia).</p>
+ * Ejercicios de esta parte: E21 a E30 (precedencia).
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U03_ExpresionesYPrecedencia {
 

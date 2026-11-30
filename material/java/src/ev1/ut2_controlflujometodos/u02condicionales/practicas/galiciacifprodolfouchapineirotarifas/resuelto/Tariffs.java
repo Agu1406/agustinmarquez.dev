@@ -3,19 +3,18 @@ package ev1.ut2_controlflujometodos.u02condicionales.practicas.galiciacifprodolf
 import java.util.Scanner;
 
 /**
- * <p><b>OBJETIVO:</b> completar U2T1 (tarifas): probar y corregir
- * {@code ticketPrice}; implementar {@code parkingFee} y sus pruebas.</p>
+ * OBJETIVO: completar U2T1 (tarifas): probar y corregir
+ * {@code ticketPrice}; implementar {@code parkingFee} y sus pruebas.
  *
- * <br>
  *
- * <p><b>SOLUCION:</b> {@code equalsIgnoreCase("XOVE")}, {@code age >= 65},
- * {@code age <= 30}; {@code parkingFee} con tope 1200 y mitad residente.</p>
+ * SOLUCION: {@code equalsIgnoreCase("XOVE")}, {@code age >= 65},
+ * {@code age <= 30}; {@code parkingFee} con tope 1200 y mitad residente.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 18/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Tariffs {
 

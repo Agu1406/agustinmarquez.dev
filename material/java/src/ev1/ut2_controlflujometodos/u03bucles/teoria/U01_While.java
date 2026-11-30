@@ -3,32 +3,32 @@ package ev1.ut2_controlflujometodos.u03bucles.teoria;
 /**
  * Teoria: bucle {@code while} en Java.
  *
- * <p><b>Objetivo:</b> repetir un bloque mientras se cumpla una condicion, sin fijar
- * el numero de iteraciones en la cabecera del bucle.</p>
+ * Objetivo: repetir un bloque mientras se cumpla una condicion, sin fijar
+ * el numero de iteraciones en la cabecera del bucle.
  *
- * <p>Sintaxis:</p>
- * <pre>{@code
+ * Sintaxis:
+ * {@code
  * while (condicion) {
  *     // cuerpo
  * }
- * }</pre>
+ * }
  *
- * <p>Para ello debes:</p>
- * <ul>
- *   <li>Evaluar la condicion <em>antes</em> de cada vuelta.</li>
- *   <li>Modificar dentro del cuerpo las variables que intervienen en la condicion
- *       (si no, el bucle puede ser infinito).</li>
- *   <li>Inicializar el contador o acumulador <em>antes</em> del {@code while}.</li>
- * </ul>
+ * Para ello debes:
+ * 
+ *   - Evaluar la condicion antes de cada vuelta.
+ *   - Modificar dentro del cuerpo las variables que intervienen en la condicion
+ *       (si no, el bucle puede ser infinito).
+ *   - Inicializar el contador o acumulador antes del {@code while}.
+ * 
  *
- * <p>Util cuando no sabes cuantas repeticiones haran falta (lectura hasta sentinel,
- * validacion de menu, etc.). Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, del E01 al E10.</p>
+ * Util cuando no sabes cuantas repeticiones haran falta (lectura hasta sentinel,
+ * validacion de menu, etc.). Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, del E01 al E10.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 02/06/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U01_While {
 

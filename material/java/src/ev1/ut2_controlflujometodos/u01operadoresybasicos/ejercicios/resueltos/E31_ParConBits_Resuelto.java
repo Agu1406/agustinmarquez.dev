@@ -1,18 +1,17 @@
 package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Di si el entero 27 es par o impar usando {@code &},
- * sin usar {@code %}.</p>
+ * OBJETIVO: Di si el entero 27 es par o impar usando {@code &},
+ * sin usar {@code %}.
  *
- * <br>
  *
- * <p><b>SOLUCIÓN:</b> {@code n & 1} mira el último bit. Si vale 1, el número es impar.</p>
+ * SOLUCIÓN: {@code n & 1} mira el último bit. Si vale 1, el número es impar.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E31_ParConBits_Resuelto {
     public static void main(String[] args) {

@@ -1,22 +1,22 @@
 package ev1.ut1_fundamentosjava.u02tiposvariablesconversion.teoria;
 
 /**
- * <p><b>OBJETIVO:</b> Pasar entre primitivos y envolventes ({@code valueOf}, autoboxing y
+ * OBJETIVO: Pasar entre primitivos y envolventes ({@code valueOf}, autoboxing y
  * unboxing) y convertir texto en numeros con {@code parseInt}, {@code parseDouble} y
  * {@code parseBoolean}. Tambien sacar el valor primitivo de una envolvente con
- * {@code intValue} y {@code doubleValue}.</p>
+ * {@code intValue} y {@code doubleValue}.
  *
- * <p>Aqui los textos son valores fijos escritos en el codigo. La lectura desde teclado y los
+ * Aqui los textos son valores fijos escritos en el codigo. La lectura desde teclado y los
  * errores de formato ({@code NumberFormatException}) se ven mas adelante; el detalle de
- * {@code String} esta en UT3.</p>
+ * {@code String} esta en UT3.
  *
- * <p>Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, E09 y E10.</p>
+ * Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, E09 y E10.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U04_CasteoEnvolventes {
     public static void main(String[] args) {

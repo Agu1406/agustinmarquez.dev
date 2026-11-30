@@ -17,7 +17,7 @@ export const temarioJava: TeoriaTemario = {
       slug: "entorno-jvm-jdk",
       orden: 1,
       titulo: "Entorno, JVM y JDK",
-      resumen: "Diferenciar JVM y JDK al instalar Java, y ejecutar un primer\r\nSystem.out.println para comprobar que el entorno funciona.",
+      resumen: "Diferenciar JVM y JDK al instalar Java, y ejecutar un primer\nSystem.out.println para comprobar que el entorno funciona.",
       lecturaMin: 12,
       bloques: [
         {
@@ -26,7 +26,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "Diferenciar JVM y JDK al instalar Java, y ejecutar un primer\r\nSystem.out.println para comprobar que el entorno funciona.",
+          texto: "Diferenciar JVM y JDK al instalar Java, y ejecutar un primer\nSystem.out.println para comprobar que el entorno funciona.",
         },
         {
           kind: "p",
@@ -35,6 +35,10 @@ export const temarioJava: TeoriaTemario = {
         {
           kind: "p",
           texto: "JDK (Java Development Kit): compila, depura y permite crear aplicaciones Java.",
+        },
+        {
+          kind: "p",
+          texto: "El usuario final suele bastarle con la JVM; nosotros necesitamos JDK (y con el JDK ya ejecutamos y compilamos). La línea package se explicará más adelante; de momento puedes ignorarla.",
         },
         {
           kind: "code",
@@ -51,15 +55,15 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "Reconocer las líneas mínimas de un programa Java (public class …\r\ny public static void main(String[] args)) aunque aún no dominemos cada palabra clave.",
+          texto: "Reconocer las líneas mínimas de un programa Java (public class …\ny public static void main(String[] args)) aunque aún no dominemos cada palabra clave.",
         },
         {
           kind: "p",
-          texto: "public class U02_Programa2: class es la unidad que agrupa el código; el nombre\r\ncoincide con el archivo.",
+          texto: "public class U02_Programa2: class es la unidad que agrupa el código; el nombre",
         },
         {
           kind: "p",
-          texto: "public static void main(String[] args): punto de entrada del programa; apréndelo de\r\nmemoria por ahora.",
+          texto: "public static void main(String[] args): punto de entrada del programa; apréndelo de",
         },
         {
           kind: "p",
@@ -80,11 +84,11 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "Entender que las llaves { } delimitan bloques de código y practicar\r\nvarios System.out.println dentro del main.",
+          texto: "Entender que las llaves { } delimitan bloques de código y practicar\nvarios System.out.println dentro del main.",
         },
         {
           kind: "p",
-          texto: "CONTENIDO:Todos los bloques tiene inicio y fin. En Java, {  } abren y cierran el\r\ncuerpo de la clase y la función main. Solo se ejecuta lo que está dentro de esas llaves;\r\nel JavaDoc y otros comentarios no forman parte del bytecode. Puedes usar tantos\r\nprintln como necesites, cada uno en su propia línea de código.",
+          texto: "CONTENIDO: Todos los bloques tiene inicio y fin. En Java, { } abren y cierran el cuerpo de la clase y la función main. Solo se ejecuta lo que está dentro de esas llaves; el JavaDoc y otros comentarios no forman parte del bytecode. Puedes usar tantos println como necesites, cada uno en su propia línea de código.",
         },
         {
           kind: "code",
@@ -102,15 +106,15 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "Compilar y ejecutar un programa Java desde la terminal con javac y\r\njava, y reconocer los errores más comunes de principiante. El IDE hace esto por ti con un\r\nbotón; aquí vemos qué pasa por debajo.",
+          texto: "Compilar y ejecutar un programa Java desde la terminal con javac y\njava, y reconocer los errores más comunes de principiante. El IDE hace esto por ti con un\nbotón; aquí vemos qué pasa por debajo.",
         },
         {
           kind: "p",
-          texto: "javac: compilador del JDK. Convierte .java en .class. Necesita la\r\nruta del archivo y la extensión .java.",
+          texto: "javac: compilador del JDK. Convierte .java en .class. Necesita la",
         },
         {
           kind: "p",
-          texto: "java: lanza la JVM y ejecuta la clase. Necesita el nombre de la clase\r\n(con su paquete), sin extensión.",
+          texto: "java: lanza la JVM y ejecuta la clase. Necesita el nombre de la clase",
         },
         {
           kind: "p",
@@ -133,7 +137,7 @@ export const temarioJava: TeoriaTemario = {
           kind: "ejercicio",
           titulo: "E01 MiPrimerPrograma",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Recuerda, hay que memorizar como escribir las primeras cuatro líneas de código\r\nque aprendimos en teoría aunque no entendamos por ahora que significan: te darán vida al programa.\r\nIntenta escribir / crear / declarar la clase Java aquí y él main.",
+          enunciado: "OBJETIVO: Recuerda, hay que memorizar como escribir las primeras cuatro líneas de código\nque aprendimos en teoría aunque no entendamos por ahora que significan: te darán vida al programa.\nIntenta escribir / crear / declarar la clase Java aquí y él main.",
           solucion: `public class E01_MiPrimerPrograma_Resuelto {
     public static void main(String[] args) {
 
@@ -144,7 +148,7 @@ export const temarioJava: TeoriaTemario = {
           kind: "ejercicio",
           titulo: "E02 MiSegundoPrograma",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Seguimos practicando escribir y declarar la clase y el main de memoria y\r\naprovechamos de imprimir mensajes y ejecutar el código para comprobar que el JVM y el JDK\r\nestán instalados y funcionan correctamente.",
+          enunciado: "OBJETIVO: Seguimos practicando escribir y declarar la clase y el main de memoria y\naprovechamos de imprimir mensajes y ejecutar el código para comprobar que el JVM y el JDK\nestán instalados y funcionan correctamente.",
           solucion: `public class E02_MiSegundoPrograma_Resuelto {
     public static void main(String[] args) {
         /*
@@ -160,7 +164,7 @@ export const temarioJava: TeoriaTemario = {
           kind: "ejercicio",
           titulo: "E03 MiTercerPrograma",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Ultima practica para memorizar como declarar una clase Java, escribir el main\r\ne imprimir mensajes. Muestra que puedes usar System.out.println tantas veces como quieras.\r\nIdeal para familiarizarte con el IDE y lo básico del lenguaje.",
+          enunciado: "OBJETIVO: Ultima practica para memorizar como declarar una clase Java, escribir el main\ne imprimir mensajes. Muestra que puedes usar System.out.println tantas veces como quieras.\nIdeal para familiarizarte con el IDE y lo básico del lenguaje.",
           solucion: `public class E03_MiTercerPrograma_Resuelto {
     public static void main(String[] args) {
 
@@ -192,7 +196,7 @@ export const temarioJava: TeoriaTemario = {
       slug: "tipos-variables-conversion",
       orden: 2,
       titulo: "Tipos, variables y conversión",
-      resumen: "Declarar los ocho tipos primitivos de Java mostrando el rango\r\nde los numericos (minimo y maximo) y un ejemplo de char y boolean.",
+      resumen: "Declarar los ocho tipos primitivos de Java mostrando el rango\nde los numericos (minimo y maximo) y un ejemplo de char y boolean.",
       lecturaMin: 13,
       bloques: [
         {
@@ -201,7 +205,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "Declarar los ocho tipos primitivos de Java mostrando el rango\r\nde los numericos (minimo y maximo) y un ejemplo de char y boolean.",
+          texto: "Declarar los ocho tipos primitivos de Java mostrando el rango\nde los numericos (minimo y maximo) y un ejemplo de char y boolean.",
         },
         {
           kind: "p",
@@ -281,11 +285,11 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "Conocer las clases envolventes de los ocho primitivos\r\n(Byte, Short, Integer, Long, Float,\r\nDouble, Character y Boolean), que son objetos y no tipos\r\nprimitivos, y ver de pasada un String.",
+          texto: "Conocer las clases envolventes de los ocho primitivos\n(Byte, Short, Integer, Long, Float,\nDouble, Character y Boolean), que son objetos y no tipos\nprimitivos, y ver de pasada un String.",
         },
         {
           kind: "p",
-          texto: "Todo lo de String (metodos, comparacion, inmutabilidad) se estudia\r\ncon detalle en UT3; aqui solo se declara y se imprime.",
+          texto: "Todo lo de String (metodos, comparacion, inmutabilidad) se estudia con detalle en UT3; aqui solo se declara y se imprime.",
         },
         {
           kind: "code",
@@ -332,11 +336,11 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "Convertir un tipo primitivo en otro con casteo (tipo) y ver que\r\nocurre (agregar decimales, truncar, desbordar o pasar de char a su codigo numerico).",
+          texto: "Convertir un tipo primitivo en otro con casteo (tipo) y ver que\nocurre (agregar decimales, truncar, desbordar o pasar de char a su codigo numerico).",
         },
         {
           kind: "p",
-          texto: "Debes conocer ya los ocho primitivos (U01_DatosPrimitivos) y las envolventes\r\n(U02_DatosEnvolventes).",
+          texto: "Debes conocer ya los ocho primitivos (U01_DatosPrimitivos) y las envolventes (U02_DatosEnvolventes).",
         },
         {
           kind: "code",
@@ -442,11 +446,11 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "Pasar entre primitivos y envolventes (valueOf, autoboxing y\r\nunboxing) y convertir texto en numeros con parseInt, parseDouble y\r\nparseBoolean. Tambien sacar el valor primitivo de una envolvente con\r\nintValue y doubleValue.",
+          texto: "Pasar entre primitivos y envolventes (valueOf, autoboxing y\nunboxing) y convertir texto en numeros con parseInt, parseDouble y\nparseBoolean. Tambien sacar el valor primitivo de una envolvente con\nintValue y doubleValue.",
         },
         {
           kind: "p",
-          texto: "Aqui los textos son valores fijos escritos en el codigo. La lectura desde teclado y los\r\nerrores de formato (NumberFormatException) se ven mas adelante; el detalle de\r\nString esta en UT3.",
+          texto: "Aqui los textos son valores fijos escritos en el codigo. La lectura desde teclado y los errores de formato (NumberFormatException) se ven mas adelante; el detalle de String esta en UT3.",
         },
         {
           kind: "code",
@@ -521,7 +525,7 @@ export const temarioJava: TeoriaTemario = {
           kind: "ejercicio",
           titulo: "E01 OchoPrimitivos",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Declara e imprime un byte 42, un short 32000,\r\nun char A, un int 123456, un long 123456789, un float 3.14,\r\nun double 3.1415926535 y un boolean true. Una linea por valor.",
+          enunciado: "OBJETIVO: Declara e imprime un byte 42, un short 32000,\nun char A, un int 123456, un long 123456789, un float 3.14,\nun double 3.1415926535 y un boolean true. Una linea por valor.",
           solucion: `public class E01_OchoPrimitivos_Resuelto {
     public static void main(String[] args) {
         byte unByte = 42;
@@ -548,7 +552,7 @@ export const temarioJava: TeoriaTemario = {
           kind: "ejercicio",
           titulo: "E02 RangosEnteros",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Declara el minimo y el maximo de los cuatro enteros: byte\r\n(-128 y 127), short (-32768 y 32767), int (-2147483648 y 2147483647) y\r\nlong (-9223372036854775808 y 9223372036854775807). Imprime los ocho valores,\r\nuno por linea.",
+          enunciado: "OBJETIVO: Declara el minimo y el maximo de los cuatro enteros: byte\n(-128 y 127), short (-32768 y 32767), int (-2147483648 y 2147483647) y\nlong (-9223372036854775808 y 9223372036854775807). Imprime los ocho valores,\nuno por linea.",
           solucion: `public class E02_RangosEnteros_Resuelto {
     public static void main(String[] args) {
         byte byteMinimo = -128;
@@ -575,7 +579,7 @@ export const temarioJava: TeoriaTemario = {
           kind: "ejercicio",
           titulo: "E03 CharYBoolean",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Declara un char con la letra Z, otro char con el\r\nnumero 66 (Java lo muestra como letra), un boolean con valor true y otro con\r\nvalor false. Imprime los cuatro, uno por linea.",
+          enunciado: "OBJETIVO: Declara un char con la letra Z, otro char con el\nnumero 66 (Java lo muestra como letra), un boolean con valor true y otro con\nvalor false. Imprime los cuatro, uno por linea.",
           solucion: `public class E03_CharYBoolean_Resuelto {
     public static void main(String[] args) {
         char letraZeta = 'Z';
@@ -594,7 +598,7 @@ export const temarioJava: TeoriaTemario = {
           kind: "ejercicio",
           titulo: "E04 EnvolventesBasicas",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Declara un Integer 123456, un Double 3.1415926535,\r\nun Character A, un Boolean true y un String con el texto\r\nHola, soy un texto. Imprime los cinco, uno por linea.",
+          enunciado: "OBJETIVO: Declara un Integer 123456, un Double 3.1415926535,\nun Character A, un Boolean true y un String con el texto\nHola, soy un texto. Imprime los cinco, uno por linea.",
           solucion: `public class E04_EnvolventesBasicas_Resuelto {
     public static void main(String[] args) {
         Integer numeroEntero = 123456;
@@ -630,6 +634,14 @@ export const temarioJava: TeoriaTemario = {
         {
           kind: "p",
           texto: "Practica en ejercicios/pendientes y ejercicios/resueltos, el E01.",
+        },
+        {
+          kind: "p",
+          texto: "Existen tres tipos de comentarios en Java. Los comentarios como este se llaman JavaDoc: empiezan con una barra diagonal \"/\" seguida de dos asteriscos y cada linea de texto despues de la marca de inicio lleva un asterisco. Marcamos el final con un asterisco seguido de una barra diagonal \"/\".",
+        },
+        {
+          kind: "p",
+          texto: "Este mismo comentario es un ejemplo: se usa para documentar los fragmentos de codigo mas importantes de un programa.",
         },
         {
           kind: "code",
@@ -683,8 +695,8 @@ export const temarioJava: TeoriaTemario = {
       slug: "operadores-y-basicos",
       orden: 4,
       titulo: "Operadores y básicos",
-      resumen: "recorrer los operadores que vas a usar antes de los\r\ncondicionales: aritméticos, comparación, lógicos y ternario.",
-      lecturaMin: 19,
+      resumen: "recorrer los operadores que vas a usar antes de los\ncondicionales: aritméticos, comparación, lógicos y ternario.",
+      lecturaMin: 18,
       bloques: [
         {
           kind: "h3",
@@ -692,19 +704,19 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "recorrer los operadores que vas a usar antes de los\r\ncondicionales: aritméticos, comparación, lógicos y ternario.",
+          texto: "recorrer los operadores que vas a usar antes de los\ncondicionales: aritméticos, comparación, lógicos y ternario.",
         },
         {
           kind: "p",
-          texto: "Una expresión es cualquier trozo de código que produce un valor\r\n(3 + 4, a > b, a = 5). Una sentencia termina en\r\n; y ejecuta algo. Por eso se puede escribir a = b = 7:\r\nla asignación también es una expresión y vale lo que acaba de guardar.",
+          texto: "Una expresión es cualquier trozo de código que produce un valor (3 + 4, a > b, a = 5). Una sentencia termina en ; y ejecuta algo. Por eso se puede escribir a = b = 7: la asignación también es una expresión y vale lo que acaba de guardar.",
         },
         {
           kind: "p",
-          texto: "Java no tiene operador sizeof: cada primitivo ocupa un tamaño fijo\r\n(int 32 bits, double 64 bits). La coma como operador general\r\ntampoco existe; solo puedes usarla en la cabecera de un for.",
+          texto: "Java no tiene operador sizeof: cada primitivo ocupa un tamaño fijo (int 32 bits, double 64 bits). La coma como operador general tampoco existe; solo puedes usarla en la cabecera de un for.",
         },
         {
           kind: "p",
-          texto: "Ejercicios de esta parte: E01 a E10 (aritméticos, comparación, lógicos\r\ny ternario).",
+          texto: "Ejercicios de esta parte: E01 a E10 (aritméticos, comparación, lógicos y ternario).",
         },
         {
           kind: "code",
@@ -876,15 +888,15 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "usar la asignación compuesta (+=, -=,\r\n*=, /=, %=) y distinguir el incremento prefijo\r\n(++x) del postfijo (x++).",
+          texto: "usar la asignación compuesta (+=, -=,\n*=, /=, %=) y distinguir el incremento prefijo\n(++x) del postfijo (x++).",
         },
         {
           kind: "p",
-          texto: "Como sentencia suelta, x++ y ++x hacen lo mismo: suman 1.\r\nDentro de otra expresión, el prefijo suma antes de usar el valor y el\r\npostfijo usa el valor antiguo y suma después.",
+          texto: "Como sentencia suelta, x++ y ++x hacen lo mismo: suman 1. Dentro de otra expresión, el prefijo suma antes de usar el valor y el postfijo usa el valor antiguo y suma después.",
         },
         {
           kind: "p",
-          texto: "En Java el orden de evaluación está definido (de izquierda a derecha),\r\npero n = n++ sigue siendo confuso: el incremento se pierde porque\r\nla asignación vuelve a guardar el valor antiguo. Una modificación por línea.",
+          texto: "En Java el orden de evaluación está definido (de izquierda a derecha), pero n = n++ sigue siendo confuso: el incremento se pierde porque la asignación vuelve a guardar el valor antiguo. Una modificación por línea.",
         },
         {
           kind: "p",
@@ -1037,7 +1049,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "saber en qué orden Java agrupa los operadores\r\n(precedencia) y cuándo hace falta un paréntesis.",
+          texto: "saber en qué orden Java agrupa los operadores\n(precedencia) y cuándo hace falta un paréntesis.",
         },
         {
           kind: "p",
@@ -1045,11 +1057,11 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "Con la misma precedencia, casi todos se agrupan de izquierda a derecha.\r\nLa asignación y el ternario se agrupan de derecha a izquierda:\r\na = b = 4 es a = (b = 4).",
+          texto: "() [] . x++ x-- ++x --x +x -x ! ~ (tipo) * / % + - << >> >>> < <= > >= == != & ^ | && || ? : = += -= *= /= %=",
         },
         {
           kind: "p",
-          texto: "En Java, flags & 4 == 4 no compila: == devuelve\r\nboolean y & entre un int y un boolean no\r\nexiste. La forma que sí compila y hace lo que quieres es\r\n(flags & 4) == 4.",
+          texto: "Con la misma precedencia, casi todos se agrupan de izquierda a derecha. La asignación y el ternario se agrupan de derecha a izquierda: a = b = 4 es a = (b = 4).",
         },
         {
           kind: "code",
@@ -1164,7 +1176,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "leer un entero en binario y usar &, |,\r\n^, ~, <<, >> y >>>.",
+          texto: "leer un entero en binario y usar &, |,\n^, ~, <<, >> y >>>.",
         },
         {
           kind: "p",
@@ -1314,15 +1326,15 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "usar  para raíces, potencias, redondeos,\r\ntrigonometría y logaritmos, y  para un entero en un rango.",
+          texto: "usar  para raíces, potencias, redondeos,\ntrigonometría y logaritmos, y  para un entero en un rango.",
         },
         {
           kind: "p",
-          texto: "Math está en java.lang: no hace falta importarla.\r\nLos ángulos de sin, cos y tan van en radianes;\r\n pasa de grados a radianes.",
+          texto: "Math está en java.lang: no hace falta importarla. Los ángulos de sin, cos y tan van en radianes; pasa de grados a radianes.",
         },
         {
           kind: "p",
-          texto: "Math.random() devuelve un double en [0.0, 1.0).\r\nRandom con una semilla fija repite siempre la misma serie: útil en clase.\r\nUn dado del 1 al 6 es 1 + aleatorio.nextInt(6).",
+          texto: "Math.random() devuelve un double en [0.0, 1.0). Random con una semilla fija repite siempre la misma serie: útil en clase. Un dado del 1 al 6 es 1 + aleatorio.nextInt(6).",
         },
         {
           kind: "p",
@@ -1518,7 +1530,7 @@ public class U05_BibliotecaMath {
       orden: 5,
       titulo: "Condicionales",
       resumen: "ejecutar un bloque solo cuando se cumple una condicion booleana.",
-      lecturaMin: 14,
+      lecturaMin: 13,
       bloques: [
         {
           kind: "h3",
@@ -1530,7 +1542,11 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "p",
-          texto: "if (condicion) {\r\n    // se ejecuta si condicion es true\r\n\r\n}\r\n\nPractica en ejercicios/pendientes y ejercicios/resueltos, del E01 al E10.",
+          texto: "if (condicion) { // se ejecuta si condicion es true",
+        },
+        {
+          kind: "p",
+          texto: "Practica en ejercicios/pendientes y ejercicios/resueltos, del E01 al E10.",
         },
         {
           kind: "code",
@@ -1560,7 +1576,7 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "p",
-          texto: "if (condicion) {\r\n    // rama A\r\n else {\r\n    // rama B\r\n}\r\n}\r\n\nPractica en ejercicios/pendientes y ejercicios/resueltos, del E11 al E20.",
+          texto: "if (condicion) { // rama A else { // rama B } }",
         },
         {
           kind: "code",
@@ -1585,11 +1601,11 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "p",
-          texto: "comparar una expresion con varios valores constantes (casos)\r\nsin encadenar muchos if-else. Cada case termina en break;\r\nsin break, la ejecucion sigue en el case de debajo.",
+          texto: "comparar una expresion con varios valores constantes (casos)\nsin encadenar muchos if-else. Cada case termina en break;\nsin break, la ejecucion sigue en el case de debajo.",
         },
         {
           kind: "p",
-          texto: "switch (variable) {\r\n    case valor1:\r\n        break;\r\n    default:\r\n\r\n}\r\n\nPractica en ejercicios/pendientes y ejercicios/resueltos, del E21 al E30.\r\nLa version con flechas esta en .",
+          texto: "switch (variable) { case valor1: break; default:",
         },
         {
           kind: "code",
@@ -1622,11 +1638,7 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "p",
-          texto: "contrastar el switch clasico de \r\n(con break) y el switch expresion (con -> y valor de retorno),\r\nincluido el bloque con yield.",
-        },
-        {
-          kind: "p",
-          texto: "Practica en ejercicios/pendientes y ejercicios/resueltos, del E31 al E40.",
+          texto: "contrastar el switch clasico de \n(con break) y el switch expresion (con -> y valor de retorno),\nincluido el bloque con yield.",
         },
         {
           kind: "p",
@@ -1698,11 +1710,11 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "p",
-          texto: "juntar en un solo programa lo visto en condicionales:\r\nif, else if, switch, ternario y condiciones compuestas.",
+          texto: "juntar en un solo programa lo visto en condicionales:\nif, else if, switch, ternario y condiciones compuestas.",
         },
         {
           kind: "p",
-          texto: "Aqui se usa el switch clasico de , con break,\r\nel de los examenes: sin break, la ejecucion sigue en el case\r\nde debajo. La version con flechas esta en .",
+          texto: "Aqui se usa el switch clasico de , con break, el de los examenes: sin break, la ejecucion sigue en el case de debajo. La version con flechas esta en .",
         },
         {
           kind: "code",
@@ -1946,7 +1958,7 @@ public class U05_BibliotecaMath {
       slug: "bucles",
       orden: 6,
       titulo: "Bucles",
-      resumen: "repetir un bloque mientras se cumpla una condicion, sin fijar\r\nel numero de iteraciones en la cabecera del bucle.",
+      resumen: "repetir un bloque mientras se cumpla una condicion, sin fijar\nel numero de iteraciones en la cabecera del bucle.",
       lecturaMin: 14,
       bloques: [
         {
@@ -1955,7 +1967,7 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "p",
-          texto: "repetir un bloque mientras se cumpla una condicion, sin fijar\r\nel numero de iteraciones en la cabecera del bucle.",
+          texto: "repetir un bloque mientras se cumpla una condicion, sin fijar\nel numero de iteraciones en la cabecera del bucle.",
         },
         {
           kind: "p",
@@ -1963,7 +1975,7 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "p",
-          texto: "Modificar dentro del cuerpo las variables que intervienen en la condicion\r\n      (si no, el bucle puede ser infinito).",
+          texto: "Modificar dentro del cuerpo las variables que intervienen en la condicion",
         },
         {
           kind: "p",
@@ -2003,7 +2015,7 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "p",
-          texto: "ejecutar el cuerpo del bucle al menos una vez y repetir mientras\r\nla condicion sea verdadera.",
+          texto: "ejecutar el cuerpo del bucle al menos una vez y repetir mientras\nla condicion sea verdadera.",
         },
         {
           kind: "p",
@@ -2015,7 +2027,7 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "p",
-          texto: "Diferencia clave respecto a while:",
+          texto: "Sintaxis: do { // cuerpo (siempre se ejecuta al menos una vez) while (condicion); }",
         },
         {
           kind: "code",
@@ -2050,7 +2062,7 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "p",
-          texto: "entender la sintaxis y el uso del for cuando conoces\r\nde antemano cuantas veces debe repetirse un bloque.",
+          texto: "entender la sintaxis y el uso del for cuando conoces\nde antemano cuantas veces debe repetirse un bloque.",
         },
         {
           kind: "p",
@@ -2122,7 +2134,7 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "p",
-          texto: "comprobar el tipo con hasNextInt/hasNextDouble\r\nantes de leer, para no romper el programa con una excepcion.",
+          texto: "comprobar el tipo con hasNextInt/hasNextDouble\nantes de leer, para no romper el programa con una excepcion.",
         },
         {
           kind: "p",
@@ -2944,7 +2956,7 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "p",
-          texto: "Ver tambien E20_ForConIfPrimos en ejercicios/resueltos.",
+          texto: "Ejemplo clasico (primos): bucle externo recorre candidatos; bucle interno busca divisores.\r\nSi encuentra uno, break evita comprobar mas divisores.",
         },
         {
           kind: "code",
@@ -3668,7 +3680,7 @@ public class U10_RepasoIntro {
       orden: 10,
       titulo: "Strings y envolventes",
       resumen: "entender que un String no cambia de contenido tras crearse;\r\noperaciones como + o concat generan nuevos objetos.\r\nDistinguir == (misma referencia) de equals (mi",
-      lecturaMin: 16,
+      lecturaMin: 17,
       bloques: [
         {
           kind: "h3",
@@ -3681,6 +3693,10 @@ public class U10_RepasoIntro {
         {
           kind: "p",
           texto: "Siguiente bloque: . Ejercicios E01 a E11 (strings),\r\nE14_CompareTo y E12 a E13 (envolventes) en ejercicios/pendientes\r\ny ejercicios/resueltos. Practica de centro en\r\npracticas/madridiescalderonbarcacadenas/.",
+        },
+        {
+          kind: "p",
+          texto: "Siguiente bloque: . Ejercicios E01 a E11 (strings), E14_CompareTo y E12 a E13 (envolventes) en ejercicios/pendientes y ejercicios/resueltos. Practica de centro en practicas/madridiescalderonbarcacadenas/.",
         },
         {
           kind: "code",
@@ -3743,6 +3759,10 @@ public class U10_RepasoIntro {
         {
           kind: "p",
           texto: "Bloque anterior: . Siguiente: .\r\nPractica: E02 a E06 y E14_CompareTo en ejercicios/pendientes\r\ny ejercicios/resueltos.",
+        },
+        {
+          kind: "p",
+          texto: "Bloque anterior: . Siguiente: . Practica: E02 a E06 y E14_CompareTo en ejercicios/pendientes y ejercicios/resueltos.",
         },
         {
           kind: "code",
@@ -3822,6 +3842,10 @@ public class U02_MetodosString {
           texto: "Bloque anterior: . Siguiente: .\r\nPractica: E09_StringBuilder en ejercicios/pendientes y ejercicios/resueltos.",
         },
         {
+          kind: "p",
+          texto: "Bloque anterior: . Siguiente: . Practica: E09_StringBuilder en ejercicios/pendientes y ejercicios/resueltos.",
+        },
+        {
           kind: "code",
           archivo: "U03_StringBuilderIntro.java",
           codigo: `public class U03_StringBuilderIntro {
@@ -3867,11 +3891,11 @@ public class U02_MetodosString {
         },
         {
           kind: "p",
-          texto: "usar la libreria estandar de Java para convertir texto a numeros\r\n(Integer.parseInt, Double.parseDouble), limpiar entrada (trim,\r\nreemplazo de coma), autoboxing basico y comparacion con equals frente a ==.",
+          texto: "usar la libreria estandar de Java para convertir texto a numeros\n(Integer.parseInt, Double.parseDouble), limpiar entrada (trim,\nreemplazo de coma), autoboxing basico y comparacion con equals frente a ==.",
         },
         {
           kind: "p",
-          texto: "Los tipos envolventes ya se nombraron en UT1; aqui se aplican junto a cadenas.\r\nBloques de String: , ,\r\n. Ejercicios E12 y E13 en ejercicios/pendientes y\r\nejercicios/resueltos.",
+          texto: "Los tipos envolventes ya se nombraron en UT1; aqui se aplican junto a cadenas.\nBloques de String: , ,\n. Ejercicios E12 y E13 en ejercicios/pendientes y\nejercicios/resueltos.",
         },
         {
           kind: "code",
@@ -3916,11 +3940,11 @@ public class U04_EnvolventesIntro {
         },
         {
           kind: "p",
-          texto: "entender por que == no sirve para comparar el\r\ncontenido de dos String y usar equals /\r\nequalsIgnoreCase.",
+          texto: "entender por que == no sirve para comparar el\ncontenido de dos String y usar equals /\nequalsIgnoreCase.",
         },
         {
           kind: "p",
-          texto: "Relacionado con la practica Galicia tarifas (U2T1) y con\r\nE12 ejercicio 1.",
+          texto: "Relacionado con la practica Galicia tarifas (U2T1) y con E12 ejercicio 1.",
         },
         {
           kind: "code",
@@ -4032,7 +4056,7 @@ public class U04_EnvolventesIntro {
       orden: 11,
       titulo: "Arrays",
       resumen: "Practica en ejercicios/pendientes y ejercicios/resueltos\r\n(E01–E32). Teoria en orden: U01–U03 (base 1D), U04–U07 (copiar, sumar,\r\ninsertar, extremos), U08–U10 (",
-      lecturaMin: 25,
+      lecturaMin: 26,
       bloques: [
         {
           kind: "h3",
@@ -4041,6 +4065,14 @@ public class U04_EnvolventesIntro {
         {
           kind: "p",
           texto: "Practica en ejercicios/pendientes y ejercicios/resueltos\r\n(E01–E32). Teoria en orden: U01–U03 (base 1D), U04–U07 (copiar, sumar,\r\ninsertar, extremos), U08–U10 (bidimensionales, recorridos, burbuja).",
+        },
+        {
+          kind: "p",
+          texto: "Clase introductoria a los arrays de una dimension.",
+        },
+        {
+          kind: "p",
+          texto: "Practica en ejercicios/pendientes y ejercicios/resueltos (E01–E32). Teoria en orden: U01–U03 (base 1D), U04–U07 (copiar, sumar, insertar, extremos), U08–U10 (bidimensionales, recorridos, burbuja).",
         },
         {
           kind: "code",
@@ -4354,6 +4386,10 @@ public class U02_ArraysBucles {
           texto: "Practica en E32_ArrayPrimeraMinUltimaMax y en la practica\r\nGalicia CIFP JudgesScore (U2A9).",
         },
         {
+          kind: "p",
+          texto: "Practica en E32_ArrayPrimeraMinUltimaMax y en la practica Galicia CIFP JudgesScore (U2A9).",
+        },
+        {
           kind: "code",
           archivo: "U07_IndicesExtremos.java",
           codigo: `public class U07_IndicesExtremos {
@@ -4423,6 +4459,10 @@ public class U02_ArraysBucles {
         {
           kind: "p",
           texto: "Practica en ejercicios/pendientes y ejercicios/resueltos, del E16 al E21.",
+        },
+        {
+          kind: "p",
+          texto: "Arrays bidimensionales: declaracion, asignacion y lectura de valores.",
         },
         {
           kind: "code",
@@ -4726,7 +4766,7 @@ public class U10_ArrayBurbuja {
       orden: 12,
       titulo: "ArrayList y mapas",
       resumen: "Practica en ejercicios/pendientes y ejercicios/resueltos, del E01 al E10.",
-      lecturaMin: 22,
+      lecturaMin: 23,
       bloques: [
         {
           kind: "h3",
@@ -4735,6 +4775,10 @@ public class U10_ArrayBurbuja {
         {
           kind: "p",
           texto: "Practica en ejercicios/pendientes y ejercicios/resueltos, del E01 al E10.",
+        },
+        {
+          kind: "p",
+          texto: "Clase introductoria a : listas dinamicas que crecen y se reducen en ejecucion.",
         },
         {
           kind: "code",
@@ -4858,7 +4902,7 @@ public class U02_ArrayListOperaciones {
         },
         {
           kind: "p",
-          texto: "Recorridos de  con indice y busqueda del mayor valor.",
+          texto: "Recorridos de con indice y busqueda del mayor valor.",
         },
         {
           kind: "code",
@@ -4916,7 +4960,7 @@ public class U03_ArrayListRecorridos {
         },
         {
           kind: "p",
-          texto: "aplicado a un stock de coches de concesionario.\r\nCada elemento de la lista es un objeto .",
+          texto: "aplicado a un stock de coches de concesionario. Cada elemento de la lista es un objeto .",
         },
         {
           kind: "code",
@@ -5010,7 +5054,7 @@ public class U04_ArrayListCoches {
         },
         {
           kind: "p",
-          texto: "Ejercicio de teoria real: gestionar un concesionario con .\r\nBuscar, filtrar, vender y contar coches en el stock.",
+          texto: "Ejercicio de teoria real: gestionar un concesionario con . Buscar, filtrar, vender y contar coches en el stock.",
         },
         {
           kind: "code",
@@ -5129,6 +5173,10 @@ public class U05_ArrayListConcesionario {
         {
           kind: "h3",
           texto: "U06 MapasIntro",
+        },
+        {
+          kind: "p",
+          texto: "Clase introductoria a los mapas (): pares clave -> valor.",
         },
         {
           kind: "code",
@@ -5673,6 +5721,10 @@ public class E04_ArrayListEliminar_Resuelto {
           texto: "Ejercicios en ejercicios/pendientes y ejercicios/resueltos.\r\nPracticas (si aplica) en practicas/<proyecto>/.",
         },
         {
+          kind: "p",
+          texto: "Ejercicios en ejercicios/pendientes y ejercicios/resueltos. Practicas (si aplica) en practicas/<proyecto>/.",
+        },
+        {
           kind: "code",
           archivo: "U01_Repasout4Intro.java",
           codigo: `public class U01_Repasout4Intro {
@@ -5715,7 +5767,15 @@ public class E04_ArrayListEliminar_Resuelto {
         },
         {
           kind: "p",
-          texto: "class Coche {\r\n    String marca;\r\n    int velocidad;\r\n\r\nCoche c = new Coche();\r\nc.marca = \"Toyota\";\r\n}\r\n\nPractica en ejercicios/01-clases/pendientes y resueltos.",
+          texto: "Practica en ejercicios/01-clases/pendientes y resueltos.",
+        },
+        {
+          kind: "p",
+          texto: "class Coche { String marca; int velocidad;",
+        },
+        {
+          kind: "p",
+          texto: "Coche c = new Coche(); c.marca = \"Toyota\"; }",
         },
         {
           kind: "code",
@@ -5799,7 +5859,7 @@ public class E04_ArrayListEliminar_Resuelto {
         },
         {
           kind: "p",
-          texto: "private - solo visible dentro de la clase.\n\r\n  public getters/setters - interfaz controlada hacia fuera.\n\r\n\r\n\nPractica en ejercicios/ (encapsulamiento).",
+          texto: "Practica en ejercicios/ (encapsulamiento).",
         },
         {
           kind: "code",
@@ -6090,6 +6150,10 @@ public class E04_ArrayListEliminar_Resuelto {
           texto: "Demo ampliada con varias clases del dominio juego:\r\n (, ,\r\n).",
         },
         {
+          kind: "p",
+          texto: "Demo ampliada con varias clases del dominio juego: (, , ).",
+        },
+        {
           kind: "code",
           archivo: "U07_ObjetosIntro.java",
           codigo: `public class U07_ObjetosIntro {
@@ -6147,7 +6211,7 @@ public class E04_ArrayListEliminar_Resuelto {
         },
         {
           kind: "p",
-          texto: "+ demo \n\r\n   + \n\r\n\r\n\nPractica multi-clase: practicas/internoconcesionario/.",
+          texto: "Practica multi-clase: practicas/internoconcesionario/.",
         },
         {
           kind: "code",
@@ -6487,6 +6551,10 @@ class UsuarioResuelto {
           texto: "Indice: . Anterior: .\r\nSiguiente: .",
         },
         {
+          kind: "p",
+          texto: "Indice: . Anterior: . Siguiente: .",
+        },
+        {
           kind: "code",
           archivo: "U03_TryCatchFinallyIntro.java",
           codigo: `import java.util.Scanner;
@@ -6696,6 +6764,10 @@ public class U03_TryCatchFinallyIntro {
         {
           kind: "p",
           texto: "Puente con .\r\nPractica: E14_CuentaRetirar y ejemplointernoexcepciones.",
+        },
+        {
+          kind: "p",
+          texto: "Puente con . Practica: E14_CuentaRetirar y ejemplointernoexcepciones.",
         },
         {
           kind: "code",
@@ -7585,6 +7657,10 @@ public class Ejercicio3_InputOutputFicheros_RESUELTO {
           texto: "Ejercicios en ejercicios/pendientes y ejercicios/resueltos.\r\nPracticas (si aplica) en practicas/<proyecto>/.",
         },
         {
+          kind: "p",
+          texto: "Ejercicios en ejercicios/pendientes y ejercicios/resueltos. Practicas (si aplica) en practicas/<proyecto>/.",
+        },
+        {
           kind: "code",
           archivo: "U01_Repasout5Intro.java",
           codigo: `public class U01_Repasout5Intro {
@@ -7614,7 +7690,7 @@ public class Ejercicio3_InputOutputFicheros_RESUELTO {
       slug: "herencia",
       orden: 20,
       titulo: "Herencia",
-      resumen: "ampliar POO basica (UT5) con jerarquias, en este orden:",
+      resumen: "ampliar POO basica (UT5) con jerarquias, en este orden:\n\r\n\r\n  u01herencia — extends, super, @Override,\r\n      protected (teoria/Animal/U01_HerenciaIntro)\n\r\n  u0",
       lecturaMin: 8,
       bloques: [
         {
@@ -7623,19 +7699,11 @@ public class Ejercicio3_InputOutputFicheros_RESUELTO {
         },
         {
           kind: "p",
-          texto: "ampliar POO basica (UT5) con jerarquias, en este orden:",
+          texto: "ampliar POO basica (UT5) con jerarquias, en este orden:\n\r\n\r\n  u01herencia — extends, super, @Override,\r\n      protected (teoria/Animal/U01_HerenciaIntro)\n\r\n  u02polimorfismo — array de supertipo, enlace dinamico,\r\n      instanceof (Figura, Vehiculo, Cuenta, Empleado)\n\r\n  u03abstraccion — abstract class / metodos abstractos\n\r\n  u04interfaces — interface / implements",
         },
         {
           kind: "p",
-          texto: "u01herencia — extends, super, @Override,\r\n      protected (teoria/Animal/U01_HerenciaIntro)",
-        },
-        {
-          kind: "p",
-          texto: "u02polimorfismo — array de supertipo, enlace dinamico,\r\n      instanceof (Figura, Vehiculo, Cuenta, Empleado)",
-        },
-        {
-          kind: "p",
-          texto: "u03abstraccion — abstract class / metodos abstractos",
+          texto: "Despues: u05coleccionesestructuras, u06concurrenciamultihilo,\r\nu07repaso, u08examenes.",
         },
         {
           kind: "code",
@@ -7848,7 +7916,7 @@ public class Ejercicio1_FrecuenciasMap_RESUELTO {
       slug: "concurrencia",
       orden: 22,
       titulo: "Concurrencia y multihilo",
-      resumen: "Objetivo: comprender hilos, sincronizacion basica y problemas de carrera.",
+      resumen: "comprender hilos, sincronizacion basica y problemas de carrera.",
       lecturaMin: 8,
       bloques: [
         {
@@ -7857,7 +7925,11 @@ public class Ejercicio1_FrecuenciasMap_RESUELTO {
         },
         {
           kind: "p",
-          texto: "Objetivo: comprender hilos, sincronizacion basica y problemas de carrera.",
+          texto: "comprender hilos, sincronizacion basica y problemas de carrera.",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: concurrencia y multihilo en Java.",
         },
         {
           kind: "code",
@@ -7917,6 +7989,14 @@ public class Ejercicio1_FrecuenciasMap_RESUELTO {
         {
           kind: "p",
           texto: "Examenes y convocatorias de centro en practicas/\r\n(p. ej. madrid-iescanaveral-convocatoria2022, madrid-cesjuanpablosegundo-ex-t5).",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: repaso y evaluacion UT6 (EV3).",
+        },
+        {
+          kind: "p",
+          texto: "Examenes y convocatorias de centro en practicas/ (p. ej. madrid-iescanaveral-convocatoria2022, madrid-cesjuanpablosegundo-ex-t5).",
         },
         {
           kind: "code",
@@ -8031,7 +8111,11 @@ public class U01_JdbcTeoriaConnection {
         },
         {
           kind: "p",
-          texto: "Sesion 2 - Primera conexion JDBC y metadatos basicos (RA9 CE a, b).\r\n\r\nRequisitos: XAMPP/MySQL activo, script jdbc_teoria.sql ejecutado, Connector/J en classpath.\r\nConfigura credenciales en .",
+          texto: "Sesion 2 - Primera conexion JDBC y metadatos basicos (RA9 CE a, b).",
+        },
+        {
+          kind: "p",
+          texto: "Requisitos: XAMPP/MySQL activo, script jdbc_teoria.sql ejecutado, Connector/J en classpath. Configura credenciales en .",
         },
         {
           kind: "code",
@@ -8124,7 +8208,11 @@ public class U01_SandBox {
         },
         {
           kind: "p",
-          texto: "Sesion 4 - : INSERT, UPDATE, DELETE (RA9 CE c, e).\r\n\r\nUsa placeholders ? en lugar de concatenar SQL. Incluye demo de riesgo de inyeccion SQL.",
+          texto: "Sesion 4 - : INSERT, UPDATE, DELETE (RA9 CE c, e).",
+        },
+        {
+          kind: "p",
+          texto: "Usa placeholders ? en lugar de concatenar SQL. Incluye demo de riesgo de inyeccion SQL.",
         },
         {
           kind: "code",
@@ -8254,7 +8342,11 @@ public class U03_SandBox {
         },
         {
           kind: "p",
-          texto: "Sesion 3 -  y recorrido de  (RA9 CE d).\r\n\r\nTabla demo: libros en BD JdbcTeoria. Patron: executeQuery + while(rs.next()).",
+          texto: "Sesion 3 - y recorrido de (RA9 CE d).",
+        },
+        {
+          kind: "p",
+          texto: "Tabla demo: libros en BD JdbcTeoria. Patron: executeQuery + while(rs.next()).",
         },
         {
           kind: "code",
@@ -8343,7 +8435,11 @@ public class U04_SandBox {
         },
         {
           kind: "p",
-          texto: "Sesion 5 - Transacciones (setAutoCommit, commit/rollback) y  (RA9).\r\n\r\nEjemplo: transferir stock entre dos libros como operacion atomica. Si falla, rollback deshace todo.",
+          texto: "Sesion 5 - Transacciones (setAutoCommit, commit/rollback) y (RA9).",
+        },
+        {
+          kind: "p",
+          texto: "Ejemplo: transferir stock entre dos libros como operacion atomica. Si falla, rollback deshace todo.",
         },
         {
           kind: "code",
@@ -8614,6 +8710,14 @@ public class Ej3_InsertarLibro_RESUELTO {
           texto: "Practica de examen con Hibernate/JPA en\r\nev3/ut7_persistenciajdbcapi/u05repaso/practicas/examen3evbibliotecacomunidadjdbchibernate/.",
         },
         {
+          kind: "p",
+          texto: "Teoria: persistencia orientada a objetos (UT7, RA8) - reservado.",
+        },
+        {
+          kind: "p",
+          texto: "Practica de examen con Hibernate/JPA en ev3/ut7_persistenciajdbcapi/u05repaso/practicas/examen3evbibliotecacomunidadjdbchibernate/.",
+        },
+        {
           kind: "code",
           archivo: "U01_PooAvanzadoIntro.java",
           codigo: `public class U01_PooAvanzadoIntro {
@@ -8653,6 +8757,10 @@ public class Ej3_InsertarLibro_RESUELTO {
         {
           kind: "p",
           texto: "Subtema puente entre POO y persistencia con enfoque BDOO.",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: persistencia en bases de datos orientadas a objetos (RA8).",
         },
         {
           kind: "code",
@@ -8696,6 +8804,10 @@ public class Ej3_InsertarLibro_RESUELTO {
           texto: "Hueco para evaluacion integrada de JDBC y proyectos BD.",
         },
         {
+          kind: "p",
+          texto: "Teoria: repaso UT7 (EV3) - reservado.",
+        },
+        {
           kind: "code",
           archivo: "U01_RepasoUt7Intro.java",
           codigo: `public class U01_RepasoUt7Intro {
@@ -8737,6 +8849,10 @@ public class Ej3_InsertarLibro_RESUELTO {
           texto: "Subtema planificado para IoC, beans y proyectos Spring.",
         },
         {
+          kind: "p",
+          texto: "Teoria: Spring Framework (UT8) - reservado.",
+        },
+        {
           kind: "code",
           archivo: "U01_SpringIntro.java",
           codigo: `public class U01_SpringIntro {
@@ -8776,6 +8892,10 @@ public class Ej3_InsertarLibro_RESUELTO {
         {
           kind: "p",
           texto: "Hueco para evaluacion de frameworks / Spring.",
+        },
+        {
+          kind: "p",
+          texto: "Teoria: repaso UT8 (EV3) - reservado.",
         },
         {
           kind: "code",

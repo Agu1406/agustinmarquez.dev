@@ -8,6 +8,12 @@ alwaysApply: false
 
 Canon: `material/java/README.md`. JavaDoc de ejercicios: `ejercicios-javadoc.mdc`.
 
+## JavaDoc
+
+- Cuerpo en **texto plano**: sin `<p>`, `<b>`, `<br>`, `<ul>` de adorno. Sí `{@code}` / `{@link}`.
+- Pie: `@author` / `@since` / tres `@see` (mailto, GitHub, `https://agustinmarquez.dev` sin `www`).
+- Pendientes de `u01entornojvmjdk`: solo `package` + JavaDoc (sin `class`/`main`).
+
 ## Scanner
 
 ```java

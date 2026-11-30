@@ -1,19 +1,19 @@
 package ev1.ut2_controlflujometodos.u02condicionales.teoria;
 
 /**
- * <p><b>OBJETIVO:</b> contrastar el {@code switch} clasico de {@link U03_Switch}
+ * OBJETIVO: contrastar el {@code switch} clasico de {@link U03_Switch}
  * (con {@code break}) y el {@code switch} expresion (con {@code ->} y valor de retorno),
- * incluido el bloque con {@code yield}.</p>
+ * incluido el bloque con {@code yield}.
  *
- * <p>Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, del E31 al E40.</p>
+ * Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, del E31 al E40.
  *
- * <p>Relacionado con la practica Galicia datas (U2T2).</p>
+ * Relacionado con la practica Galicia datas (U2T2).
  *
  * @author Agustin. A. Marquez. Pina
  * @since 18/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U04_SwitchExpresion {
 

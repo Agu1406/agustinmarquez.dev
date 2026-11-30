@@ -1,17 +1,16 @@
 package ev1.ut1_fundamentosjava.u01entornojvmjdk.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Imprime cinco líneas que te describan: nombre, edad, ciudad, un hobby y por qué quieres aprender Java. Una línea por cada {@code System.out.println}.</p>
+ * OBJETIVO: Imprime cinco líneas que te describan: nombre, edad, ciudad, un hobby y por qué quieres aprender Java. Una línea por cada {@code System.out.println}.
  *
- * <br>
  *
- * <p><b>SOLUCIÓN:</b> Cinco {@code println} seguidos. Los datos son de ejemplo: cada alumno escribe los suyos. Los números van dentro del texto, entre comillas, porque por ahora solo imprimimos mensajes.</p>
+ * SOLUCIÓN: Cinco {@code println} seguidos. Los datos son de ejemplo: cada alumno escribe los suyos. Los números van dentro del texto, entre comillas, porque por ahora solo imprimimos mensajes.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E05_PresentacionPersonal_Resuelto {
     public static void main(String[] args) {

@@ -1,25 +1,25 @@
 package ev1.ut2_controlflujometodos.u01operadoresybasicos.teoria;
 
 /**
- * <p><b>OBJETIVO:</b> usar la asignación compuesta ({@code +=}, {@code -=},
+ * OBJETIVO: usar la asignación compuesta ({@code +=}, {@code -=},
  * {@code *=}, {@code /=}, {@code %=}) y distinguir el incremento prefijo
- * ({@code ++x}) del postfijo ({@code x++}).</p>
+ * ({@code ++x}) del postfijo ({@code x++}).
  *
- * <p>Como sentencia suelta, {@code x++} y {@code ++x} hacen lo mismo: suman 1.
+ * Como sentencia suelta, {@code x++} y {@code ++x} hacen lo mismo: suman 1.
  * Dentro de otra expresión, el prefijo suma antes de usar el valor y el
- * postfijo usa el valor antiguo y suma después.</p>
+ * postfijo usa el valor antiguo y suma después.
  *
- * <p>En Java el orden de evaluación está definido (de izquierda a derecha),
+ * En Java el orden de evaluación está definido (de izquierda a derecha),
  * pero {@code n = n++} sigue siendo confuso: el incremento se pierde porque
- * la asignación vuelve a guardar el valor antiguo. Una modificación por línea.</p>
+ * la asignación vuelve a guardar el valor antiguo. Una modificación por línea.
  *
- * <p>Ejercicios de esta parte: E11 a E20 (asignación e incremento).</p>
+ * Ejercicios de esta parte: E11 a E20 (asignación e incremento).
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U02_AsignacionEIncremento {
 

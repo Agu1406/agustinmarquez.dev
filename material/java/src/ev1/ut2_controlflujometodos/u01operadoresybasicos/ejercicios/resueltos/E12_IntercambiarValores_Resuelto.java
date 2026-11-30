@@ -1,19 +1,18 @@
 package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
 
 /**
- * <p><b>OBJETIVO:</b> Crea dos enteros con valores distintos, muestra ambos,
- * intercámbialos con una variable auxiliar y vuelve a mostrarlos.</p>
+ * OBJETIVO: Crea dos enteros con valores distintos, muestra ambos,
+ * intercámbialos con una variable auxiliar y vuelve a mostrarlos.
  *
- * <br>
  *
- * <p><b>SOLUCIÓN:</b> Se guarda {@code a} en {@code auxiliar} antes de pisarlo.
- * Con 7 y 3, después del cambio quedan 3 y 7.</p>
+ * SOLUCIÓN: Se guarda {@code a} en {@code auxiliar} antes de pisarlo.
+ * Con 7 y 3, después del cambio quedan 3 y 7.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E12_IntercambiarValores_Resuelto {
     public static void main(String[] args) {

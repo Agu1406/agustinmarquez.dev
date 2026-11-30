@@ -3,19 +3,18 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
 import java.util.Scanner;
 
 /**
- * <p><b>OBJETIVO:</b> Lee un número de horas por teclado y muéstralo como días completos
- * y horas sobrantes usando {@code /} y {@code %}.</p>
+ * OBJETIVO: Lee un número de horas por teclado y muéstralo como días completos
+ * y horas sobrantes usando {@code /} y {@code %}.
  *
- * <br>
  *
- * <p><b>SOLUCIÓN:</b> {@code dias = horas / 24} y {@code sobrantes = horas % 24}.
- * Con 47 sale 1 día y 23 horas.</p>
+ * SOLUCIÓN: {@code dias = horas / 24} y {@code sobrantes = horas % 24}.
+ * Con 47 sale 1 día y 23 horas.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E28_HorasEnDias_Resuelto {
     public static void main(String[] args) {

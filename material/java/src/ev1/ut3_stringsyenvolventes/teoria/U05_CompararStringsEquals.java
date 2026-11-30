@@ -1,18 +1,18 @@
 package ev1.ut3_stringsyenvolventes.teoria;
 
 /**
- * <p><b>OBJETIVO:</b> entender por que {@code ==} no sirve para comparar el
+ * OBJETIVO: entender por que {@code ==} no sirve para comparar el
  * contenido de dos {@code String} y usar {@code equals} /
- * {@code equalsIgnoreCase}.</p>
+ * {@code equalsIgnoreCase}.
  *
- * <p>Relacionado con la practica Galicia tarifas (U2T1) y con
- * {@code E12} ejercicio 1.</p>
+ * Relacionado con la practica Galicia tarifas (U2T1) y con
+ * {@code E12} ejercicio 1.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 18/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U05_CompararStringsEquals {
 

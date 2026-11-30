@@ -3,16 +3,16 @@ package ev1.ut2_controlflujometodos.u03bucles.teoria;
 import java.util.Scanner;
 
 /**
- * <p><b>OBJETIVO:</b> comprobar el tipo con {@code hasNextInt}/{@code hasNextDouble}
- * antes de leer, para no romper el programa con una excepcion.</p>
+ * OBJETIVO: comprobar el tipo con {@code hasNextInt}/{@code hasNextDouble}
+ * antes de leer, para no romper el programa con una excepcion.
  *
- * <p>Relacionado con Galicia viaxe (U2T3).</p>
+ * Relacionado con Galicia viaxe (U2T3).
  *
  * @author Agustin. A. Marquez. Pina
  * @since 18/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U05_ValidarEntradaScanner {
 

@@ -3,24 +3,24 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.teoria;
 import java.util.Random;
 
 /**
- * <p><b>OBJETIVO:</b> usar {@link Math} para raíces, potencias, redondeos,
- * trigonometría y logaritmos, y {@link Random} para un entero en un rango.</p>
+ * OBJETIVO: usar {@link Math} para raíces, potencias, redondeos,
+ * trigonometría y logaritmos, y {@link Random} para un entero en un rango.
  *
- * <p>{@code Math} está en {@code java.lang}: no hace falta importarla.
+ * {@code Math} está en {@code java.lang}: no hace falta importarla.
  * Los ángulos de {@code sin}, {@code cos} y {@code tan} van en radianes;
- * {@link Math#toRadians(double)} pasa de grados a radianes.</p>
+ * {@link Math#toRadians(double)} pasa de grados a radianes.
  *
- * <p>{@code Math.random()} devuelve un {@code double} en {@code [0.0, 1.0)}.
+ * {@code Math.random()} devuelve un {@code double} en {@code [0.0, 1.0)}.
  * {@code Random} con una semilla fija repite siempre la misma serie: útil en clase.
- * Un dado del 1 al 6 es {@code 1 + aleatorio.nextInt(6)}.</p>
+ * Un dado del 1 al 6 es {@code 1 + aleatorio.nextInt(6)}.
  *
- * <p>Ejercicios de esta parte: E41 a E50 (Math y Random).</p>
+ * Ejercicios de esta parte: E41 a E50 (Math y Random).
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U05_BibliotecaMath {
 

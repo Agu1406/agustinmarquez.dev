@@ -1,33 +1,33 @@
 package ev1.ut2_controlflujometodos.u01operadoresybasicos.teoria;
 
 /**
- * <p><b>OBJETIVO:</b> leer un entero en binario y usar {@code &}, {@code |},
- * {@code ^}, {@code ~}, {@code <<}, {@code >>} y {@code >>>}.</p>
+ * OBJETIVO: leer un entero en binario y usar {@code &}, {@code |},
+ * {@code ^}, {@code ~}, {@code <<}, {@code >>} y {@code >>>}.
  *
- * <p>Cada bit vale una potencia de 2: 128 64 32 16 8 4 2 1.
- * El 45 es {@code 00101101} porque 32 + 8 + 4 + 1 = 45.</p>
+ * Cada bit vale una potencia de 2: 128 64 32 16 8 4 2 1.
+ * El 45 es {@code 00101101} porque 32 + 8 + 4 + 1 = 45.
  *
- * <ul>
- *   <li>{@code &} AND: 1 solo si los dos bits son 1. Apaga y comprueba.</li>
- *   <li>{@code |} OR: 1 si alguno es 1. Enciende.</li>
- *   <li>{@code ^} XOR: 1 si los bits son distintos. Invierte el bit elegido.</li>
- *   <li>{@code ~} NOT: invierte todos los bits.</li>
- *   <li>{@code x << n} desplaza a la izquierda: equivale a multiplicar por 2<sup>n</sup>.</li>
- *   <li>{@code x >> n} desplaza a la derecha conservando el signo.</li>
- *   <li>{@code x >>> n} desplaza a la derecha rellenando con ceros. Es propio de Java.</li>
- * </ul>
+ * 
+ *   - {@code &} AND: 1 solo si los dos bits son 1. Apaga y comprueba.
+ *   - {@code |} OR: 1 si alguno es 1. Enciende.
+ *   - {@code ^} XOR: 1 si los bits son distintos. Invierte el bit elegido.
+ *   - {@code ~} NOT: invierte todos los bits.
+ *   - {@code x << n} desplaza a la izquierda: equivale a multiplicar por 2^n.
+ *   - {@code x >> n} desplaza a la derecha conservando el signo.
+ *   - {@code x >>> n} desplaza a la derecha rellenando con ceros. Es propio de Java.
+ * 
  *
- * <p>En un {@code int} el desplazamiento usa solo los 5 bits bajos de la
+ * En un {@code int} el desplazamiento usa solo los 5 bits bajos de la
  * distancia ({@code n & 31}). Para ver 8 bits, enmascara con {@code 0xFF}:
- * {@code ~} sobre un {@code int} invierte los 32 bits, no solo los 8 de la derecha.</p>
+ * {@code ~} sobre un {@code int} invierte los 32 bits, no solo los 8 de la derecha.
  *
- * <p>Ejercicios de esta parte: E31 a E40 (bit a bit).</p>
+ * Ejercicios de esta parte: E31 a E40 (bit a bit).
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
- * @see <a href="https://www.agustinmarquez.dev">Sitio web</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U04_OperadoresBitABit {
 
