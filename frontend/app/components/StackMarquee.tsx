@@ -13,8 +13,12 @@ export function StackMarquee({ items, className = "" }: StackMarqueeProps) {
   const label = items.join(" · ");
   const unit = `${label} · `;
   const repeats = Math.max(3, Math.ceil(12 / items.length));
-  /** Duración ~ proporcional al texto: mismos px/s aprox. entre stacks cortos y largos. */
-  const durationSec = Math.max(24, Math.round(unit.length * 0.35));
+  /**
+   * La animación recorre un chunk (`unit` × repeats = 50% del track).
+   * Duración ∝ longitud de ese chunk, no solo de `unit`, para igualar px/s.
+   */
+  const chunkChars = unit.length * repeats;
+  const durationSec = Math.max(20, Math.round(chunkChars * 0.22));
   const rootClass = ["s-stack-marquee", className].filter(Boolean).join(" ");
 
   return (
