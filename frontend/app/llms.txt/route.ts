@@ -20,7 +20,14 @@ export function GET() {
 
   const body = `# ${SITE.domain}
 
-> Portfolio de ${LEGAL.titular}: ${LEGAL.actividad}. Negocios locales en Madrid y Las Rozas; clases desde Madrid (España).
+> Portfolio de ${LEGAL.titular}: ${LEGAL.actividad}. Negocios locales en Madrid y Las Rozas; clases particulares online desde Madrid (España).
+
+## Oferta (intención)
+
+- Webs: desarrollo web para negocios en Madrid → [Inicio](${SITE.url}/)
+- Clases: programación online en Madrid → [Clases](${SITE.url}/clases)
+- Punta de lanza: clases particulares de Java online en Madrid → [Java](${SITE.url}/clases/java) (apuntes, tests, práctica)
+- Conversión: [Reservar clase](${SITE.url}/clases/reservar)
 
 ## Sitio
 

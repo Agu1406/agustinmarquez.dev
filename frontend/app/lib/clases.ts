@@ -32,7 +32,7 @@ export type Clase = {
 /** Copy del hero de /clases (SEO + bio). */
 export const CLASES_HUB = {
   title: "Clases de programación online en Madrid",
-  description: `Me llamo ${LEGAL.titular}. Cursé DAW, DAM e Ingeniería Industrial y doy clases particulares online desde Madrid. Trabajo temario de Grado Superior y universitario: lenguajes, móvil, bases de datos, materias de apoyo y TFG. Hay apuntes, tests y reserva de hora: pulsa Reservar en la asignatura (o en TFG si es proyecto); los logos solo identifican. Si no ves tu materia exacta, usa TFG o la más cercana.`,
+  description: `Me llamo ${LEGAL.titular}. Cursé DAW, DAM e Ingeniería Industrial y doy clases particulares online desde Madrid. Trabajo temario de Grado Superior y universitario: lenguajes, móvil, bases de datos, materias de apoyo y TFG. Java tiene apuntes, tests y práctica publicados; en el resto, lo que haya en cada ficha. Pulsa Reservar en la asignatura (o en TFG si es proyecto); los logos solo identifican. Si no ves tu materia exacta, usa TFG o la más cercana.`,
   metaDescription: `Clases particulares de programación online en Madrid (España): Grado Superior, universitario y TFG. Apuntes, tests y reserva con ${LEGAL.titular}.`,
 } as const;
 
@@ -86,7 +86,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "Java",
     grupo: "Lenguaje",
     descripcion:
-      "Teoría y práctica de Java a nivel de Grado Superior y universitario: objetos, colecciones e interfaces. Trabajamos enunciados de clase y de examen. Sales sabiendo leer código y escribir el tuyo sin adivinar.",
+      "Clases particulares de Java online desde Madrid: teoría y práctica de Grado Superior (DAM/DAW) y universidad. Objetos, colecciones e interfaces con enunciados de clase y de examen; apuntes, tests y editor en esta ficha.",
     image: logo("java", "Logo de OpenJDK / Java"),
   },
   {

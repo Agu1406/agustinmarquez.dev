@@ -12,14 +12,52 @@ export const HOME_SEO = {
   h1: "Desarrollo web para negocios en Madrid.",
 } as const;
 
-/** Slugs destacados en el pie (enlaces internos). */
+/**
+ * Intención primaria por URL (SSoT SEO). Espejo narrativo: CONTEXT.md §6b.
+ * Una intención por URL; sin doorways por ciudad ni apuesta a fichas sin temario.
+ */
+export const SEO_INTENTIONS = {
+  home: {
+    path: "/",
+    primary: "Desarrollo web para negocios en Madrid",
+    secondary: ["sitios web negocios locales Madrid", "Las Rozas"] as const,
+    notPrimary: ["desarrollo de software en Madrid"] as const,
+  },
+  clasesHub: {
+    path: "/clases",
+    primary: "Clases de programación online en Madrid",
+    secondary: ["clases particulares programación Madrid", "online España"] as const,
+    notPrimary: ["doorway por barrio o ciudad"] as const,
+  },
+  /** Punta de lanza: temario + tests + práctica. */
+  java: {
+    path: "/clases/java",
+    primary: "Clases particulares de Java online en Madrid",
+    secondary: ["clases de Java Madrid", "Java DAM DAW universitario"] as const,
+    notPrimary: ["multi-ciudad stuffing"] as const,
+  },
+  reservar: {
+    path: "/clases/reservar",
+    primary: "Reservar clase de programación online en Madrid",
+    secondary: ["reserva hora clase particular"] as const,
+    notPrimary: ["keywords de materia (van en la ficha)"] as const,
+  },
+} as const;
+
+export const RESERVA_SEO = {
+  title: SEO_INTENTIONS.reservar.primary,
+  description:
+    "Reserva una clase particular de programación online en Madrid (España). Elige asignatura, día y hora en el calendario.",
+} as const;
+
+/** Slugs del pie: Java y C primero (temario publicado); luego catálogo útil. */
 export const CLASES_FOOTER_SLUGS = [
   "java",
+  "c",
   "python",
   "javascript",
   "sql",
   "react",
-  "c",
 ] as const;
 
 const AREA_SERVED = [
@@ -88,7 +126,17 @@ export function claseSeoTitle(clase: Clase): string {
 
 /** Meta description SERP: geo + modalidad; el body de la ficha sigue con descripcion/temario. */
 export function claseSeoDescription(clase: Clase): string {
+  if (clase.slug === "java") {
+    return `Clases particulares de Java online en Madrid (España): apuntes DAM/DAW y universidad, tests y práctica. Reserva hora con ${LEGAL.titular}.`;
+  }
   return `Clases particulares de ${clase.nombre} online en Madrid (España). Temario de Grado Superior y universitario, apuntes o tests según la ficha, y reserva de hora.`;
+}
+
+/** Meta description de tema de teoría: una línea, sin saltos. */
+export function teoriaTemaSeoDescription(resumen: string): string {
+  const oneLine = resumen.replace(/\s+/g, " ").trim();
+  if (oneLine.length <= 160) return oneLine;
+  return `${oneLine.slice(0, 157).trimEnd()}...`;
 }
 
 export function claseSeoPath(slug: string): string {

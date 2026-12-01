@@ -4,7 +4,10 @@ import { notFound } from "next/navigation";
 import { TemarioLateral } from "../../../components/TemarioLateral";
 import TeoriaRenderer from "../../../components/TeoriaRenderer";
 import { getClase } from "../../../../../lib/clases";
-import { buildPageMetadata } from "../../../../../lib/seo";
+import {
+  buildPageMetadata,
+  teoriaTemaSeoDescription,
+} from "../../../../../lib/seo";
 import { getBanco } from "../../../../../lib/tests/bancos";
 import { allTemaParams, getTemario, getTema } from "../../../../../lib/teoria";
 
@@ -23,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!clase || !tema) return {};
   return buildPageMetadata({
     title: `${tema.titulo} · ${clase.nombre}`,
-    description: tema.resumen,
+    description: teoriaTemaSeoDescription(tema.resumen),
     path: `/clases/${asignatura}/teoria/${temaSlug}`,
     absoluteTitle: true,
   });

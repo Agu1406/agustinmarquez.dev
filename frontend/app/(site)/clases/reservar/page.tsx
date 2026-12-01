@@ -7,7 +7,7 @@ import {
   pathReserva,
   urlReserva,
 } from "../../../lib/clases";
-import { buildPageMetadata } from "../../../lib/seo";
+import { RESERVA_SEO, buildPageMetadata } from "../../../lib/seo";
 import { AvisoRevisionNocturna } from "../components/AvisoRevisionNocturna";
 import { CalBooker } from "../components/CalBooker";
 import { DiasLibresAviso } from "../components/DiasLibresAviso";
@@ -17,10 +17,10 @@ type Props = {
 };
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Reservar clase",
-  description:
-    "Reserva una clase particular online con Agustín Márquez. Elige día y hora desde Madrid.",
+  title: RESERVA_SEO.title,
+  description: RESERVA_SEO.description,
   path: "/clases/reservar",
+  absoluteTitle: true,
 });
 
 export default async function ReservarPage({ searchParams }: Props) {
@@ -52,13 +52,14 @@ export default async function ReservarPage({ searchParams }: Props) {
             id="titulo-reservar"
             className="mt-4 text-4xl font-semibold leading-tight tracking-tight md:text-5xl"
           >
-            Reservar clase
-            {clase ? ` de ${clase.nombre}` : ""}
+            {clase
+              ? `Reservar clase de ${clase.nombre}`
+              : "Reservar clase de programación online"}
           </h1>
           <p className="s-muted mt-6 text-lg leading-relaxed">
-            Elige día y hora para tu clase
-            {clase ? ` de ${clase.nombre}` : ""}. La reserva se confirma al
-            terminar el formulario.
+            Elige día y hora para tu clase particular
+            {clase ? ` de ${clase.nombre}` : " de programación"} online en
+            Madrid. La reserva se confirma al terminar el formulario.
           </p>
           {!clase && slug && (
             <p role="status" className="s-muted mt-4 text-base">

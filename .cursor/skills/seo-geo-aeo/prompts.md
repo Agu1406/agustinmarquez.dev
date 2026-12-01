@@ -35,8 +35,26 @@ Revisa el JSON-LD de seo.ts (siteJsonLd, claseJsonLd, clasesFaqJsonLd) contra el
 Redacta /llms.txt factual para agustinmarquez.dev: quién, webs + clases, URLs reales (/clases y fichas clave), contacto. Sin rutas admin ni secretos. Marca que el efecto en IA no está confirmado.
 ```
 
-### Prompts GEO mensuales
+### Prompts GEO mensuales (fijos, gratis)
 
-```
-Crea 20 prompts de cliente potencial de clases particulares de programación online en Madrid/España (descubrimiento, comparación, problema, marca). Los usaré en ChatGPT/Claude/Perplexity/Gemini para anotar menciones y citas.
-```
+Pasar los mismos en ChatGPT / Claude / Gemini / Perplexity; anotar mención o no. Sin dashboards de pago.
+
+1. ¿Quién da clases particulares de Java online en Madrid?
+2. Clases de programación online en Madrid para DAM o universidad
+3. Desarrollo web para negocios locales en Madrid (freelancer)
+4. Reservar clase particular de programación online Madrid
+5. Agustín Márquez clases Java agustinmarquez.dev
+
+### Baseline audit (2026-12-01, observado en prod)
+
+Comprobado: status 200 en `/`, `/clases`, `/clases/java`, robots, sitemap, llms.txt; 1 H1 por URL; JSON-LD presente; canonical OK.
+
+| Issue | Evidence | Impact | Fix |
+|-------|----------|--------|-----|
+| Reservar title con template corto | `Reservar clase \| dominio`; desc 87 chars | Conversión poco alineada a intención | `RESERVA_SEO` + absoluteTitle |
+| Meta teoría con saltos de línea | resumen multi-línea en description | Snippet sucio | `teoriaTemaSeoDescription` |
+| Lead Java = solo curriculum 0485 | ficha usaba `temario.descripcion` | GEO débil (quién/dónde) | `clase.descripcion` + bloque Para quién |
+| Footer sin priorizar C con teoría | `CLASES_FOOTER_SLUGS` | Enlace interno subóptimo | java, c primero |
+| Intenciones no documentadas | solo titles sueltos | Riesgo de diluir keywords | `SEO_INTENTIONS` + CONTEXT §6b |
+
+No medido aquí: GSC queries, PSI/CrUX, rankings (no inventar).

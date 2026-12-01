@@ -18,7 +18,8 @@ Intención principal de clases: **«Clases de {materia} online en Madrid / Espa�
 
 ## Fuentes de verdad
 
-- Metadata y JSON-LD: `frontend/app/lib/seo.ts` (`buildPageMetadata`, `claseSeoTitle`, `claseSeoDescription`, `siteJsonLd`, `claseJsonLd`, `clasesFaqJsonLd`).
+- Intenciones por URL: `SEO_INTENTIONS` / `HOME_SEO` / `RESERVA_SEO` en `frontend/app/lib/seo.ts` + `CONTEXT.md` §6b. Punta de lanza clases: **Java**.
+- Metadata y JSON-LD: `frontend/app/lib/seo.ts` (`buildPageMetadata`, `claseSeoTitle`, `claseSeoDescription`, `teoriaTemaSeoDescription`, `siteJsonLd`, `claseJsonLd`, `clasesFaqJsonLd`).
 - Copy hub/FAQ/catálogo: `frontend/app/lib/clases.ts` (`CLASES_HUB`, `CLASES_FAQ`, `CLASES`).
 - Contacto/legal: `SITE` / `LEGAL` en `site.ts`.
 - Sitemap / robots: `frontend/app/sitemap.ts`, `frontend/app/robots.ts`.

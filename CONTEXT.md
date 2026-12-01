@@ -60,6 +60,21 @@ No publicado en la web (clases y encargos bajo cita / Cal.com).
 | Sitios web para negocios locales | No publicado | Sin tarifas inventadas en la web |
 | Clases particulares de programación online | Bajo reserva Cal.com | Hub `/clases` |
 
+## 6b. SEO — intenciones por URL (SSoT)
+
+Código espejo: `SEO_INTENTIONS` en `frontend/app/lib/seo.ts`. Herramientas: solo gratis (GSC, Bing, PSI, skill `seo-geo-aeo`). Sin doorways por ciudad ni fichas vacías como apuesta.
+
+| URL | Intención primaria | Secundarias OK | No objetivo |
+|-----|-------------------|----------------|-------------|
+| `/` | Desarrollo web para negocios en Madrid | Sitios locales Madrid/Las Rozas; enlace a clases | «Desarrollo de software en Madrid» |
+| `/clases` | Clases de programación online en Madrid | Particulares GS/uni/TFG; online España | Doorways por barrio |
+| `/clases/java` | Clases particulares de Java online en Madrid | Java DAM/DAW/uni; apuntes/tests | Stuffing multi-ciudad |
+| `/clases/c` | (secundaria con teoría) misma plantilla `claseSeoTitle` | Cuando el temario aporte SERP | Priorizar antes que Java |
+| `/clases/{otra}` | Catálogo + ficha corta | Reserva | Apuesta SEO sin temario/test |
+| `/clases/reservar` | Reservar clase de programación online en Madrid | Conversión Cal | Keywords de materia (van en ficha) |
+
+**Punta de lanza clases:** Java (temario + tests + práctica). **Home:** webs; no diluir el H1. Medición: GSC queries reales a 2–4 semanas antes de subir otra materia de tier.
+
 ## 7. Navegación prevista
 
 | Href | Etiqueta |
