@@ -78,10 +78,10 @@ export function assertLegalIdentity(): void {
   }
 }
 
-/** Imagen del hero de portada: captura real de un proyecto publicado. */
+/** Imagen del hero de portada. */
 export const HOME_HERO_IMAGE = {
-  src: "/home/hero-dev.webp",
-  alt: "Captura de la portada de Los Cerrajeros Madrid",
+  src: "/home/home.jpg",
+  alt: "Pantalla de editor de código en modo oscuro",
 } as const;
 
 /** Copy de la franja Servicios (home). Solo afirmaciones de CONTEXT.md / LEGAL. */
@@ -90,24 +90,29 @@ export const HOME_SERVICIOS = {
   body: `Sitios web para negocios locales en Madrid y Las Rozas: claros, con datos legales y contacto usable. Clases particulares de programación online con apuntes, tests y reserva.`,
 } as const;
 
-/** Proceso de encargo (home). Sin tarifas. */
+/** Proceso de encargo (home). Sin tarifas. Iconos SVG propios en page. */
 export const HOME_PROCESO = {
   title: "Cómo encargar una web",
   steps: [
     {
+      icon: "briefing" as const,
       name: "Briefing",
       text: "Me escribes por correo o WhatsApp: qué necesitas, para quién es el sitio y plazos.",
     },
     {
+      icon: "desarrollo" as const,
       name: "Diseño y desarrollo",
       text: "Montamos la web con tu contenido real, contacto usable y páginas legales.",
     },
     {
+      icon: "publicacion" as const,
       name: "Publicación",
       text: "Publicamos en tu dominio y dejamos el sitio listo para que te encuentren.",
     },
   ],
 } as const;
+
+export type ProcesoIconId = (typeof HOME_PROCESO.steps)[number]["icon"];
 
 /** Copy de la franja Sobre (home). Formación ya publicada en CLASES_HUB. */
 export const HOME_SOBRE = {

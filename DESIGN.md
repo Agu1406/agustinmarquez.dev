@@ -26,6 +26,7 @@ Portfolio y clases particulares en **modo oscuro fijo** (sin toggle claro/oscuro
 | `--s-ko` | `#f07178` | Error / fallo en tests; título `.s-aviso--error` |
 | `--s-ok` | `#7fd99a` | Acierto en tests; título `.s-aviso--ok` |
 | `--s-warn` | `#e0a15a` | Aviso / precaución; título `.s-aviso--warn` |
+| `--s-hero-veil` | `rgba(0, 0, 0, 0.6)` | Velo sobre foto del hero en móvil (texto/CTAs encima) |
 | `--s-logo-well` | `#e8eaed` | Fondo de cajas de logo (marcas legibles) |
 | `--s-panel-gutter` | `1px` | Separación entre franjas |
 
@@ -43,6 +44,7 @@ Sin degradados de adorno. Sin sombras difusas de plantilla. Sin orbes. Sin neón
 - Cabecera sticky sobre `--s-surface`: dominio + nav en texto (no chips de color). Móvil: un botón hamburguesa 44×44 (SVG propio) con `aria-label` / texto sr-only «Menú» / «Cerrar menú»; no Lucide ni icono sin nombre accesible.
 - Pie sobre `--s-surface`, enlaces claros, NAP breve.
 - **Portada / hub `/clases`:** franjas full-bleed que alternan `--s-bg` y `--s-surface`. Split texto|imagen o texto|logo. Sin tarjetas en el primer viewport.
+- **Hero portada móvil (&lt;768px):** imagen a sangre (`HOME_HERO_IMAGE`), texto y CTAs encima, velo `--s-hero-veil`; `min-height` hasta la sticky (~104 px). Desktop: split con corte diagonal.
 - En portada el nombre/dominio es señal hero: no lo tape el titular.
 - Botón primario (`.s-btn`): fondo `--s-accent`, texto `#0b0d10`, borde `--s-line`. Hover: `--s-accent-hover`.
 - Botón secundario (`.s-btn-secondary`): fondo transparente, texto `--s-text`, borde `--s-line`. Hover: fondo `--s-surface` (en franja dark, `--s-bg`).
@@ -70,7 +72,7 @@ Patrón compartido entre webs (mismas medidas que Cerrajería/Getafe). Aquí el 
 
 ## Imágenes de la portada (proyectos)
 
-Cada proyecto en `PROJECTS` usa una captura del viewport de su URL principal (`frontend/public/home/proyecto-*-shot.webp`). El `alt` indica que es captura de esa portada. Regenerar con `node scripts/capture-project-homes.mjs` desde `frontend/`. El hero del portfolio (`hero-dev.webp`) es captura real de un proyecto publicado (regenerar con `node scripts/capture-hero.mjs`); el `alt` es factual, no stock ni foto de IA.
+Cada proyecto en `PROJECTS` usa una captura del viewport de su URL principal (`frontend/public/home/proyecto-*-shot.webp`). El `alt` indica que es captura de esa portada. Regenerar con `node scripts/capture-project-homes.mjs` desde `frontend/`. El hero del portfolio (`HOME_HERO_IMAGE`, p. ej. `home/home.jpg`) es foto real; el `alt` es factual, no stock ni foto de IA.
 
 ## Covers del hub `/clases` (logos / marcas)
 

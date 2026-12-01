@@ -58,7 +58,8 @@ public class U05_BibliotecaMath {
 
         /*
         SEGUNDA PARTE - Redondeos.
-          floor  hacia -infinito          ceil   hacia +infinito
+          floor  hacia -infinito          
+          ceil   hacia +infinito
           round  al entero mas cercano    (int)  quita los decimales (hacia 0)
           Math.round(double) devuelve long.
           Con .5, round(2.5) da 3 y round(-2.5) da -2: suma 0.5 y aplica floor.
@@ -66,9 +67,12 @@ public class U05_BibliotecaMath {
         System.out.println("--- SEGUNDA PARTE: Redondeos ---\n");
 
         System.out.println("    x   floor   ceil  round  (int)");
-        fila(-2.5);
-        fila(2.5);
-        fila(2.4);
+        System.out.printf("%5.1f %6.0f %6.0f %6d %6d%n",
+                -2.5, Math.floor(-2.5), Math.ceil(-2.5), Math.round(-2.5), (int) -2.5);
+        System.out.printf("%5.1f %6.0f %6.0f %6d %6d%n",
+                2.5, Math.floor(2.5), Math.ceil(2.5), Math.round(2.5), (int) 2.5);
+        System.out.printf("%5.1f %6.0f %6.0f %6d %6d%n",
+                2.4, Math.floor(2.4), Math.ceil(2.4), Math.round(2.4), (int) 2.4);
         System.out.println("abs(-7.25) = " + Math.abs(-7.25) + " | abs(-7) = " + Math.abs(-7));
 
         precio = 3.14159;
@@ -132,10 +136,5 @@ public class U05_BibliotecaMath {
         y2 = 6;
         distancia = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
         System.out.printf("Distancia entre (%.0f,%.0f) y (%.0f,%.0f) = %.2f%n", x1, y1, x2, y2, distancia);
-    }
-
-    private static void fila(double x) {
-        System.out.printf("%5.1f %6.0f %6.0f %6d %6d%n",
-                x, Math.floor(x), Math.ceil(x), Math.round(x), (int) x);
     }
 }

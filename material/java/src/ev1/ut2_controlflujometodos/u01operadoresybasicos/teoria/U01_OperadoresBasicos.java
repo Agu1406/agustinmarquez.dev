@@ -132,10 +132,11 @@ public class U01_OperadoresBasicos {
         System.out.println("puede pasar alguien? " + (mayorDeEdad || tieneEntrada));
         System.out.println("sin entrada? " + (!tieneEntrada));
 
-        System.out.println("false && ... no llama a la derecha:");
-        System.out.println("  resultado = " + (traza("izquierda", false) && traza("derecha", true)));
-        System.out.println("true || ... tampoco llama a la derecha:");
-        System.out.println("  resultado = " + (traza("izquierda", true) || traza("derecha", false)));
+        // Cortocircuito: si la izquierda ya decide, Java no mira la derecha.
+        System.out.println("false && true  -> " + (false && true)
+                + "  (con false a la izquierda, la derecha no se evalua)");
+        System.out.println("true  || false -> " + (true || false)
+                + "  (con true a la izquierda, la derecha no se evalua)");
         System.out.println();
 
         /*
@@ -174,11 +175,5 @@ public class U01_OperadoresBasicos {
             System.out.println("izquierda = " + izquierda + ", derecha = " + derecha);
         }
         System.out.println("\nSiguiente: asignacion compuesta e incremento (U02), precedencia (U03).");
-    }
-
-    /** Imprime el nombre y devuelve el boolean. Sirve para ver el cortocircuito. */
-    private static boolean traza(String nombre, boolean valor) {
-        System.out.println("  se evalua " + nombre);
-        return valor;
     }
 }

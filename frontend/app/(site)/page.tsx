@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ProcesoStepIcon } from "../components/ProcesoStepIcon";
 import { ProjectPanel } from "../components/ProjectPanel";
 import { HOME_SEO, buildPageMetadata } from "../lib/seo";
 import {
@@ -80,7 +81,7 @@ export default function Home() {
                 alt={HOME_HERO_IMAGE.alt}
                 fill
                 priority
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 767px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>
@@ -127,15 +128,18 @@ export default function Home() {
             >
               {HOME_PROCESO.title}
             </h2>
-            <ol className="mt-6 flex flex-col gap-6">
+            <ol className="s-proceso-list mt-6">
               {HOME_PROCESO.steps.map((step, index) => (
-                <li key={step.name}>
-                  <p className="s-muted s-mono text-sm tracking-wider">
-                    {String(index + 1).padStart(2, "0")} · {step.name}
-                  </p>
-                  <p className="s-muted mt-2 text-lg leading-relaxed">
-                    {step.text}
-                  </p>
+                <li key={step.name} className="s-proceso-step">
+                  <ProcesoStepIcon icon={step.icon} />
+                  <div className="s-proceso-step-body">
+                    <p className="s-muted s-mono text-sm tracking-wider">
+                      {String(index + 1).padStart(2, "0")} · {step.name}
+                    </p>
+                    <p className="s-muted mt-2 text-lg leading-relaxed">
+                      {step.text}
+                    </p>
+                  </div>
                 </li>
               ))}
             </ol>

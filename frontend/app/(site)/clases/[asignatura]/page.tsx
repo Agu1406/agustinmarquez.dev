@@ -66,17 +66,37 @@ export default async function ClasePage({ params }: Props) {
         <p className="s-muted mt-6 max-w-xl text-lg leading-relaxed">
           {temario ? temario.descripcion : clase.descripcion}
         </p>
-        {temario && banco.length > 0 && (
+        {(temario && banco.length > 0) || slug === "java" ? (
           <p className="mt-6 text-lg">
-            <Link href={`/clases/${slug}/test?entrada=ayuda`} className="s-link">
-              Test
-            </Link>
-            <span aria-hidden="true"> · </span>
-            <Link href={`/clases/${slug}/test?entrada=examen`} className="s-link">
-              Examen
-            </Link>
+            {temario && banco.length > 0 && (
+              <>
+                <Link
+                  href={`/clases/${slug}/test?entrada=ayuda`}
+                  className="s-link"
+                >
+                  Test
+                </Link>
+                <span aria-hidden="true"> · </span>
+                <Link
+                  href={`/clases/${slug}/test?entrada=examen`}
+                  className="s-link"
+                >
+                  Examen
+                </Link>
+              </>
+            )}
+            {slug === "java" && (
+              <>
+                {temario && banco.length > 0 && (
+                  <span aria-hidden="true"> · </span>
+                )}
+                <Link href={`/clases/${slug}/practica`} className="s-link">
+                  Practicar en el editor
+                </Link>
+              </>
+            )}
           </p>
-        )}
+        ) : null}
       </div>
 
       <section aria-labelledby="titulo-reserva">

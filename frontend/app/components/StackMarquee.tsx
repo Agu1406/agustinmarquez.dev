@@ -13,6 +13,8 @@ export function StackMarquee({ items, className = "" }: StackMarqueeProps) {
   const label = items.join(" · ");
   const unit = `${label} · `;
   const repeats = Math.max(3, Math.ceil(12 / items.length));
+  /** Duración ~ proporcional al texto: mismos px/s aprox. entre stacks cortos y largos. */
+  const durationSec = Math.max(24, Math.round(unit.length * 0.35));
   const rootClass = ["s-stack-marquee", className].filter(Boolean).join(" ");
 
   return (
@@ -21,7 +23,11 @@ export function StackMarquee({ items, className = "" }: StackMarqueeProps) {
       <p className="s-muted s-mono s-stack-marquee-static text-sm tracking-wide">
         {label}
       </p>
-      <div className="s-stack-marquee-track" aria-hidden="true">
+      <div
+        className="s-stack-marquee-track"
+        aria-hidden="true"
+        style={{ animationDuration: `${durationSec}s` }}
+      >
         {[0, 1].map((copy) => (
           <p
             key={copy}

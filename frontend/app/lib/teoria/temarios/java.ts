@@ -1240,10 +1240,11 @@ public class E09_ScannerTeclado_Resuelto {
         System.out.println("puede pasar alguien? " + (mayorDeEdad || tieneEntrada));
         System.out.println("sin entrada? " + (!tieneEntrada));
 
-        System.out.println("false && ... no llama a la derecha:");
-        System.out.println("  resultado = " + (traza("izquierda", false) && traza("derecha", true)));
-        System.out.println("true || ... tampoco llama a la derecha:");
-        System.out.println("  resultado = " + (traza("izquierda", true) || traza("derecha", false)));
+        // Cortocircuito: si la izquierda ya decide, Java no mira la derecha.
+        System.out.println("false && true  -> " + (false && true)
+                + "  (con false a la izquierda, la derecha no se evalua)");
+        System.out.println("true  || false -> " + (true || false)
+                + "  (con true a la izquierda, la derecha no se evalua)");
         System.out.println();
 
         /*
@@ -1282,12 +1283,6 @@ public class E09_ScannerTeclado_Resuelto {
             System.out.println("izquierda = " + izquierda + ", derecha = " + derecha);
         }
         System.out.println("\\nSiguiente: asignacion compuesta e incremento (U02), precedencia (U03).");
-    }
-
-    /** Imprime el nombre y devuelve el boolean. Sirve para ver el cortocircuito. */
-    private static boolean traza(String nombre, boolean valor) {
-        System.out.println("  se evalua " + nombre);
-        return valor;
     }
 }`,
         },
@@ -1622,16 +1617,29 @@ public class E09_ScannerTeclado_Resuelto {
         int v;
         int w;
         int permisos;
+        String bits;
+        int bit;
+        int valorBits;
 
         /*
         PRIMERA PARTE - Ocho bits, el mas significativo a la izquierda.
+          Se arma el texto bit a bit (del 7 al 0) para leer el byte.
         */
         System.out.println("--- PRIMERA PARTE: Binario ---\\n");
 
         numero = 45;
-        System.out.println(numero + " en binario = " + bits8(numero));
+        bits = "";
+        for (bit = 7; bit >= 0; bit--) {
+            bits = bits + ((numero >> bit) & 1);
+        }
+        System.out.println(numero + " en binario = " + bits);
+
         otro = 12;
-        System.out.println(otro + " en binario = " + bits8(otro));
+        bits = "";
+        for (bit = 7; bit >= 0; bit--) {
+            bits = bits + ((otro >> bit) & 1);
+        }
+        System.out.println(otro + " en binario = " + bits);
         System.out.println();
 
         /*
@@ -1642,12 +1650,46 @@ public class E09_ScannerTeclado_Resuelto {
 
         izq = 45;
         der = 12;
-        System.out.println("a     = " + bits8(izq) + " (" + izq + ")");
-        System.out.println("b     = " + bits8(der) + " (" + der + ")");
-        System.out.println("a & b = " + bits8(izq & der) + " (" + (izq & der) + ")");
-        System.out.println("a | b = " + bits8(izq | der) + " (" + (izq | der) + ")");
-        System.out.println("a ^ b = " + bits8(izq ^ der) + " (" + (izq ^ der) + ")");
-        System.out.println("~a    = " + bits8(~izq) + " (" + ((~izq) & 0xFF) + " en 8 bits)");
+
+        bits = "";
+        for (bit = 7; bit >= 0; bit--) {
+            bits = bits + ((izq >> bit) & 1);
+        }
+        System.out.println("a     = " + bits + " (" + izq + ")");
+
+        bits = "";
+        for (bit = 7; bit >= 0; bit--) {
+            bits = bits + ((der >> bit) & 1);
+        }
+        System.out.println("b     = " + bits + " (" + der + ")");
+
+        valorBits = izq & der;
+        bits = "";
+        for (bit = 7; bit >= 0; bit--) {
+            bits = bits + ((valorBits >> bit) & 1);
+        }
+        System.out.println("a & b = " + bits + " (" + valorBits + ")");
+
+        valorBits = izq | der;
+        bits = "";
+        for (bit = 7; bit >= 0; bit--) {
+            bits = bits + ((valorBits >> bit) & 1);
+        }
+        System.out.println("a | b = " + bits + " (" + valorBits + ")");
+
+        valorBits = izq ^ der;
+        bits = "";
+        for (bit = 7; bit >= 0; bit--) {
+            bits = bits + ((valorBits >> bit) & 1);
+        }
+        System.out.println("a ^ b = " + bits + " (" + valorBits + ")");
+
+        valorBits = (~izq) & 0xFF;
+        bits = "";
+        for (bit = 7; bit >= 0; bit--) {
+            bits = bits + ((valorBits >> bit) & 1);
+        }
+        System.out.println("~a    = " + bits + " (" + valorBits + " en 8 bits)");
         System.out.println();
 
         /*
@@ -1677,15 +1719,39 @@ public class E09_ScannerTeclado_Resuelto {
         System.out.println("--- CUARTA PARTE: Mascaras ---\\n");
 
         v = 0;
-        System.out.println("inicial    : " + bits8(v));
+        bits = "";
+        for (bit = 7; bit >= 0; bit--) {
+            bits = bits + ((v >> bit) & 1);
+        }
+        System.out.println("inicial    : " + bits);
+
         v |= (1 << 3);
-        System.out.println("encender 3 : " + bits8(v));
+        bits = "";
+        for (bit = 7; bit >= 0; bit--) {
+            bits = bits + ((v >> bit) & 1);
+        }
+        System.out.println("encender 3 : " + bits);
+
         v |= (1 << 0);
-        System.out.println("encender 0 : " + bits8(v));
+        bits = "";
+        for (bit = 7; bit >= 0; bit--) {
+            bits = bits + ((v >> bit) & 1);
+        }
+        System.out.println("encender 0 : " + bits);
+
         v ^= (1 << 3);
-        System.out.println("invertir 3 : " + bits8(v));
+        bits = "";
+        for (bit = 7; bit >= 0; bit--) {
+            bits = bits + ((v >> bit) & 1);
+        }
+        System.out.println("invertir 3 : " + bits);
+
         v &= ~(1 << 0);
-        System.out.println("apagar 0   : " + bits8(v));
+        bits = "";
+        for (bit = 7; bit >= 0; bit--) {
+            bits = bits + ((v >> bit) & 1);
+        }
+        System.out.println("apagar 0   : " + bits);
 
         w = 0x25;
         System.out.println("bit 5 de 0x25 = " + ((w >> 5) & 1) + ", bit 4 = " + ((w >> 4) & 1));
@@ -1698,34 +1764,19 @@ public class E09_ScannerTeclado_Resuelto {
         System.out.println("--- QUINTA PARTE: Permisos ---\\n");
 
         permisos = PERMISO_LEER | PERMISO_ESCRIBIR;
-        System.out.println("permisos = " + permisos + "  " + bits8(permisos));
-        System.out.println("puede leer?     " + tiene(permisos, PERMISO_LEER));
-        System.out.println("puede ejecutar? " + tiene(permisos, PERMISO_EJECUTAR));
+        bits = "";
+        for (bit = 7; bit >= 0; bit--) {
+            bits = bits + ((permisos >> bit) & 1);
+        }
+        System.out.println("permisos = " + permisos + "  " + bits);
+        System.out.println("puede leer?     " + ((permisos & PERMISO_LEER) != 0 ? "si" : "no"));
+        System.out.println("puede ejecutar? " + ((permisos & PERMISO_EJECUTAR) != 0 ? "si" : "no"));
 
         permisos |= PERMISO_EJECUTAR;
         permisos &= ~PERMISO_ESCRIBIR;
-        System.out.println("tras cambios: leer=" + tiene(permisos, PERMISO_LEER)
-                + " escribir=" + tiene(permisos, PERMISO_ESCRIBIR)
-                + " ejecutar=" + tiene(permisos, PERMISO_EJECUTAR));
-    }
-
-    /** Ocho bits de la derecha, el mas significativo primero. */
-    private static String bits8(int valor) {
-        String texto;
-        int bit;
-
-        texto = "";
-        for (bit = 7; bit >= 0; bit--) {
-            texto = texto + ((valor >> bit) & 1);
-        }
-        return texto;
-    }
-
-    private static String tiene(int permisos, int mascara) {
-        if ((permisos & mascara) != 0) {
-            return "si";
-        }
-        return "no";
+        System.out.println("tras cambios: leer=" + ((permisos & PERMISO_LEER) != 0 ? "si" : "no")
+                + " escribir=" + ((permisos & PERMISO_ESCRIBIR) != 0 ? "si" : "no")
+                + " ejecutar=" + ((permisos & PERMISO_EJECUTAR) != 0 ? "si" : "no"));
     }
 }`,
         },
@@ -1790,7 +1841,8 @@ public class U05_BibliotecaMath {
 
         /*
         SEGUNDA PARTE - Redondeos.
-          floor  hacia -infinito          ceil   hacia +infinito
+          floor  hacia -infinito          
+          ceil   hacia +infinito
           round  al entero mas cercano    (int)  quita los decimales (hacia 0)
           Math.round(double) devuelve long.
           Con .5, round(2.5) da 3 y round(-2.5) da -2: suma 0.5 y aplica floor.
@@ -1798,9 +1850,12 @@ public class U05_BibliotecaMath {
         System.out.println("--- SEGUNDA PARTE: Redondeos ---\\n");
 
         System.out.println("    x   floor   ceil  round  (int)");
-        fila(-2.5);
-        fila(2.5);
-        fila(2.4);
+        System.out.printf("%5.1f %6.0f %6.0f %6d %6d%n",
+                -2.5, Math.floor(-2.5), Math.ceil(-2.5), Math.round(-2.5), (int) -2.5);
+        System.out.printf("%5.1f %6.0f %6.0f %6d %6d%n",
+                2.5, Math.floor(2.5), Math.ceil(2.5), Math.round(2.5), (int) 2.5);
+        System.out.printf("%5.1f %6.0f %6.0f %6d %6d%n",
+                2.4, Math.floor(2.4), Math.ceil(2.4), Math.round(2.4), (int) 2.4);
         System.out.println("abs(-7.25) = " + Math.abs(-7.25) + " | abs(-7) = " + Math.abs(-7));
 
         precio = 3.14159;
@@ -1864,11 +1919,6 @@ public class U05_BibliotecaMath {
         y2 = 6;
         distancia = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
         System.out.printf("Distancia entre (%.0f,%.0f) y (%.0f,%.0f) = %.2f%n", x1, y1, x2, y2, distancia);
-    }
-
-    private static void fila(double x) {
-        System.out.printf("%5.1f %6.0f %6.0f %6d %6d%n",
-                x, Math.floor(x), Math.ceil(x), Math.round(x), (int) x);
     }
 }`,
         },
@@ -9382,7 +9432,7 @@ public class Main {
         },
         {
           kind: "p",
-          texto: "1. 2. 3. 4. 5. 6. 7. 8. Demo de juego: , , y 9. Repaso final: y",
+          texto: "1. 2. 3. 4. 5. 6. 7. 8. Demo de juego: , , y 9. Repaso final: y su Main",
         },
         {
           kind: "p",
@@ -20417,7 +20467,7 @@ public class E04_LeerAnotacion_Resuelto {
 
     public static void main(String[] args) {
         System.out.println("=== UT9 Programacion funcional en Java ===");
-        System.out.println("Diapos del modulo: src/ev3/ut9_programacionfuncional/pf/teoria/interno-functional-prog-teoria.pdf");
+        System.out.println("Diapos del modulo: src/ev3/ut9_programacionfuncional/pf/teoria/madrid-iesarquitectoventurarodriguez-functional-prog-teoria.pdf");
         System.out.println();
         System.out.println("1. u01lambda    -> ev3/ut9_programacionfuncional/pf/u01lambda/teoria/");
         System.out.println("2. u02streams   -> ev3/ut9_programacionfuncional/pf/u02streams/teoria/");
@@ -23033,7 +23083,7 @@ public class E10_PredicateCompuesto_Resuelto {
         },
         {
           kind: "p",
-          texto: "Para que sirve este archivo: es un checklist de conceptos antes de ejercicios/. Las diapos de UT9 estan en pf/teoria/interno-functional-prog-teoria.pdf. El indice general de la unidad esta en u01lambda/teoria/U01_ProgramacionFuncional.java.",
+          texto: "Para que sirve este archivo: es un checklist de conceptos antes de ejercicios/. Las diapos de UT9 estan en pf/teoria/madrid-iesarquitectoventurarodriguez-functional-prog-teoria.pdf. El indice general de la unidad esta en u01lambda/teoria/U01_ProgramacionFuncional.java.",
         },
         {
           kind: "p",

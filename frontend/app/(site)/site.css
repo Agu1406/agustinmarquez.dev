@@ -15,6 +15,7 @@
   --s-ok: #7fd99a;
   --s-warn: #e0a15a;
   --s-logo-well: #e8eaed;
+  --s-hero-veil: rgba(0, 0, 0, 0.6);
   --s-header-bg: #14181f;
   --s-header-fg: #e8eaed;
   --s-muted-on-dark: #9aa3b2;
@@ -462,17 +463,18 @@
   object-fit: contain;
 }
 
-/* Hero con corte diagonal (desktop) */
+/* Hero: móvil = imagen a sangre + texto encima; desktop = split diagonal */
 .site-theme .s-hero-diagonal {
-  display: grid;
+  position: relative;
+  display: block;
   gap: 0;
-  min-height: min(72vh, 640px);
+  min-height: calc(100svh - 104px);
   background: var(--s-surface);
   color: var(--s-text);
 }
 
 .site-theme .s-hero-diagonal .s-muted {
-  color: var(--s-muted);
+  color: #c5cbd6;
 }
 
 .site-theme .s-hero-diagonal a:focus-visible {
@@ -487,6 +489,8 @@
 }
 
 .site-theme .s-hero-diagonal__copy {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -494,13 +498,31 @@
   max-width: 36rem;
   margin-inline: auto;
   width: 100%;
+  background: transparent;
+}
+
+/* Hueco bajo el copy para no quedar bajo la sticky (~104 px; solo &lt;640) */
+@media (max-width: 639px) {
+  .site-theme .s-hero-diagonal__copy {
+    padding-bottom: calc(104px + 1.5rem);
+  }
 }
 
 .site-theme .s-hero-diagonal__media {
-  position: relative;
-  min-height: 14rem;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   overflow: hidden;
   background: var(--s-bg);
+}
+
+.site-theme .s-hero-diagonal__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--s-hero-veil);
+  pointer-events: none;
 }
 
 .site-theme .s-hero-diagonal__media img {
@@ -512,8 +534,14 @@
 
 @media (min-width: 768px) {
   .site-theme .s-hero-diagonal {
+    display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: stretch;
+    min-height: min(72vh, 640px);
+  }
+
+  .site-theme .s-hero-diagonal .s-muted {
+    color: var(--s-muted);
   }
 
   .site-theme .s-hero-diagonal__copy {
@@ -525,8 +553,15 @@
   }
 
   .site-theme .s-hero-diagonal__media {
+    position: relative;
+    inset: auto;
+    z-index: auto;
     min-height: 100%;
     clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .site-theme .s-hero-diagonal__media::after {
+    display: none;
   }
 }
 
@@ -1134,7 +1169,35 @@
 .site-theme .s-stack-marquee-track {
   display: flex;
   width: max-content;
+  /* Duración base; StackMarquee la sustituye según longitud del texto */
   animation: s-stack-marquee 32s linear infinite;
+}
+
+/* Pasos «Cómo encargar» (lista + SVG propio; no cards) */
+.site-theme .s-proceso-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-theme .s-proceso-step {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.site-theme .s-proceso-icon {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--s-muted);
+}
+
+.site-theme .s-proceso-step-body {
+  min-width: 0;
+  flex: 1;
 }
 
 .site-theme .s-stack-marquee-chunk {
