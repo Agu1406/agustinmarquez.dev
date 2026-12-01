@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProcesoStepIcon } from "../components/ProcesoStepIcon";
 import { ProjectPanel } from "../components/ProjectPanel";
+import { ServicioStepIcon } from "../components/ServicioStepIcon";
 import { HOME_SEO, buildPageMetadata } from "../lib/seo";
 import {
   HOME_HERO_IMAGE,
@@ -47,15 +48,21 @@ export default function Home() {
                 data-home="lead"
                 className="s-muted mt-6 text-lg leading-relaxed"
               >
-                Diseño y programo sitios web para negocios locales en Madrid y
-                Las Rozas. Aquí tienes algunos publicados. También doy{" "}
-                <Link href="/clases" className="s-link">
-                  clases de programación online
+                {HOME_SEO.lead.beforeProjects}
+                <a href={HOME_SEO.lead.projectsHref} className="s-link">
+                  {HOME_SEO.lead.projectsLabel}
+                </a>
+                {HOME_SEO.lead.mid}
+                <Link href={HOME_SEO.lead.clasesHref} className="s-link">
+                  {HOME_SEO.lead.clasesLabel}
                 </Link>
-                .
+                {HOME_SEO.lead.after}
               </p>
               <p className="s-muted mt-4 text-sm leading-relaxed">
-                {LEGAL.titular} · {legalLocalidad()} · {SITE.phoneDisplay}
+                {LEGAL.titular} · {legalLocalidad()} ·{" "}
+                <a href={`tel:${SITE.phoneTel}`} className="s-link">
+                  {SITE.phoneDisplay}
+                </a>
               </p>
               <div data-home="cta" className="s-cta-row mt-8">
                 <a href={`mailto:${SITE.email}`} className="s-btn">
@@ -102,16 +109,65 @@ export default function Home() {
               {HOME_SERVICIOS.title}
             </h2>
             <p className="s-muted mt-4 text-lg leading-relaxed">
-              {HOME_SERVICIOS.body}
+              {HOME_SERVICIOS.lead}
             </p>
-            <div className="s-cta-row mt-8">
-              <a href={`mailto:${SITE.email}`} className="s-btn">
-                ¡Enviar un correo!
-              </a>
-              <Link href="/clases" className="s-btn-secondary">
-                Ver clases
-              </Link>
-            </div>
+            <ol className="s-proceso-list mt-8">
+              {HOME_SERVICIOS.items.map((item, index) => (
+                <li key={item.icon} className="s-proceso-step">
+                  <ServicioStepIcon icon={item.icon} />
+                  <div className="s-proceso-step-body">
+                    <h3
+                      id={`titulo-servicio-${item.icon}`}
+                      className="s-muted s-mono text-sm tracking-wider font-normal"
+                    >
+                      {String(index + 1).padStart(2, "0")} · {item.name}
+                    </h3>
+                    <p className="s-muted mt-2 text-lg leading-relaxed">
+                      {item.text}
+                    </p>
+                    <div className="s-cta-row mt-5">
+                      {item.primaryHref.startsWith("/") ? (
+                        <Link href={item.primaryHref} className="s-btn">
+                          {item.primaryLabel}
+                        </Link>
+                      ) : (
+                        <a href={item.primaryHref} className="s-btn">
+                          {item.primaryLabel}
+                        </a>
+                      )}
+                      {item.secondaryHref.startsWith("/") ? (
+                        <Link
+                          href={item.secondaryHref}
+                          className="s-btn-secondary"
+                        >
+                          {item.secondaryLabel}
+                        </Link>
+                      ) : (
+                        <a
+                          href={item.secondaryHref}
+                          className="s-btn-secondary"
+                          {...(item.secondaryExternal
+                            ? {
+                                target: "_blank",
+                                rel: "noopener noreferrer",
+                              }
+                            : {})}
+                        >
+                          {item.secondaryLabel}
+                          {item.secondaryExternal ? (
+                            <span className="sr-only">
+                              {" "}
+                              ({SITE.phoneDisplay}, se abre en una pestaña
+                              nueva)
+                            </span>
+                          ) : null}
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 

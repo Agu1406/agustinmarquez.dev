@@ -2,14 +2,25 @@ import type { Metadata } from "next";
 import { CLASES, CLASES_FAQ, CLASES_HUB, type Clase } from "./clases";
 import { LEGAL, SITE, legalLocalidad } from "./site";
 
-/** Teléfono E.164 derivado del WhatsApp (sin inventar otro número). */
-export const PHONE_E164 = `+${SITE.whatsappUrl.replace(/\D/g, "")}` as const;
+/** Teléfono E.164 (mismo que `SITE.phoneTel` / WhatsApp; sin inventar otro). */
+export const PHONE_E164 = SITE.phoneTel;
 
 export const HOME_SEO = {
   title: "Desarrollo web para negocios en Madrid",
   description:
     "Diseño y desarrollo de sitios web para negocios locales en Madrid y Las Rozas. Proyectos publicados, contacto y clases de programación online.",
   h1: "Desarrollo web para negocios en Madrid.",
+  /** Lead del hero (SSoT). Enlaces internos en page.tsx. */
+  lead: {
+    beforeProjects:
+      "Diseño y programo sitios web para negocios locales en Madrid y Las Rozas. Aquí tienes algunos ",
+    projectsLabel: "publicados",
+    projectsHref: "#proyectos",
+    mid: ". También doy ",
+    clasesLabel: "clases de programación online en Madrid",
+    clasesHref: "/clases",
+    after: ".",
+  },
 } as const;
 
 /**

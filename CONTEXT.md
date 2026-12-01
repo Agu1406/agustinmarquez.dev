@@ -102,7 +102,7 @@ Detalle: `design/ia/navigation.md`.
 
 | Qué | Estado | Permisos |
 |-----|--------|----------|
-| Hero `hero-dev.webp` | Captura real (portada Los Cerrajeros Madrid) | Uso en portfolio propio; regenerar con `node scripts/capture-hero.mjs` |
+| Hero `HOME_HERO_IMAGE` → `/home/home.jpg` | Foto real (editor en modo oscuro); alt factual en `site.ts` | Uso en portfolio propio |
 | Capturas `proyecto-*-shot.webp` | Capturas de portadas de clientes | Uso en portfolio propio |
 
 ## 10. Material de clases (repo)

@@ -9,6 +9,8 @@ export const SITE = {
   url: "https://agustinmarquez.dev",
   email: "agustin6041@outlook.es",
   phoneDisplay: "691 64 36 61",
+  /** E.164 para `tel:` (mismo número que WhatsApp; no inventar otro). */
+  phoneTel: "+34691643661",
   whatsappUrl: "https://wa.me/34691643661",
   linkedin: "https://www.linkedin.com/in/agustin6041/",
   github: "https://github.com/Agu1406",
@@ -84,11 +86,35 @@ export const HOME_HERO_IMAGE = {
   alt: "Pantalla de editor de código en modo oscuro",
 } as const;
 
-/** Copy de la franja Servicios (home). Solo afirmaciones de CONTEXT.md / LEGAL. */
+/** Franja Servicios (home). Dos ofertas; solo hechos CONTEXT / LEGAL. Ancla: #servicios. */
 export const HOME_SERVICIOS = {
-  title: "Servicios",
-  body: `Sitios web para negocios locales en Madrid y Las Rozas: claros, con datos legales y contacto usable. Clases particulares de programación online con apuntes, tests y reserva.`,
+  title: "Webs y clases",
+  lead: `Trabajo desde Madrid y Las Rozas en dos líneas: sitios para negocios locales y clases particulares de programación online.`,
+  items: [
+    {
+      icon: "webs" as const,
+      name: "Sitios para negocios locales en Madrid",
+      text: "Diseño y desarrollo de webs claras en Madrid y Las Rozas, con datos legales y contacto usable. Proyectos publicados en la portada; el precio se concreta al encargar.",
+      primaryHref: `mailto:${SITE.email}`,
+      primaryLabel: "¡Enviar un correo!",
+      secondaryHref: SITE.whatsappUrl,
+      secondaryLabel: "WhatsApp",
+      secondaryExternal: true,
+    },
+    {
+      icon: "clases" as const,
+      name: "Clases de programación online en Madrid",
+      text: "Clases particulares online desde Madrid: Grado Superior y universidad, con apuntes, tests y reserva de hora. Java es la ficha más completa; el resto según catálogo.",
+      primaryHref: "/clases",
+      primaryLabel: "Ver clases",
+      secondaryHref: "/clases/java",
+      secondaryLabel: "Ver Java",
+      secondaryExternal: false,
+    },
+  ],
 } as const;
+
+export type ServicioIconId = (typeof HOME_SERVICIOS.items)[number]["icon"];
 
 /** Proceso de encargo (home). Sin tarifas. Iconos SVG propios en page. */
 export const HOME_PROCESO = {
