@@ -33,7 +33,8 @@ Al añadir o reescribir `.java` bajo `material/java/src/`, sobre todo `teoria/` 
 - [ ] Prácticas/exámenes: `{comunidad}-{centro}-{nombre}.pdf`.
 - [ ] Teoría de centro: `{comunidad}-{centro}-{tema}-teoria.pdf`.
 - [ ] Materiales/autoaval: `{comunidad}-{centro}-{codigo-o-tema}.pdf`.
-- [ ] Propio: `interno-{tema}.pdf` o `.md`.
+- [ ] PDF sin origen / propio: `madrid-iesarquitectoventurarodriguez-{tema}.pdf` (nunca `interno-` ni `desconocido` en PDF).
+- [ ] Plantillas sintéticas: `interno-ejemplo-…` / `interno-tpp-…` solo en `.md`.
 - [ ] Sin espacios, tildes, `_` de código de centro ni `--` doble (ver `material/java/README.md`).
 
 ## Checklist ejercicios

@@ -176,15 +176,15 @@ Indice detallado: [`src/recuperacionordinaria/README.md`](src/recuperacionordina
 
 **Reglas transversales (todos los roles):** solo minusculas, ASCII y guiones `-` (nunca espacios, tildes, `(1)`, `Prog04…`, `_` de codigo de centro ni `--` doble). Preferir `.pdf`; `.md` solo material propio.
 
-**Centro desconocido:** si no se sabe CCAA/centro del PDF, usar prefijo **`madrid-iesarquitectoventurarodriguez-`**.
+**PDF sin origen claro (o propio no atribuible a otro centro):** siempre prefijo **`madrid-iesarquitectoventurarodriguez-`**. Prohibido en PDF: `interno-`, `desconocido` u otros placeholders. Los `.md` de plantillas `ejemplointerno…` siguen con `interno-ejemplo-` / `interno-tpp-`.
 
 | Rol | Patron | Ejemplo |
 |-----|--------|---------|
 | Practicas / examenes de centro | `{comunidad}-{centro}-{nombre}.pdf` | `madrid-iesrosachacel-condicionales-ejercicios.pdf` |
 | Teoria / apunte de centro | `{comunidad}-{centro}-{tema}-teoria.pdf` | `santiago-usc-herencia-teoria.pdf` |
 | Materiales / autoaval / anexos | `{comunidad}-{centro}-{codigo-o-tema}.pdf` | `galicia-cifprodolfouchapineiro-t1z-autoaval.pdf` |
-| Centro desconocido (CCAA/centro no identificado) | `madrid-iesarquitectoventurarodriguez-{tema}.pdf` | `madrid-iesarquitectoventurarodriguez-string-referencia-breve-teoria.pdf` |
-| Plantilla interna (`ejemplointerno…`, sinteticos del repo) | `interno-ejemplo-…` / `interno-tpp-…` (`.md`) | `interno-ejemplo-condicionales.md` |
+| PDF sin CCAA/centro conocido (o guia propia) | `madrid-iesarquitectoventurarodriguez-{tema}.pdf` | `madrid-iesarquitectoventurarodriguez-guia-estudio-primera-evaluacion-ut1-ut4.pdf` |
+| Plantilla interna (`ejemplointerno…`, sinteticos del repo) | `interno-ejemplo-…` / `interno-tpp-…` (solo `.md`) | `interno-ejemplo-condicionales.md` |
 
 Web publica (`frontend/public/clases/{slug}/`): kebab del producto (p. ej. `simulacro-ejercicios-soluciones.pdf`). PDFs de otras asignaturas fuera de `material/java` no usan este prefijo CCAA-centro.
 

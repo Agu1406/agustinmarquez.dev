@@ -1,5 +1,7 @@
 # Fuentes públicas (EX1 — 1.ª evaluación)
 
+**Guía de estudio:** [`madrid-iesarquitectoventurarodriguez-guia-estudio-primera-evaluacion-ut1-ut4.pdf`](madrid-iesarquitectoventurarodriguez-guia-estudio-primera-evaluacion-ut1-ut4.pdf) — repaso UT1–UT4 para la 1.ª evaluación. Solo en `material/` (no se publica en la web). Prefijo por convención (origen no catalogado como otro centro).
+
 **Autorizadas:** material del titular y exámenes de [apuntesdam.com](https://apuntesdam.com) (permiso explícito del autor) **sí** pueden guardarse completos aquí con atribución y enlace.
 **Resto de centros:** sin permiso → no republicar enunciados ajenos verbatim; solo enlaces y adaptaciones propias.
 Los exámenes `E04`–`E06` de este repo son **originales**, del mismo nivel que una 1.ª evaluación típica (tipos, control, `Scanner`), inspirados en patrones habituales de centros.
