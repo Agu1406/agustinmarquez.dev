@@ -26,9 +26,9 @@ export default function RootLayout({
     <html
       lang="es"
       className={`${schibsted.variable} ${jetbrains.variable}`}
-      style={{ colorScheme: "dark" }}
+      style={{ colorScheme: "light" }}
     >
-      <body className="antialiased" style={{ background: "#0b0d10", color: "#e8eaed" }}>
+      <body className="antialiased" style={{ background: "#F3EFE6", color: "#18181A" }}>
         {children}
       </body>
     </html>

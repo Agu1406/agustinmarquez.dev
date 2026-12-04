@@ -7,7 +7,7 @@ alwaysApply: true
 
 No usar estos patrones. Fuente: `IGNORAR.md`. **Colores, tipografía, radio, espaciado y movimiento: solo los de `DESIGN.md` de este proyecto.** No copies el look de otro cliente o repo.
 
-Excepción de este repo: UI **solo oscura** con contraste AA (autorizada en `DESIGN.md`). Eso no es «modo oscuro de bajo contraste».
+Excepción de este repo: UI **solo clara** (papel/crema) con contraste AA (autorizada en `DESIGN.md`). No sustituir por dark de plantilla ni blanco puro de página.
 
 1. Degradado de morado a azul.
 2. Texto del hero con degradado.

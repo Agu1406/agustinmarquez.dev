@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HomePanel } from "../../components/HomePanel";
 import { JsonLd } from "../../components/JsonLd";
-import { CLASES, CLASES_FAQ, CLASES_HUB, pathReserva } from "../../lib/clases";
+import { ClasesCatalogoGrid } from "./components/ClasesCatalogoGrid";
+import { CLASES_FAQ, CLASES_HUB } from "../../lib/clases";
 import { buildPageMetadata, clasesFaqJsonLd } from "../../lib/seo";
-import { getTemario } from "../../lib/teoria";
-import { getBanco } from "../../lib/tests/bancos";
 
 export const metadata: Metadata = buildPageMetadata({
   title: CLASES_HUB.title,
@@ -34,66 +32,20 @@ export default function ClasesIndex() {
             <a href="#faq" className="s-link">
               Preguntas frecuentes
             </a>
+            <span aria-hidden="true"> · </span>
+            <a href="#titulo-materias" className="s-link">
+              Ver materias
+            </a>
           </p>
         </div>
       </section>
 
-      {CLASES.map((clase, index) => {
-        const dark = index % 2 === 1;
-        const reverse = index % 2 === 1;
-        const titleId = `titulo-clase-${clase.slug}`;
-        const hayTest = getBanco(clase.slug).length > 0;
-        const hayApuntes = Boolean(getTemario(clase.slug));
-        const estado =
-          hayTest && hayApuntes
-            ? "Apuntes y test"
-            : hayTest
-              ? "Test listo"
-              : hayApuntes
-                ? "Apuntes"
-                : clase.grupo;
-
-        return (
-          <HomePanel
-            key={clase.slug}
-            labelledBy={titleId}
-            dark={dark}
-            reverse={reverse}
-            image={clase.image}
-            className="scroll-mt-16"
-          >
-            <p className="s-muted s-mono text-sm uppercase tracking-wider">
-              {String(index + 1).padStart(2, "0")} · {estado}
-            </p>
-            <h2
-              id={titleId}
-              className="mt-3 text-3xl font-bold tracking-tight md:text-4xl"
-            >
-              {clase.nombre}
-            </h2>
-            <p className="s-muted mt-4 text-lg leading-relaxed">
-              {clase.descripcion}
-            </p>
-            <div className="s-cta-row mt-6">
-              <a href={pathReserva(clase)} className="s-btn">
-                Reservar
-                <span className="sr-only">
-                  {" "}
-                  clase de {clase.nombre} en esta web
-                </span>
-              </a>
-              <Link href={`/clases/${clase.slug}`} className="s-btn-secondary">
-                Ver más
-              </Link>
-            </div>
-          </HomePanel>
-        );
-      })}
+      <ClasesCatalogoGrid />
 
       <section
         id="faq"
         aria-labelledby="titulo-faq"
-        className="s-band s-band-dark scroll-mt-16"
+        className="s-band scroll-mt-16"
       >
         <div className="s-band-inner max-w-3xl">
           <h2
@@ -113,7 +65,7 @@ export default function ClasesIndex() {
         </div>
       </section>
 
-      <section className="s-band" aria-label="Créditos de marcas">
+      <section className="s-band s-band-dark" aria-label="Créditos de marcas">
         <div className="s-band-inner max-w-3xl">
           <p className="s-muted text-sm leading-relaxed">
             Logos: marcas de sus titulares; uso informativo en el catálogo de

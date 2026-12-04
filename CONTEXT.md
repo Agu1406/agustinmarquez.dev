@@ -104,6 +104,7 @@ Detalle: `design/ia/navigation.md`.
 |-----|--------|----------|
 | Hero `HOME_HERO_IMAGE` → `/home/home.jpg` | Foto real (editor en modo oscuro); alt factual en `site.ts` | Uso en portfolio propio |
 | Capturas `proyecto-*-shot.webp` | Capturas de portadas de clientes | Uso en portfolio propio |
+| Hero Java `JAVA_HERO_IMAGE` → `/clases/java/hero-java.webp` | Logotipo Java negro sobre blanco (asset propio local) | Uso en ficha Java; hub sigue con OpenJDK SVG |
 
 ## 10. Material de clases (repo)
 

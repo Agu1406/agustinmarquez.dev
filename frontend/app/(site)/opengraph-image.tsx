@@ -16,8 +16,8 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0b0d10",
-          color: "#e8eaed",
+          background: "#F3EFE6",
+          color: "#18181A",
           padding: 64,
           fontFamily: "sans-serif",
         }}
@@ -27,11 +27,11 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             gap: 16,
-            background: "#14181f",
+            background: "#E8E3D5",
             padding: "20px 28px",
             margin: "-64px -64px 0",
             width: "calc(100% + 128px)",
-            borderBottom: "1px solid #2a3140",
+            borderBottom: "1px solid #9FA4A8",
           }}
         >
           <div
@@ -39,8 +39,8 @@ export default function OpenGraphImage() {
               width: 28,
               height: 28,
               borderRadius: 6,
-              background: "#5b8cff",
-              color: "#0b0d10",
+              background: "#B8382B",
+              color: "#F3EFE6",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -58,13 +58,13 @@ export default function OpenGraphImage() {
             <br />
             de programación en Madrid
           </div>
-          <div style={{ fontSize: 26, color: "#9aa3b2" }}>{SITE.name}</div>
+          <div style={{ fontSize: 26, color: "#4A4D50" }}>{SITE.name}</div>
         </div>
         <div
           style={{
             display: "flex",
             height: 6,
-            background: "#5b8cff",
+            background: "#B8382B",
             width: "36%",
             borderRadius: 4,
           }}

@@ -8,26 +8,32 @@ La web vive en `frontend/app/(site)/` y usa el tema `.site-theme` (`site.css`). 
 
 ## Idea
 
-Portfolio y clases particulares en **modo oscuro fijo** (sin toggle claro/oscuro): OLED-friendly, fintech/productividad, contraste alto. Superficies `#0b0d10` / `#14181f`, texto claro, acento azul frío. Nada de cartel Marvel, rojo de marca anterior, morado de plantilla ni dark de bajo contraste. Nada que parezca plantilla ni web hecha con un prompt.
+Portfolio y clases particulares en **modo claro fijo** (sin toggle): papel/crema, tipografía negra esfera, acero para secundarios y acento rojo cálido. Superficies `#F3EFE6` / `#E8E3D5`, texto `#18181A`, acento `#B8382B`. Nada de cartel Marvel, azul frío de plantilla, morado genérico ni crema genérica de plantilla IA. Nada que parezca plantilla ni web hecha con un prompt. Los hex son de una paleta de referencia visual; **no** hay marca Rolex ni copy asociado en la UI.
 
-## Color (sitio) — solo oscuro
+## Color (sitio) — solo claro
 
-`color-scheme: dark`. No hay `prefers-color-scheme` que cambie la UI. Sin interruptor de tema.
+`color-scheme: light`. No hay `prefers-color-scheme` que cambie la UI. Sin interruptor de tema.
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--s-bg` | `#0b0d10` | Fondo de página |
-| `--s-surface` | `#14181f` | Franjas alternas, cabecera, pie, paneles |
-| `--s-text` | `#e8eaed` | Texto principal (AA sobre bg/surface) |
-| `--s-muted` | `#9aa3b2` | Secundario (AA sobre bg) |
-| `--s-accent` | `#5b8cff` | Enlaces al pasar, botones, foco |
-| `--s-accent-hover` | `#7aa3ff` | Hover de botones (texto sobre acento: oscuro `#0b0d10`) |
-| `--s-line` | `#2a3140` | Filetes |
-| `--s-ko` | `#f07178` | Error / fallo en tests; título `.s-aviso--error` |
-| `--s-ok` | `#7fd99a` | Acierto en tests; título `.s-aviso--ok` |
-| `--s-warn` | `#e0a15a` | Aviso / precaución; título `.s-aviso--warn` |
-| `--s-hero-veil` | `rgba(0, 0, 0, 0.6)` | Velo sobre foto del hero en móvil (texto/CTAs encima) |
-| `--s-logo-well` | `#e8eaed` | Fondo de cajas de logo (marcas legibles) |
+| `--s-bg` | `#F3EFE6` | Fondo de página (crema papel) |
+| `--s-surface` | `#E8E3D5` | Franjas alternas, pie, paneles (marfil) |
+| `--s-text` | `#18181A` | Texto principal (negro esfera; AA sobre bg/surface) |
+| `--s-muted` | `#4A4D50` | Secundario (gris pizarra; AA sobre bg) |
+| `--s-accent` | `#B8382B` | Enlaces al pasar, botones, foco (rojo cálido) |
+| `--s-accent-hover` | `#9A2E24` | Hover de botones (más oscuro sobre claro) |
+| `--s-accent-fg` | `#F3EFE6` | Texto sobre botón rojo |
+| `--s-line` | `#9FA4A8` | Filetes (acero) |
+| `--s-ko` | `#B8382B` | Error / fallo; título `.s-aviso--error` (mismo rojo marca; contexto distinto) |
+| `--s-ok` | `#3D7A4A` | Acierto en tests; título `.s-aviso--ok` |
+| `--s-warn` | `#9A6B2F` | Aviso / precaución; título `.s-aviso--warn` |
+| `--s-hero-veil` | `rgba(24, 24, 26, 0.72)` | Velo oscuro sobre foto (texto claro encima) |
+| `--s-on-dark` | `#E8E3D5` | Texto sobre velo / media oscura |
+| `--s-muted-on-dark` | `#9FA4A8` | Secundario sobre velo |
+| `--s-header-bg` | `#18181A` | Cabecera y drawer (oscuro sobre sitio claro) |
+| `--s-header-fg` | `#E8E3D5` | Marca y nav en cabecera |
+| `--s-header-line` | `#4A4D50` | Filetes de cabecera / hamburguesa |
+| `--s-logo-well` | `#FFFFFF` | Pozo de logos (marcas legibles; excepción al «no blanco puro» de página) |
 | `--s-panel-gutter` | `1px` | Separación entre franjas |
 
 Sin degradados de adorno. Sin sombras difusas de plantilla. Sin orbes. Sin neón.
@@ -41,13 +47,15 @@ Sin degradados de adorno. Sin sombras difusas de plantilla. Sin orbes. Sin neón
 ## Composición
 
 - Un `h1` por página. Titular con peso, párrafo corto, luego contenido.
-- Cabecera sticky sobre `--s-surface`: dominio + nav en texto (no chips de color). Móvil: un botón hamburguesa 44×44 (SVG propio) con `aria-label` / texto sr-only «Menú» / «Cerrar menú»; no Lucide ni icono sin nombre accesible.
-- Pie sobre `--s-surface`, enlaces claros, NAP breve.
-- **Portada / hub `/clases`:** franjas full-bleed que alternan `--s-bg` y `--s-surface`. Split texto|imagen o texto|logo. Sin tarjetas en el primer viewport.
+- Cabecera sticky **oscura** (`--s-header-bg` / `--s-header-fg`): dominio + nav en texto claro (no chips de color). Hover/foco en `--s-accent`. Móvil: hamburguesa 44×44 (SVG propio) con `aria-label` / texto sr-only «Menú» / «Cerrar menú»; no Lucide ni icono sin nombre accesible.
+- Pie **oscuro** (misma base que cabecera: `--s-header-bg` / `--s-header-fg`), enlaces claros, NAP breve. Iconos SVG propios en contacto y enlaces externos de proyectos (no Lucide).
+- **Portada:** franjas full-bleed que alternan `--s-bg` y `--s-surface`. Split texto|imagen. Sin tarjetas en el primer viewport.
+- **Hub `/clases`:** intro + **rejilla de logos** clickables a `/clases/<slug>` (pozo `--s-logo-well`, nombre y meta); no franjas split por materia. Sin buscador en cabecera.
 - **Hero portada móvil (&lt;768px):** imagen a sangre (`HOME_HERO_IMAGE`), texto y CTAs encima, velo `--s-hero-veil`; `min-height` hasta la sticky (~104 px). Desktop: split con corte diagonal.
 - En portada el nombre/dominio es señal hero: no lo tape el titular.
-- Botón primario (`.s-btn`): fondo `--s-accent`, texto `#0b0d10`, borde `--s-line`. Hover: `--s-accent-hover`.
-- Botón secundario (`.s-btn-secondary`): fondo transparente, texto `--s-text`, borde `--s-line`. Hover: fondo `--s-surface` (en franja dark, `--s-bg`).
+- Botón primario (`.s-btn`): fondo `--s-accent`, texto `--s-accent-fg` (crema), borde `--s-line`. Hover: `--s-accent-hover`.
+- Botón secundario (`.s-btn-secondary`): fondo transparente, texto `--s-text`, borde `--s-line`. Hover: fondo `--s-surface` (en franja surface, `--s-bg`).
+- Texto sobre foto con velo: `--s-on-dark` / `--s-muted-on-dark` (no usar `--s-text` oscuro ahí).
 - Callouts (`.s-aviso`): borde `--s-line`, no borde de color; semántica solo en el título mono (default/`--info` → `--s-accent`; `--warn` → `--s-warn`; `--error` → `--s-ko`; `--ok` → `--s-ok`).
 - Radio de borde: 4 px. Objetivos táctiles de 44 px. Foco: outline `--s-accent`.
 - Sin tarjetas con borde de color. Sin tres cajas con icono en fila. Sin bento. Sin badge sobre el titular.
@@ -64,11 +72,11 @@ Patrón compartido entre webs (mismas medidas que Cerrajería/Getafe). Aquí el 
 
 ## Marca y favicon (proceso estándar, estilo de esta web)
 
-1. Colores de **esta** paleta: fondo `--s-bg` + acento `--s-accent`.
+1. Colores de **esta** paleta: fondo `--s-bg` + acento `--s-accent` (rojo cálido).
 2. Monograma «A» en SVG 64×64 → `frontend/public/favicon.svg`.
 3. Enlazar en el layout (`rel="icon" type="image/svg+xml"`).
 4. Cabecera: tipografía de marca ± SVG. No Lucide ni emoji como logo.
-5. No copiar monograma ni paleta de otro cliente (p. ej. la «I» de Ikaro).
+5. No copiar monograma ni paleta de otro cliente; no usar marcas de relojería.
 
 ## Imágenes de la portada (proyectos)
 
@@ -76,7 +84,7 @@ Cada proyecto en `PROJECTS` usa una captura del viewport de su URL principal (`f
 
 ## Covers del hub `/clases` (logos / marcas)
 
-En `frontend/public/clases/covers/<slug>.svg`. Campo `image` en `CLASES` (`kind: "logo" | "type"`). Uso **informativo**; **no** endorsement. Caja con fondo `--s-logo-well` para que las marcas se lean. Pie de `/clases` con atribución. Fuentes: Simple Icons (CC0 datos de icono; marcas de sus titulares) o marca tipográfica propia.
+En `frontend/public/clases/covers/<slug>.svg`. Campo `image` en `CLASES` (`kind: "logo" | "type"`). Uso **informativo**; **no** endorsement. Caja con fondo `--s-logo-well` para que las marcas se lean. Pie de `/clases` con atribución. Fuentes: Simple Icons (CC0 datos de icono; marcas de sus titulares) o marca tipográfica propia. En la ficha `/clases/java` el hero usa logotipo local (`JAVA_HERO_IMAGE` / `public/clases/java/hero-java.webp`) en pozo `--s-logo-well`; el tile del hub sigue siendo el logo OpenJDK.
 
 ## Código
 
@@ -86,9 +94,9 @@ SOLID, DRY, Singleton (solo donde haga falta una instancia) y CRUD con D = inact
 
 Degradados de adorno (también en texto), glassmorphism, liquid glass, sombras difusas, emojis, iconos genéricos en cajas, bento, badges sobre el titular, haz de luz al cursor, orbes, rejillas de puntos, destellos, grano sobre degradado, Inter / Geist / Space Grotesk, shadcn sin tocar, tres tarjetas de features, tres tarifas, viñetas con check, terminal de adorno, morado con negro de plantilla, neón, pasteles, arcoíris, testimonios falsos, cartel Marvel / Ben-Day / bocadillos.
 
-**Autorizado:** UI **solo oscura** con contraste AA (esto no es «modo oscuro de bajo contraste»). Logos de lenguajes solo en `/clases`.
+**Autorizado:** UI **solo clara** (papel/crema) con contraste AA; fondo de página crema, no blanco puro (el pozo de logos sí puede ser `#FFFFFF`). Logos de lenguajes solo en `/clases`.
 
-**Excepción:** `/animacion/.../linea-temporal` (noindex) usa TimelineJS (Knight Lab) con UI clara de terceros. No restylar el vendor ni inventar tokens paralelos; el resto del sitio sigue dark-only `--s-*`.
+**Excepción:** `/animacion/.../linea-temporal` (noindex) usa TimelineJS (Knight Lab) con UI clara de terceros. No restylar el vendor ni inventar tokens paralelos; el resto del sitio sigue light-only `--s-*`.
 
 Una web de cliente publicada no se copia aquí: se enlaza.
 

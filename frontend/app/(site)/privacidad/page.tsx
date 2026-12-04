@@ -34,8 +34,8 @@ export default function Privacidad() {
         publicidad. El formulario de derechos solo abre tu programa de correo
         y no envía datos a este servidor. No se recogen datos personales de
         forma automática más allá de los registros técnicos descritos abajo.
-        La única excepción es la reserva de clases con Cal.com, descrita
-        abajo.
+        Las excepciones son la reserva de clases con Cal.com y el formulario
+        de consulta de Java, descritos abajo.
       </p>
       <ul>
         <li>
@@ -54,8 +54,20 @@ export default function Privacidad() {
           Cal.com.
         </li>
         <li>
-          <strong>Correos electrónicos.</strong> Si escribes a {mail}, se
-          tratarán tu dirección y el contenido del mensaje para responderte.
+          <strong>Formulario de consulta (Java).</strong> En{" "}
+          <Link href="/clases/java#consulta-java" className="s-link">
+            /clases/java
+          </Link>{" "}
+          puedes enviar nombre o seudónimo (opcional), correo, mensaje y, si
+          quieres, un PDF o ZIP de hasta 3 MB. Esos datos se tratan para
+          responderte; el fichero no se publica ni se reutiliza para otras
+          finalidades. Hace falta aceptar esta política y declarar que tienes
+          14 años o más.
+        </li>
+        <li>
+          <strong>Correos electrónicos.</strong> Si escribes a {mail} o usas
+          el formulario de consulta, se tratarán tu dirección, el contenido
+          del mensaje y, en su caso, el adjunto para responderte.
         </li>
         <li>
           <strong>Registros técnicos.</strong> El proveedor de alojamiento
@@ -83,12 +95,13 @@ export default function Privacidad() {
 
       <h2>Conservación</h2>
       <p>
-        Los correos se conservan {RETENTION.contact.years} años desde{" "}
-        {RETENTION.contact.from} ({RETENTION.contact.basis}). Los datos de las
-        reservas se conservan {RETENTION.bookings.years} años desde{" "}
-        {RETENTION.bookings.from} ({RETENTION.bookings.basis}). Hoy este sitio
-        no emite facturas. Si las hubiera, se conservarían {RETENTION.tax.years}{" "}
-        años desde {RETENTION.tax.from} ({RETENTION.tax.basis}).
+        Los correos y los adjuntos del formulario de consulta se conservan{" "}
+        {RETENTION.contact.years} años desde {RETENTION.contact.from} (
+        {RETENTION.contact.basis}). Los datos de las reservas se conservan{" "}
+        {RETENTION.bookings.years} años desde {RETENTION.bookings.from} (
+        {RETENTION.bookings.basis}). Hoy este sitio no emite facturas. Si las
+        hubiera, se conservarían {RETENTION.tax.years} años desde{" "}
+        {RETENTION.tax.from} ({RETENTION.tax.basis}).
       </p>
       <p>
         Los registros técnicos se conservan {RETENTION.logs.text} (

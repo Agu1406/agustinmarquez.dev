@@ -52,7 +52,7 @@ function IconClose() {
 }
 
 /**
- * Cabecera sticky dark: marca + nav en texto.
+ * Cabecera sticky oscura sobre sitio claro: marca + nav en texto.
  * Móvil: hamburguesa accesible; WhatsApp en sticky inferior.
  */
 export default function Header() {

@@ -11,6 +11,11 @@ function formatHoras(horas: number): string {
 type Props = {
   /** Slug de materia para el enlace a /clases/reservar. */
   asignaturaSlug?: string;
+  /**
+   * Solo título + lista (o mensaje vacío corto).
+   * Los textos largos van fuera (p. ej. columna info de JavaReserva).
+   */
+  compact?: boolean;
 };
 
 /**
@@ -18,34 +23,48 @@ type Props = {
  * Cada fecha enlaza a /clases/reservar con esa fecha en el calendario.
  * `connection()` fuerza datos en request (no SSG congelado sin key).
  */
-export async function DiasLibresAviso({ asignaturaSlug }: Props) {
+export async function DiasLibresAviso({
+  asignaturaSlug,
+  compact = false,
+}: Props) {
   await connection();
   const dias = await getDiasLibres();
   const claseRef = asignaturaSlug ? { slug: asignaturaSlug } : undefined;
 
   if (dias.length === 0) {
     return (
-      <aside className="s-aviso" role="status" aria-labelledby="aviso-dias-libres">
+      <aside
+        className="s-aviso"
+        role="status"
+        aria-labelledby="aviso-dias-libres"
+      >
         <p id="aviso-dias-libres" className="s-aviso-titulo">
           Días con más huecos
         </p>
         <p>
-          Algunos días tengo más horas libres (suelen ser mis días de
-          descanso). Cuando haya fechas próximas, aparecerán aquí.
+          {compact
+            ? "Cuando haya fechas próximas con más horas, aparecerán aquí."
+            : "Algunos días tengo más horas libres (suelen ser mis días de descanso). Cuando haya fechas próximas, aparecerán aquí."}
         </p>
       </aside>
     );
   }
 
   return (
-    <aside className="s-aviso" role="status" aria-labelledby="aviso-dias-libres">
+    <aside
+      className="s-aviso"
+      role="status"
+      aria-labelledby="aviso-dias-libres"
+    >
       <p id="aviso-dias-libres" className="s-aviso-titulo">
         Días con más huecos
       </p>
-      <p>
-        Estos días tengo más horas disponibles. Si te viene bien uno, ábrelo
-        y elige la hora:
-      </p>
+      {compact ? null : (
+        <p>
+          Estos días tengo más horas disponibles. Si te viene bien uno, ábrelo
+          y elige la hora:
+        </p>
+      )}
       <ul className="s-aviso-dias">
         {dias.map((d) => (
           <li key={d.date}>
@@ -61,9 +80,11 @@ export async function DiasLibresAviso({ asignaturaSlug }: Props) {
           </li>
         ))}
       </ul>
-      <p className="s-aviso-pie">
-        Si no te encajan, mira el resto de días en el calendario.
-      </p>
+      {compact ? null : (
+        <p className="s-aviso-pie">
+          Si no te encajan, mira el resto de días en el calendario.
+        </p>
+      )}
     </aside>
   );
 }

@@ -8,7 +8,7 @@ alwaysApply: true
 Antes de inventar un dato, un precio, un horario o una afirmación, leer por este orden lo que exista:
 
 1. \DOC.md\ / \STACK-Y-DECISIONES.md\ / \CONTEXT.md\ (o \CONTEXT.plantilla.md\ rellenada)
-2. \DESIGN.md\ (look y copy visual de este sitio; ahora dark-only)
+2. \DESIGN.md\ (look y copy visual de este sitio; ahora light-only papel/crema)
 3. \IGNORAR.md\ y estas rules
 
 Si hay conflicto, gana la ley española, luego \IGNORAR.md\ y \DESIGN.md\, luego el código.
