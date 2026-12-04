@@ -71,3 +71,10 @@ Blog, newsletter, tres tarifas inventadas, testimonios sin cliente real, área d
 ## Profundidad
 
 Mantener jerarquía poca profunda (≤3 niveles bajo `/clases/...`). No mover `/privacidad` ni `/aviso-legal` sin redirección.
+
+## Migas de pan
+
+Componente: `frontend/app/components/Breadcrumbs.tsx` (nav + lista, página actual con `aria-current`).
+
+- **Sí:** rutas con jerarquía ≥2 (fichas `/clases/<slug>`, reservar, teoría, práctica, test, `/proceso`, ramas de `/animacion/...`). Primer bloque útil dentro del contenido (junto al H1), no fijo en el layout para todas las URLs.
+- **No:** `/` (home), páginas de un solo nivel sin padre útil, hub `/clases` ni legales de un nivel. No inventar trail en el layout global.
