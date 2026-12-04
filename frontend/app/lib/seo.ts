@@ -53,12 +53,24 @@ export const SEO_INTENTIONS = {
     secondary: ["reserva hora clase particular"] as const,
     notPrimary: ["keywords de materia (van en la ficha)"] as const,
   },
+  proceso: {
+    path: "/proceso",
+    primary: "Cómo encargar una web en Madrid",
+    secondary: ["proceso diseño web freelance", "briefing web negocio local"] as const,
+    notPrimary: ["tarifas inventadas", "plazos inventados"] as const,
+  },
 } as const;
 
 export const RESERVA_SEO = {
   title: SEO_INTENTIONS.reservar.primary,
   description:
     "Reserva una clase particular de programación online en Madrid (España). Elige asignatura, día y hora en el calendario.",
+} as const;
+
+export const PROCESO_SEO = {
+  title: SEO_INTENTIONS.proceso.primary,
+  description:
+    "Briefing, propuesta por escrito, diseño con tu contenido real y publicación en tu dominio. Cómo encargar una web para un negocio local en Madrid.",
 } as const;
 
 /** Slugs del pie: Java y C primero (temario publicado); luego catálogo útil. */

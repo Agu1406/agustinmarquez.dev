@@ -62,18 +62,14 @@ export default function ClasesIndex() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="s-band s-band-dark" aria-label="Créditos de marcas">
-        <div className="s-band-inner max-w-3xl">
-          <p className="s-muted text-sm leading-relaxed">
-            Logos: marcas de sus titulares; uso informativo en el catálogo de
-            clases. No implica afiliación ni endorsement. Detalle de fuentes en{" "}
+          <p className="s-muted mt-10 text-sm leading-relaxed">
+            Pictogramas estilo Simple Icons tintados con la paleta del sitio;
+            marcas de sus titulares. Uso informativo en el catálogo. No implica
+            afiliación ni endorsement. Detalle en{" "}
             <Link href="/aviso-legal" className="s-link">
               aviso legal
             </Link>{" "}
-            y en el archivo DESIGN.md del repositorio.
+            y en DESIGN.md.
           </p>
         </div>
       </section>

@@ -24,7 +24,8 @@ Móvil: hamburguesa accesible (drawer solo con esos enlaces). Sticky inferior: R
 | `/` | Hero, servicios, proceso, proyectos, sobre, contacto | Alta (existe) |
 | `/#proyectos` | Franjas de proyectos | Alta (existe) |
 | `/#servicios` | Oferta: webs locales + clases | Alta (existe) |
-| `/#proceso` | Cómo encargar una web (briefing → diseño → publicación) | Alta (existe) |
+| `/#proceso` | Resumen del proceso de encargo (enlace a `/proceso`) | Alta (existe) |
+| `/proceso` | Cómo encargar una web (briefing → propuesta → diseño → publicación) | Alta (existe) |
 | `/#sobre` | Bio breve (formación, Las Rozas) | Alta (existe) |
 | `/#contacto` | Email, WhatsApp, LinkedIn, GitHub | Alta (existe) |
 

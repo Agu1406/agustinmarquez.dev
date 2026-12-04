@@ -13,8 +13,9 @@ type ProjectPanelProps = {
  * Franja de un proyecto del portfolio: copy + captura vía HomePanel.
  */
 export function ProjectPanel({ project, index }: ProjectPanelProps) {
-  const dark = index % 2 === 1;
-  const reverse = index % 2 === 1;
+  /* Home C–O–C…: tras proceso clara, el 1.º proyecto es oscuro. */
+  const dark = index % 2 === 0;
+  const reverse = index % 2 === 0;
   const titleId = `titulo-proyecto-${index}`;
   const host = project.url
     .replace(/^https?:\/\/(www\.)?/, "")

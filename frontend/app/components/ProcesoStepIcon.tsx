@@ -32,6 +32,17 @@ export function ProcesoStepIcon({ icon }: Props) {
     );
   }
 
+  if (icon === "propuesta") {
+    return (
+      <svg {...common}>
+        <path d="M8 4h9l5 5v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+        <path d="M17 4v5h5" />
+        <path d="M10 14h8" />
+        <path d="M10 18h6" />
+      </svg>
+    );
+  }
+
   if (icon === "desarrollo") {
     return (
       <svg {...common}>

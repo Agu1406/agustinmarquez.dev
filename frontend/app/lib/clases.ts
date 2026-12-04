@@ -11,6 +11,11 @@ export type ClaseCover = {
   alt: string;
   /** Logo / marca tipográfica (contain), no foto a sangre. */
   kind: "logo" | "type";
+  /**
+   * Hex de marca Simple Icons (sin #), solo `kind: "logo"`.
+   * Colorea el pictograma en la rejilla; las marcas tipográficas no lo usan.
+   */
+  brandHex?: string;
 };
 
 export type Clase = {
@@ -72,8 +77,13 @@ export const CLASES_FAQ = [
   },
 ] as const;
 
-function logo(slug: string, alt: string): ClaseCover {
-  return { src: `/clases/covers/${slug}.svg`, alt, kind: "logo" };
+/**
+ * Hex de marca (Simple Icons u homólogo visible).
+ * OpenJDK en SI es `#000000`; usamos naranja Java `#ED8B00` para legibilidad.
+ * C# usa el hex de .NET (`#512BD4`). Marcas = trademark de sus titulares.
+ */
+function logo(slug: string, alt: string, brandHex: string): ClaseCover {
+  return { src: `/clases/covers/${slug}.svg`, alt, kind: "logo", brandHex };
 }
 
 function typeMark(slug: string, alt: string): ClaseCover {
@@ -97,7 +107,7 @@ export const CLASES: readonly Clase[] = [
     grupo: "Lenguaje",
     descripcion:
       "Clases particulares de Java online desde Madrid: teoría y práctica de Grado Superior (DAM/DAW) y universidad. Objetos, colecciones e interfaces con enunciados de clase y de examen; apuntes, tests y editor en esta ficha.",
-    image: logo("java", "Logo de OpenJDK / Java"),
+    image: logo("java", "Pictograma de taza (Java)", "ED8B00"),
   },
   {
     slug: "python",
@@ -105,7 +115,7 @@ export const CLASES: readonly Clase[] = [
     grupo: "Lenguaje",
     descripcion:
       "Teoría y práctica de Python para ciclo y universidad: sintaxis, estructuras y funciones. Los ejercicios siguen el mismo mapa que en Java para no empezar de cero. Ideal si ya programas en otro lenguaje o empiezas aquí.",
-    image: logo("python", "Logo de Python"),
+    image: logo("python", "Logo de Python", "3776AB"),
   },
   {
     slug: "c",
@@ -113,7 +123,7 @@ export const CLASES: readonly Clase[] = [
     grupo: "Lenguaje",
     descripcion:
       "Teoría y práctica de C de Grado Superior y grado: tipos, control de flujo, cadenas y tipos compuestos. Compilas, depuras y entiendes la memoria a bajo nivel. Sirve de base clara para C++ y sistemas.",
-    image: logo("c", "Logo del lenguaje C"),
+    image: logo("c", "Logo del lenguaje C", "A8B9CC"),
   },
   {
     slug: "cpp",
@@ -121,7 +131,7 @@ export const CLASES: readonly Clase[] = [
     grupo: "Lenguaje",
     descripcion:
       "Teoría y práctica de C++ y la STL a nivel de ciclo y universitario: clases, contenedores e iteradores. Mismo ritmo de clase que el resto de la familia C. Enfocamos lo que pide el temario, no frameworks raros.",
-    image: logo("cpp", "Logo de C++"),
+    image: logo("cpp", "Logo de C++", "00599C"),
   },
   {
     slug: "csharp",
@@ -129,7 +139,7 @@ export const CLASES: readonly Clase[] = [
     grupo: "Lenguaje",
     descripcion:
       "Teoría y práctica de C# y .NET para Grado Superior y universidad: tipos, sintaxis y ejercicios. El mapa de clase espeja el de programación para que no se te mezcle con Java o C++. Útil para examen y para proyectos simples.",
-    image: logo("csharp", "Logo de C#"),
+    image: logo("csharp", "Logo de C# / .NET", "512BD4"),
   },
   {
     slug: "javascript",
@@ -137,7 +147,7 @@ export const CLASES: readonly Clase[] = [
     grupo: "Lenguaje",
     descripcion:
       "Teoría y práctica de JavaScript en el navegador, nivel ciclo y grado: el lenguaje, el DOM y eventos. Sin marco de moda: primero lo que el motor hace de verdad. Luego encajas cualquier librería con más criterio.",
-    image: logo("javascript", "Logo de JavaScript"),
+    image: logo("javascript", "Logo de JavaScript", "F7DF1E"),
   },
   {
     slug: "php",
@@ -145,7 +155,7 @@ export const CLASES: readonly Clase[] = [
     grupo: "Lenguaje",
     descripcion:
       "Teoría y práctica de PHP en el servidor para DAW y temario universitario: formularios, sesión y el ciclo petición-respuesta. Ves cómo llega el dato, cómo se valida y cómo se responde. Pensado para clase y para páginas reales pequeñas.",
-    image: logo("php", "Logo de PHP"),
+    image: logo("php", "Logo de PHP", "777BB4"),
   },
   {
     slug: "sql",
@@ -153,7 +163,7 @@ export const CLASES: readonly Clase[] = [
     grupo: "Lenguaje",
     descripcion:
       "Teoría y práctica de SQL a nivel de Grado Superior y universitario: consultas, claves y el modelo relacional. Enunciados tipo examen y consultas que puedes probar. Dejas de memorizar y empiezas a plantear el JOIN con sentido.",
-    image: logo("sql", "Logo de MySQL (referencia SQL)"),
+    image: logo("sql", "Logo de MySQL (referencia SQL)", "4479A1"),
   },
   {
     slug: "linux",
@@ -161,7 +171,7 @@ export const CLASES: readonly Clase[] = [
     grupo: "Lenguaje",
     descripcion:
       "Teoría y práctica de Linux para ciclo y universidad: terminal, permisos, procesos y el sistema de archivos. Comandos con propósito, no listas para copiar. Sirve para clase, prácticas y el día a día en el PC.",
-    image: logo("linux", "Logo de Linux"),
+    image: logo("linux", "Logo de Linux", "FCC624"),
   },
   {
     slug: "android",
@@ -169,7 +179,7 @@ export const CLASES: readonly Clase[] = [
     grupo: "Lenguaje",
     descripcion:
       "Teoría y práctica de Android con Kotlin a nivel de Grado Superior (PMDM) y prácticas de grado: actividades, persistencia e interfaces. Montamos pantallas que se pueden ejecutar. Sin perder el hilo del lenguaje.",
-    image: logo("android", "Logo de Android"),
+    image: logo("android", "Logo de Android", "3DDC84"),
   },
   {
     slug: "flutter",
@@ -177,7 +187,7 @@ export const CLASES: readonly Clase[] = [
     grupo: "Lenguaje",
     descripcion:
       "Teoría y práctica de Flutter y Dart para ciclo y universitario: widgets, estado y layouts. La otra rama del temario móvil, con los mismos hábitos de clase. Vas del widget vacío a una pantalla que se entiende.",
-    image: logo("flutter", "Logo de Flutter"),
+    image: logo("flutter", "Logo de Flutter", "02569B"),
   },
   {
     slug: "javafx",
@@ -193,7 +203,7 @@ export const CLASES: readonly Clase[] = [
     grupo: "Lenguaje",
     descripcion:
       "Teoría y práctica de React para DAW y grado: componentes, estado y el renderizado en el cliente. Empezamos por lo mínimo que hace falta para no ahogarte en el ecosistema. Luego amplías con criterio.",
-    image: logo("react", "Logo de React"),
+    image: logo("react", "Logo de React", "61DAFB"),
   },
   {
     slug: "ingles",

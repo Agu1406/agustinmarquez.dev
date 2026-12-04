@@ -116,34 +116,53 @@ export const HOME_SERVICIOS = {
 
 export type ServicioIconId = (typeof HOME_SERVICIOS.items)[number]["icon"];
 
-/** Proceso de encargo (home). Sin tarifas. Iconos SVG propios en page. */
+/** Proceso de encargo (home + `/proceso`). Sin tarifas ni plazos inventados. */
 export const HOME_PROCESO = {
   title: "Cómo encargar una web",
+  lead: "Cuatro pasos claros: me cuentas el negocio, te paso alcance por escrito, montamos la web con tu contenido y la publicamos en tu dominio.",
   steps: [
     {
       icon: "briefing" as const,
       name: "Briefing",
-      text: "Me escribes por correo o WhatsApp: qué necesitas, para quién es el sitio y plazos.",
+      text: "Me escribes por correo o WhatsApp: qué ofreces, a quién te diriges y qué debe hacer la web (llamar, reservar, pedir presupuesto).",
+      detail:
+        "Conviene decirme si ya tienes dominio, textos e imágenes, o si parte de eso lo aportamos juntos. No hace falta un documento largo: basta con el negocio, el público y la acción principal que quieres en la home.",
+    },
+    {
+      icon: "propuesta" as const,
+      name: "Propuesta",
+      text: "Te respondo con alcance, exclusiones y presupuesto cerrado. Lo lees con calma y decides sin compromiso.",
+      detail:
+        "La propuesta deja por escrito páginas, formularios, legales y qué queda fuera (redacción, foto, hosting si lo gestionas tú). El precio y el alcance se cierran aquí; no hay tarifas publicadas en la web.",
     },
     {
       icon: "desarrollo" as const,
       name: "Diseño y desarrollo",
-      text: "Montamos la web con tu contenido real, contacto usable y páginas legales.",
+      text: "Montamos la web con tu contenido real, contacto usable y páginas legales, no con textos de relleno.",
+      detail:
+        "Vas viendo avances con tu material. Revisamos móvil, enlaces y formularios antes de dar por bueno el sitio. Los cambios de alcance se hablan; no se asumen rondas infinitas.",
     },
     {
       icon: "publicacion" as const,
       name: "Publicación",
-      text: "Publicamos en tu dominio y dejamos el sitio listo para que te encuentren.",
+      text: "Publicamos en tu dominio y dejamos el sitio listo para que te encuentren y te contacten.",
+      detail:
+        "Dominio, HTTPS y páginas legales en su sitio. Te entrego accesos y una explicación breve de cómo tocar lo esencial. El mantenimiento posterior se acuerda aparte si lo necesitas.",
     },
   ],
 } as const;
 
 export type ProcesoIconId = (typeof HOME_PROCESO.steps)[number]["icon"];
 
-/** Copy de la franja Sobre (home). Formación ya publicada en CLASES_HUB. */
+/** Copy + retrato de la franja Sobre (home). Formación ya publicada en CLASES_HUB. */
 export const HOME_SOBRE = {
   title: "Sobre mí",
   body: `Me llamo ${LEGAL.titular}. Cursé DAW, DAM e Ingeniería Industrial y trabajo desde ${legalLocalidad()}. Diseño y programo webs de cliente y doy clases particulares online.`,
+  image: {
+    src: "/home/sobre-agustin.webp",
+    alt: `Retrato de ${LEGAL.titular}`,
+    kind: "photo" as const,
+  },
 } as const;
 
 /** Orden: stack custom más fuerte primero; CMS/SaaS al final. */

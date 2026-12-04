@@ -1,19 +1,33 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { CLASES, type Clase } from "../../../lib/clases";
-import { getTemario } from "../../../lib/teoria";
-import { getBanco } from "../../../lib/tests/bancos";
 
-function estadoClase(clase: Clase): string {
-  const hayTest = getBanco(clase.slug).length > 0;
-  const hayApuntes = Boolean(getTemario(clase.slug));
-  if (hayTest && hayApuntes) return "Apuntes y test";
-  if (hayTest) return "Test listo";
-  if (hayApuntes) return "Apuntes";
-  return clase.grupo;
+function TileMark({ clase }: { clase: Clase }) {
+  const { image } = clase;
+  if (image.kind === "logo") {
+    const style = {
+      "--s-logo-url": `url(${image.src})`,
+    } as CSSProperties;
+    return (
+      <span
+        className="s-clases-tile-mark"
+        style={style}
+        role="img"
+        aria-label={image.alt}
+      />
+    );
+  }
+
+  return (
+    // SVG / marca tipográfica local.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={image.src} alt={image.alt} width={160} height={160} />
+  );
 }
 
 /**
- * Rejilla de logos clickables → `/clases/<slug>`.
+ * Rejilla de materias: pictograma + nombre; solo «Ver más» enlaza a la ficha.
+ * Logos tintados con `--s-accent` (no hex de marca).
  */
 export function ClasesCatalogoGrid() {
   return (
@@ -30,25 +44,17 @@ export function ClasesCatalogoGrid() {
         </h2>
         <ul className="s-clases-grid mt-6">
           {CLASES.map((clase) => (
-            <li key={clase.slug}>
+            <li key={clase.slug} className="s-clases-tile">
+              <span className="s-clases-tile-logo">
+                <TileMark clase={clase} />
+              </span>
+              <span className="s-clases-tile-name">{clase.nombre}</span>
               <Link
                 href={`/clases/${clase.slug}`}
-                className="s-clases-tile"
+                className="s-btn s-clases-tile-cta"
               >
-                <span className="s-clases-tile-logo">
-                  {/* SVG local: img evita restricciones de next/image. */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={clase.image.src}
-                    alt={clase.image.alt}
-                    width={160}
-                    height={160}
-                  />
-                </span>
-                <span className="s-clases-tile-name">{clase.nombre}</span>
-                <span className="s-clases-tile-meta s-mono">
-                  {estadoClase(clase)}
-                </span>
+                Ver más
+                <span className="sr-only">: {clase.nombre}</span>
               </Link>
             </li>
           ))}

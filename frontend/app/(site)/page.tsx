@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { HomePanel } from "../components/HomePanel";
 import { ProcesoStepIcon } from "../components/ProcesoStepIcon";
 import { ProjectPanel } from "../components/ProjectPanel";
 import { ServicioStepIcon } from "../components/ServicioStepIcon";
@@ -28,7 +29,7 @@ export default function Home() {
   return (
     <HomeMotion>
       <div className="s-home">
-        <section aria-labelledby="titulo" className="s-band s-band-dark">
+        <section aria-labelledby="titulo" className="s-band">
           <div className="s-hero-diagonal">
             <div className="s-hero-diagonal__copy">
               <p
@@ -175,7 +176,7 @@ export default function Home() {
           id="proceso"
           aria-labelledby="titulo-proceso"
           data-home="panel"
-          className="s-band s-band-dark scroll-mt-16"
+          className="s-band scroll-mt-16"
         >
           <div className="s-band-inner max-w-3xl">
             <h2
@@ -184,6 +185,9 @@ export default function Home() {
             >
               {HOME_PROCESO.title}
             </h2>
+            <p className="s-muted mt-4 text-lg leading-relaxed">
+              {HOME_PROCESO.lead}
+            </p>
             <ol className="s-proceso-list mt-6">
               {HOME_PROCESO.steps.map((step, index) => (
                 <li key={step.name} className="s-proceso-step">
@@ -199,6 +203,11 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+            <p className="mt-6">
+              <Link href="/proceso" className="s-link">
+                Ver el proceso completo
+              </Link>
+            </p>
             <div className="s-cta-row mt-8">
               <a href={`mailto:${SITE.email}`} className="s-btn">
                 ¡Enviar un correo!
@@ -223,24 +232,24 @@ export default function Home() {
           <ProjectPanel key={project.url} project={project} index={index} />
         ))}
 
-        <section
+        <HomePanel
           id="sobre"
-          aria-labelledby="titulo-sobre"
-          data-home="panel"
-          className="s-band s-band-dark scroll-mt-16"
+          labelledBy="titulo-sobre"
+          dark
+          reverse
+          image={HOME_SOBRE.image}
+          className="scroll-mt-16"
         >
-          <div className="s-band-inner max-w-3xl">
-            <h2
-              id="titulo-sobre"
-              className="text-3xl font-bold tracking-tight md:text-4xl"
-            >
-              {HOME_SOBRE.title}
-            </h2>
-            <p className="s-muted mt-4 text-lg leading-relaxed">
-              {HOME_SOBRE.body}
-            </p>
-          </div>
-        </section>
+          <h2
+            id="titulo-sobre"
+            className="text-3xl font-bold tracking-tight md:text-4xl"
+          >
+            {HOME_SOBRE.title}
+          </h2>
+          <p className="s-muted mt-4 text-lg leading-relaxed">
+            {HOME_SOBRE.body}
+          </p>
+        </HomePanel>
 
         <section
           id="contacto"

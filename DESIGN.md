@@ -49,9 +49,10 @@ Sin degradados de adorno. Sin sombras difusas de plantilla. Sin orbes. Sin neón
 - Un `h1` por página. Titular con peso, párrafo corto, luego contenido.
 - Cabecera sticky **oscura** (`--s-header-bg` / `--s-header-fg`): dominio + nav en texto claro (no chips de color). Hover/foco en `--s-accent`. Móvil: hamburguesa 44×44 (SVG propio) con `aria-label` / texto sr-only «Menú» / «Cerrar menú»; no Lucide ni icono sin nombre accesible.
 - Pie **oscuro** (misma base que cabecera: `--s-header-bg` / `--s-header-fg`), enlaces claros, NAP breve. Iconos SVG propios en contacto y enlaces externos de proyectos (no Lucide).
-- **Portada:** franjas full-bleed que alternan `--s-bg` y `--s-surface`. Split texto|imagen. Sin tarjetas en el primer viewport.
-- **Hub `/clases`:** intro + **rejilla de logos** clickables a `/clases/<slug>` (pozo `--s-logo-well`, nombre y meta); no franjas split por materia. Sin buscador en cabecera.
-- **Hero portada móvil (&lt;768px):** imagen a sangre (`HOME_HERO_IMAGE`), texto y CTAs encima, velo `--s-hero-veil`; `min-height` hasta la sticky (~104 px). Desktop: split con corte diagonal.
+- **Franjas (estándar del sitio):** páginas full-bleed con `.s-band` / `.s-band-dark`. Primera franja **siempre clara** (crema). Alternar **clara ↔ oscura tinta** (`.s-band-dark` = `--s-header-bg` / `--s-header-fg`). Preferir **última franja de contenido clara** antes del footer (número impar de franjas, o fusionar la cola). Anclas de portada (`/#servicios`, `/#sobre`, `/#contacto`) siguen este ritmo. `/clases/reservar` con 2 franjas (C–O) puede terminar oscura. No aplicar a legales ni a fichas con layout especial (hero Java / consulta). En series con índice (`ProjectPanel`, `HomePanel` + `dark`): tras una clara previa, el 1.º bloque oscuro usa `index % 2 === 0` si la serie empieza en oscuro.
+- **Portada:** aplica el estándar C–O–… y acaba en contacto claro. Split texto|imagen en hero/proyectos. Sin tarjetas en el primer viewport.
+- **Hub `/clases`:** intro clara + rejilla de materias en oscura + FAQ (y créditos) en clara → C–O–C. Cada tile: pictograma + nombre + CTA «Ver más» (solo el botón enlaza); no franjas split por materia. Sin buscador en cabecera.
+- **Hero portada móvil (&lt;768px):** imagen a sangre (`HOME_HERO_IMAGE`), texto y CTAs encima, velo `--s-hero-veil`; `min-height` hasta la sticky (~104 px). Secundario (WhatsApp) en `--s-on-dark` sobre el velo; desde 768 px vuelve a `--s-text` / `--s-line`. Desktop: split con corte diagonal.
 - En portada el nombre/dominio es señal hero: no lo tape el titular.
 - Botón primario (`.s-btn`): fondo `--s-accent`, texto `--s-accent-fg` (crema), borde `--s-line`. Hover: `--s-accent-hover`.
 - Botón secundario (`.s-btn-secondary`): fondo transparente, texto `--s-text`, borde `--s-line`. Hover: fondo `--s-surface` (en franja surface, `--s-bg`).
@@ -67,7 +68,7 @@ Sin degradados de adorno. Sin sombras difusas de plantilla. Sin orbes. Sin neón
 Patrón compartido entre webs (mismas medidas que Cerrajería/Getafe). Aquí el primario es **Reservar** (`/clases/reservar`) y el secundario **WhatsApp**.
 
 1. Cabecera móvil: solo hamburguesa accesible (borde, 44 px). WhatsApp no va en la cabecera (está en la sticky). El drawer solo lista navegación; no duplica los CTAs.
-2. Barra inferior 50/50 (`.s-sticky-cta`): primario + secundario. Siempre visible en móvil desde el primer pintado. Oculta desde **640 px**. Altura de barra ~**104 px**, botones en columna con icono SVG **32 px** + label **16 px** / weight **700**, `min-height` del botón ~**5.5 rem**, gap fino entre mitades. Colores de **esta** paleta (`--s-accent` / superficie).
+2. Barra inferior 50/50 (`.s-sticky-cta`): fondo tinta como footer/cabecera (`--s-header-bg` / borde `--s-header-line`); primario + secundario encima. Siempre visible en móvil desde el primer pintado. Oculta desde **640 px**. Altura de barra ~**104 px**, botones en columna con icono SVG **32 px** + label **16 px** / weight **700**, `min-height` del botón ~**5.5 rem**, gap fino entre mitades. Botones de **esta** paleta (`--s-accent` / crema `--s-bg`). Hover: primario `--s-accent-hover`; secundario borde/texto `--s-accent` y fondo `--s-surface`. Foco visible con outline acento.
 3. Sin FABs circulares. Reservar / WhatsApp usable sin depender de un FAB. Sin Booksy ni «Llamar» de barbería.
 
 ## Marca y favicon (proceso estándar, estilo de esta web)
@@ -80,11 +81,11 @@ Patrón compartido entre webs (mismas medidas que Cerrajería/Getafe). Aquí el 
 
 ## Imágenes de la portada (proyectos)
 
-Cada proyecto en `PROJECTS` usa una captura del viewport de su URL principal (`frontend/public/home/proyecto-*-shot.webp`). El `alt` indica que es captura de esa portada. Regenerar con `node scripts/capture-project-homes.mjs` desde `frontend/`. El hero del portfolio (`HOME_HERO_IMAGE`, p. ej. `home/home.jpg`) es foto real; el `alt` es factual, no stock ni foto de IA.
+Cada proyecto en `PROJECTS` usa una captura del viewport de su URL principal (`frontend/public/home/proyecto-*-shot.webp`). El `alt` indica que es captura de esa portada. Regenerar con `node scripts/capture-project-homes.mjs` desde `frontend/`. El hero del portfolio (`HOME_HERO_IMAGE`, p. ej. `home/home.jpg`) es foto real; el `alt` es factual, no stock ni foto de IA. Franja Sobre: retrato real en `home/sobre-agustin.webp` (`HOME_SOBRE.image`); no stock ni foto de IA.
 
 ## Covers del hub `/clases` (logos / marcas)
 
-En `frontend/public/clases/covers/<slug>.svg`. Campo `image` en `CLASES` (`kind: "logo" | "type"`). Uso **informativo**; **no** endorsement. Caja con fondo `--s-logo-well` para que las marcas se lean. Pie de `/clases` con atribución. Fuentes: Simple Icons (CC0 datos de icono; marcas de sus titulares) o marca tipográfica propia. En la ficha `/clases/java` el hero usa logotipo local (`JAVA_HERO_IMAGE` / `public/clases/java/hero-java.webp`) en pozo `--s-logo-well`; el tile del hub sigue siendo el logo OpenJDK.
+En `frontend/public/clases/covers/<slug>.svg`. Campo `image` en `CLASES` (`kind: "logo" | "type"`; `brandHex` puede existir en datos pero la rejilla no lo usa). Uso **informativo**; **no** endorsement. Pozo `--s-logo-well`; pictogramas `logo` tintados con `--s-accent` vía máscara CSS. Java: taza genérica propia (no el Coffee Cup de Oracle ni Duke/OpenJDK). Marcas tipográficas propias si no hay logo de lenguaje. Créditos en el FAQ del hub. Ficha Java: hero `JAVA_HERO_IMAGE` aparte.
 
 ## Código
 

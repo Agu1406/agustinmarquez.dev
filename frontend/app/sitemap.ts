@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes: MetadataRoute.Sitemap = [
     "",
+    "/proceso",
     "/clases",
     "/clases/reservar",
     "/aviso-legal",
@@ -23,11 +24,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: path === "" ? base : `${base}${path}`,
     lastModified: now,
     changeFrequency:
-      path === "" || path === "/clases" || path === "/clases/reservar"
+      path === "" ||
+      path === "/proceso" ||
+      path === "/clases" ||
+      path === "/clases/reservar"
         ? "weekly"
         : "monthly",
     priority:
-      path === "" ? 1 : path === "/clases" ? 0.9 : path === "/clases/reservar" ? 0.85 : 0.3,
+      path === ""
+        ? 1
+        : path === "/clases"
+          ? 0.9
+          : path === "/clases/reservar" || path === "/proceso"
+            ? 0.85
+            : 0.3,
   }));
 
   const claseRoutes: MetadataRoute.Sitemap = CLASES.map((clase) => ({
