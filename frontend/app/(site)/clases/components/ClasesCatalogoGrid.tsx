@@ -19,15 +19,14 @@ function TileMark({ clase }: { clase: Clase }) {
   }
 
   return (
-    // SVG / marca tipográfica local.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={image.src} alt={image.alt} width={160} height={160} />
+    <span className="s-clases-tile-type" aria-hidden="true">
+      {clase.nombre}
+    </span>
   );
 }
 
 /**
- * Rejilla de materias: pictograma + nombre; solo «Ver más» enlaza a la ficha.
- * Logos tintados con `--s-accent` (no hex de marca).
+ * Rejilla de materias: pictograma o texto accent; solo «Ver más» enlaza.
  */
 export function ClasesCatalogoGrid() {
   return (

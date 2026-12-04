@@ -90,16 +90,6 @@ function typeMark(slug: string, alt: string): ClaseCover {
   return { src: `/clases/covers/${slug}.svg`, alt, kind: "type" };
 }
 
-/**
- * Logotipo del hero en `/clases/java` (no sustituye el logo del hub).
- */
-export const JAVA_HERO_IMAGE = {
-  src: "/clases/java/hero-java.webp",
-  width: 1200,
-  height: 675,
-  alt: "Logotipo de Java",
-} as const;
-
 export const CLASES: readonly Clase[] = [
   {
     slug: "java",

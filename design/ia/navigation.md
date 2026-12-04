@@ -36,7 +36,7 @@ Móvil: hamburguesa accesible (drawer solo con esos enlaces). Sticky inferior: R
 | `/clases` | Hub de asignaturas |
 | `/clases/reservar` | Reserva inline Cal.com (vista mensual; aviso de días libres; `?asignatura=` opcional) |
 | `/clases#faq` | Preguntas frecuentes (sin tarifas inventadas) |
-| `/clases/<slug>` | Ficha |
+| `/clases/<slug>` | Ficha (Java: franjas C–O–C hub-style; un formulario de consulta) |
 | `/clases/<slug>/teoria` | Índice de teoría |
 | `/clases/<slug>/teoria/<tema>` | Tema (Java: EV1–EV3 desde `material/java`) |
 | `/clases/<slug>/test` | Test (`noindex`) |

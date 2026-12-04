@@ -5,7 +5,6 @@ import { ConsultaForm } from "../../../components/ConsultaForm";
 import { JsonLd } from "../../../components/JsonLd";
 import { DiasLibresAviso } from "../components/DiasLibresAviso";
 import { JavaAcciones } from "../components/JavaAcciones";
-import { JavaHeroConsulta } from "../components/JavaHeroConsulta";
 import { JavaParaQuien } from "../components/JavaParaQuien";
 import { JavaReserva } from "../components/JavaReserva";
 import { JavaTemario } from "../components/JavaTemario";
@@ -136,129 +135,173 @@ export default async function ClasePage({ params }: Props) {
         ]
       : [];
 
+  if (esJava) {
+    return (
+      <div className="s-clases-home">
+        <JsonLd data={claseJsonLd(clase)} />
+
+        <section aria-labelledby="titulo-clase-java" className="s-band">
+          <div className="s-band-inner max-w-3xl">
+            <p className="s-muted text-sm">
+              <Link href="/clases" className="s-link">
+                Clases
+              </Link>
+              <span aria-hidden="true"> / </span>
+              <span>{clase.grupo}</span>
+            </p>
+            <h1
+              id="titulo-clase-java"
+              className="mt-4 text-4xl font-semibold leading-tight tracking-tight md:text-5xl"
+            >
+              Clases de {clase.nombre} online en Madrid
+            </h1>
+            <p className="s-muted mt-6 max-w-xl text-lg leading-relaxed">
+              {clase.descripcion}
+            </p>
+            {temario ? (
+              <p className="s-muted mt-3 max-w-xl text-base leading-relaxed">
+                {temario.descripcion}
+              </p>
+            ) : null}
+          </div>
+        </section>
+
+        <div className="s-band s-band-dark">
+          <div className="s-band-inner max-w-3xl">
+            <JavaAcciones acciones={javaAcciones} />
+          </div>
+        </div>
+
+        <div className="s-band">
+          <div className="s-band-inner max-w-3xl">
+            <JavaParaQuien />
+          </div>
+        </div>
+
+        <div className="s-band s-band-dark">
+          <div className="s-band-inner max-w-3xl">
+            <JavaReserva clase={clase} />
+          </div>
+        </div>
+
+        {grupos.length > 0 ? (
+          <div className="s-band scroll-mt-16">
+            <div className="s-band-inner max-w-3xl">
+              <JavaTemario slug={slug} mapaEv={mapaEv} grupos={grupos} />
+            </div>
+          </div>
+        ) : null}
+
+        <section
+          id="consulta-java"
+          aria-labelledby="titulo-consulta-java"
+          className="s-band scroll-mt-16"
+        >
+          <div className="s-band-inner max-w-3xl">
+            <ConsultaForm
+              idPrefix="java-consulta"
+              asignatura="java"
+              headingId="titulo-consulta-java"
+            />
+          </div>
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-12">
       <JsonLd data={claseJsonLd(clase)} />
 
-      {esJava ? (
-        <JavaHeroConsulta clase={clase} />
-      ) : (
-        <div>
-          <p className="s-muted text-sm">
-            <Link href="/clases" className="s-link">
-              Clases
+      <div>
+        <p className="s-muted text-sm">
+          <Link href="/clases" className="s-link">
+            Clases
+          </Link>
+          <span aria-hidden="true"> / </span>
+          <span>{clase.grupo}</span>
+        </p>
+        <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
+          Clases de {clase.nombre} online en Madrid
+        </h1>
+        <p className="s-muted mt-6 max-w-xl text-lg leading-relaxed">
+          {clase.descripcion}
+        </p>
+        {temario ? (
+          <p className="s-muted mt-3 max-w-xl text-base leading-relaxed">
+            {temario.descripcion}
+          </p>
+        ) : null}
+        {temario && banco.length > 0 ? (
+          <p className="mt-6 text-lg">
+            <Link
+              href={`/clases/${slug}/test?entrada=ayuda`}
+              className="s-link"
+            >
+              Test
             </Link>
-            <span aria-hidden="true"> / </span>
-            <span>{clase.grupo}</span>
+            <span aria-hidden="true"> · </span>
+            <Link
+              href={`/clases/${slug}/test?entrada=examen`}
+              className="s-link"
+            >
+              Examen
+            </Link>
           </p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
-            Clases de {clase.nombre} online en Madrid
-          </h1>
-          <p className="s-muted mt-6 max-w-xl text-lg leading-relaxed">
-            {clase.descripcion}
-          </p>
-          {temario ? (
-            <p className="s-muted mt-3 max-w-xl text-base leading-relaxed">
-              {temario.descripcion}
-            </p>
-          ) : null}
-          {temario && banco.length > 0 ? (
-            <p className="mt-6 text-lg">
-              <Link
-                href={`/clases/${slug}/test?entrada=ayuda`}
-                className="s-link"
-              >
-                Test
-              </Link>
-              <span aria-hidden="true"> · </span>
-              <Link
-                href={`/clases/${slug}/test?entrada=examen`}
-                className="s-link"
-              >
-                Examen
-              </Link>
-            </p>
-          ) : null}
+        ) : null}
+      </div>
+
+      <section aria-labelledby="titulo-reserva">
+        <h2
+          id="titulo-reserva"
+          className="s-muted s-mono text-sm uppercase tracking-wider"
+        >
+          Reservar clase
+        </h2>
+        <div className="mt-3">
+          <DiasLibresAviso asignaturaSlug={clase.slug} />
+          <ReservaClase clase={clase} />
         </div>
-      )}
+      </section>
 
-      {esJava ? <JavaAcciones acciones={javaAcciones} /> : null}
-
-      {esJava ? <JavaParaQuien /> : null}
-
-      {esJava ? (
-        <JavaReserva clase={clase} />
-      ) : (
-        <section aria-labelledby="titulo-reserva">
+      {grupos.map((grupo, grupoIndex) => (
+        <section
+          key={grupo.titulo}
+          aria-labelledby={`titulo-grupo-${grupoIndex}`}
+        >
           <h2
-            id="titulo-reserva"
+            id={`titulo-grupo-${grupoIndex}`}
             className="s-muted s-mono text-sm uppercase tracking-wider"
           >
-            Reservar clase
+            {grupo.titulo}
           </h2>
-          <div className="mt-3">
-            <DiasLibresAviso asignaturaSlug={clase.slug} />
-            <ReservaClase clase={clase} />
-          </div>
+          <ol className="s-line mt-6 border-t">
+            {grupo.temas.map((tema) => (
+              <li key={tema.slug} className="s-line border-b">
+                <Link
+                  href={`/clases/${slug}/teoria/${tema.slug}`}
+                  className="group grid gap-2 py-6 md:grid-cols-[3rem_1fr_auto] md:items-baseline md:gap-6"
+                >
+                  <span className="s-muted s-mono text-sm">
+                    {String(tema.orden).padStart(2, "0")}
+                  </span>
+                  <span>
+                    <span className="block text-2xl font-medium tracking-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
+                      {tema.titulo}
+                    </span>
+                    <span className="s-muted mt-1 block">
+                      {unaLinea(tema.resumen)}
+                    </span>
+                  </span>
+                  <span className="s-muted s-mono text-sm">
+                    {tema.nivel} · {tema.lecturaMin} min
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
         </section>
-      )}
-
-      {esJava && grupos.length > 0 ? (
-        <JavaTemario slug={slug} mapaEv={mapaEv} grupos={grupos} />
-      ) : (
-        grupos.map((grupo, grupoIndex) => (
-          <section
-            key={grupo.titulo}
-            aria-labelledby={`titulo-grupo-${grupoIndex}`}
-          >
-            <h2
-              id={`titulo-grupo-${grupoIndex}`}
-              className="s-muted s-mono text-sm uppercase tracking-wider"
-            >
-              {grupo.titulo}
-            </h2>
-            <ol className="s-line mt-6 border-t">
-              {grupo.temas.map((tema) => (
-                <li key={tema.slug} className="s-line border-b">
-                  <Link
-                    href={`/clases/${slug}/teoria/${tema.slug}`}
-                    className="group grid gap-2 py-6 md:grid-cols-[3rem_1fr_auto] md:items-baseline md:gap-6"
-                  >
-                    <span className="s-muted s-mono text-sm">
-                      {String(tema.orden).padStart(2, "0")}
-                    </span>
-                    <span>
-                      <span className="block text-2xl font-medium tracking-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
-                        {tema.titulo}
-                      </span>
-                      <span className="s-muted mt-1 block">
-                        {unaLinea(tema.resumen)}
-                      </span>
-                    </span>
-                    <span className="s-muted s-mono text-sm">
-                      {tema.nivel} · {tema.lecturaMin} min
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </section>
-        ))
-      )}
-
-      {esJava ? (
-        <section
-          id="consulta-java"
-          className="s-java-consulta-footer"
-          aria-labelledby="titulo-consulta-java"
-        >
-          <ConsultaForm
-            idPrefix="java-footer"
-            asignatura="java"
-            headingId="titulo-consulta-java"
-          />
-        </section>
-      ) : null}
+      ))}
 
       {clase.pdf && (
         <section aria-labelledby="titulo-material">
