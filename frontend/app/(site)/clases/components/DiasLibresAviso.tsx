@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import type { ReactNode } from "react";
 import { getDiasLibres } from "../../../lib/cal/diasLibres";
 import { pathReserva } from "../../../lib/clases";
 
@@ -13,10 +14,28 @@ type Props = {
   asignaturaSlug?: string;
   /**
    * Solo título + lista (o mensaje vacío corto).
-   * Los textos largos van fuera (p. ej. columna info de JavaReserva).
+   * Los textos largos van en el aviso de FichaReserva.
    */
   compact?: boolean;
+  /**
+   * Sin `<aside>` propio: el padre aporta el callout (p. ej. FichaReservaAccion
+   * mete los botones dentro).
+   */
+  bare?: boolean;
 };
+
+function wrapAviso(bare: boolean, body: ReactNode) {
+  if (bare) return body;
+  return (
+    <aside
+      className="s-aviso"
+      role="status"
+      aria-labelledby="aviso-dias-libres"
+    >
+      {body}
+    </aside>
+  );
+}
 
 /**
  * Aviso de próximos días con más huecos.
@@ -26,18 +45,16 @@ type Props = {
 export async function DiasLibresAviso({
   asignaturaSlug,
   compact = false,
+  bare = false,
 }: Props) {
   await connection();
   const dias = await getDiasLibres();
   const claseRef = asignaturaSlug ? { slug: asignaturaSlug } : undefined;
 
   if (dias.length === 0) {
-    return (
-      <aside
-        className="s-aviso"
-        role="status"
-        aria-labelledby="aviso-dias-libres"
-      >
+    return wrapAviso(
+      bare,
+      <>
         <p id="aviso-dias-libres" className="s-aviso-titulo">
           Días con más huecos
         </p>
@@ -46,16 +63,13 @@ export async function DiasLibresAviso({
             ? "Cuando haya fechas próximas con más horas, aparecerán aquí."
             : "Algunos días tengo más horas libres (suelen ser mis días de descanso). Cuando haya fechas próximas, aparecerán aquí."}
         </p>
-      </aside>
+      </>,
     );
   }
 
-  return (
-    <aside
-      className="s-aviso"
-      role="status"
-      aria-labelledby="aviso-dias-libres"
-    >
+  return wrapAviso(
+    bare,
+    <>
       <p id="aviso-dias-libres" className="s-aviso-titulo">
         Días con más huecos
       </p>
@@ -85,6 +99,6 @@ export async function DiasLibresAviso({
           Si no te encajan, mira el resto de días en el calendario.
         </p>
       )}
-    </aside>
+    </>,
   );
 }

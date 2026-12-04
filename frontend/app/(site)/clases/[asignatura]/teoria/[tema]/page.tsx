@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "../../../../../components/Breadcrumbs";
 import { TemarioLateral } from "../../../components/TemarioLateral";
 import TeoriaRenderer from "../../../components/TeoriaRenderer";
 import { getClase } from "../../../../../lib/clases";
@@ -69,19 +70,14 @@ export default async function TeoriaTemaPage({ params }: Props) {
         </aside>
         <article className="flex min-w-0 flex-col gap-10">
       <header>
-        <p className="s-muted text-sm">
-          <Link href="/clases" className="s-link">
-            Clases
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <Link href={`/clases/${slug}`} className="s-link">
-            {clase.nombre}
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <Link href={`/clases/${slug}/teoria`} className="s-link">
-            Apuntes
-          </Link>
-        </p>
+        <Breadcrumbs
+          items={[
+            { label: "Clases", href: "/clases" },
+            { label: clase.nombre, href: `/clases/${slug}` },
+            { label: "Apuntes", href: `/clases/${slug}/teoria` },
+            { label: tema.titulo },
+          ]}
+        />
         <p className="s-muted s-mono mt-4 text-sm">
           {tema.evaluacion && tema.unidad
             ? `${tema.evaluacion} · ${tema.unidad} · `

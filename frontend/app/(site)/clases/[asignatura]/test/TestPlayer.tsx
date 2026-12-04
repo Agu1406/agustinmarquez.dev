@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { Breadcrumbs } from "../../../../components/Breadcrumbs";
 import { etiquetaAlcance, etiquetaModo } from "../../../../lib/tests/config";
 import { barajar } from "../../../../lib/tests/shuffle";
 import type {
@@ -111,17 +112,13 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
     return (
       <div className="flex flex-col gap-12">
         <div>
-          <p className="s-muted text-sm">
-            <Link href="/clases" className="s-link">
-              Clases
-            </Link>
-            <span aria-hidden="true"> / </span>
-            <Link href={`/clases/${slug}`} className="s-link">
-              {nombre}
-            </Link>
-            <span aria-hidden="true"> / </span>
-            <span>Resultado</span>
-          </p>
+          <Breadcrumbs
+            items={[
+              { label: "Clases", href: "/clases" },
+              { label: nombre, href: `/clases/${slug}` },
+              { label: "Resultado" },
+            ]}
+          />
           <h1 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
             {aciertos} de {total}
           </h1>

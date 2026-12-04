@@ -78,6 +78,17 @@ export const CLASES_FAQ = [
 ] as const;
 
 /**
+ * Políticas de reserva (SSoT). FichaReserva + AvisoRevisionNocturna.
+ * Hora de Madrid; cada hueco Cal = 1 h.
+ */
+export const RESERVA_POLITICA = {
+  medianoche:
+    "Las reservas se revisan por última vez a medianoche (hora de Madrid). Si reservas una mañana después de esa revisión, puede no ser válida si al día siguiente ocupo la mañana en otras cosas.",
+  duracion:
+    "Cada reserva dura una hora. Si necesitas más tiempo, haz varias reservas seguidas.",
+} as const;
+
+/**
  * Hex de marca (Simple Icons u homólogo visible).
  * OpenJDK en SI es `#000000`; usamos naranja Java `#ED8B00` para legibilidad.
  * C# usa el hex de .NET (`#512BD4`). Marcas = trademark de sus titulares.

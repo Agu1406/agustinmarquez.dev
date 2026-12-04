@@ -17,6 +17,6 @@ Si hay conflicto, gana la ley española, luego \IGNORAR.md\ y \DESIGN.md\, luego
 - Titular, NIF, email: \LEGAL\ en \site.ts\.
 - Reservas: \CAL\ + \ReservaClase\; no inventar otro proveedor.
 - Marca: favicon y monograma de **este** \DESIGN.md\ (no copiar otra web).
-- CTAs móviles: bloque «CTAs móviles (estándar)» en DESIGN.md (5.5 rem / 32 px / 16 px; Reservar / WhatsApp; oculta desde 640 px; sin Booksy ni barbería).
+- CTAs móviles: bloque «CTAs móviles (estándar)» en DESIGN.md (5.5 rem / 32 px / 16 px; Reservar / WhatsApp; oculta desde 1024 px; sin Booksy ni barbería).
 - No reseñas, cifras ni fotos de IA presentadas como reales del cliente.
 - No copiar paleta, tipografía ni marca de otro repo o cliente.

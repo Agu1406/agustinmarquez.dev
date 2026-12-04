@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "../../../../components/Breadcrumbs";
 import { TestForm } from "../../components/TestForm";
 import { CLASES, getClase } from "../../../../lib/clases";
 import { buildPageMetadata } from "../../../../lib/seo";
@@ -48,15 +49,13 @@ export default async function TestPage({ params, searchParams }: Props) {
   if (!uno(consulta.modo)) {
     return (
       <div>
-        <p className="s-muted text-sm">
-          <Link href="/clases" className="s-link">
-            Clases
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <Link href={`/clases/${slug}`} className="s-link">
-            {clase.nombre}
-          </Link>
-        </p>
+        <Breadcrumbs
+          items={[
+            { label: "Clases", href: "/clases" },
+            { label: clase.nombre, href: `/clases/${slug}` },
+            { label: "Test" },
+          ]}
+        />
         {banco.length === 0 ? (
           <>
             <h1 className="mt-4 text-4xl font-semibold tracking-tight">
@@ -96,15 +95,13 @@ export default async function TestPage({ params, searchParams }: Props) {
   if (preguntas.length === 0) {
     return (
       <div>
-        <p className="s-muted text-sm">
-          <Link href="/clases" className="s-link">
-            Clases
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <Link href={`/clases/${slug}`} className="s-link">
-            {clase.nombre}
-          </Link>
-        </p>
+        <Breadcrumbs
+          items={[
+            { label: "Clases", href: "/clases" },
+            { label: clase.nombre, href: `/clases/${slug}` },
+            { label: "Test" },
+          ]}
+        />
         <h1 className="mt-4 text-4xl font-semibold tracking-tight">
           No hay preguntas con ese filtro
         </h1>

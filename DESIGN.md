@@ -57,7 +57,7 @@ Sin degradados de adorno. Sin sombras difusas de plantilla. Sin orbes. Sin neón
 - Botón primario (`.s-btn`): fondo `--s-accent`, texto `--s-accent-fg` (crema), borde `--s-line`. Hover: `--s-accent-hover`.
 - Botón secundario (`.s-btn-secondary`): fondo transparente, texto `--s-text`, borde `--s-line`. Hover: fondo `--s-surface` (en franja surface, `--s-bg`).
 - Texto sobre foto con velo: `--s-on-dark` / `--s-muted-on-dark` (no usar `--s-text` oscuro ahí).
-- Callouts (`.s-aviso`): borde `--s-line`, no borde de color; semántica solo en el título mono (default/`--info` → `--s-accent`; `--warn` → `--s-warn`; `--error` → `--s-ko`; `--ok` → `--s-ok`).
+- Callouts (`.s-aviso`): borde `--s-line`, no borde de color; semántica solo en el título mono (default/`--info` → `--s-accent`; `--warn` → `--s-warn`; `--error` → `--s-ko`; `--ok` → `--s-ok`). Cuerpo con `--s-text` (no `.s-muted` dentro del aviso). Reserva en ficha: componente único `FichaReserva` (aviso `--info` + días libres + booker).
 - Radio de borde: 4 px. Objetivos táctiles de 44 px. Foco: outline `--s-accent`.
 - Sin tarjetas con borde de color. Sin tres cajas con icono en fila. Sin bento. Sin badge sobre el titular.
 - Iconos: solo si hacen falta, SVG propio. No Lucide. No emojis.
@@ -68,7 +68,7 @@ Sin degradados de adorno. Sin sombras difusas de plantilla. Sin orbes. Sin neón
 Patrón compartido entre webs (mismas medidas que Cerrajería/Getafe). Aquí el primario es **Reservar** (`/clases/reservar`) y el secundario **WhatsApp**.
 
 1. Cabecera móvil: solo hamburguesa accesible (borde, 44 px). WhatsApp no va en la cabecera (está en la sticky). El drawer solo lista navegación; no duplica los CTAs.
-2. Barra inferior 50/50 (`.s-sticky-cta`): fondo tinta como footer/cabecera (`--s-header-bg` / borde `--s-header-line`); primario + secundario encima. Siempre visible en móvil desde el primer pintado. Oculta desde **640 px**. Altura de barra ~**104 px**, botones en columna con icono SVG **32 px** + label **16 px** / weight **700**, `min-height` del botón ~**5.5 rem**, gap fino entre mitades. Botones de **esta** paleta (`--s-accent` / crema `--s-bg`). Hover: primario `--s-accent-hover`; secundario borde/texto `--s-accent` y fondo `--s-surface`. Foco visible con outline acento.
+2. Barra inferior 50/50 (`.s-sticky-cta`): fondo tinta como footer/cabecera (`--s-header-bg` / borde `--s-header-line`); primario + secundario encima. Siempre visible en móvil y tablet desde el primer pintado. Oculta desde **1024 px**. Altura de barra ~**104 px**, botones en columna con icono SVG **32 px** + label **16 px** / weight **700**, `min-height` del botón ~**5.5 rem**, gap fino entre mitades. Botones de **esta** paleta (`--s-accent` / crema `--s-bg`). Hover: primario `--s-accent-hover`; secundario borde/texto `--s-accent` y fondo `--s-surface`. Foco visible con outline acento.
 3. Sin FABs circulares. Reservar / WhatsApp usable sin depender de un FAB. Sin Booksy ni «Llamar» de barbería.
 
 ## Marca y favicon (proceso estándar, estilo de esta web)

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "../../../components/Breadcrumbs";
 import {
   calLinkReserva,
   getClase,
@@ -35,19 +36,24 @@ export default async function ReservarPage({ searchParams }: Props) {
     <div className="s-clases-home">
       <section aria-labelledby="titulo-reservar" className="s-band">
         <div className="s-band-inner max-w-3xl">
-          <p className="s-muted s-mono text-sm">
-            <Link href="/clases" className="s-link">
-              Clases
-            </Link>
-            {clase && (
-              <>
-                <span aria-hidden="true"> / </span>
-                <Link href={`/clases/${clase.slug}`} className="s-link">
-                  {clase.nombre}
-                </Link>
-              </>
-            )}
-          </p>
+          <Breadcrumbs
+            className="s-mono"
+            items={
+              clase
+                ? [
+                    { label: "Clases", href: "/clases" },
+                    {
+                      label: clase.nombre,
+                      href: `/clases/${clase.slug}`,
+                    },
+                    { label: "Reservar" },
+                  ]
+                : [
+                    { label: "Clases", href: "/clases" },
+                    { label: "Reservar" },
+                  ]
+            }
+          />
           <h1
             id="titulo-reservar"
             className="mt-4 text-4xl font-semibold leading-tight tracking-tight md:text-5xl"

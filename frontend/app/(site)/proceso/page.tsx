@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Breadcrumbs } from "../../components/Breadcrumbs";
 import { ProcesoStepIcon } from "../../components/ProcesoStepIcon";
 import { PROCESO_SEO, buildPageMetadata } from "../../lib/seo";
 import { HOME_PROCESO, SITE } from "../../lib/site";
@@ -15,13 +15,13 @@ export default function ProcesoPage() {
     <div className="s-clases-home">
       <section aria-labelledby="titulo-proceso-page" className="s-band">
         <div className="s-band-inner max-w-3xl">
-          <p className="s-muted s-mono text-sm">
-            <Link href="/" className="s-link">
-              Inicio
-            </Link>
-            <span aria-hidden="true"> / </span>
-            <span>Proceso</span>
-          </p>
+          <Breadcrumbs
+            className="s-mono"
+            items={[
+              { label: "Inicio", href: "/" },
+              { label: "Proceso" },
+            ]}
+          />
           <h1
             id="titulo-proceso-page"
             className="mt-4 text-4xl font-semibold leading-tight tracking-tight md:text-5xl"

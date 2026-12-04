@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "../../../components/Breadcrumbs";
 import {
   ASIGNATURAS,
   ETIQUETA_TIPO,
@@ -34,13 +35,12 @@ export default async function AsignaturaPage({ params }: Props) {
   return (
     <div className="flex flex-col gap-12">
       <div>
-        <p className="s-muted text-sm">
-          <Link href="/animacion" className="s-link">
-            Animación 3D
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <span>{asignatura.tipo}</span>
-        </p>
+        <Breadcrumbs
+          items={[
+            { label: "Animación 3D", href: "/animacion" },
+            { label: asignatura.tipo },
+          ]}
+        />
         {asignatura.siglas ? (
           <p className="s-muted s-mono mt-4 text-sm">{asignatura.siglas}</p>
         ) : null}

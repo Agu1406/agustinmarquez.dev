@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "../../../../components/Breadcrumbs";
 import { getClase } from "../../../../lib/clases";
 import { buildPageMetadata } from "../../../../lib/seo";
 import { JavaMonacoEditor } from "../../components/JavaMonacoEditor";
@@ -35,17 +35,13 @@ export default async function PracticaPage({ params }: Props) {
   return (
     <div className="flex flex-col gap-10">
       <div>
-        <p className="s-muted text-sm">
-          <Link href="/clases" className="s-link">
-            Clases
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <Link href={`/clases/${slug}`} className="s-link">
-            {clase.nombre}
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <span>Práctica</span>
-        </p>
+        <Breadcrumbs
+          items={[
+            { label: "Clases", href: "/clases" },
+            { label: clase.nombre, href: `/clases/${slug}` },
+            { label: "Práctica" },
+          ]}
+        />
         <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
           Practicar {clase.nombre} en el editor
         </h1>

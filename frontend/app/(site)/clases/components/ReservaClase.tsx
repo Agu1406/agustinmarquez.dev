@@ -12,14 +12,14 @@ type Props = {
   /** Materia de la ficha. */
   clase: Pick<Clase, "slug" | "nombre" | "evento">;
   /**
-   * Sin párrafo introductorio (el copy vive en la columna info de Java).
-   * Deja booker + enlace corto a pantalla completa.
+   * Sin párrafo introductorio largo; enlace corto + booker.
+   * En FichaReserva el flujo va por FichaReservaAccion (hideIntro).
    */
   compact?: boolean;
 };
 
 /**
- * Reserva en ficha: mismo booker que /clases/reservar (carga bajo clic).
+ * Reserva embebida (p. ej. usos fuera de FichaReserva).
  * Enlace a la página de reserva por si se prefiere pantalla completa.
  */
 export function ReservaClase({ clase, compact = false }: Props) {
@@ -28,7 +28,7 @@ export function ReservaClase({ clase, compact = false }: Props) {
       {compact ? (
         <p className="s-muted mb-4 text-sm">
           <a href={pathReserva(clase)} className="s-link">
-            Abrir página de reserva
+            Página de reservas
           </a>
         </p>
       ) : (
@@ -45,6 +45,7 @@ export function ReservaClase({ clase, compact = false }: Props) {
         urlFallback={urlReserva(clase)}
         materia={clase.nombre}
         asignaturaPrefill={clase.nombre}
+        hideIntro={compact}
       />
     </div>
   );

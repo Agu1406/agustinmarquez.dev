@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Breadcrumbs } from "../../../../components/Breadcrumbs";
 import LineaTemporal from "./linea-temporal";
 
 export const metadata: Metadata = {
@@ -12,20 +12,16 @@ export default function LineaTemporalPage() {
   return (
     <div className="flex flex-col gap-12">
       <div>
-        <p className="s-muted text-sm">
-          <Link href="/animacion" className="s-link">
-            Animación 3D
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <Link
-            href="/animacion/color-iluminacion-acabado"
-            className="s-link"
-          >
-            CIA
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <span>Línea temporal</span>
-        </p>
+        <Breadcrumbs
+          items={[
+            { label: "Animación 3D", href: "/animacion" },
+            {
+              label: "CIA",
+              href: "/animacion/color-iluminacion-acabado",
+            },
+            { label: "Línea temporal" },
+          ]}
+        />
         <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
           La línea temporal de la luz escénica y cinematográfica
         </h1>

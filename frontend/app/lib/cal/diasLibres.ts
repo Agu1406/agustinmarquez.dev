@@ -15,6 +15,7 @@ export type DiaLibre = {
 
 const UMBRAL_HORAS_LIBRE = 6;
 const DIAS_HORIZONTE = 21;
+/** Días a listar en el aviso (empate a horas → fecha más cercana). */
 const MAX_AVISO = 4;
 /** Cache alineada con `calFetchJson` (15 min). */
 const REVALIDATE_SEG = 900;
@@ -192,6 +193,7 @@ async function computeDiasLibres(): Promise<DiaLibre[]> {
       usados.add(date);
     }
 
+    // Más horas primero; a igualdad, la fecha más cercana (ascendente).
     const ranked = [...horasPorDia.entries()]
       .filter(([date]) => !usados.has(date))
       .map(([date, horas]) => ({ date, horas }))
@@ -199,9 +201,6 @@ async function computeDiasLibres(): Promise<DiaLibre[]> {
 
     for (const { date, horas } of ranked) {
       if (lista.length >= MAX_AVISO) break;
-      // Rellenar con días claramente por encima del día «normal» (~4 h)
-      // salvo que aún no haya al menos 2 entradas
-      if (horas <= UMBRAL_HORAS_LIBRE && lista.length >= 2) continue;
       lista.push({
         date,
         label: capitalize(labelFecha(date)),
@@ -211,12 +210,12 @@ async function computeDiasLibres(): Promise<DiaLibre[]> {
       usados.add(date);
     }
 
-    // Sin overrides largos: quedarnos con los 2 mejores por slots
+    // Sin overrides largos: top MAX_AVISO por horas (empate → más cercano).
     let out = lista;
-    if (overrideDates.length === 0 && out.length > 2) {
+    if (overrideDates.length === 0 && out.length > MAX_AVISO) {
       out = [...out]
         .sort((a, b) => b.horasAprox - a.horasAprox || a.date.localeCompare(b.date))
-        .slice(0, 2);
+        .slice(0, MAX_AVISO);
     }
 
     out.sort((a, b) => a.date.localeCompare(b.date));

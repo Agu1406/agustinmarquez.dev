@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "../../../components/Breadcrumbs";
 import { ConsultaForm } from "../../../components/ConsultaForm";
 import { JsonLd } from "../../../components/JsonLd";
-import { DiasLibresAviso } from "../components/DiasLibresAviso";
+import { FichaReserva } from "../components/FichaReserva";
 import { JavaAcciones } from "../components/JavaAcciones";
 import { JavaParaQuien } from "../components/JavaParaQuien";
-import { JavaReserva } from "../components/JavaReserva";
 import { JavaTemario } from "../components/JavaTemario";
-import { ReservaClase } from "../components/ReservaClase";
 import { TestForm } from "../components/TestForm";
 import { CLASES, getClase } from "../../../lib/clases";
 import {
@@ -142,13 +141,12 @@ export default async function ClasePage({ params }: Props) {
 
         <section aria-labelledby="titulo-clase-java" className="s-band">
           <div className="s-band-inner max-w-3xl">
-            <p className="s-muted text-sm">
-              <Link href="/clases" className="s-link">
-                Clases
-              </Link>
-              <span aria-hidden="true"> / </span>
-              <span>{clase.grupo}</span>
-            </p>
+            <Breadcrumbs
+              items={[
+                { label: "Clases", href: "/clases" },
+                { label: clase.grupo },
+              ]}
+            />
             <h1
               id="titulo-clase-java"
               className="mt-4 text-4xl font-semibold leading-tight tracking-tight md:text-5xl"
@@ -179,8 +177,8 @@ export default async function ClasePage({ params }: Props) {
         </div>
 
         <div className="s-band s-band-dark">
-          <div className="s-band-inner max-w-3xl">
-            <JavaReserva clase={clase} />
+          <div className="s-band-inner max-w-5xl">
+            <FichaReserva clase={clase} />
           </div>
         </div>
 
@@ -214,13 +212,12 @@ export default async function ClasePage({ params }: Props) {
       <JsonLd data={claseJsonLd(clase)} />
 
       <div>
-        <p className="s-muted text-sm">
-          <Link href="/clases" className="s-link">
-            Clases
-          </Link>
-          <span aria-hidden="true"> / </span>
-          <span>{clase.grupo}</span>
-        </p>
+        <Breadcrumbs
+          items={[
+            { label: "Clases", href: "/clases" },
+            { label: clase.grupo },
+          ]}
+        />
         <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
           Clases de {clase.nombre} online en Madrid
         </h1>
@@ -251,18 +248,7 @@ export default async function ClasePage({ params }: Props) {
         ) : null}
       </div>
 
-      <section aria-labelledby="titulo-reserva">
-        <h2
-          id="titulo-reserva"
-          className="s-muted s-mono text-sm uppercase tracking-wider"
-        >
-          Reservar clase
-        </h2>
-        <div className="mt-3">
-          <DiasLibresAviso asignaturaSlug={clase.slug} />
-          <ReservaClase clase={clase} />
-        </div>
-      </section>
+      <FichaReserva clase={clase} />
 
       {grupos.map((grupo, grupoIndex) => (
         <section

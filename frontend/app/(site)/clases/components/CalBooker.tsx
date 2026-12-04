@@ -20,6 +20,10 @@ type Props = {
   autoStart?: boolean;
   /** Día preseleccionado YYYY-MM-DD (días libres accionables). */
   selectedDate?: string;
+  /**
+   * Si true, omite el párrafo legal/instrucciones (p. ej. ya van en FichaReserva).
+   */
+  hideIntro?: boolean;
 };
 
 /**
@@ -33,6 +37,7 @@ export function CalBooker({
   asignaturaPrefill,
   autoStart = false,
   selectedDate,
+  hideIntro = false,
 }: Props) {
   const ns = useId().replace(/:/g, "");
   const [mostrar, setMostrar] = useState(autoStart || Boolean(selectedDate));
@@ -93,20 +98,22 @@ export function CalBooker({
 
   return (
     <div id="calendario">
-      <p className="s-muted max-w-xl">
-        Marca un día libre en el calendario, elige la hora y deja tu nombre (o
-        seudónimo) y tu correo: así sé de quién es la reserva.
-        El calendario lo gestiona Cal.com; al usarlo se aplican su tratamiento
-        de datos y las{" "}
-        <Link href="/privacidad" className="s-link">
-          políticas de privacidad
-        </Link>{" "}
-        y{" "}
-        <Link href="/cookies" className="s-link">
-          cookies
-        </Link>{" "}
-        de esta web. Si eres menor, reserva tu madre, tu padre o tu tutor.
-      </p>
+      {!hideIntro ? (
+        <p className="s-muted max-w-xl">
+          Marca un día libre en el calendario, elige la hora y deja tu nombre (o
+          seudónimo) y tu correo: así sé de quién es la reserva. El calendario
+          lo gestiona Cal.com; al usarlo se aplican su tratamiento de datos y
+          las{" "}
+          <Link href="/privacidad" className="s-link">
+            políticas de privacidad
+          </Link>{" "}
+          y{" "}
+          <Link href="/cookies" className="s-link">
+            cookies
+          </Link>{" "}
+          de esta web. Si eres menor, reserva tu madre, tu padre o tu tutor.
+        </p>
+      ) : null}
 
       {!mostrar && (
         <p className="mt-6">
