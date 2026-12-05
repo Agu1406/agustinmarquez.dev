@@ -1,6 +1,4 @@
-# E12 — Examen práctico 1.ª evaluación (Modelo A) — Apuntes DAM
-
-Fuente autorizada: [apuntesdam.com](https://apuntesdam.com/subject/programacion/examen-practico). Ver `../FUENTES.md`.
+# E12 — Examen práctico 1.ª evaluación (Modelo A)
 
 Duración: 2 h · 4 ejercicios · 10 puntos.
 Solo variables, operadores, E/S, condicionales, bucles y métodos (sin arrays ni métodos de String).

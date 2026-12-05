@@ -3,8 +3,6 @@
 **Módulo:** 0485 Programación · Consola Java  
 **Duración:** 2 horas · **Total:** 10 puntos
 
-Estilo inspirado en el examen resuelto de ejemplo de Apuntes DAM (ver `../FUENTES.md`). Enunciado adaptado para este repo.
-
 ## Instrucciones
 
 1. Duración: 2 horas. Hay **4 ejercicios**; la puntuación va junto a cada título.

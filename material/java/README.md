@@ -48,7 +48,7 @@ java/
 Dentro de cada `evN`, la carpeta **`EX1` / `EX2` / `EX3`** (3 caracteres, hermana de las `ut*`) concentra los **simulacros de evaluacion**. Por orden alfabetico queda **antes** que las UT.
 
 - `ev1/EX1/` — `ExamenRA2` (`E01`–`E07`, `E10`): 1.ª eval
-- `ev2/EX2/` — `ExamenRA246` (`E08`, `E09`, `E11`): 2.ª eval
+- `ev2/EX2/` — `ExamenRA246` (`E08`, `E09`, `E10`, `E11`, `E12`): 2.ª eval
 - `ev3/EX3/` — stub documentado; examenes de centro de 3EV siguen en `u08examenes` / practicas de UT
 
 En cada ejercicio: `Main.java` (sin resolver) y `Done.java` (resuelto). Fuentes: `EXN/FUENTES.md`.
@@ -313,7 +313,9 @@ Sufijo del examen = RA que entran (mapa catalan del centro: RA2 programas sencil
 | `ev1/EX1/E12_ExamenRA2` | RA2 (1.ª eval, apuntesdam Modelo A) | `E01_IndiceMasaCorporal`, `E02_TicketCompra`, `E03_NumerosCapicua`, `E04_MaquinaExpendedora` |
 | `ev2/EX2/E08_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_ButacasCine`, `E02_CifradoCesar`, `E03_InventarioTienda`, `E04_SociosGimnasio` |
 | `ev2/EX2/E09_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_NotasGrupo`, `E02_ContrasenaSegura`, `E03_CuentaBanco`, `E04_NominasEmpresa` |
+| `ev2/EX2/E10_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_ParkingPlazas`, `E02_PalabraFrecuente`, `E03_BibliotecaLibros`, `E04_VehiculosPeaje` |
 | `ev2/EX2/E11_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_JavaPaint` |
+| `ev2/EX2/E12_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_TemperaturasSala`, `E02_ValidadorClave`, `E03_CarritoCompra`, `E04_EntradasMuseo` |
 | `ev3/EX3/E01_ExamenRA3ev` | 3.ª eval (apuntesdam A) | `E01_TarifasAparcamiento`, `E02_LecturasContador`, `E03_InscripcionesCampus`, `E04_AlmacenJdbc` |
 | `ev3/EX3/E02_ExamenRA3ev` | 3.ª eval (apuntesdam B) | `E01_ClasificacionLiga`, `E02_EstacionMeteorologica`, `E03_ColaImpresion`, `E04_TransferenciasBanco` |
 

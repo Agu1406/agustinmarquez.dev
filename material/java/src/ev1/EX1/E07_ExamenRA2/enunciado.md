@@ -1,6 +1,4 @@
-# E07 — Examen práctico 1.ª evaluación (Modelo B) — Apuntes DAM
-
-Fuente autorizada: apuntesdam.com. Ver `../FUENTES.md`.
+# E07 — Examen práctico 1.ª evaluación (Modelo B)
 
 ## E01_FacturaLuz (2)
 Tramos: 0–100 @ 0,12; 101–300 @ 0,15; resto @ 0,20. Potencia 1,20 €/kW. IVA 21 %.
