@@ -32,6 +32,12 @@ export const CAL = {
   /** Evento «Clase particular» (slug clase). */
   eventTypeId: 8085857,
   timeZone: "Europe/Madrid",
+  /**
+   * Destino de confirmación en esta web (embed → bookingSuccessfulV2).
+   * El redirect nativo de Cal (`successRedirectUrl` en el event type) exige
+   * plan Team; aquí no se configura en Cal (403 en personal).
+   */
+  successRedirectUrl: "https://agustinmarquez.dev/clases/reservar/ok",
 } as const;
 
 export const LEGAL = {

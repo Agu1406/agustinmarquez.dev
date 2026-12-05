@@ -35,6 +35,8 @@ Móvil: hamburguesa accesible (drawer solo con esos enlaces). Sticky inferior: R
 |---|---|
 | `/clases` | Hub de asignaturas |
 | `/clases/reservar` | Reserva inline Cal.com (vista mensual; aviso de días libres; `?asignatura=` opcional) |
+| `/clases/reservar/ok` | Confirmación post-reserva (`noindex`; navegación desde embed `bookingSuccessfulV2`) |
+| `/clases/reservar/no-disponible` | Fallo suave de reserva (`noindex`; sin redirect automático de Cal) |
 | `/clases#faq` | Preguntas frecuentes (sin tarifas inventadas) |
 | `/clases/<slug>` | Ficha (Java: franjas C–O–C; todas: `FichaReserva` + consulta solo en Java) |
 | `/clases/<slug>/teoria` | Índice de teoría |

@@ -49,6 +49,29 @@ export function CalBooker({
   useEffect(() => {
     if (!mostrar) return;
     let cancelled = false;
+    // Cal «Redirect on booking» es de plan Team (403 en personal). En embed
+    // navegamos nosotros a /clases/reservar/ok con los datos del evento.
+    const onBookingOk = (e: {
+      detail?: {
+        data?: {
+          uid?: string;
+          title?: string;
+          startTime?: string;
+          endTime?: string;
+        };
+      };
+    }) => {
+      const data = e.detail?.data ?? {};
+      const params = new URLSearchParams();
+      if (data.uid) params.set("uid", data.uid);
+      if (data.title) params.set("title", data.title);
+      if (data.startTime) params.set("startTime", data.startTime);
+      if (data.endTime) params.set("endTime", data.endTime);
+      const q = params.toString();
+      window.location.assign(
+        q ? `/clases/reservar/ok?${q}` : "/clases/reservar/ok",
+      );
+    };
     (async () => {
       const cal = await getCalApi({ namespace: ns });
       if (cancelled) return;
@@ -57,9 +80,19 @@ export function CalBooker({
         hideEventTypeDetails: false,
         layout: "month_view",
       });
+      cal("on", {
+        action: "bookingSuccessfulV2",
+        callback: onBookingOk,
+      });
     })();
     return () => {
       cancelled = true;
+      void getCalApi({ namespace: ns }).then((cal) => {
+        cal("off", {
+          action: "bookingSuccessfulV2",
+          callback: onBookingOk,
+        });
+      });
     };
   }, [mostrar, ns, selectedDate]);
 

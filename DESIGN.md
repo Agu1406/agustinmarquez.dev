@@ -107,7 +107,7 @@ Aviso legal, privacidad, cookies y `/derechos` ya existen. Datos en `LEGAL` (`fr
 
 ## Clases: mapa de URLs
 
-Hub `/clases`. Ficha `/clases/<slug>`. Teoría `/clases/<slug>/teoria/<tema>`. Test `/clases/<slug>/test` (`noindex`). Catálogo en `clases.ts`. Reserva con `CAL` en `site.ts`.
+Hub `/clases`. Ficha `/clases/<slug>`. Teoría `/clases/<slug>/teoria/<tema>`. Test `/clases/<slug>/test` (`noindex`). Catálogo en `clases.ts`. Reserva con `CAL` en `site.ts`. Confirmación en `/clases/reservar/ok` vía evento del embed (el redirect nativo de Cal es de plan Team; ver `frontend/README.md`).
 
 Fuente de aula: `material/<lang>/` (Java en oleada 1). La web publica destilados en `lib/teoria` y `lib/tests`, no el árbol IDE ni PDF de centros en `/public`.
 
