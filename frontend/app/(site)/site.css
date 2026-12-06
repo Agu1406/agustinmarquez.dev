@@ -1960,6 +1960,11 @@
   cursor: default;
 }
 
+.site-theme .s-monaco-vista-bar-btn[aria-pressed="true"] {
+  background: #37373d;
+  color: #ffffff;
+}
+
 .site-theme .s-monaco-vista-icon {
   flex-shrink: 0;
 }

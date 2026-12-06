@@ -177,8 +177,8 @@ export function TemaMaterial({ paquete }: Props) {
           Ejercicios
         </h2>
         <p className="s-muted mt-2 text-sm leading-relaxed">
-          Pendiente a la vista. Solución en un desplegable. El pack de
-          pendientes no incluye soluciones.
+          Empieza por el pendiente. En la barra del editor, Solución cambia a
+          la versión resuelta. El pack de pendientes no incluye soluciones.
         </p>
         {!franjaDescargaTrasTeoria && hayAlgoDescargable ? (
           <div className="mt-4">
@@ -198,16 +198,15 @@ export function TemaMaterial({ paquete }: Props) {
                 <MaterialCodigo
                   nombre={par.pendiente.nombre}
                   codigo={par.pendiente.codigo}
+                  resuelto={
+                    par.resuelto
+                      ? {
+                          nombre: par.resuelto.nombre,
+                          codigo: par.resuelto.codigo,
+                        }
+                      : undefined
+                  }
                 />
-                {par.resuelto ? (
-                  <details className="s-solucion mt-4">
-                    <summary>Ver solución</summary>
-                    <MaterialCodigo
-                      nombre={par.resuelto.nombre}
-                      codigo={par.resuelto.codigo}
-                    />
-                  </details>
-                ) : null}
               </section>
             ))}
           </div>
@@ -247,16 +246,15 @@ export function TemaMaterial({ paquete }: Props) {
                     <MaterialCodigo
                       nombre={pr.pendiente.nombre}
                       codigo={pr.pendiente.codigo}
+                      resuelto={
+                        pr.resuelto
+                          ? {
+                              nombre: pr.resuelto.nombre,
+                              codigo: pr.resuelto.codigo,
+                            }
+                          : undefined
+                      }
                     />
-                    {pr.resuelto ? (
-                      <details className="s-solucion mt-4">
-                        <summary>Ver solución</summary>
-                        <MaterialCodigo
-                          nombre={pr.resuelto.nombre}
-                          codigo={pr.resuelto.codigo}
-                        />
-                      </details>
-                    ) : null}
                   </div>
                 ) : (
                   <p className="mt-3 s-muted text-sm">

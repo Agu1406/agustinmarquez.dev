@@ -1,13 +1,22 @@
 "use client";
 
 import Editor, { type OnMount } from "@monaco-editor/react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+
+type Alternativa = {
+  nombre: string;
+  codigo: string;
+  /** Texto del botón cuando se muestra la base (p. ej. «Solución»). */
+  etiqueta: string;
+};
 
 type Props = {
   nombre: string;
   codigo: string;
   /** Por defecto solo lectura. */
   readOnly?: boolean;
+  /** Segunda fuente (resuelto); toggle en la barra. */
+  alternativa?: Alternativa;
 };
 
 const FONT_SIZE = 14;
@@ -116,25 +125,58 @@ function IconoRestaurar() {
 
 /**
  * Monaco Java incrustado. Barra inferior tipo VS Code; fold; restaurar.
+ * Con `alternativa`, un botón cicla pendiente ↔ solución con borradores separados.
  */
 export function JavaMonacoVista({
   nombre,
   codigo,
   readOnly = true,
+  alternativa,
 }: Props) {
-  const [valor, setValor] = useState(codigo);
+  const [vista, setVista] = useState<"base" | "alternativa">("base");
+  const [borradorBase, setBorradorBase] = useState(codigo);
+  const [borradorAlt, setBorradorAlt] = useState(alternativa?.codigo ?? "");
   const [alturaPx, setAlturaPx] = useState(() => estimarAltura(codigo));
   const [estadoCopia, setEstadoCopia] = useState<"idle" | "ok" | "error">(
     "idle",
   );
+  const vistaRef = useRef(vista);
+  vistaRef.current = vista;
+
+  const codigoAlt = alternativa?.codigo;
 
   useEffect(() => {
-    setValor(codigo);
-    setAlturaPx(estimarAltura(codigo));
+    setBorradorBase(codigo);
+    if (vistaRef.current === "base") {
+      setAlturaPx(estimarAltura(codigo));
+    }
   }, [codigo]);
 
-  const texto = readOnly ? codigo : valor;
-  const modificado = !readOnly && valor !== codigo;
+  useEffect(() => {
+    if (codigoAlt === undefined) {
+      setVista("base");
+      setBorradorAlt("");
+      return;
+    }
+    setBorradorAlt(codigoAlt);
+    if (vistaRef.current === "alternativa") {
+      setAlturaPx(estimarAltura(codigoAlt));
+    }
+  }, [codigoAlt]);
+
+  const fuenteActiva =
+    vista === "alternativa" && alternativa
+      ? alternativa.codigo
+      : codigo;
+  const nombreActivo =
+    vista === "alternativa" && alternativa
+      ? alternativa.nombre
+      : nombre;
+  const borradorActivo =
+    vista === "alternativa" && alternativa ? borradorAlt : borradorBase;
+
+  const texto = readOnly ? fuenteActiva : borradorActivo;
+  const modificado = !readOnly && borradorActivo !== fuenteActiva;
 
   const alturaCss = useMemo(() => `${alturaPx}px`, [alturaPx]);
 
@@ -186,22 +228,44 @@ export function JavaMonacoVista({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = nombre;
+    a.download = nombreActivo;
     a.click();
     URL.revokeObjectURL(url);
-  }, [texto, nombre]);
+  }, [texto, nombreActivo]);
 
   const restaurar = useCallback(() => {
-    setValor(codigo);
+    if (vista === "alternativa" && alternativa) {
+      setBorradorAlt(alternativa.codigo);
+      setAlturaPx(estimarAltura(alternativa.codigo));
+      return;
+    }
+    setBorradorBase(codigo);
     setAlturaPx(estimarAltura(codigo));
-  }, [codigo]);
+  }, [vista, alternativa, codigo]);
+
+  const alternarVista = useCallback(() => {
+    if (!alternativa) return;
+    setVista((prev) => {
+      const next = prev === "base" ? "alternativa" : "base";
+      const fuente =
+        next === "alternativa" ? alternativa.codigo : codigo;
+      const borrador =
+        next === "alternativa" ? borradorAlt : borradorBase;
+      setAlturaPx(estimarAltura(readOnly ? fuente : borrador));
+      return next;
+    });
+  }, [alternativa, codigo, borradorAlt, borradorBase, readOnly]);
+
+  const etiquetaToggle =
+    vista === "alternativa" ? "Pendiente" : (alternativa?.etiqueta ?? "Solución");
+  const mostrandoAlternativa = vista === "alternativa";
 
   return (
     <div className="s-monaco-vista">
       <div className="s-monaco-vista-chrome">
         <div className="s-monaco-vista-tabs">
-          <span className="s-monaco-vista-tab" title={nombre}>
-            {nombre}
+          <span className="s-monaco-vista-tab" title={nombreActivo}>
+            {nombreActivo}
           </span>
         </div>
         <div
@@ -219,7 +283,12 @@ export function JavaMonacoVista({
               readOnly
                 ? undefined
                 : (next) => {
-                    setValor(next ?? "");
+                    const valor = next ?? "";
+                    if (vista === "alternativa" && alternativa) {
+                      setBorradorAlt(valor);
+                    } else {
+                      setBorradorBase(valor);
+                    }
                   }
             }
             options={{
@@ -267,6 +336,16 @@ export function JavaMonacoVista({
             >
               <IconoRestaurar />
               <span>Restaurar</span>
+            </button>
+          ) : null}
+          {alternativa ? (
+            <button
+              type="button"
+              className="s-monaco-vista-bar-btn"
+              onClick={alternarVista}
+              aria-pressed={mostrandoAlternativa}
+            >
+              <span>{etiquetaToggle}</span>
             </button>
           ) : null}
         </div>
