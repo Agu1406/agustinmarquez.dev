@@ -46,21 +46,23 @@ function unaLinea(texto: string): string {
   return texto.replace(/\s+/g, " ").trim();
 }
 
-function resumenPorEvaluacion(
-  temas: readonly TeoriaTema[],
-  grupos: readonly { titulo: string; temas: TeoriaTema[] }[],
-) {
+function resumenPorEvaluacion(temas: readonly TeoriaTema[]) {
   const orden: TeoriaEvaluacion[] = ["EV1", "EV2", "EV3"];
   return orden.map((ev) => {
     const deEv = temas.filter((tema) => tema.evaluacion === ev);
-    const grupoIndex = grupos.findIndex(
-      (grupo) => grupo.temas[0]?.evaluacion === ev,
-    );
+    const unidades: string[] = [];
+    let minutosTotal = 0;
+    for (const tema of deEv) {
+      minutosTotal += tema.lecturaMin;
+      if (tema.unidad && !unidades.includes(tema.unidad)) {
+        unidades.push(tema.unidad);
+      }
+    }
     return {
       ev,
       count: deEv.length,
-      primerGrupoId:
-        grupoIndex >= 0 ? `titulo-grupo-${grupoIndex}` : undefined,
+      minutosTotal,
+      unidades,
     };
   });
 }
@@ -79,9 +81,7 @@ export default async function ClasePage({ params }: Props) {
     : [];
   const grupos = temario ? gruposPorUnidad(temasOrdenados) : [];
   const mapaEv =
-    esJava && temario
-      ? resumenPorEvaluacion(temasOrdenados, grupos)
-      : [];
+    esJava && temario ? resumenPorEvaluacion(temasOrdenados) : [];
   const primerTema = temasOrdenados[0];
 
   const javaAcciones =
@@ -165,18 +165,6 @@ export default async function ClasePage({ params }: Props) {
         </section>
 
         <div className="s-band s-band-dark">
-          <div className="s-band-inner max-w-3xl">
-            <JavaAcciones acciones={javaAcciones} />
-          </div>
-        </div>
-
-        <div className="s-band">
-          <div className="s-band-inner max-w-3xl">
-            <JavaParaQuien />
-          </div>
-        </div>
-
-        <div className="s-band s-band-dark">
           <div className="s-band-inner max-w-5xl">
             <FichaReserva clase={clase} />
           </div>
@@ -190,19 +178,28 @@ export default async function ClasePage({ params }: Props) {
           </div>
         ) : null}
 
-        <section
-          id="consulta-java"
-          aria-labelledby="titulo-consulta-java"
-          className="s-band scroll-mt-16"
-        >
+        <div className="s-band s-band-dark">
           <div className="s-band-inner max-w-3xl">
-            <ConsultaForm
-              idPrefix="java-consulta"
-              asignatura="java"
-              headingId="titulo-consulta-java"
-            />
+            <JavaAcciones acciones={javaAcciones} />
           </div>
-        </section>
+        </div>
+
+        <div className="s-band">
+          <div className="s-band-inner max-w-3xl flex flex-col gap-12">
+            <JavaParaQuien />
+            <section
+              id="consulta-java"
+              aria-labelledby="titulo-consulta-java"
+              className="scroll-mt-16"
+            >
+              <ConsultaForm
+                idPrefix="java-consulta"
+                asignatura="java"
+                headingId="titulo-consulta-java"
+              />
+            </section>
+          </div>
+        </div>
       </div>
     );
   }

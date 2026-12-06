@@ -38,7 +38,7 @@ Móvil: hamburguesa accesible (drawer solo con esos enlaces). Sticky inferior: R
 | `/clases/reservar/ok` | Confirmación post-reserva (`noindex`; navegación desde embed `bookingSuccessfulV2`) |
 | `/clases/reservar/no-disponible` | Fallo suave de reserva (`noindex`; sin redirect automático de Cal) |
 | `/clases#faq` | Preguntas frecuentes (sin tarifas inventadas) |
-| `/clases/<slug>` | Ficha (Java: franjas C–O–C; todas: `FichaReserva` + consulta solo en Java) |
+| `/clases/<slug>` | Ficha (Java: hero → reserva → temario `#temario-java` = alcance + temas filtrables → acciones → para quién/consulta; franjas C–O–C–O–C; todas: `FichaReserva` + consulta solo en Java) |
 | `/clases/<slug>/teoria` | Índice de teoría |
 | `/clases/<slug>/teoria/<tema>` | Tema (Java: EV1–EV3 desde `material/java`) |
 | `/clases/<slug>/test` | Test (`noindex`) |

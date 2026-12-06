@@ -9163,7 +9163,11 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "p",
-          texto: "Cada objeto guarda su propio estado. Si cambiamos un atributo en una instancia, las demás instancias de la misma clase no se enteran. Lo que se comparte es la clase (el código), no los valores.",
+          texto: "Cada objeto guarda su propio estado: si cambias un atributo en una instancia, las demás no se enteran. Lo que se comparte es la clase (el código), no los valores.",
+        },
+        {
+          kind: "p",
+          texto: "Un objeto puede guardar otro objeto (composición): el tiene un de kilómetros; cada coche avanza el suyo.",
         },
         {
           kind: "p",
@@ -9176,16 +9180,23 @@ public class E10_EmailsValidosLista_Resuelto {
     private String marca;
     private String color;
     private int velocidadMax;
+    private Contador kilometros;
 
     Coche(String marca, String color, int velocidadMax) {
         this.marca = marca;
         this.color = color;
         this.velocidadMax = velocidadMax;
+        this.kilometros = new Contador();
+    }
+
+    void avanzar() {
+        kilometros.incrementar();
     }
 
     @Override
     public String toString() {
-        return "Coche{" + marca + ", " + color + ", " + velocidadMax + " km/h}";
+        return "Coche{" + marca + ", " + color + ", " + velocidadMax
+            + " km/h, km=" + kilometros.valor + "}";
     }
 }`,
         },
@@ -9205,16 +9216,25 @@ public class E10_EmailsValidosLista_Resuelto {
           archivo: "U05_Instancias/Main.java",
           codigo: `public class Main {
     public static void main(String[] args) {
-        Contador contador1 = new Contador();
-        Contador contador2 = new Contador();
-        Coche coche1 = new Coche("Seat", "Rojo", 180);
-        Coche coche2 = new Coche("Ford", "Azul", 200);
+        Contador contador1;
+        Contador contador2;
+        Coche coche1;
+        Coche coche2;
 
+        // 1) Estado propio: dos contadores sueltos.
+        contador1 = new Contador();
+        contador2 = new Contador();
         contador1.incrementar();
         contador1.incrementar();
         contador2.incrementar();
-
         System.out.println("contador1 = " + contador1.valor + ", contador2 = " + contador2.valor);
+
+        // 2) Composición: cada coche tiene su propio Contador de kilómetros.
+        coche1 = new Coche("Seat", "Rojo", 180);
+        coche2 = new Coche("Ford", "Azul", 200);
+        coche1.avanzar();
+        coche1.avanzar();
+        coche2.avanzar();
         System.out.println(coche1);
         System.out.println(coche2);
     }
