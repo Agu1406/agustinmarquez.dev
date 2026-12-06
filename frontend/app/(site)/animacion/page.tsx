@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageIntro } from "../../components/PageIntro";
 import { ASIGNATURAS, CICLO } from "../../lib/asignaturas";
 
 export const metadata: Metadata = {
@@ -10,14 +11,13 @@ export const metadata: Metadata = {
 export default function AnimacionIndex() {
   return (
     <div>
-      <p className="s-muted s-mono text-sm">{CICLO.siglas}</p>
-      <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
-        {CICLO.nombre}
-      </h1>
-      <p className="s-muted mt-6 max-w-xl text-lg leading-relaxed">
-        Cinco módulos del ciclo y el curso de Blender. Cada ficha es el índice
-        de unidades, teoría, práctica y entregas.
-      </p>
+      <PageIntro
+        eyebrow={CICLO.siglas}
+        title={CICLO.nombre}
+        leads={[
+          "Cinco módulos del ciclo y el curso de Blender. Cada ficha es el índice de unidades, teoría, práctica y entregas.",
+        ]}
+      />
 
       <ol className="s-line mt-12 border-t">
         {ASIGNATURAS.map((asignatura, index) => (

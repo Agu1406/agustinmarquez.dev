@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Breadcrumbs } from "../../../../../components/Breadcrumbs";
+import { PageIntro } from "../../../../../components/PageIntro";
 import { TemarioLateral } from "../../../components/TemarioLateral";
 import TeoriaRenderer from "../../../components/TeoriaRenderer";
 import { getClase } from "../../../../../lib/clases";
@@ -70,27 +70,25 @@ export default async function TeoriaTemaPage({ params }: Props) {
         </aside>
         <article className="flex min-w-0 flex-col gap-10">
       <header>
-        <Breadcrumbs
+        <PageIntro
           items={[
             { label: "Clases", href: "/clases" },
             { label: clase.nombre, href: `/clases/${slug}` },
             { label: "Apuntes", href: `/clases/${slug}/teoria` },
             { label: tema.titulo },
           ]}
+          eyebrow={
+            <>
+              {tema.evaluacion && tema.unidad
+                ? `${tema.evaluacion} · ${tema.unidad} · `
+                : ""}
+              Tema {String(tema.orden).padStart(2, "0")} · {tema.nivel} ·{" "}
+              {tema.lecturaMin} min lectura
+            </>
+          }
+          title={tema.titulo}
+          leads={[tema.resumen]}
         />
-        <p className="s-muted s-mono mt-4 text-sm">
-          {tema.evaluacion && tema.unidad
-            ? `${tema.evaluacion} · ${tema.unidad} · `
-            : ""}
-          Tema {String(tema.orden).padStart(2, "0")} · {tema.nivel} ·{" "}
-          {tema.lecturaMin} min lectura
-        </p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
-          {tema.titulo}
-        </h1>
-        <p className="s-muted mt-6 max-w-xl text-lg leading-relaxed">
-          {tema.resumen}
-        </p>
       </header>
 
       <TeoriaRenderer bloques={tema.bloques} />

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ContactCtaRow } from "../components/ContactCtaRow";
 import { HomePanel } from "../components/HomePanel";
 import { ProcesoStepIcon } from "../components/ProcesoStepIcon";
 import { ProjectPanel } from "../components/ProjectPanel";
 import { ServicioStepIcon } from "../components/ServicioStepIcon";
+import { SiteBand } from "../components/SiteBand";
 import { HOME_SEO, buildPageMetadata } from "../lib/seo";
 import {
   HOME_HERO_IMAGE,
@@ -65,22 +67,8 @@ export default function Home() {
                   {SITE.phoneDisplay}
                 </a>
               </p>
-              <div data-home="cta" className="s-cta-row mt-8">
-                <a href={`mailto:${SITE.email}`} className="s-btn">
-                  ¡Enviar un correo!
-                </a>
-                <a
-                  href={SITE.whatsappUrl}
-                  className="s-btn-secondary"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  WhatsApp
-                  <span className="sr-only">
-                    {" "}
-                    ({SITE.phoneDisplay}, se abre en una pestaña nueva)
-                  </span>
-                </a>
+              <div data-home="cta">
+                <ContactCtaRow className="mt-8" />
               </div>
             </div>
             <div className="s-hero-diagonal__media" data-home="hero-media">
@@ -96,137 +84,117 @@ export default function Home() {
           </div>
         </section>
 
-        <section
+        <SiteBand
           id="servicios"
-          aria-labelledby="titulo-servicios"
+          labelledBy="titulo-servicios"
+          className="scroll-mt-16"
           data-home="panel"
-          className="s-band scroll-mt-16"
         >
-          <div className="s-band-inner max-w-3xl">
-            <h2
-              id="titulo-servicios"
-              className="text-3xl font-bold tracking-tight md:text-4xl"
-            >
-              {HOME_SERVICIOS.title}
-            </h2>
-            <p className="s-muted mt-4 text-lg leading-relaxed">
-              {HOME_SERVICIOS.lead}
-            </p>
-            <ol className="s-proceso-list mt-8">
-              {HOME_SERVICIOS.items.map((item, index) => (
-                <li key={item.icon} className="s-proceso-step">
-                  <ServicioStepIcon icon={item.icon} />
-                  <div className="s-proceso-step-body">
-                    <h3
-                      id={`titulo-servicio-${item.icon}`}
-                      className="s-muted s-mono text-sm tracking-wider font-normal"
-                    >
-                      {String(index + 1).padStart(2, "0")} · {item.name}
-                    </h3>
-                    <p className="s-muted mt-2 text-lg leading-relaxed">
-                      {item.text}
-                    </p>
-                    <div className="s-cta-row mt-5">
-                      {item.primaryHref.startsWith("/") ? (
-                        <Link href={item.primaryHref} className="s-btn">
-                          {item.primaryLabel}
-                        </Link>
-                      ) : (
-                        <a href={item.primaryHref} className="s-btn">
-                          {item.primaryLabel}
-                        </a>
-                      )}
-                      {item.secondaryHref.startsWith("/") ? (
-                        <Link
-                          href={item.secondaryHref}
-                          className="s-btn-secondary"
-                        >
-                          {item.secondaryLabel}
-                        </Link>
-                      ) : (
-                        <a
-                          href={item.secondaryHref}
-                          className="s-btn-secondary"
-                          {...(item.secondaryExternal
-                            ? {
-                                target: "_blank",
-                                rel: "noopener noreferrer",
-                              }
-                            : {})}
-                        >
-                          {item.secondaryLabel}
-                          {item.secondaryExternal ? (
-                            <span className="sr-only">
-                              {" "}
-                              ({SITE.phoneDisplay}, se abre en una pestaña
-                              nueva)
-                            </span>
-                          ) : null}
-                        </a>
-                      )}
-                    </div>
+          <h2
+            id="titulo-servicios"
+            className="text-3xl font-bold tracking-tight md:text-4xl"
+          >
+            {HOME_SERVICIOS.title}
+          </h2>
+          <p className="s-muted mt-4 text-lg leading-relaxed">
+            {HOME_SERVICIOS.lead}
+          </p>
+          <ol className="s-proceso-list mt-8">
+            {HOME_SERVICIOS.items.map((item, index) => (
+              <li key={item.icon} className="s-proceso-step">
+                <ServicioStepIcon icon={item.icon} />
+                <div className="s-proceso-step-body">
+                  <h3
+                    id={`titulo-servicio-${item.icon}`}
+                    className="s-muted s-mono text-sm tracking-wider font-normal"
+                  >
+                    {String(index + 1).padStart(2, "0")} · {item.name}
+                  </h3>
+                  <p className="s-muted mt-2 text-lg leading-relaxed">
+                    {item.text}
+                  </p>
+                  <div className="s-cta-row mt-5">
+                    {item.primaryHref.startsWith("/") ? (
+                      <Link href={item.primaryHref} className="s-btn">
+                        {item.primaryLabel}
+                      </Link>
+                    ) : (
+                      <a href={item.primaryHref} className="s-btn">
+                        {item.primaryLabel}
+                      </a>
+                    )}
+                    {item.secondaryHref.startsWith("/") ? (
+                      <Link
+                        href={item.secondaryHref}
+                        className="s-btn-secondary"
+                      >
+                        {item.secondaryLabel}
+                      </Link>
+                    ) : (
+                      <a
+                        href={item.secondaryHref}
+                        className="s-btn-secondary"
+                        {...(item.secondaryExternal
+                          ? {
+                              target: "_blank",
+                              rel: "noopener noreferrer",
+                            }
+                          : {})}
+                      >
+                        {item.secondaryLabel}
+                        {item.secondaryExternal ? (
+                          <span className="sr-only">
+                            {" "}
+                            ({SITE.phoneDisplay}, se abre en una pestaña
+                            nueva)
+                          </span>
+                        ) : null}
+                      </a>
+                    )}
                   </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </SiteBand>
 
-        <section
+        <SiteBand
           id="proceso"
-          aria-labelledby="titulo-proceso"
+          labelledBy="titulo-proceso"
+          className="scroll-mt-16"
           data-home="panel"
-          className="s-band scroll-mt-16"
         >
-          <div className="s-band-inner max-w-3xl">
-            <h2
-              id="titulo-proceso"
-              className="text-3xl font-bold tracking-tight md:text-4xl"
-            >
-              {HOME_PROCESO.title}
-            </h2>
-            <p className="s-muted mt-4 text-lg leading-relaxed">
-              {HOME_PROCESO.lead}
-            </p>
-            <ol className="s-proceso-list mt-6">
-              {HOME_PROCESO.steps.map((step, index) => (
-                <li key={step.name} className="s-proceso-step">
-                  <ProcesoStepIcon icon={step.icon} />
-                  <div className="s-proceso-step-body">
-                    <p className="s-muted s-mono text-sm tracking-wider">
-                      {String(index + 1).padStart(2, "0")} · {step.name}
-                    </p>
-                    <p className="s-muted mt-2 text-lg leading-relaxed">
-                      {step.text}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6">
-              <Link href="/proceso" className="s-link">
-                Ver el proceso completo
-              </Link>
-            </p>
-            <div className="s-cta-row mt-8">
-              <a href={`mailto:${SITE.email}`} className="s-btn">
-                ¡Enviar un correo!
-              </a>
-              <a
-                href={SITE.whatsappUrl}
-                className="s-btn-secondary"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp
-                <span className="sr-only">
-                  {" "}
-                  ({SITE.phoneDisplay}, se abre en una pestaña nueva)
-                </span>
-              </a>
-            </div>
-          </div>
-        </section>
+          <h2
+            id="titulo-proceso"
+            className="text-3xl font-bold tracking-tight md:text-4xl"
+          >
+            {HOME_PROCESO.title}
+          </h2>
+          <p className="s-muted mt-4 text-lg leading-relaxed">
+            {HOME_PROCESO.lead}
+          </p>
+          <ol className="s-proceso-list mt-6">
+            {HOME_PROCESO.steps.map((step, index) => (
+              <li key={step.name} className="s-proceso-step">
+                <ProcesoStepIcon icon={step.icon} />
+                <div className="s-proceso-step-body">
+                  <p className="s-muted s-mono text-sm tracking-wider">
+                    {String(index + 1).padStart(2, "0")} · {step.name}
+                  </p>
+                  <p className="s-muted mt-2 text-lg leading-relaxed">
+                    {step.text}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6">
+            <Link href="/proceso" className="s-link">
+              Ver el proceso completo
+            </Link>
+          </p>
+          <ContactCtaRow className="mt-8" />
+        </SiteBand>
 
         {PROJECTS.map((project, index) => (
           <ProjectPanel key={project.url} project={project} index={index} />
@@ -251,73 +219,71 @@ export default function Home() {
           </p>
         </HomePanel>
 
-        <section
+        <SiteBand
           id="contacto"
-          aria-labelledby="titulo-contacto"
+          labelledBy="titulo-contacto"
+          className="scroll-mt-16"
           data-home="panel"
-          className="s-band scroll-mt-16"
         >
-          <div className="s-band-inner max-w-3xl">
-            <h2
-              id="titulo-contacto"
-              className="s-muted s-mono text-sm uppercase tracking-wider"
-            >
-              Contacto
-            </h2>
-            <p className="s-muted mt-4 max-w-xl text-base leading-relaxed">
-              {LEGAL.titular}. {legalLocalidadProvincia()}.
-            </p>
-            <ul className="mt-6 flex flex-col gap-3 text-lg">
-              <li>
-                <a href={`mailto:${SITE.email}`} className="s-link">
-                  {SITE.email}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SITE.whatsappUrl}
-                  className="s-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  WhatsApp {SITE.phoneDisplay}
-                  <span className="sr-only">
-                    {" "}
-                    (se abre en una pestaña nueva)
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SITE.linkedin}
-                  className="s-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  LinkedIn
-                  <span className="sr-only">
-                    {" "}
-                    (se abre en una pestaña nueva)
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SITE.github}
-                  className="s-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub
-                  <span className="sr-only">
-                    {" "}
-                    (se abre en una pestaña nueva)
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </section>
+          <h2
+            id="titulo-contacto"
+            className="s-muted s-mono text-sm uppercase tracking-wider"
+          >
+            Contacto
+          </h2>
+          <p className="s-muted mt-4 max-w-xl text-base leading-relaxed">
+            {LEGAL.titular}. {legalLocalidadProvincia()}.
+          </p>
+          <ul className="mt-6 flex flex-col gap-3 text-lg">
+            <li>
+              <a href={`mailto:${SITE.email}`} className="s-link">
+                {SITE.email}
+              </a>
+            </li>
+            <li>
+              <a
+                href={SITE.whatsappUrl}
+                className="s-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp {SITE.phoneDisplay}
+                <span className="sr-only">
+                  {" "}
+                  (se abre en una pestaña nueva)
+                </span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={SITE.linkedin}
+                className="s-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+                <span className="sr-only">
+                  {" "}
+                  (se abre en una pestaña nueva)
+                </span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={SITE.github}
+                className="s-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+                <span className="sr-only">
+                  {" "}
+                  (se abre en una pestaña nueva)
+                </span>
+              </a>
+            </li>
+          </ul>
+        </SiteBand>
       </div>
     </HomeMotion>
   );

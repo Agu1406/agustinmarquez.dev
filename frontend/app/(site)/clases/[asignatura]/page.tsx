@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Breadcrumbs } from "../../../components/Breadcrumbs";
 import { ConsultaForm } from "../../../components/ConsultaForm";
 import { JsonLd } from "../../../components/JsonLd";
+import { PageIntro } from "../../../components/PageIntro";
+import { SiteBand } from "../../../components/SiteBand";
 import { FichaReserva } from "../components/FichaReserva";
 import { JavaAcciones } from "../components/JavaAcciones";
 import { JavaParaQuien } from "../components/JavaParaQuien";
@@ -21,6 +22,7 @@ import { gruposPorUnidad } from "../../../lib/teoria/grupos";
 import { getTemario } from "../../../lib/teoria";
 import type { TeoriaEvaluacion, TeoriaTema } from "../../../lib/teoria/types";
 import { contarPorTipo, getBanco } from "../../../lib/tests/bancos";
+import { unaLinea } from "../../../lib/text";
 
 type Props = { params: Promise<{ asignatura: string }> };
 
@@ -40,10 +42,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: claseSeoPath(clase.slug),
     absoluteTitle: true,
   });
-}
-
-function unaLinea(texto: string): string {
-  return texto.replace(/\s+/g, " ").trim();
 }
 
 function resumenPorEvaluacion(temas: readonly TeoriaTema[]) {
@@ -134,72 +132,60 @@ export default async function ClasePage({ params }: Props) {
         ]
       : [];
 
+  const crumbs = [
+    { label: "Clases", href: "/clases" },
+    { label: clase.grupo },
+  ] as const;
+  const leads = [
+    clase.descripcion,
+    ...(temario ? [temario.descripcion] : []),
+  ];
+
   if (esJava) {
     return (
       <div className="s-clases-home">
         <JsonLd data={claseJsonLd(clase)} />
 
-        <section aria-labelledby="titulo-clase-java" className="s-band">
-          <div className="s-band-inner max-w-3xl">
-            <Breadcrumbs
-              items={[
-                { label: "Clases", href: "/clases" },
-                { label: clase.grupo },
-              ]}
-            />
-            <h1
-              id="titulo-clase-java"
-              className="mt-4 text-4xl font-semibold leading-tight tracking-tight md:text-5xl"
-            >
-              Clases de {clase.nombre} online en Madrid
-            </h1>
-            <p className="s-muted mt-6 max-w-xl text-lg leading-relaxed">
-              {clase.descripcion}
-            </p>
-            {temario ? (
-              <p className="s-muted mt-3 max-w-xl text-base leading-relaxed">
-                {temario.descripcion}
-              </p>
-            ) : null}
-          </div>
-        </section>
+        <SiteBand labelledBy="titulo-clase-java">
+          <PageIntro
+            items={crumbs}
+            titleId="titulo-clase-java"
+            title={`Clases de ${clase.nombre} online en Madrid`}
+            leads={leads}
+          />
+        </SiteBand>
 
-        <div className="s-band s-band-dark">
-          <div className="s-band-inner max-w-5xl">
-            <FichaReserva clase={clase} />
-          </div>
-        </div>
+        <SiteBand dark maxWidth="5xl" as="div">
+          <FichaReserva clase={clase} />
+        </SiteBand>
 
         {grupos.length > 0 ? (
-          <div className="s-band scroll-mt-16">
-            <div className="s-band-inner max-w-3xl">
-              <JavaTemario slug={slug} mapaEv={mapaEv} grupos={grupos} />
-            </div>
-          </div>
+          <SiteBand as="div" className="scroll-mt-16">
+            <JavaTemario slug={slug} mapaEv={mapaEv} grupos={grupos} />
+          </SiteBand>
         ) : null}
 
-        <div className="s-band s-band-dark">
-          <div className="s-band-inner max-w-3xl">
-            <JavaAcciones acciones={javaAcciones} />
-          </div>
-        </div>
+        <SiteBand dark as="div">
+          <JavaAcciones acciones={javaAcciones} />
+        </SiteBand>
 
-        <div className="s-band">
-          <div className="s-band-inner max-w-3xl flex flex-col gap-12">
-            <JavaParaQuien />
-            <section
-              id="consulta-java"
-              aria-labelledby="titulo-consulta-java"
-              className="scroll-mt-16"
-            >
-              <ConsultaForm
-                idPrefix="java-consulta"
-                asignatura="java"
-                headingId="titulo-consulta-java"
-              />
-            </section>
-          </div>
-        </div>
+        <SiteBand
+          as="div"
+          innerClassName="flex flex-col gap-12"
+        >
+          <JavaParaQuien />
+          <section
+            id="consulta-java"
+            aria-labelledby="titulo-consulta-java"
+            className="scroll-mt-16"
+          >
+            <ConsultaForm
+              idPrefix="java-consulta"
+              asignatura="java"
+              headingId="titulo-consulta-java"
+            />
+          </section>
+        </SiteBand>
       </div>
     );
   }
@@ -208,24 +194,11 @@ export default async function ClasePage({ params }: Props) {
     <div className="flex flex-col gap-12">
       <JsonLd data={claseJsonLd(clase)} />
 
-      <div>
-        <Breadcrumbs
-          items={[
-            { label: "Clases", href: "/clases" },
-            { label: clase.grupo },
-          ]}
-        />
-        <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
-          Clases de {clase.nombre} online en Madrid
-        </h1>
-        <p className="s-muted mt-6 max-w-xl text-lg leading-relaxed">
-          {clase.descripcion}
-        </p>
-        {temario ? (
-          <p className="s-muted mt-3 max-w-xl text-base leading-relaxed">
-            {temario.descripcion}
-          </p>
-        ) : null}
+      <PageIntro
+        items={crumbs}
+        title={`Clases de ${clase.nombre} online en Madrid`}
+        leads={leads}
+      >
         {temario && banco.length > 0 ? (
           <p className="mt-6 text-lg">
             <Link
@@ -243,7 +216,7 @@ export default async function ClasePage({ params }: Props) {
             </Link>
           </p>
         ) : null}
-      </div>
+      </PageIntro>
 
       <FichaReserva clase={clase} />
 

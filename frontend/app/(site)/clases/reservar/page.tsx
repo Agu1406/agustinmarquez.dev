@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "../../../components/Breadcrumbs";
+import { PageIntro } from "../../../components/PageIntro";
+import { SiteBand } from "../../../components/SiteBand";
 import {
   calLinkReserva,
   getClase,
@@ -34,40 +35,36 @@ export default async function ReservarPage({ searchParams }: Props) {
 
   return (
     <div className="s-clases-home">
-      <section aria-labelledby="titulo-reservar" className="s-band">
-        <div className="s-band-inner max-w-3xl">
-          <Breadcrumbs
-            className="s-mono"
-            items={
-              clase
-                ? [
-                    { label: "Clases", href: "/clases" },
-                    {
-                      label: clase.nombre,
-                      href: `/clases/${clase.slug}`,
-                    },
-                    { label: "Reservar" },
-                  ]
-                : [
-                    { label: "Clases", href: "/clases" },
-                    { label: "Reservar" },
-                  ]
-            }
-          />
-          <h1
-            id="titulo-reservar"
-            className="mt-4 text-4xl font-semibold leading-tight tracking-tight md:text-5xl"
-          >
-            {clase
+      <SiteBand labelledBy="titulo-reservar">
+        <PageIntro
+          items={
+            clase
+              ? [
+                  { label: "Clases", href: "/clases" },
+                  {
+                    label: clase.nombre,
+                    href: `/clases/${clase.slug}`,
+                  },
+                  { label: "Reservar" },
+                ]
+              : [
+                  { label: "Clases", href: "/clases" },
+                  { label: "Reservar" },
+                ]
+          }
+          titleId="titulo-reservar"
+          title={
+            clase
               ? `Reservar clase de ${clase.nombre}`
-              : "Reservar clase de programación online"}
-          </h1>
-          <p className="s-muted mt-6 text-lg leading-relaxed">
-            Elige día y hora para tu clase particular
-            {clase ? ` de ${clase.nombre}` : " de programación"} online en
-            Madrid. La reserva se confirma al terminar el formulario.
-          </p>
-          {!clase && slug && (
+              : "Reservar clase de programación online"
+          }
+          leads={[
+            `Elige día y hora para tu clase particular${
+              clase ? ` de ${clase.nombre}` : " de programación"
+            } online en Madrid. La reserva se confirma al terminar el formulario.`,
+          ]}
+        >
+          {!clase && slug ? (
             <p role="status" className="s-muted mt-4 text-base">
               No hay una materia con el código «{slug}». Se usa la reserva
               general.{" "}
@@ -80,35 +77,30 @@ export default async function ReservarPage({ searchParams }: Props) {
               </Link>
               .
             </p>
-          )}
-        </div>
-      </section>
+          ) : null}
+        </PageIntro>
+      </SiteBand>
 
-      <section
-        aria-labelledby="titulo-calendario"
-        className="s-band s-band-dark"
-      >
-        <div className="s-band-inner max-w-3xl">
-          <h2
-            id="titulo-calendario"
-            className="s-muted s-mono text-sm uppercase tracking-wider"
-          >
-            Calendario
-          </h2>
-          <div className="mt-4">
-            <DiasLibresAviso asignaturaSlug={clase?.slug} />
-            <AvisoRevisionNocturna />
-            <CalBooker
-              calLink={calLink}
-              urlFallback={fallback}
-              materia={materia}
-              asignaturaPrefill={clase?.nombre}
-              selectedDate={selectedDate}
-              autoStart
-            />
-          </div>
+      <SiteBand dark labelledBy="titulo-calendario">
+        <h2
+          id="titulo-calendario"
+          className="s-muted s-mono text-sm uppercase tracking-wider"
+        >
+          Calendario
+        </h2>
+        <div className="mt-4">
+          <DiasLibresAviso asignaturaSlug={clase?.slug} />
+          <AvisoRevisionNocturna />
+          <CalBooker
+            calLink={calLink}
+            urlFallback={fallback}
+            materia={materia}
+            asignaturaPrefill={clase?.nombre}
+            selectedDate={selectedDate}
+            autoStart
+          />
         </div>
-      </section>
+      </SiteBand>
     </div>
   );
 }

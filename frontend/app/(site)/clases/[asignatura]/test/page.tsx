@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Breadcrumbs } from "../../../../components/Breadcrumbs";
+import { PageIntro } from "../../../../components/PageIntro";
 import { TestForm } from "../../components/TestForm";
 import { CLASES, getClase } from "../../../../lib/clases";
 import { buildPageMetadata } from "../../../../lib/seo";
@@ -46,44 +46,42 @@ export default async function TestPage({ params, searchParams }: Props) {
   const banco = getBanco(slug);
   const conteo = contarPorTipo(banco);
 
+  const testCrumbs = [
+    { label: "Clases", href: "/clases" },
+    { label: clase.nombre, href: `/clases/${slug}` },
+    { label: "Test" },
+  ] as const;
+
   if (!uno(consulta.modo)) {
     return (
       <div>
-        <Breadcrumbs
-          items={[
-            { label: "Clases", href: "/clases" },
-            { label: clase.nombre, href: `/clases/${slug}` },
-            { label: "Test" },
-          ]}
-        />
         {banco.length === 0 ? (
-          <>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight">
-              No hay preguntas publicadas
-            </h1>
-            <p className="s-muted mt-6 max-w-xl text-lg">
-              Esta materia todavía no tiene banco. Vuelve a la ficha.
-            </p>
+          <PageIntro
+            items={testCrumbs}
+            title="No hay preguntas publicadas"
+            leads={["Esta materia todavía no tiene banco. Vuelve a la ficha."]}
+          >
             <p className="mt-6">
               <Link href={`/clases/${slug}`} className="s-link">
                 Volver a {clase.nombre}
               </Link>
             </p>
-          </>
+          </PageIntro>
         ) : (
-          <>
-            <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
-              {uno(consulta.entrada) === "examen" ? "Examen" : "Test"}
-            </h1>
-            <p className="s-muted mt-6 max-w-xl text-lg leading-relaxed">
-              {conteo.teoria} de teoría y {conteo.practica} de práctica. Respuesta
-              múltiple.
-            </p>
+          <PageIntro
+            items={testCrumbs}
+            title={uno(consulta.entrada) === "examen" ? "Examen" : "Test"}
+            leads={[
+              `${conteo.teoria} de teoría y ${conteo.practica} de práctica. Respuesta múltiple.`,
+            ]}
+          >
             <TestForm
               slug={slug}
-              modoInicial={uno(consulta.entrada) === "examen" ? "examen" : "ayuda"}
+              modoInicial={
+                uno(consulta.entrada) === "examen" ? "examen" : "ayuda"
+              }
             />
-          </>
+          </PageIntro>
         )}
       </div>
     );
@@ -95,25 +93,19 @@ export default async function TestPage({ params, searchParams }: Props) {
   if (preguntas.length === 0) {
     return (
       <div>
-        <Breadcrumbs
-          items={[
-            { label: "Clases", href: "/clases" },
-            { label: clase.nombre, href: `/clases/${slug}` },
-            { label: "Test" },
+        <PageIntro
+          items={testCrumbs}
+          title="No hay preguntas con ese filtro"
+          leads={[
+            "Vuelve al formulario y elige otro tipo, o espera a que haya banco para esta materia.",
           ]}
-        />
-        <h1 className="mt-4 text-4xl font-semibold tracking-tight">
-          No hay preguntas con ese filtro
-        </h1>
-        <p className="s-muted mt-6 max-w-xl text-lg">
-          Vuelve al formulario y elige otro tipo, o espera a que haya banco para
-          esta materia.
-        </p>
-        <p className="mt-6">
-          <Link href={`/clases/${slug}/test`} className="s-link">
-            Volver al formulario
-          </Link>
-        </p>
+        >
+          <p className="mt-6">
+            <Link href={`/clases/${slug}/test`} className="s-link">
+              Volver al formulario
+            </Link>
+          </p>
+        </PageIntro>
       </div>
     );
   }

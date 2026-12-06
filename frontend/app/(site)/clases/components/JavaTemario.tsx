@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { JAVA_EVALUACIONES } from "../../../lib/teoria/javaEvaluaciones";
 import type { TeoriaEvaluacion, TeoriaTema } from "../../../lib/teoria/types";
+import { unaLinea } from "../../../lib/text";
 import { JavaTemarioFiltro } from "./JavaTemarioFiltro";
 
 type MapaBloque = {
@@ -23,10 +24,6 @@ type Props = {
   mapaEv: readonly MapaBloque[];
   grupos: readonly Grupo[];
 };
-
-function unaLinea(texto: string): string {
-  return texto.replace(/\s+/g, " ").trim();
-}
 
 function TemaChevron() {
   return (

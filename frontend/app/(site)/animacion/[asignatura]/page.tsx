@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Breadcrumbs } from "../../../components/Breadcrumbs";
+import { PageIntro } from "../../../components/PageIntro";
 import {
   ASIGNATURAS,
   ETIQUETA_TIPO,
@@ -34,23 +34,15 @@ export default async function AsignaturaPage({ params }: Props) {
 
   return (
     <div className="flex flex-col gap-12">
-      <div>
-        <Breadcrumbs
-          items={[
-            { label: "Animación 3D", href: "/animacion" },
-            { label: asignatura.tipo },
-          ]}
-        />
-        {asignatura.siglas ? (
-          <p className="s-muted s-mono mt-4 text-sm">{asignatura.siglas}</p>
-        ) : null}
-        <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
-          {asignatura.nombre}
-        </h1>
-        <p className="s-muted mt-6 max-w-xl text-lg leading-relaxed">
-          {asignatura.descripcion}
-        </p>
-      </div>
+      <PageIntro
+        items={[
+          { label: "Animación 3D", href: "/animacion" },
+          { label: asignatura.tipo },
+        ]}
+        eyebrow={asignatura.siglas ?? undefined}
+        title={asignatura.nombre}
+        leads={[asignatura.descripcion]}
+      />
 
       {asignatura.unidades.length > 0 ? (
         asignatura.unidades.map((unidad) => {

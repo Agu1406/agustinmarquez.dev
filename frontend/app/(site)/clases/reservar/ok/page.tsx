@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Breadcrumbs } from "../../../../components/Breadcrumbs";
+import { ContactCtaRow } from "../../../../components/ContactCtaRow";
+import { PageIntro } from "../../../../components/PageIntro";
+import { SiteBand } from "../../../../components/SiteBand";
 import { RESERVA_POLITICA, pathReserva } from "../../../../lib/clases";
 import { buildPageMetadata } from "../../../../lib/seo";
-import { CAL, SITE } from "../../../../lib/site";
+import { CAL } from "../../../../lib/site";
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -51,72 +52,49 @@ export default async function ReservaOkPage({ searchParams }: Props) {
   const cuando = inicioIso ? formatoMadrid(inicioIso) : undefined;
   const correo = uno(params.email);
 
+  const lead = `${
+    nombre ? `${nombre}, tu clase ha quedado anotada.` : "Tu clase ha quedado anotada."
+  }${titulo ? ` (${titulo})` : ""} Cal.com te envía el detalle por correo${
+    correo ? ` a ${correo}` : ""
+  }.`;
+
   return (
     <div className="s-clases-home">
-      <section aria-labelledby="titulo-reserva-ok" className="s-band">
-        <div className="s-band-inner max-w-3xl">
-          <Breadcrumbs
-            className="s-mono"
-            items={[
-              { label: "Clases", href: "/clases" },
-              { label: "Reservar", href: pathReserva() },
-              { label: "Confirmada" },
-            ]}
-          />
-          <h1
-            id="titulo-reserva-ok"
-            className="mt-4 text-4xl font-semibold leading-tight tracking-tight md:text-5xl"
-          >
-            Reserva confirmada
-          </h1>
-          <p className="s-muted mt-6 text-lg leading-relaxed">
-            {nombre
-              ? `${nombre}, tu clase ha quedado anotada.`
-              : "Tu clase ha quedado anotada."}
-            {titulo ? ` (${titulo})` : ""}{" "}
-            Cal.com te envía el detalle por correo
-            {correo ? ` a ${correo}` : ""}.
-          </p>
+      <SiteBand labelledBy="titulo-reserva-ok">
+        <PageIntro
+          items={[
+            { label: "Clases", href: "/clases" },
+            { label: "Reservar", href: pathReserva() },
+            { label: "Confirmada" },
+          ]}
+          titleId="titulo-reserva-ok"
+          title="Reserva confirmada"
+          leads={[lead]}
+        >
           {cuando ? (
             <p className="mt-4 text-lg leading-relaxed">
               Cuando: <span className="font-semibold">{cuando}</span> (hora de
               Madrid).
             </p>
           ) : null}
-        </div>
-      </section>
+        </PageIntro>
+      </SiteBand>
 
-      <section
-        aria-labelledby="titulo-reserva-ok-aviso"
-        className="s-band s-band-dark"
-      >
-        <div className="s-band-inner max-w-3xl">
-          <h2 id="titulo-reserva-ok-aviso" className="sr-only">
-            Avisos tras reservar
-          </h2>
-          <aside className="s-aviso s-aviso--info" role="status">
-            <p>{RESERVA_POLITICA.medianoche}</p>
-            <p>{RESERVA_POLITICA.duracion}</p>
-          </aside>
-          <div className="s-cta-row mt-8">
-            <Link href="/clases" className="s-btn">
-              Volver a clases
-            </Link>
-            <a
-              href={SITE.whatsappUrl}
-              className="s-btn-secondary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              WhatsApp
-              <span className="sr-only">
-                {" "}
-                ({SITE.phoneDisplay}, se abre en una pestaña nueva)
-              </span>
-            </a>
-          </div>
-        </div>
-      </section>
+      <SiteBand dark labelledBy="titulo-reserva-ok-aviso">
+        <h2 id="titulo-reserva-ok-aviso" className="sr-only">
+          Avisos tras reservar
+        </h2>
+        <aside className="s-aviso s-aviso--info" role="status">
+          <p>{RESERVA_POLITICA.medianoche}</p>
+          <p>{RESERVA_POLITICA.duracion}</p>
+        </aside>
+        <ContactCtaRow
+          className="mt-8"
+          primaryHref="/clases"
+          primaryLabel="Volver a clases"
+          primaryInternal
+        />
+      </SiteBand>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Breadcrumbs } from "../../../../components/Breadcrumbs";
+import { PageIntro } from "../../../../components/PageIntro";
 import { getClase } from "../../../../lib/clases";
 import { buildPageMetadata } from "../../../../lib/seo";
 import { JavaMonacoEditor } from "../../components/JavaMonacoEditor";
@@ -34,23 +34,21 @@ export default async function PracticaPage({ params }: Props) {
 
   return (
     <div className="flex flex-col gap-10">
-      <div>
-        <Breadcrumbs
-          items={[
-            { label: "Clases", href: "/clases" },
-            { label: clase.nombre, href: `/clases/${slug}` },
-            { label: "Práctica" },
-          ]}
-        />
-        <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
-          Practicar {clase.nombre} en el editor
-        </h1>
-        <p className="s-muted mt-6 max-w-xl text-lg leading-relaxed">
-          Escribe en el navegador, copia o descarga el{" "}
-          <span className="s-mono text-base">.java</span> y pruébalo en tu IDE
-          o en clase. Aquí no se compila ni se ejecuta el código.
-        </p>
-      </div>
+      <PageIntro
+        items={[
+          { label: "Clases", href: "/clases" },
+          { label: clase.nombre, href: `/clases/${slug}` },
+          { label: "Práctica" },
+        ]}
+        title={`Practicar ${clase.nombre} en el editor`}
+        leads={[
+          <>
+            Escribe en el navegador, copia o descarga el{" "}
+            <span className="s-mono text-base">.java</span> y pruébalo en tu IDE
+            o en clase. Aquí no se compila ni se ejecuta el código.
+          </>,
+        ]}
+      />
 
       <aside className="s-aviso" role="status" aria-labelledby="aviso-monaco">
         <p id="aviso-monaco" className="s-aviso-titulo">
