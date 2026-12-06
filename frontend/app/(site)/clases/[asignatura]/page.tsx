@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ConsultaForm } from "../../../components/ConsultaForm";
+import { IndexedLinkList } from "../../../components/IndexedLinkList";
 import { JsonLd } from "../../../components/JsonLd";
 import { PageIntro } from "../../../components/PageIntro";
 import { SiteBand } from "../../../components/SiteBand";
@@ -231,31 +232,16 @@ export default async function ClasePage({ params }: Props) {
           >
             {grupo.titulo}
           </h2>
-          <ol className="s-line mt-6 border-t">
-            {grupo.temas.map((tema) => (
-              <li key={tema.slug} className="s-line border-b">
-                <Link
-                  href={`/clases/${slug}/teoria/${tema.slug}`}
-                  className="group grid gap-2 py-6 md:grid-cols-[3rem_1fr_auto] md:items-baseline md:gap-6"
-                >
-                  <span className="s-muted s-mono text-sm">
-                    {String(tema.orden).padStart(2, "0")}
-                  </span>
-                  <span>
-                    <span className="block text-2xl font-medium tracking-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
-                      {tema.titulo}
-                    </span>
-                    <span className="s-muted mt-1 block">
-                      {unaLinea(tema.resumen)}
-                    </span>
-                  </span>
-                  <span className="s-muted s-mono text-sm">
-                    {tema.nivel} · {tema.lecturaMin} min
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
+          <IndexedLinkList
+            items={grupo.temas.map((tema) => ({
+              key: tema.slug,
+              href: `/clases/${slug}/teoria/${tema.slug}`,
+              indexLabel: String(tema.orden).padStart(2, "0"),
+              title: tema.titulo,
+              subtitle: unaLinea(tema.resumen),
+              meta: `${tema.nivel} · ${tema.lecturaMin} min`,
+            }))}
+          />
         </section>
       ))}
 

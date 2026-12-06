@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ContactCtaRow } from "../../components/ContactCtaRow";
 import { PageIntro } from "../../components/PageIntro";
 import { ProcesoStepIcon } from "../../components/ProcesoStepIcon";
+import { ProcesoStepList } from "../../components/ProcesoStepList";
 import { SiteBand } from "../../components/SiteBand";
 import { PROCESO_SEO, buildPageMetadata } from "../../lib/seo";
 import { HOME_PROCESO } from "../../lib/site";
@@ -34,22 +35,17 @@ export default function ProcesoPage() {
         >
           Pasos
         </h2>
-        <ol className="s-proceso-list mt-6">
-          {HOME_PROCESO.steps.map((step, index) => (
-            <li key={step.name} className="s-proceso-step">
-              <ProcesoStepIcon icon={step.icon} />
-              <div className="s-proceso-step-body">
-                <p className="s-muted s-mono text-sm tracking-wider">
-                  {String(index + 1).padStart(2, "0")} · {step.name}
-                </p>
-                <p className="mt-2 text-lg leading-relaxed">{step.text}</p>
-                <p className="s-muted mt-3 text-base leading-relaxed">
-                  {step.detail}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <ProcesoStepList
+          mutedText={false}
+          items={HOME_PROCESO.steps.map((step, index) => ({
+            key: step.name,
+            indexLabel: String(index + 1).padStart(2, "0"),
+            title: step.name,
+            text: step.text,
+            detail: step.detail,
+            icon: <ProcesoStepIcon icon={step.icon} />,
+          }))}
+        />
       </SiteBand>
 
       <SiteBand labelledBy="titulo-proceso-contacto">

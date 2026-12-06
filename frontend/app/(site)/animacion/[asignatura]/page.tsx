@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { IndexedLinkList } from "../../../components/IndexedLinkList";
 import { PageIntro } from "../../../components/PageIntro";
 import {
   ASIGNATURAS,
@@ -8,7 +8,6 @@ import {
   abreEnNuevaPestana,
   getAsignatura,
   itemsPublicados,
-  type ItemAsignatura,
 } from "../../../lib/asignaturas";
 
 type Props = { params: Promise<{ asignatura: string }> };
@@ -56,13 +55,17 @@ export default async function AsignaturaPage({ params }: Props) {
                 {unidad.titulo}
               </h2>
               {items.length > 0 ? (
-                <ol className="s-line mt-6 border-t">
-                  {items.map((item, index) => (
-                    <li key={item.id} className="s-line border-b">
-                      <FilaItem item={item} index={index} />
-                    </li>
-                  ))}
-                </ol>
+                <IndexedLinkList
+                  metaAccent
+                  items={items.map((item, index) => ({
+                    key: item.id,
+                    href: item.href,
+                    indexLabel: String(index + 1).padStart(2, "0"),
+                    title: item.titulo,
+                    meta: ETIQUETA_TIPO[item.tipo],
+                    external: item.href ? abreEnNuevaPestana(item) : false,
+                  }))}
+                />
               ) : (
                 <p className="s-muted mt-6">
                   Todavía no hay material publicado en esta unidad.
@@ -75,47 +78,5 @@ export default async function AsignaturaPage({ params }: Props) {
         <p className="s-muted">Todavía no hay entregas publicadas aquí.</p>
       )}
     </div>
-  );
-}
-
-function FilaItem({ item, index }: { item: ItemAsignatura; index: number }) {
-  const fila =
-    "group grid gap-2 py-6 md:grid-cols-[3rem_1fr_auto] md:items-baseline md:gap-6";
-  const tituloClase = item.href
-    ? "block text-2xl font-medium tracking-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4"
-    : "block text-2xl font-medium tracking-tight";
-
-  const interior = (
-    <>
-      <span className="s-muted s-mono text-sm">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-      <span className={tituloClase}>{item.titulo}</span>
-      <span className="s-accent s-mono text-sm">{ETIQUETA_TIPO[item.tipo]}</span>
-    </>
-  );
-
-  if (!item.href) {
-    return <div className={fila}>{interior}</div>;
-  }
-
-  if (abreEnNuevaPestana(item)) {
-    return (
-      <a
-        href={item.href}
-        className={fila}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {interior}
-        <span className="sr-only"> (se abre en una pestaña nueva)</span>
-      </a>
-    );
-  }
-
-  return (
-    <Link href={item.href} className={fila}>
-      {interior}
-    </Link>
   );
 }

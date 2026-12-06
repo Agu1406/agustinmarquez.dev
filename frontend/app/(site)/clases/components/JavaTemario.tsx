@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
+import { IndexedLinkList } from "../../../components/IndexedLinkList";
 import { JAVA_EVALUACIONES } from "../../../lib/teoria/javaEvaluaciones";
 import type { TeoriaEvaluacion, TeoriaTema } from "../../../lib/teoria/types";
 import { unaLinea } from "../../../lib/text";
@@ -24,26 +24,6 @@ type Props = {
   mapaEv: readonly MapaBloque[];
   grupos: readonly Grupo[];
 };
-
-function TemaChevron() {
-  return (
-    <svg
-      className="s-tema-chevron"
-      width={20}
-      height={20}
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-      focusable={false}
-    >
-      <path d="M7 4l6 6-6 6" />
-    </svg>
-  );
-}
 
 function parseEv(raw: string | null): TeoriaEvaluacion | null {
   if (raw === "EV1" || raw === "EV2" || raw === "EV3") return raw;
@@ -172,32 +152,17 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
                   >
                     {grupo.titulo}
                   </h3>
-                  <ol className="s-line mt-6 border-t">
-                    {grupo.temas.map((tema) => (
-                      <li key={tema.slug} className="s-line border-b">
-                        <Link
-                          href={`/clases/${slug}/teoria/${tema.slug}`}
-                          className="group grid gap-2 py-6 md:grid-cols-[3rem_1fr_auto_auto] md:items-center md:gap-6"
-                        >
-                          <span className="s-muted s-mono text-sm">
-                            {String(tema.orden).padStart(2, "0")}
-                          </span>
-                          <span>
-                            <span className="block text-2xl font-medium tracking-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
-                              {tema.titulo}
-                            </span>
-                            <span className="s-muted mt-1 block">
-                              {unaLinea(tema.resumen)}
-                            </span>
-                          </span>
-                          <span className="s-muted s-mono text-sm">
-                            {tema.nivel} · {tema.lecturaMin} min
-                          </span>
-                          <TemaChevron />
-                        </Link>
-                      </li>
-                    ))}
-                  </ol>
+                  <IndexedLinkList
+                    chevron
+                    items={grupo.temas.map((tema) => ({
+                      key: tema.slug,
+                      href: `/clases/${slug}/teoria/${tema.slug}`,
+                      indexLabel: String(tema.orden).padStart(2, "0"),
+                      title: tema.titulo,
+                      subtitle: unaLinea(tema.resumen),
+                      meta: `${tema.nivel} · ${tema.lecturaMin} min`,
+                    }))}
+                  />
                 </section>
               );
             })}

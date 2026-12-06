@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ContactCtaRow } from "../components/ContactCtaRow";
 import { HomePanel } from "../components/HomePanel";
 import { ProcesoStepIcon } from "../components/ProcesoStepIcon";
+import { ProcesoStepList } from "../components/ProcesoStepList";
 import { ProjectPanel } from "../components/ProjectPanel";
 import { ServicioStepIcon } from "../components/ServicioStepIcon";
 import { SiteBand } from "../components/SiteBand";
@@ -99,63 +100,59 @@ export default function Home() {
           <p className="s-muted mt-4 text-lg leading-relaxed">
             {HOME_SERVICIOS.lead}
           </p>
-          <ol className="s-proceso-list mt-8">
-            {HOME_SERVICIOS.items.map((item, index) => (
-              <li key={item.icon} className="s-proceso-step">
-                <ServicioStepIcon icon={item.icon} />
-                <div className="s-proceso-step-body">
-                  <h3
-                    id={`titulo-servicio-${item.icon}`}
-                    className="s-muted s-mono text-sm tracking-wider font-normal"
-                  >
-                    {String(index + 1).padStart(2, "0")} · {item.name}
-                  </h3>
-                  <p className="s-muted mt-2 text-lg leading-relaxed">
-                    {item.text}
-                  </p>
-                  <div className="s-cta-row mt-5">
-                    {item.primaryHref.startsWith("/") ? (
-                      <Link href={item.primaryHref} className="s-btn">
-                        {item.primaryLabel}
-                      </Link>
-                    ) : (
-                      <a href={item.primaryHref} className="s-btn">
-                        {item.primaryLabel}
-                      </a>
-                    )}
-                    {item.secondaryHref.startsWith("/") ? (
-                      <Link
-                        href={item.secondaryHref}
-                        className="s-btn-secondary"
-                      >
-                        {item.secondaryLabel}
-                      </Link>
-                    ) : (
-                      <a
-                        href={item.secondaryHref}
-                        className="s-btn-secondary"
-                        {...(item.secondaryExternal
-                          ? {
-                              target: "_blank",
-                              rel: "noopener noreferrer",
-                            }
-                          : {})}
-                      >
-                        {item.secondaryLabel}
-                        {item.secondaryExternal ? (
-                          <span className="sr-only">
-                            {" "}
-                            ({SITE.phoneDisplay}, se abre en una pestaña
-                            nueva)
-                          </span>
-                        ) : null}
-                      </a>
-                    )}
-                  </div>
+          <ProcesoStepList
+            titleAs="h3"
+            olClassName="s-proceso-list mt-8"
+            items={HOME_SERVICIOS.items.map((item, index) => ({
+              key: item.icon,
+              indexLabel: String(index + 1).padStart(2, "0"),
+              title: item.name,
+              titleId: `titulo-servicio-${item.icon}`,
+              text: item.text,
+              icon: <ServicioStepIcon icon={item.icon} />,
+              action: (
+                <div className="s-cta-row mt-5">
+                  {item.primaryHref.startsWith("/") ? (
+                    <Link href={item.primaryHref} className="s-btn">
+                      {item.primaryLabel}
+                    </Link>
+                  ) : (
+                    <a href={item.primaryHref} className="s-btn">
+                      {item.primaryLabel}
+                    </a>
+                  )}
+                  {item.secondaryHref.startsWith("/") ? (
+                    <Link
+                      href={item.secondaryHref}
+                      className="s-btn-secondary"
+                    >
+                      {item.secondaryLabel}
+                    </Link>
+                  ) : (
+                    <a
+                      href={item.secondaryHref}
+                      className="s-btn-secondary"
+                      {...(item.secondaryExternal
+                        ? {
+                            target: "_blank",
+                            rel: "noopener noreferrer",
+                          }
+                        : {})}
+                    >
+                      {item.secondaryLabel}
+                      {item.secondaryExternal ? (
+                        <span className="sr-only">
+                          {" "}
+                          ({SITE.phoneDisplay}, se abre en una pestaña
+                          nueva)
+                        </span>
+                      ) : null}
+                    </a>
+                  )}
                 </div>
-              </li>
-            ))}
-          </ol>
+              ),
+            }))}
+          />
         </SiteBand>
 
         <SiteBand
@@ -173,21 +170,15 @@ export default function Home() {
           <p className="s-muted mt-4 text-lg leading-relaxed">
             {HOME_PROCESO.lead}
           </p>
-          <ol className="s-proceso-list mt-6">
-            {HOME_PROCESO.steps.map((step, index) => (
-              <li key={step.name} className="s-proceso-step">
-                <ProcesoStepIcon icon={step.icon} />
-                <div className="s-proceso-step-body">
-                  <p className="s-muted s-mono text-sm tracking-wider">
-                    {String(index + 1).padStart(2, "0")} · {step.name}
-                  </p>
-                  <p className="s-muted mt-2 text-lg leading-relaxed">
-                    {step.text}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <ProcesoStepList
+            items={HOME_PROCESO.steps.map((step, index) => ({
+              key: step.name,
+              indexLabel: String(index + 1).padStart(2, "0"),
+              title: step.name,
+              text: step.text,
+              icon: <ProcesoStepIcon icon={step.icon} />,
+            }))}
+          />
           <p className="mt-6">
             <Link href="/proceso" className="s-link">
               Ver el proceso completo

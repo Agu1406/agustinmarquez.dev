@@ -3,6 +3,7 @@ import {
   ClaseAccionIcon,
   type ClaseAccionIconId,
 } from "../../../components/ClaseAccionIcon";
+import { ProcesoStepList } from "../../../components/ProcesoStepList";
 
 type Accion = {
   icon: ClaseAccionIconId;
@@ -31,29 +32,26 @@ export function JavaAcciones({ acciones }: Props) {
       >
         Qué puedes hacer
       </h2>
-      <ol className="s-proceso-list mt-6">
-        {acciones.map((accion, index) => (
-          <li key={accion.href} className="s-proceso-step">
-            <ClaseAccionIcon icon={accion.icon} />
-            <div className="s-proceso-step-body">
-              <h3 className="s-muted s-mono text-sm tracking-wider font-normal">
-                {String(index + 1).padStart(2, "0")} · {accion.title}
-              </h3>
-              <p className="s-muted mt-2 text-lg leading-relaxed">
-                {accion.text}
-              </p>
-              <div className="s-cta-row mt-5">
-                <Link
-                  href={accion.href}
-                  className={accion.primary ? "s-btn" : "s-btn-secondary"}
-                >
-                  {accion.label}
-                </Link>
-              </div>
+      <ProcesoStepList
+        titleAs="h3"
+        items={acciones.map((accion, index) => ({
+          key: accion.href,
+          indexLabel: String(index + 1).padStart(2, "0"),
+          title: accion.title,
+          text: accion.text,
+          icon: <ClaseAccionIcon icon={accion.icon} />,
+          action: (
+            <div className="s-cta-row mt-5">
+              <Link
+                href={accion.href}
+                className={accion.primary ? "s-btn" : "s-btn-secondary"}
+              >
+                {accion.label}
+              </Link>
             </div>
-          </li>
-        ))}
-      </ol>
+          ),
+        }))}
+      />
     </section>
   );
 }
