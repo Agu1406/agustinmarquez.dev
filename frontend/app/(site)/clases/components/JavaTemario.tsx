@@ -7,7 +7,8 @@ import { JAVA_EVALUACIONES } from "../../../lib/teoria/javaEvaluaciones";
 import { contarProgreso } from "../../../lib/teoria/progresoLocal";
 import type { TeoriaEvaluacion, TeoriaTema } from "../../../lib/teoria/types";
 import { JavaTemarioFiltro } from "./JavaTemarioFiltro";
-import { TemarioCamino } from "./TemarioCamino";
+import { ProgresoMarcaIcono } from "./ProgresoMarca";
+import { TemarioMapaNodos } from "./TemarioMapaNodos";
 import { useProgresoTemario } from "./useProgresoTemario";
 
 type MapaBloque = {
@@ -33,8 +34,16 @@ function parseEv(raw: string | null): TeoriaEvaluacion | null {
   return null;
 }
 
+function etiquetaUt(grupo: Grupo): string {
+  const unidad = grupo.temas[0]?.unidad?.trim();
+  if (unidad) return unidad;
+  const partes = grupo.titulo.split(" · ").map((p) => p.trim()).filter(Boolean);
+  if (partes.length >= 2) return partes.slice(1).join(" · ");
+  return grupo.titulo;
+}
+
 /**
- * Alcance (franja clara) + Temas camino (franja oscura); progreso local.
+ * Alcance (franja clara) + Temas diagrama de nodos (franja oscura).
  */
 export function JavaTemario({ slug, mapaEv, grupos }: Props) {
   const [ev, setEv] = useState<TeoriaEvaluacion>("EV1");
@@ -83,7 +92,7 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
             id="titulo-alcance-java"
             className="s-muted s-mono text-sm uppercase tracking-wider"
           >
-            Alcance
+            Alcance del temario Java (EV1 a EV3)
           </h2>
           <p className="s-muted mt-3 max-w-xl text-base leading-relaxed">
             Tres evaluaciones del temario de aula. Resumen de qué cubre cada
@@ -147,80 +156,109 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
           id="titulo-temas-java"
           className="s-muted s-mono text-sm uppercase tracking-wider"
         >
-          Temas
+          Temario Java: unidades y apuntes
         </h2>
         <p className="s-muted mt-3 max-w-xl text-base leading-relaxed">
-          Elige la evaluación y marca tu camino: no visto, en curso o hecho.
-          El progreso se guarda solo en este dispositivo.
+          Elige la evaluación. Cada caja es un tema: el título abre el apunte
+          y la marca de la esquina cicla tu progreso. Se guarda solo en este
+          dispositivo.
         </p>
 
-        <div className="s-java-progreso-resumen mt-6 flex flex-wrap items-baseline justify-between gap-3">
+        <div
+          className="s-java-progreso-leyenda mt-5"
+          aria-label="Leyenda del progreso"
+        >
+          <ul className="s-java-progreso-leyenda-list">
+            <li className="s-java-diagrama-nodo s-java-diagrama-nodo--unset s-java-leyenda-muestra">
+              <div className="s-java-diagrama-nodo-head">
+                <span className="s-java-diagrama-nodo-head-meta">
+                  <span className="s-java-diagrama-nodo-estado">Pendiente</span>
+                </span>
+                <ProgresoMarcaIcono estado="unset" />
+              </div>
+            </li>
+            <li className="s-java-diagrama-nodo s-java-diagrama-nodo--learning s-java-leyenda-muestra">
+              <div className="s-java-diagrama-nodo-head">
+                <span className="s-java-diagrama-nodo-head-meta">
+                  <span className="s-java-diagrama-nodo-estado">
+                    En progreso
+                  </span>
+                </span>
+                <ProgresoMarcaIcono estado="learning" />
+              </div>
+            </li>
+            <li className="s-java-diagrama-nodo s-java-diagrama-nodo--done s-java-leyenda-muestra">
+              <div className="s-java-diagrama-nodo-head">
+                <span className="s-java-diagrama-nodo-head-meta">
+                  <span className="s-java-diagrama-nodo-estado">Completado</span>
+                </span>
+                <ProgresoMarcaIcono estado="done" />
+              </div>
+            </li>
+          </ul>
+          <p className="s-muted mt-2 text-sm leading-relaxed">
+            Pulsa la marca para cambiar de estado (en este orden).
+          </p>
+        </div>
+
+        <div className="s-java-progreso-resumen mt-6">
           <p
-            className="s-muted s-mono text-sm tracking-wider"
+            className="s-java-progreso-resumen-conteo s-muted s-mono text-sm tracking-wider"
             aria-live="polite"
           >
             {listo
-              ? `${resumen.hechos} hechos · ${resumen.enCurso} en curso · ${resumen.porVer} por ver`
+              ? `${resumen.hechos} completados · ${resumen.enCurso} en progreso · ${resumen.porVer} pendientes`
               : "Cargando progreso…"}
           </p>
-          {listo && hayProgreso ? (
-            <button
-              type="button"
-              className="s-link s-mono text-sm"
-              onClick={() => {
-                if (
-                  window.confirm(
-                    "¿Borrar todo el progreso del temario Java en este dispositivo?",
-                  )
-                ) {
-                  borrarTodo();
-                }
-              }}
-            >
-              Borrar progreso de este dispositivo
-            </button>
-          ) : (
+          <div className="s-java-progreso-resumen-acciones">
             <Link href="/cookies" className="s-link s-mono text-sm">
               Cómo se guarda
             </Link>
-          )}
+            {listo && hayProgreso ? (
+              <button
+                type="button"
+                className="s-link s-mono text-sm"
+                onClick={() => {
+                  if (
+                    window.confirm(
+                      "¿Borrar todo el progreso del temario Java en este dispositivo?",
+                    )
+                  ) {
+                    borrarTodo();
+                  }
+                }}
+              >
+                Borrar progreso de este dispositivo
+              </button>
+            ) : null}
+          </div>
         </div>
 
         <div className="mt-4">
           <JavaTemarioFiltro value={ev} onChange={seleccionar}>
-            <div className="s-java-capitulos flex flex-col gap-12">
-              {gruposEv.length === 0 ? (
-                <p className="s-muted text-base">
-                  Sin temas en esta evaluación.
-                </p>
-              ) : (
-                gruposEv.map((grupo, index) => {
-                  const capId = `titulo-capitulo-${ev}-${index}`;
-                  return (
-                    <section
-                      key={grupo.titulo}
-                      className="s-java-capitulo"
-                      aria-labelledby={capId}
-                    >
-                      <header className="s-java-cap-head">
-                        <span className="s-java-cap-num" aria-hidden="true">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <h3 id={capId} className="s-java-cap-title">
-                          {grupo.titulo}
-                        </h3>
-                      </header>
-                      <TemarioCamino
-                        slugAsignatura={slug}
-                        temas={grupo.temas}
-                        estadoDe={estadoDe}
-                        onCiclar={ciclar}
-                      />
-                    </section>
-                  );
-                })
-              )}
-            </div>
+            {gruposEv.length === 0 ? (
+              <p className="s-muted text-base">Sin temas en esta evaluación.</p>
+            ) : (
+              <div className="s-java-diagrama flex flex-col gap-10">
+                {gruposEv.map((grupo) => (
+                  <section
+                    key={grupo.titulo}
+                    className="s-java-diagrama-grupo"
+                    aria-label={grupo.titulo}
+                  >
+                    <h3 className="s-muted s-mono text-sm uppercase tracking-wider">
+                      {etiquetaUt(grupo)}
+                    </h3>
+                    <TemarioMapaNodos
+                      slugAsignatura={slug}
+                      temas={grupo.temas}
+                      estadoDe={estadoDe}
+                      onCiclar={ciclar}
+                    />
+                  </section>
+                ))}
+              </div>
+            )}
           </JavaTemarioFiltro>
         </div>
       </SiteBand>

@@ -83,7 +83,7 @@ export const java: readonly Pregunta[] = [
   },
   {
     id: "java-ut1-t-string",
-    tema: "Tipos, variables y conversión",
+    tema: "Variables y tipos",
     tipo: "teoria",
     enunciado: "¿Cuál de estas declaraciones guarda el texto Hola?",
     opciones: [
@@ -98,7 +98,7 @@ export const java: readonly Pregunta[] = [
   },
   {
     id: "java-ut1-p-pi",
-    tema: "Tipos, variables y conversión",
+    tema: "Variables y tipos",
     tipo: "practica",
     enunciado:
       "En U02_CasteoTipos, valorPI vale 3.1416 y se hace (int) valorPI. ¿Qué se imprime en «El valor de PI convertido en entero se ve asi: »?",
@@ -114,7 +114,7 @@ export const java: readonly Pregunta[] = [
   },
   {
     id: "java-ut1-p-cast",
-    tema: "Tipos, variables y conversión",
+    tema: "Variables y tipos",
     tipo: "practica",
     enunciado: "double valorPI = 3.1416; ¿Qué imprime System.out.println((int) valorPI);?",
     opciones: [
@@ -129,7 +129,7 @@ export const java: readonly Pregunta[] = [
   },
   {
     id: "java-ut1-p-char",
-    tema: "Tipos, variables y conversión",
+    tema: "Variables y tipos",
     tipo: "practica",
     enunciado: "char letra = 'A'; ¿Qué representa (int) letra?",
     opciones: [

@@ -11,6 +11,8 @@ type Props = {
   onCiclar: () => void;
   /** Título del tema para aria. */
   temaTitulo: string;
+  /** Muestra el estado en texto junto al icono. */
+  conEtiqueta?: boolean;
 };
 
 function IconoMarca({ estado }: { estado: ProgresoEstado }) {
@@ -40,13 +42,24 @@ function IconoMarca({ estado }: { estado: ProgresoEstado }) {
 }
 
 /**
- * Botón que cicla unset → learning → done → unset.
+ * Botón que cicla pendiente → en progreso → completado → pendiente.
  */
-export function ProgresoMarca({ estado, onCiclar, temaTitulo }: Props) {
+export function ProgresoMarca({
+  estado,
+  onCiclar,
+  temaTitulo,
+  conEtiqueta = false,
+}: Props) {
   return (
     <button
       type="button"
-      className={`s-java-marca s-java-marca--${estado}`}
+      className={[
+        "s-java-marca",
+        `s-java-marca--${estado}`,
+        conEtiqueta ? "s-java-marca--etiqueta" : null,
+      ]
+        .filter(Boolean)
+        .join(" ")}
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -56,7 +69,23 @@ export function ProgresoMarca({ estado, onCiclar, temaTitulo }: Props) {
       title={`${labelEstado(estado)}. ${labelCiclo(estado)}.`}
     >
       <IconoMarca estado={estado} />
-      <span className="sr-only">{labelEstado(estado)}</span>
+      {conEtiqueta ? (
+        <span className="s-java-marca-texto">{labelEstado(estado)}</span>
+      ) : (
+        <span className="sr-only">{labelEstado(estado)}</span>
+      )}
     </button>
+  );
+}
+
+/** Iconos de la leyenda (sin botón). */
+export function ProgresoMarcaIcono({ estado }: { estado: ProgresoEstado }) {
+  return (
+    <span
+      className={`s-java-marca s-java-marca--leyenda s-java-marca--${estado}`}
+      aria-hidden
+    >
+      <IconoMarca estado={estado} />
+    </span>
   );
 }

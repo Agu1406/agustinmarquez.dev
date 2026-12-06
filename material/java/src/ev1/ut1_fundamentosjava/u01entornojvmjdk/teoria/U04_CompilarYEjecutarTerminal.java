@@ -1,65 +1,61 @@
 package ev1.ut1_fundamentosjava.u01entornojvmjdk.teoria;
 /**
- * OBJETIVO: Compilar y ejecutar un programa Java desde la terminal con {@code javac} y
- * {@code java}, y reconocer los errores más comunes de principiante. El IDE hace esto por ti con un
- * botón; aquí vemos qué pasa por debajo.
+ * OBJETIVO: Compilar y ejecutar desde la terminal con {@code javac} y {@code java},
+ * y reconocer errores típicos de principiante. El IDE lo hace con un botón; aquí
+ * vemos qué ocurre por debajo.
  *
+ * CONTENIDO: Un {@code .java} es texto. La JVM no lo ejecuta directamente: primero
+ * se compila a bytecode ({@code .class}) y después se lanza.
  *
- * CONTENIDO: Un archivo {@code .java} es texto que escribimos nosotros. La JVM no lo
- * entiende directamente: antes hay que compilarlo a bytecode ({@code .class}) y después
- * ejecutarlo.
+ * - {@code javac}: compilador del JDK. Convierte {@code .java} en {@code .class}.
+ * Necesita la ruta del archivo con extensión {@code .java}.
+ * - {@code java}: lanza la JVM. Necesita el nombre de la clase (con paquete), sin
+ * extensión.
  *
- * 
- * - {@code javac}: compilador del JDK. Convierte {@code .java} en {@code .class}. Necesita la
- * ruta del archivo y la extensión {@code .java}.
- * - {@code java}: lanza la JVM y ejecuta la clase. Necesita el nombre de la clase
- * (con su paquete), sin extensión.
- * 
+ * Comprobar el entorno en cualquier terminal:
  *
- * Comprobar el entorno: (en una terminal cualquiera):
- * 
  * java -version
  * javac -version
- * 
- * Si {@code javac} no se reconoce, tienes JVM pero no JDK, o el JDK no está en el {@code PATH}.
  *
- * Opción A: compilar desde la carpeta {@code src} (la que contiene {@code ev1}). Es la más
- * simple porque la ruta del archivo coincide con la línea {@code package}:
- * 
+ * Si {@code javac} no se reconoce, tienes JVM pero no JDK, o el JDK no está en el
+ * {@code PATH}.
+ *
+ * Opción A: compilar desde {@code src} (la carpeta que contiene {@code ev1}). La
+ * ruta del archivo coincide con la línea {@code package}:
+ *
  * cd material/java/src
  * javac ev1/ut1_fundamentosjava/u01entornojvmjdk/teoria/U04_CompilarYEjecutarTerminal.java
  * java ev1.ut1_fundamentosjava.u01entornojvmjdk.teoria.U04_CompilarYEjecutarTerminal
- * 
- * Fíjate: al compilar se escriben barras ({@code /}) porque es una ruta de archivo; al ejecutar se
- * escriben puntos ({@code .}) porque es el nombre completo de la clase (paquete + clase).
- * El {@code .class} queda junto al {@code .java}.
  *
- * Opción B: carpeta de salida con {@code -d}. Para no mezclar {@code .class} con el código
- * fuente, indicamos dónde dejarlos y luego decimos a {@code java} dónde buscarlos con
- * {@code -cp} (classpath):
- * 
+ * Al compilar usas barras ({@code /}, ruta de archivo); al ejecutar, puntos
+ * ({@code .}, nombre completo de la clase). El {@code .class} queda junto al
+ * {@code .java}.
+ *
+ * Opción B: carpeta de salida con {@code -d}. Evita mezclar {@code .class} con el
+ * código fuente; luego {@code -cp} indica a {@code java} dónde buscar:
+ *
  * cd material/java/src
  * javac -d ../out ev1/ut1_fundamentosjava/u01entornojvmjdk/teoria/U04_CompilarYEjecutarTerminal.java
  * java -cp ../out ev1.ut1_fundamentosjava.u01entornojvmjdk.teoria.U04_CompilarYEjecutarTerminal
- * 
- * {@code javac -d} crea dentro de {@code out} las carpetas del paquete automáticamente.
  *
- * Errores comunes: 
- * 
- * - {@code 'javac' no se reconoce como un comando}: JDK sin instalar o fuera del {@code PATH}.
- * - {@code error: file not found}: estás en otra carpeta o la ruta del {@code .java} está mal.
- * - {@code class X is public, should be declared in a file named X.java}: el nombre de la clase
- * pública no coincide con el del archivo (mayúsculas incluidas).
- * - {@code error: ';' expected} o {@code reached end of file while parsing}: falta un punto y coma
- * o una llave de cierre.
- * - {@code Could not find or load main class}: ejecutaste con extensión ({@code .class}), sin el
- * paquete, o desde una carpeta equivocada. Revisa que uses el nombre completo con puntos.
- * - {@code NoSuchMethodError: main}: el {@code main} no está escrito exactamente como
- * {@code public static void main(String[] args)}.
- * 
+ * {@code javac -d} crea dentro de {@code out} las carpetas del paquete.
  *
- * Recuerda: aún no hace falta entender {@code public} ni {@code static}; memoriza la estructura
- * y úsala siempre igual.
+ * Errores comunes:
+ *
+ * - {@code 'javac' no se reconoce como un comando}: JDK sin instalar o fuera del
+ * {@code PATH}.
+ * - {@code error: file not found}: carpeta equivocada o ruta del {@code .java} mal.
+ * - {@code class X is public, should be declared in a file named X.java}: el nombre
+ * de la clase pública no coincide con el del archivo (mayúsculas incluidas).
+ * - {@code error: ';' expected} o {@code reached end of file while parsing}: falta
+ * un punto y coma o una llave de cierre.
+ * - {@code Could not find or load main class}: ejecutaste con extensión, sin
+ * paquete, o desde otra carpeta. Usa el nombre completo con puntos.
+ * - {@code NoSuchMethodError: main}: el {@code main} no está escrito exactamente
+ * como {@code public static void main(String[] args)}.
+ *
+ * Aún no hace falta entender {@code public} ni {@code static}; memoriza la
+ * estructura y úsala siempre igual.
  *
  * @author Agustin. A. Marquez. Pina
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>

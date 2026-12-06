@@ -1,16 +1,15 @@
 package ev1.ut1_fundamentosjava.u01entornojvmjdk.teoria;
 /**
- * OBJETIVO: Reconocer las líneas mínimas de un programa Java ({@code public class …}
- * y {@code public static void main(String[] args)}) aunque aún no dominemos cada palabra clave.
+ * OBJETIVO: Reconocer las líneas mínimas de un programa Java ({@code public class}
+ * y {@code public static void main}) aunque aún no dominemos cada palabra.
  *
+ * - {@code public class U02_Programa2}: la clase agrupa el código; su nombre debe
+ * coincidir con el del archivo {@code .java}.
+ * - {@code public static void main(String[] args)}: punto de entrada. Memoriza esta
+ * firma; la reutilizarás en casi todos los programas.
+ * - {@code System.out.println(...)}: escribe texto en la consola.
  *
- * - {@code public class U02_Programa2}: {@code class} es la unidad que agrupa el código; el nombre
- * coincide con el archivo.
- * - {@code public static void main(String[] args)}: punto de entrada del programa; apréndelo de
- * memoria por ahora.
- * - {@code System.out.println(...)}: imprime texto en consola.
- * 
- * La línea {@code package} se explicará más adelante; de momento puedes ignorarla.
+ * La línea {@code package} se verá más adelante; de momento puedes ignorarla.
  *
  * @author Agustin. A. Marquez. Pina
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>

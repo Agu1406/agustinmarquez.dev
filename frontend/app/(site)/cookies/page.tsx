@@ -4,6 +4,7 @@ import LegalPage from "../../components/LegalPage";
 import { buildPageMetadata } from "../../lib/seo";
 import { SITE } from "../../lib/site";
 import { PROGRESO_JAVA_KEY } from "../../lib/teoria/progresoLocal";
+import { TEMARIO_RAIL_KEY } from "../../lib/teoria/temarioRail";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Política de cookies",
@@ -79,18 +80,23 @@ export default function Cookies() {
         <Link href="/clases/java#temas-java" className="s-link">
           /clases/java
         </Link>{" "}
-        puedes marcar cada tema como no visto, en curso o hecho. Ese progreso
-        se guarda solo en tu navegador con{" "}
+        puedes marcar cada tema como pendiente, en progreso o completado. Ese
+        progreso se guarda solo en tu navegador con{" "}
         <code>localStorage</code> (clave <code>{PROGRESO_JAVA_KEY}</code>). No
-        es una cookie
-        HTTP, no se envía al servidor y no se usa para analítica ni
-        publicidad. Sirve para que el camino del temario recuerde lo que ya
+        es una cookie HTTP, no se envía al servidor y no se usa para analítica
+        ni publicidad. Sirve para que el camino del temario recuerde lo que ya
         marcaste en este dispositivo.
       </p>
       <p>
         Puedes borrarlo con el enlace «Borrar progreso de este dispositivo» en
         la sección Temas, o borrando los datos de este sitio desde los ajustes
         del navegador.
+      </p>
+      <p>
+        Al leer un apunte, el panel lateral del temario (abierto o cerrado) se
+        recuerda en este dispositivo con <code>localStorage</code> (clave{" "}
+        <code>{TEMARIO_RAIL_KEY}</code>). Es solo una preferencia de interfaz;
+        no se envía al servidor ni se usa para analítica.
       </p>
 
       <h2>Cómo gestionar las cookies</h2>

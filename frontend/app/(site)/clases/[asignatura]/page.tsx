@@ -176,6 +176,7 @@ export default async function ClasePage({ params }: Props) {
               idPrefix="java-consulta"
               asignatura="java"
               headingId="titulo-consulta-java"
+              title="Consulta sobre clases de Java"
             />
           </section>
         </SiteBand>

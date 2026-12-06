@@ -74,8 +74,9 @@ export default function Privacidad() {
           <Link href="/clases/java#temas-java" className="s-link">
             /clases/java
           </Link>{" "}
-          puedes marcar temas como no visto, en curso o hecho. Ese estado se
-          guarda solo en tu dispositivo (<code>localStorage</code>); no se
+          puedes marcar temas como pendiente, en progreso o completado, y el
+          panel lateral del temario recuerda si estaba abierto o cerrado. Eso
+          se guarda solo en tu dispositivo (<code>localStorage</code>); no se
           envía a este servidor ni a terceros. Detalles en la{" "}
           <Link href="/cookies" className="s-link">
             política de cookies

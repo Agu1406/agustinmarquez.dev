@@ -1,14 +1,14 @@
 package ev1.ut1_fundamentosjava.u01entornojvmjdk.teoria;
 /**
- * OBJETIVO: Diferenciar JVM y JDK al instalar Java, y ejecutar un primer
- * {@code System.out.println} para comprobar que el entorno funciona.
+ * OBJETIVO: Distinguir JVM y JDK al instalar Java, y comprobar el entorno con un
+ * primer {@code System.out.println}.
  *
+ * - JVM (Java Virtual Machine): ejecuta el bytecode y lo adapta a tu sistema.
+ * - JDK (Java Development Kit): incluye el compilador y las herramientas para crear
+ * programas. Con el JDK también puedes ejecutar (lleva la JVM).
+ * - Quien solo usa programas Java suele bastarle la JVM; nosotros necesitamos el JDK.
  *
- * - JVM (Java Virtual Machine): ejecuta bytecode y traduce el programa para el sistema.
- * - JDK (Java Development Kit): compila, depura y permite crear aplicaciones Java.
- * 
- * El usuario final suele bastarle con la JVM; nosotros necesitamos JDK (y con el JDK ya ejecutamos
- * y compilamos). La línea {@code package} se explicará más adelante; de momento puedes ignorarla.
+ * La línea {@code package} organiza carpetas; de momento puedes ignorarla.
  *
  * @author Agustin. A. Marquez. Pina
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>

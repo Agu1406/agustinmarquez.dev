@@ -1,13 +1,12 @@
 package ev1.ut1_fundamentosjava.u01entornojvmjdk.teoria;
 /**
- * OBJETIVO: Entender que las llaves {@code {} } delimitan bloques de código y practicar
- * varios {@code System.out.println} dentro del {@code main}.
+ * OBJETIVO: Ver que las llaves {@code { }} delimitan bloques y practicar varios
+ * {@code System.out.println} dentro del {@code main}.
  *
- *
- * CONTENIDO: Todos los bloques tiene inicio y fin. En Java, {@code { } } abren y cierran el
- * cuerpo de la clase y la función {@code main}. Solo se ejecuta lo que está dentro de esas llaves;
- * el JavaDoc y otros comentarios no forman parte del bytecode. Puedes usar tantos
- * {@code println} como necesites, cada uno en su propia línea de código.
+ * CONTENIDO: Todo bloque tiene inicio y fin. En Java, {@code { }} abren y cierran
+ * el cuerpo de la clase y del {@code main}. Solo se ejecuta lo que está dentro;
+ * el JavaDoc y los comentarios no forman parte del bytecode. Puedes usar tantos
+ * {@code println} como necesites, cada uno en su línea.
  *
  * @author Agustin. A. Marquez. Pina
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>

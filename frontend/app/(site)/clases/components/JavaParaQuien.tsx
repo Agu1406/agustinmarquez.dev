@@ -11,7 +11,7 @@ export function JavaParaQuien() {
         id="titulo-para-quien-java"
         className="s-muted s-mono text-sm uppercase tracking-wider"
       >
-        Para quién
+        Para quién son las clases de Java
       </h2>
       <p className="s-muted mt-3 max-w-xl text-lg leading-relaxed">
         Son clases particulares online impartidas por {LEGAL.titular} desde

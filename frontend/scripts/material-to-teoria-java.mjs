@@ -25,7 +25,7 @@ const META = {
   },
   u02tiposvariablesconversion: {
     slug: "tipos-variables-conversion",
-    titulo: "Tipos, variables y conversión",
+    titulo: "Variables y tipos",
     unidad: "UT1 · Elementos de un programa",
     evaluacion: "EV1",
     nivel: "Principiante",

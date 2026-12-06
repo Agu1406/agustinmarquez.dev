@@ -74,15 +74,15 @@ export function cicloEstado(actual: ProgresoEstado): ProgresoEstado {
 }
 
 export function labelCiclo(actual: ProgresoEstado): string {
-  if (actual === "unset") return "Marcar como en curso";
-  if (actual === "learning") return "Marcar como hecho";
-  return "Marcar como no visto";
+  if (actual === "unset") return "Pasar a en progreso";
+  if (actual === "learning") return "Pasar a completado";
+  return "Pasar a pendiente";
 }
 
 export function labelEstado(estado: ProgresoEstado): string {
-  if (estado === "learning") return "En curso";
-  if (estado === "done") return "Hecho";
-  return "No visto";
+  if (estado === "learning") return "En progreso";
+  if (estado === "done") return "Completado";
+  return "Pendiente";
 }
 
 export function contarProgreso(
@@ -98,4 +98,22 @@ export function contarProgreso(
   }
   const total = slugs.length;
   return { hechos, enCurso, porVer: total - hechos - enCurso, total };
+}
+
+/** Agregado para nodo UT: todos done → done; algún learning → learning; si no → unset. */
+export function estadoAgregado(
+  slugs: readonly string[],
+  mapa: ProgresoMapa,
+): ProgresoEstado {
+  if (slugs.length === 0) return "unset";
+  let hechos = 0;
+  let enCurso = 0;
+  for (const slug of slugs) {
+    const e = getEstado(mapa, slug);
+    if (e === "done") hechos += 1;
+    else if (e === "learning") enCurso += 1;
+  }
+  if (hechos === slugs.length) return "done";
+  if (enCurso > 0) return "learning";
+  return "unset";
 }

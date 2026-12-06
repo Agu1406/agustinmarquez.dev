@@ -17,8 +17,8 @@ export const temarioJava: TeoriaTemario = {
       slug: "entorno-jvm-jdk",
       orden: 1,
       titulo: "Entorno, JVM y JDK",
-      resumen: "Diferenciar JVM y JDK al instalar Java, y ejecutar un primer\nSystem.out.println para comprobar que el entorno funciona.",
-      lecturaMin: 16,
+      resumen: "Distinguir JVM y JDK al instalar Java, y comprobar el entorno con un\nprimer System.out.println.",
+      lecturaMin: 15,
       bloques: [
         {
           kind: "h3",
@@ -26,19 +26,19 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "Diferenciar JVM y JDK al instalar Java, y ejecutar un primer\nSystem.out.println para comprobar que el entorno funciona.",
+          texto: "Distinguir JVM y JDK al instalar Java, y comprobar el entorno con un\nprimer System.out.println.",
         },
         {
           kind: "p",
-          texto: "JVM (Java Virtual Machine): ejecuta bytecode y traduce el programa para el sistema.",
+          texto: "JVM (Java Virtual Machine): ejecuta el bytecode y lo adapta a tu sistema.",
         },
         {
           kind: "p",
-          texto: "JDK (Java Development Kit): compila, depura y permite crear aplicaciones Java.",
+          texto: "JDK (Java Development Kit): incluye el compilador y las herramientas para crear",
         },
         {
           kind: "p",
-          texto: "El usuario final suele bastarle con la JVM; nosotros necesitamos JDK (y con el JDK ya ejecutamos y compilamos). La línea package se explicará más adelante; de momento puedes ignorarla.",
+          texto: "Quien solo usa programas Java suele bastarle la JVM; nosotros necesitamos el JDK.",
         },
         {
           kind: "code",
@@ -55,19 +55,19 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "Reconocer las líneas mínimas de un programa Java (public class …\ny public static void main(String[] args)) aunque aún no dominemos cada palabra clave.",
+          texto: "Reconocer las líneas mínimas de un programa Java (public class\ny public static void main) aunque aún no dominemos cada palabra.",
         },
         {
           kind: "p",
-          texto: "public class U02_Programa2: class es la unidad que agrupa el código; el nombre",
+          texto: "public class U02_Programa2: la clase agrupa el código; su nombre debe",
         },
         {
           kind: "p",
-          texto: "public static void main(String[] args): punto de entrada del programa; apréndelo de",
+          texto: "public static void main(String[] args): punto de entrada. Memoriza esta",
         },
         {
           kind: "p",
-          texto: "System.out.println(...): imprime texto en consola.",
+          texto: "System.out.println(...): escribe texto en la consola.",
         },
         {
           kind: "code",
@@ -84,11 +84,11 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "Entender que las llaves { } delimitan bloques de código y practicar\nvarios System.out.println dentro del main.",
+          texto: "Ver que las llaves { } delimitan bloques y practicar varios\nSystem.out.println dentro del main.",
         },
         {
           kind: "p",
-          texto: "CONTENIDO: Todos los bloques tiene inicio y fin. En Java, { } abren y cierran el cuerpo de la clase y la función main. Solo se ejecuta lo que está dentro de esas llaves; el JavaDoc y otros comentarios no forman parte del bytecode. Puedes usar tantos println como necesites, cada uno en su propia línea de código.",
+          texto: "CONTENIDO: Todo bloque tiene inicio y fin. En Java, { } abren y cierran el cuerpo de la clase y del main. Solo se ejecuta lo que está dentro; el JavaDoc y los comentarios no forman parte del bytecode. Puedes usar tantos println como necesites, cada uno en su línea.",
         },
         {
           kind: "code",
@@ -106,19 +106,19 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "Compilar y ejecutar un programa Java desde la terminal con javac y\njava, y reconocer los errores más comunes de principiante. El IDE hace esto por ti con un\nbotón; aquí vemos qué pasa por debajo.",
+          texto: "Compilar y ejecutar desde la terminal con javac y java,\ny reconocer errores típicos de principiante. El IDE lo hace con un botón; aquí\nvemos qué ocurre por debajo.",
         },
         {
           kind: "p",
-          texto: "javac: compilador del JDK. Convierte .java en .class. Necesita la",
+          texto: "javac: compilador del JDK. Convierte .java en .class.",
         },
         {
           kind: "p",
-          texto: "java: lanza la JVM y ejecuta la clase. Necesita el nombre de la clase",
+          texto: "java: lanza la JVM. Necesita el nombre de la clase (con paquete), sin",
         },
         {
           kind: "p",
-          texto: "'javac' no se reconoce como un comando: JDK sin instalar o fuera del PATH.",
+          texto: "'javac' no se reconoce como un comando: JDK sin instalar o fuera del",
         },
         {
           kind: "code",
@@ -280,7 +280,7 @@ export const temarioJava: TeoriaTemario = {
       nivel: "Principiante",
       slug: "tipos-variables-conversion",
       orden: 2,
-      titulo: "Tipos, variables y conversión",
+      titulo: "Variables y tipos",
       resumen: "Declarar los ocho tipos primitivos de Java mostrando el rango\nde los numericos (minimo y maximo) y un ejemplo de char y boolean.",
       lecturaMin: 17,
       bloques: [

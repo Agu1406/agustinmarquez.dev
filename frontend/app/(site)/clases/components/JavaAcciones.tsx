@@ -30,7 +30,7 @@ export function JavaAcciones({ acciones }: Props) {
         id="titulo-java-acciones"
         className="s-muted s-mono text-sm uppercase tracking-wider"
       >
-        Qué puedes hacer
+        Qué puedes hacer en estas clases de Java
       </h2>
       <ProcesoStepList
         titleAs="h3"
