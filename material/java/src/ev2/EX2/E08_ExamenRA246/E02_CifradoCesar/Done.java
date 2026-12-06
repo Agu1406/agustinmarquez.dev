@@ -1,5 +1,7 @@
 package ev2.EX2.E08_ExamenRA246.E02_CifradoCesar;
+
 import java.util.Scanner;
+
 /**
  * César — resuelto.
  *
@@ -12,35 +14,75 @@ import java.util.Scanner;
 public class Done {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int desplazamiento = teclado.nextInt();
-        teclado.nextLine();
-        String mensaje = teclado.nextLine();
-        StringBuilder cifrado = new StringBuilder();
-        int cambiadas = 0;
-        int posicion = 0;
-        char letra;
-        int base;
-        int offset;
-        int shift = ((desplazamiento % 26) + 26) % 26;
+        int desplazamiento;
+        String cadena;
+        String cadenaCifrada;
+        int cambiadas;
+        int posicion;
+        char caracter;
+        int indice;
+        int nuevo;
+        String minusculas;
+        String mayusculas;
 
-        while (posicion < mensaje.length()) {
-            letra = mensaje.charAt(posicion);
-            if (letra >= 'a' && letra <= 'z') {
-                base = 'a';
-                offset = (letra - base + shift) % 26;
-                cifrado.append((char) (base + offset));
-                cambiadas++;
-            } else if (letra >= 'A' && letra <= 'Z') {
-                base = 'A';
-                offset = (letra - base + shift) % 26;
-                cifrado.append((char) (base + offset));
-                cambiadas++;
-            } else {
-                cifrado.append(letra);
-            }
-            posicion++;
+        minusculas = "abcdefghijklmnopqrstuvwxyz";
+        mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+        // 1) Leer el número de posiciones a mover (puede ser negativo o > 26).
+        desplazamiento = teclado.nextInt();
+        // Tras nextInt queda un salto de línea en el buffer; lo consumimos.
+        teclado.nextLine();
+        // 2) Leer el mensaje completo (puede tener espacios).
+        cadena = teclado.nextLine();
+
+        cadenaCifrada = "";
+        cambiadas = 0;
+
+        /*
+         * Dejamos el desplazamiento entre 0 y 25 restando o sumando 26.
+         * Ejemplo: 29 → 3; -1 → 25.
+         */
+        while (desplazamiento > 25) {
+            desplazamiento = desplazamiento - 26;
         }
-        System.out.println("Cifrado: " + cifrado);
+        while (desplazamiento < 0) {
+            desplazamiento = desplazamiento + 26;
+        }
+
+        // Recorremos la cadena carácter a carácter (índices 0, 1, 2, …).
+        for (posicion = 0; posicion < cadena.length(); posicion++) {
+            caracter = cadena.charAt(posicion);
+
+            // ¿Está en minúsculas? indexOf devuelve -1 si no la encuentra.
+            indice = minusculas.indexOf(caracter);
+            if (indice >= 0) {
+                nuevo = indice + desplazamiento;
+                // Si nos pasamos de la z, volvemos al principio.
+                if (nuevo >= 26) {
+                    nuevo = nuevo - 26;
+                }
+                cadenaCifrada = cadenaCifrada + minusculas.charAt(nuevo);
+                cambiadas = cambiadas + 1;
+
+            // ¿Está en mayúsculas?
+            } else {
+                indice = mayusculas.indexOf(caracter);
+                if (indice >= 0) {
+                    nuevo = indice + desplazamiento;
+                    if (nuevo >= 26) {
+                        nuevo = nuevo - 26;
+                    }
+                    cadenaCifrada = cadenaCifrada + mayusculas.charAt(nuevo);
+                    cambiadas = cambiadas + 1;
+
+                // Espacio, coma, ñ, número… se deja igual.
+                } else {
+                    cadenaCifrada = cadenaCifrada + caracter;
+                }
+            }
+        }
+
+        System.out.println("Cifrado: " + cadenaCifrada);
         System.out.println("Letras cambiadas: " + cambiadas);
     }
 }

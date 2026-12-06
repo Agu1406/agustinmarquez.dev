@@ -1,13 +1,16 @@
 package ev2.EX2.E08_ExamenRA246.E03_InventarioTienda;
+
 import java.util.Locale;
 import java.util.Scanner;
+
 /**
  * Inventario — resuelto.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio
+ *      GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Done {
@@ -46,7 +49,8 @@ public class Done {
                 if (encontrado == null) {
                     System.out.println("No existe el producto " + partes[1]);
                 } else if (!encontrado.vender(Integer.parseInt(partes[2]))) {
-                    System.out.println("Stock insuficiente de " + partes[1] + " (quedan " + encontrado.getStock() + ")");
+                    System.out
+                            .println("Stock insuficiente de " + partes[1] + " (quedan " + encontrado.getStock() + ")");
                 }
             } else if (partes[0].equals("R")) {
                 if (encontrado == null) {
@@ -59,7 +63,8 @@ public class Done {
         }
         indice = 0;
         while (indice < cantidad) {
-            System.out.printf(Locale.US, "%s: %d unidades · %.2f €%n", lista[indice].getCodigo(), lista[indice].getStock(), lista[indice].valor());
+            System.out.printf(Locale.US, "%s: %d unidades · %.2f €%n", lista[indice].getCodigo(),
+                    lista[indice].getStock(), lista[indice].valor());
             valorTotal += lista[indice].valor();
             indice++;
         }
