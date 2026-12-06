@@ -4,8 +4,17 @@ import {
   parseJavaDocTeoria,
   type ExplicacionTeoria,
 } from "./parseJavaDocTeoria";
+import {
+  partesNombreMaterial,
+  tituloEjercicioLegible,
+} from "./titulosMaterial";
 
 export type { ExplicacionTeoria };
+export {
+  etiquetaTeoriaLegible,
+  partesNombreMaterial,
+  tituloEjercicioLegible,
+} from "./titulosMaterial";
 
 export type MaterialArchivo = {
   nombre: string;
@@ -18,6 +27,10 @@ export type MaterialArchivo = {
 
 export type MaterialEjercicioPar = {
   id: string;
+  /** «Ejercicio N: Título legible». */
+  titulo: string;
+  /** OBJETIVO del JavaDoc del pendiente. */
+  objetivo: string;
   pendiente: MaterialArchivo;
   resuelto?: MaterialArchivo;
 };
@@ -146,8 +159,11 @@ function cargarEjercicios(
     const base = baseEjercicio(nombre);
     const absRes = resueltoPorBase.get(base);
     const resuelto = absRes ? leerArchivo(absRes, srcRoot) : undefined;
+    const explicacion = parseJavaDocTeoria(pendiente.codigo);
     pares.push({
       id: base,
+      titulo: tituloEjercicioLegible(base),
+      objetivo: explicacion.objetivo,
       pendiente,
       resuelto: resuelto ?? undefined,
     });
@@ -179,7 +195,7 @@ function cargarPracticas(
         : undefined;
       out.push({
         id: ent.name,
-        titulo: ent.name,
+        titulo: partesNombreMaterial(ent.name).titulo || ent.name,
         pendiente: pendiente ?? undefined,
         resuelto: resuelto ?? undefined,
         enunciadoPdf: false,
@@ -198,7 +214,7 @@ function cargarPracticas(
         : undefined;
       out.push({
         id: base,
-        titulo: base,
+        titulo: tituloEjercicioLegible(base),
         pendiente,
         resuelto: resuelto ?? undefined,
         enunciadoPdf: false,

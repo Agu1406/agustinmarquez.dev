@@ -20,23 +20,24 @@ package ev1.ut1_fundamentosjava.u01entornojvmjdk.teoria;
  * Si {@code javac} no se reconoce, tienes JVM pero no JDK, o el JDK no está en el
  * {@code PATH}.
  *
- * Opción A: compilar desde {@code src} (la carpeta que contiene {@code ev1}). La
- * ruta del archivo coincide con la línea {@code package}:
+ * Opción A: entra en la carpeta de este demo ({@code …/teoria}) y compila el
+ * {@code .java} con nombre corto. Al ejecutar usas el nombre completo de la
+ * clase (paquete con puntos):
  *
- * cd material/java/src
- * javac ev1/ut1_fundamentosjava/u01entornojvmjdk/teoria/U04_CompilarYEjecutarTerminal.java
+ * cd material/java/src/ev1/ut1_fundamentosjava/u01entornojvmjdk/teoria
+ * javac U04_CompilarYEjecutarTerminal.java
  * java ev1.ut1_fundamentosjava.u01entornojvmjdk.teoria.U04_CompilarYEjecutarTerminal
  *
- * Al compilar usas barras ({@code /}, ruta de archivo); al ejecutar, puntos
- * ({@code .}, nombre completo de la clase). El {@code .class} queda junto al
- * {@code .java}.
+ * Al compilar usas el fichero local; al ejecutar, puntos ({@code .}) y el
+ * paquete completo. El {@code .class} queda junto al {@code .java}.
  *
  * Opción B: carpeta de salida con {@code -d}. Evita mezclar {@code .class} con el
- * código fuente; luego {@code -cp} indica a {@code java} dónde buscar:
+ * código fuente; {@code -cp} indica a {@code java} dónde buscar. Desde
+ * {@code material/java}:
  *
- * cd material/java/src
- * javac -d ../out ev1/ut1_fundamentosjava/u01entornojvmjdk/teoria/U04_CompilarYEjecutarTerminal.java
- * java -cp ../out ev1.ut1_fundamentosjava.u01entornojvmjdk.teoria.U04_CompilarYEjecutarTerminal
+ * cd material/java
+ * javac -d out src/ev1/ut1_fundamentosjava/u01entornojvmjdk/teoria/U04_CompilarYEjecutarTerminal.java
+ * java -cp out ev1.ut1_fundamentosjava.u01entornojvmjdk.teoria.U04_CompilarYEjecutarTerminal
  *
  * {@code javac -d} crea dentro de {@code out} las carpetas del paquete.
  *

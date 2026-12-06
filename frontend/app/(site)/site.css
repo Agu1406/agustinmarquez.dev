@@ -1853,9 +1853,39 @@
 .site-theme .s-teoria-h3 {
   margin-top: 2rem;
   margin-bottom: 0.5rem;
-  font-size: 1.125rem;
+  font-size: 1.375rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.site-theme .s-tema-material-h2 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--s-text);
+}
+
+.site-theme .s-tema-material-h2--seccion {
+  font-size: clamp(1.75rem, 2.5vw, 2rem);
+  text-align: center;
+}
+
+.site-theme .s-tema-material-h2--demo {
+  margin-top: 0.35rem;
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+  text-align: left;
+}
+
+.site-theme .s-tema-material-lead {
+  text-align: center;
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.site-theme .s-band-dark .s-tema-material-h2 {
+  color: var(--s-header-fg);
 }
 
 .site-theme .s-teoria-ol {
@@ -2020,6 +2050,23 @@
   accent-color: var(--s-accent);
 }
 
+.site-theme .s-material-descarga-details summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--s-muted);
+}
+
+.site-theme .s-band-dark .s-material-descarga-details summary {
+  color: var(--s-muted-on-dark);
+}
+
 .site-theme .s-band-dark .s-monaco-vista-chrome {
   border-color: var(--s-header-line);
 }
@@ -2034,6 +2081,12 @@
   font-size: 0.875rem;
   line-height: 1.55;
   tab-size: 4;
+}
+
+.site-theme .s-teoria pre.s-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: visible;
 }
 
 .site-theme .s-nota {
@@ -2283,6 +2336,7 @@
 .site-theme .s-tema-material-anclas-list {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem 1.25rem;
   list-style: none;
   margin: 0;

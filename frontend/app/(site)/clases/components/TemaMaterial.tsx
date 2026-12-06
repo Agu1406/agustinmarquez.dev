@@ -4,7 +4,11 @@ import type {
   MaterialArchivo,
   MaterialPaquete,
 } from "../../../lib/teoria/materialJava";
-import { contarPacks } from "../../../lib/teoria/materialJava";
+import {
+  contarPacks,
+  etiquetaTeoriaLegible,
+  partesNombreMaterial,
+} from "../../../lib/teoria/materialJava";
 import { MaterialCodigo } from "./MaterialCodigo";
 import { MaterialDescargaPacks } from "./MaterialDescargaPacks";
 
@@ -17,10 +21,6 @@ function idTeoria(archivo: MaterialArchivo): string {
   return `material-teoria-${base.replace(/[^a-z0-9]+/g, "-")}`;
 }
 
-function etiquetaTeoria(nombre: string): string {
-  return nombre.replace(/\.java$/i, "").replace(/_/g, " ");
-}
-
 /** Alterna clara/oscura; fuerza la última franja clara. */
 function esOscura(indice: number, total: number): boolean {
   if (total <= 0) return false;
@@ -30,44 +30,36 @@ function esOscura(indice: number, total: number): boolean {
 }
 
 /**
- * Franja padre (anclas) + franjas de teoría + descarga + ejercicios + prácticas.
+ * Franja intro (anclas + descarga compacta) + teoría + ejercicios + prácticas.
  */
 export function TemaMaterial({ paquete }: Props) {
   const conteos = contarPacks(paquete);
   const hayAlgoDescargable = Object.values(conteos).some((n) => n > 0);
 
-  /** Tras la teoría si hay U0N. Si no hay teoría, el CTA va en ejercicios. */
-  const franjaDescargaTrasTeoria =
-    hayAlgoDescargable && paquete.teoria.length > 0;
-  const totalHijas =
-    paquete.teoria.length + (franjaDescargaTrasTeoria ? 1 : 0) + 2;
-  const indiceDescarga = paquete.teoria.length;
-  const indiceEjercicios =
-    paquete.teoria.length + (franjaDescargaTrasTeoria ? 1 : 0);
+  /** Intro + demos de teoría + ejercicios + prácticas. */
+  const totalHijas = paquete.teoria.length + 2;
+  const indiceEjercicios = paquete.teoria.length;
   const indicePracticas = indiceEjercicios + 1;
 
   return (
     <div className="s-tema-material">
       <SiteBand id="material" labelledBy="titulo-material" className="scroll-mt-16">
-        <h2
-          id="titulo-material"
-          className="s-muted s-mono text-sm uppercase tracking-wider"
-        >
+        <h2 id="titulo-material" className="s-tema-material-h2 s-tema-material-h2--seccion">
           Material del tema
         </h2>
-        <p className="s-muted mt-2 text-sm leading-relaxed">
+        <p className="s-muted mt-3 text-sm leading-relaxed s-tema-material-lead">
           Código y enunciados de este U0X. Cada bloque de teoría es una franja.
-          Al final puedes elegir qué descargar.
+          Abajo puedes descargar pendientes u otros packs.
         </p>
         <ul className="s-tema-material-anclas-list mt-5">
           {paquete.teoria.map((archivo) => (
             <li key={archivo.rel}>
-              <a className="s-link s-mono text-sm" href={`#${idTeoria(archivo)}`}>
-                {etiquetaTeoria(archivo.nombre)}
+              <a className="s-link text-sm" href={`#${idTeoria(archivo)}`}>
+                {etiquetaTeoriaLegible(archivo.nombre)}
               </a>
             </li>
           ))}
-          {franjaDescargaTrasTeoria ? (
+          {hayAlgoDescargable ? (
             <li>
               <a className="s-link" href="#material-descarga">
                 Descarga
@@ -88,10 +80,19 @@ export function TemaMaterial({ paquete }: Props) {
         {paquete.teoria.length === 0 ? (
           <p className="s-muted mt-4">No hay ficheros de teoría en el material.</p>
         ) : null}
+        {hayAlgoDescargable ? (
+          <div className="mt-8">
+            <MaterialDescargaPacks
+              temaSlug={paquete.temaSlug}
+              conteos={conteos}
+            />
+          </div>
+        ) : null}
       </SiteBand>
 
       {paquete.teoria.map((archivo, i) => {
         const tituloId = `titulo-${idTeoria(archivo)}`;
+        const partes = partesNombreMaterial(archivo.nombre);
         return (
           <SiteBand
             key={archivo.rel}
@@ -100,11 +101,14 @@ export function TemaMaterial({ paquete }: Props) {
             labelledBy={tituloId}
             className="scroll-mt-16"
           >
+            {partes.codigo ? (
+              <p className="s-muted s-mono text-sm">{partes.codigo}</p>
+            ) : null}
             <h2
               id={tituloId}
-              className="s-muted s-mono text-sm uppercase tracking-wider"
+              className="s-tema-material-h2 s-tema-material-h2--demo"
             >
-              {etiquetaTeoria(archivo.nombre)}
+              {partes.titulo}
             </h2>
             {archivo.explicacion &&
             (archivo.explicacion.objetivo ||
@@ -142,28 +146,6 @@ export function TemaMaterial({ paquete }: Props) {
         );
       })}
 
-      {franjaDescargaTrasTeoria ? (
-        <SiteBand
-          id="material-descarga"
-          dark={esOscura(indiceDescarga, totalHijas)}
-          labelledBy="titulo-material-descarga"
-          className="scroll-mt-16"
-        >
-          <h2
-            id="titulo-material-descarga"
-            className="s-muted s-mono text-sm uppercase tracking-wider"
-          >
-            Descarga
-          </h2>
-          <div className="mt-4">
-            <MaterialDescargaPacks
-              temaSlug={paquete.temaSlug}
-              conteos={conteos}
-            />
-          </div>
-        </SiteBand>
-      ) : null}
-
       <SiteBand
         id="material-ejercicios"
         dark={esOscura(indiceEjercicios, totalHijas)}
@@ -172,29 +154,26 @@ export function TemaMaterial({ paquete }: Props) {
       >
         <h2
           id="titulo-material-ejercicios"
-          className="s-muted s-mono text-sm uppercase tracking-wider"
+          className="s-tema-material-h2 s-tema-material-h2--seccion"
         >
           Ejercicios
         </h2>
-        <p className="s-muted mt-2 text-sm leading-relaxed">
+        <p className="s-muted mt-3 text-sm leading-relaxed s-tema-material-lead">
           Empieza por el pendiente. En la barra del editor, Solución cambia a
           la versión resuelta. El pack de pendientes no incluye soluciones.
         </p>
-        {!franjaDescargaTrasTeoria && hayAlgoDescargable ? (
-          <div className="mt-4">
-            <MaterialDescargaPacks
-              temaSlug={paquete.temaSlug}
-              conteos={conteos}
-            />
-          </div>
-        ) : null}
         {paquete.ejercicios.length === 0 ? (
           <p className="mt-6 s-muted">No hay ejercicios emparejados.</p>
         ) : (
           <div className="mt-8 flex flex-col gap-10">
             {paquete.ejercicios.map((par) => (
-              <section key={par.id} aria-label={par.id}>
-                <h3 className="s-teoria-h3">{par.id}</h3>
+              <section key={par.id} aria-label={par.titulo}>
+                <h3 className="s-teoria-h3">{par.titulo}</h3>
+                {par.objetivo ? (
+                  <p className="s-muted mt-2 text-sm leading-relaxed">
+                    {par.objetivo}
+                  </p>
+                ) : null}
                 <MaterialCodigo
                   nombre={par.pendiente.nombre}
                   codigo={par.pendiente.codigo}
@@ -221,11 +200,11 @@ export function TemaMaterial({ paquete }: Props) {
       >
         <h2
           id="titulo-material-practicas"
-          className="s-muted s-mono text-sm uppercase tracking-wider"
+          className="s-tema-material-h2 s-tema-material-h2--seccion"
         >
           Prácticas
         </h2>
-        <p className="s-muted mt-2 text-sm leading-relaxed">
+        <p className="s-muted mt-3 text-sm leading-relaxed s-tema-material-lead">
           Proyectos de <span className="s-mono">practicas/</span>. Enunciado en
           PDF, próximamente.
         </p>
@@ -266,7 +245,7 @@ export function TemaMaterial({ paquete }: Props) {
             ))}
           </ul>
         )}
-        <p className="mt-10">
+        <p className="mt-10 s-tema-material-lead">
           <Link href="#material" className="s-link s-mono text-sm">
             Volver al material
           </Link>

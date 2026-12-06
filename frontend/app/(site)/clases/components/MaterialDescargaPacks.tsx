@@ -23,7 +23,7 @@ const ORDEN: MaterialPackId[] = [
 ];
 
 /**
- * El alumno elige qué packs bajar (teoría, pendientes, resueltos, prácticas).
+ * Descarga compacta: CTA a pendientes + details para elegir packs (solo no vacíos).
  */
 export function MaterialDescargaPacks({ temaSlug, conteos }: Props) {
   const disponibles = useMemo(
@@ -56,56 +56,61 @@ export function MaterialDescargaPacks({ temaSlug, conteos }: Props) {
   }
 
   const packs = ORDEN.filter((id) => seleccion.has(id) && conteos[id] > 0);
-  const href =
+  const hrefSeleccion =
     packs.length > 0
       ? `/api/clases/java/material/${temaSlug}/zip?packs=${packs.join(",")}`
       : null;
+  const hrefPendientes =
+    conteos.pendientes > 0
+      ? `/api/clases/java/material/${temaSlug}/zip?packs=pendientes`
+      : null;
 
   return (
-    <div className="s-material-descarga">
+    <div className="s-material-descarga" id="material-descarga">
       <p className="s-muted text-sm leading-relaxed">
-        Elige qué quieres bajar. Puedes mezclar teoría, pendientes, resueltos y
-        prácticas.
+        Baja el pack de pendientes o elige qué mezclar (teoría, resueltos,
+        prácticas).
       </p>
-      <ul className="s-material-descarga-list mt-4">
-        {ORDEN.map((id) => {
-          const n = conteos[id];
-          const disabled = n <= 0;
-          return (
-            <li key={id}>
-              <label
-                className={
-                  disabled
-                    ? "s-material-descarga-item s-material-descarga-item--off"
-                    : "s-material-descarga-item"
-                }
-              >
-                <input
-                  type="checkbox"
-                  checked={seleccion.has(id) && !disabled}
-                  disabled={disabled}
-                  onChange={() => toggle(id)}
-                />
-                <span>
-                  {ETIQUETAS[id]}
-                  {disabled ? " (vacío)" : ` (${n})`}
-                </span>
-              </label>
-            </li>
-          );
-        })}
-      </ul>
-      <p className="mt-5">
-        {href ? (
-          <a className="s-btn s-btn-secondary" href={href} download>
-            Descargar selección
+      {hrefPendientes ? (
+        <p className="mt-4">
+          <a className="s-btn s-btn-secondary" href={hrefPendientes} download>
+            Descargar pendientes ({conteos.pendientes})
           </a>
-        ) : (
-          <button type="button" className="s-btn-secondary" disabled>
-            Descargar selección
-          </button>
-        )}
-      </p>
+        </p>
+      ) : null}
+      <details className="s-material-descarga-details mt-4">
+        <summary>Elegir packs</summary>
+        <ul className="s-material-descarga-list mt-3">
+          {disponibles.map((id) => {
+            const n = conteos[id];
+            return (
+              <li key={id}>
+                <label className="s-material-descarga-item">
+                  <input
+                    type="checkbox"
+                    checked={seleccion.has(id)}
+                    onChange={() => toggle(id)}
+                  />
+                  <span>
+                    {ETIQUETAS[id]} ({n})
+                  </span>
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-4">
+          {hrefSeleccion ? (
+            <a className="s-btn s-btn-secondary" href={hrefSeleccion} download>
+              Descargar selección
+            </a>
+          ) : (
+            <button type="button" className="s-btn-secondary" disabled>
+              Descargar selección
+            </button>
+          )}
+        </p>
+      </details>
     </div>
   );
 }
