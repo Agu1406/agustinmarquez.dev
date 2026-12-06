@@ -673,6 +673,11 @@
   box-sizing: border-box;
 }
 
+/* Ventana «Cómo reservar»: padding lo llevan barra + cuerpo */
+.site-theme .s-ficha-reserva-info.s-aviso--ventana {
+  padding: 0;
+}
+
 .site-theme .s-ficha-reserva-ctas {
   width: 100%;
   margin-top: auto;
@@ -1201,6 +1206,36 @@
 
 .site-theme .s-aviso--ok .s-aviso-titulo {
   color: var(--s-ok);
+}
+
+/*
+ * Diálogo tipo ventana (excepción DESIGN: marco acento).
+ * Barra de título roja + cuerpo crema; sin sombra ni botón cerrar.
+ */
+.site-theme .s-aviso--ventana {
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid var(--s-accent);
+  background: var(--s-bg);
+}
+
+.site-theme .s-aviso--ventana .s-aviso-titulo {
+  margin: 0;
+  padding: 0.65rem 1rem;
+  background: var(--s-accent);
+  color: var(--s-accent-fg);
+  letter-spacing: 0.04em;
+}
+
+.site-theme .s-aviso--ventana .s-aviso-cuerpo {
+  flex: 1 1 auto;
+  padding: 1.1rem 1.2rem 1.2rem;
+  background: var(--s-bg);
+  color: var(--s-text);
+}
+
+.site-theme .s-aviso--ventana .s-aviso-cuerpo p {
+  color: var(--s-text);
 }
 
 .site-theme .s-aviso p {

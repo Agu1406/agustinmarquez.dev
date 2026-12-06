@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 
 type Props = {
   variant?: "default" | "info" | "warn";
+  /** Diálogo con marco y barra de título (p. ej. Cómo reservar). */
+  chrome?: "ventana";
   titleId?: string;
   title?: ReactNode;
   className?: string;
@@ -13,9 +15,11 @@ type Props = {
 
 /**
  * Callout `s-aviso` (default / info / warn) con título opcional.
+ * `chrome="ventana"`: marco acento + barra de título clara.
  */
 export function SiteAviso({
   variant = "default",
+  chrome,
   titleId,
   title,
   className,
@@ -29,8 +33,18 @@ export function SiteAviso({
       : variant === "warn"
         ? "s-aviso--warn"
         : null;
-  const classes = ["s-aviso", variantClass, className].filter(Boolean).join(" ");
+  const chromeClass = chrome === "ventana" ? "s-aviso--ventana" : null;
+  const classes = ["s-aviso", variantClass, chromeClass, className]
+    .filter(Boolean)
+    .join(" ");
   const ariaLabelledBy = labelledBy ?? (title && titleId ? titleId : undefined);
+
+  const body =
+    chrome === "ventana" ? (
+      <div className="s-aviso-cuerpo">{children}</div>
+    ) : (
+      children
+    );
 
   return (
     <aside
@@ -43,7 +57,7 @@ export function SiteAviso({
           {title}
         </p>
       ) : null}
-      {children}
+      {body}
     </aside>
   );
 }

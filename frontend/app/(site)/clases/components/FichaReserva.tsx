@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SiteAviso } from "../../../components/SiteAviso";
 import { RESERVA_POLITICA, type Clase } from "../../../lib/clases";
+import { SITE } from "../../../lib/site";
 import { DiasLibresAviso } from "./DiasLibresAviso";
 import { FichaReservaAccion } from "./FichaReservaAccion";
 
@@ -25,19 +26,35 @@ export function FichaReserva({ clase }: Props) {
 
       <div className="s-ficha-reserva-split mt-6">
         <SiteAviso
-          variant="info"
+          chrome="ventana"
           className="s-ficha-reserva-info"
           titleId="titulo-como-reservar"
           title="Cómo reservar"
         >
           <p>
-            Pulsa un día con más huecos o «Mostrar calendario» y confirma en
-            Cal.com.
+            Cada domingo se actualizan los días con más disponibilidad. En la
+            lista de la derecha eliges uno de esos días con facilidad, o abres
+            el calendario y marcas el hueco que mejor te venga.
           </p>
-          <p>{RESERVA_POLITICA.medianoche}</p>
-          <p>{RESERVA_POLITICA.duracion}</p>
           <p>
-            Al reservar aplican la{" "}
+            Puedes hacer tantas reservas como necesites.{" "}
+            {RESERVA_POLITICA.medianoche} Si es urgente, escríbeme por{" "}
+            <a
+              href={SITE.whatsappUrl}
+              className="s-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp
+              <span className="sr-only">
+                {" "}
+                ({SITE.phoneDisplay}, se abre en una pestaña nueva)
+              </span>
+            </a>
+            .
+          </p>
+          <p>
+            Al reservar aceptas la{" "}
             <Link href="/privacidad" className="s-link">
               política de privacidad
             </Link>{" "}
@@ -45,7 +62,7 @@ export function FichaReserva({ clase }: Props) {
             <Link href="/cookies" className="s-link">
               cookies
             </Link>
-            . Si eres menor, que reserve un tutor.
+            .
           </p>
         </SiteAviso>
 

@@ -57,7 +57,7 @@ Sin degradados de adorno. Sin sombras difusas de plantilla. Sin orbes. Sin neón
 - Botón primario (`.s-btn`): fondo `--s-accent`, texto `--s-accent-fg` (crema), borde `--s-line`. Hover: `--s-accent-hover`.
 - Botón secundario (`.s-btn-secondary`): fondo transparente, texto `--s-text`, borde `--s-line`. Hover: fondo `--s-surface` (en franja surface, `--s-bg`).
 - Texto sobre foto con velo: `--s-on-dark` / `--s-muted-on-dark` (no usar `--s-text` oscuro ahí).
-- Callouts (`.s-aviso`): borde `--s-line`, no borde de color; semántica solo en el título mono (default/`--info` → `--s-accent`; `--warn` → `--s-warn`; `--error` → `--s-ko`; `--ok` → `--s-ok`). Cuerpo con `--s-text` (no `.s-muted` dentro del aviso). Reserva en ficha: componente único `FichaReserva` (aviso `--info` + días libres + booker).
+- Callouts (`.s-aviso`): borde `--s-line`, no borde de color; semántica solo en el título mono (default/`--info` → `--s-accent`; `--warn` → `--s-warn`; `--error` → `--s-ko`; `--ok` → `--s-ok`). Cuerpo con `--s-text` (no `.s-muted` dentro del aviso). **Excepción:** `.s-aviso--ventana` (ficha reserva «Cómo reservar»): marco `3px` `--s-accent`, barra de título `--s-accent` / texto `--s-accent-fg`, cuerpo crema; sin sombra ni modal. Reserva en ficha: componente único `FichaReserva` (aviso ventana + días libres + booker).
 - Radio de borde: 4 px. Objetivos táctiles de 44 px. Foco: outline `--s-accent`.
 - Sin tarjetas con borde de color. Sin tres cajas con icono en fila. Sin bento. Sin badge sobre el titular.
 - Iconos: solo si hacen falta, SVG propio. No Lucide. No emojis.
