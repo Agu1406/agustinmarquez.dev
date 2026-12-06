@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ContactCtaRow } from "../../../../components/ContactCtaRow";
 import { PageIntro } from "../../../../components/PageIntro";
+import { SiteAviso } from "../../../../components/SiteAviso";
 import { SiteBand } from "../../../../components/SiteBand";
 import { RESERVA_POLITICA, pathReserva } from "../../../../lib/clases";
 import { buildPageMetadata } from "../../../../lib/seo";
@@ -84,10 +85,10 @@ export default async function ReservaOkPage({ searchParams }: Props) {
         <h2 id="titulo-reserva-ok-aviso" className="sr-only">
           Avisos tras reservar
         </h2>
-        <aside className="s-aviso s-aviso--info" role="status">
+        <SiteAviso variant="info" role="status">
           <p>{RESERVA_POLITICA.medianoche}</p>
           <p>{RESERVA_POLITICA.duracion}</p>
-        </aside>
+        </SiteAviso>
         <ContactCtaRow
           className="mt-8"
           primaryHref="/clases"

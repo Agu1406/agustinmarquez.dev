@@ -1,5 +1,6 @@
 import { connection } from "next/server";
 import type { ReactNode } from "react";
+import { SiteAviso } from "../../../components/SiteAviso";
 import { getDiasLibres } from "../../../lib/cal/diasLibres";
 import { pathReserva } from "../../../lib/clases";
 
@@ -27,13 +28,9 @@ type Props = {
 function wrapAviso(bare: boolean, body: ReactNode) {
   if (bare) return body;
   return (
-    <aside
-      className="s-aviso"
-      role="status"
-      aria-labelledby="aviso-dias-libres"
-    >
+    <SiteAviso role="status" labelledBy="aviso-dias-libres">
       {body}
-    </aside>
+    </SiteAviso>
   );
 }
 

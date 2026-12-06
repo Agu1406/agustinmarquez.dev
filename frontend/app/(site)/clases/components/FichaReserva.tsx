@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiteAviso } from "../../../components/SiteAviso";
 import { RESERVA_POLITICA, type Clase } from "../../../lib/clases";
 import { DiasLibresAviso } from "./DiasLibresAviso";
 import { FichaReservaAccion } from "./FichaReservaAccion";
@@ -23,13 +24,12 @@ export function FichaReserva({ clase }: Props) {
       </h2>
 
       <div className="s-ficha-reserva-split mt-6">
-        <aside
-          className="s-aviso s-aviso--info s-ficha-reserva-info"
-          aria-labelledby="titulo-como-reservar"
+        <SiteAviso
+          variant="info"
+          className="s-ficha-reserva-info"
+          titleId="titulo-como-reservar"
+          title="Cómo reservar"
         >
-          <p id="titulo-como-reservar" className="s-aviso-titulo">
-            Cómo reservar
-          </p>
           <p>
             Pulsa un día con más huecos o «Mostrar calendario» y confirma en
             Cal.com.
@@ -47,7 +47,7 @@ export function FichaReserva({ clase }: Props) {
             </Link>
             . Si eres menor, que reserve un tutor.
           </p>
-        </aside>
+        </SiteAviso>
 
         <FichaReservaAccion clase={clase}>
           <DiasLibresAviso asignaturaSlug={clase.slug} compact bare />

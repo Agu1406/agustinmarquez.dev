@@ -1,3 +1,4 @@
+import { SiteAviso } from "../../../components/SiteAviso";
 import { RESERVA_POLITICA } from "../../../lib/clases";
 
 /**
@@ -5,15 +6,13 @@ import { RESERVA_POLITICA } from "../../../lib/clases";
  */
 export function AvisoRevisionNocturna() {
   return (
-    <aside
-      className="s-aviso s-aviso--warn"
+    <SiteAviso
+      variant="warn"
       role="status"
-      aria-labelledby="aviso-revision-nocturna"
+      titleId="aviso-revision-nocturna"
+      title="Mañanas sin reserva previa"
     >
-      <p id="aviso-revision-nocturna" className="s-aviso-titulo">
-        Mañanas sin reserva previa
-      </p>
       <p>{RESERVA_POLITICA.medianoche}</p>
-    </aside>
+    </SiteAviso>
   );
 }

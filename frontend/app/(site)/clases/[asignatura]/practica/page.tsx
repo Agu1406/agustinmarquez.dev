@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageIntro } from "../../../../components/PageIntro";
+import { SiteAviso } from "../../../../components/SiteAviso";
 import { getClase } from "../../../../lib/clases";
 import { buildPageMetadata } from "../../../../lib/seo";
 import { JavaMonacoEditor } from "../../components/JavaMonacoEditor";
@@ -50,16 +51,17 @@ export default async function PracticaPage({ params }: Props) {
         ]}
       />
 
-      <aside className="s-aviso" role="status" aria-labelledby="aviso-monaco">
-        <p id="aviso-monaco" className="s-aviso-titulo">
-          Qué hace este editor
-        </p>
+      <SiteAviso
+        role="status"
+        titleId="aviso-monaco"
+        title="Qué hace este editor"
+      >
         <p>
           Tiene resaltado de sintaxis Java (colores, números de línea). No marca
           errores de compilación, no formatea ni refactoriza: no es el Java
           completo de VS Code. Para ejecutar, usa tu entorno local.
         </p>
-      </aside>
+      </SiteAviso>
 
       <section aria-labelledby="titulo-editor">
         <h2

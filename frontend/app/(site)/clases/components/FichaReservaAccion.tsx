@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { SiteAviso } from "../../../components/SiteAviso";
 import {
   calLinkReserva,
   pathReserva,
@@ -23,10 +24,10 @@ export function FichaReservaAccion({ clase, children }: Props) {
 
   return (
     <>
-      <aside
-        className="s-aviso s-ficha-reserva-dias"
+      <SiteAviso
+        className="s-ficha-reserva-dias"
         role="status"
-        aria-labelledby="aviso-dias-libres"
+        labelledBy="aviso-dias-libres"
       >
         {children}
         <div className="s-cta-row s-ficha-reserva-ctas">
@@ -44,7 +45,7 @@ export function FichaReservaAccion({ clase, children }: Props) {
             Página de reservas
           </a>
         </div>
-      </aside>
+      </SiteAviso>
       {mostrar ? (
         <div className="s-ficha-reserva-cal">
           <CalBooker
