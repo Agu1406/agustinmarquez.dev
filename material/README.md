@@ -7,8 +7,9 @@ Los PDF de centros quedan aquí para preparar clase; **no** se sirven en bloque 
 ## Oleada actual
 
 - [`java/`](java/) — Programación 0485, mapa EV1–EV3 (canon). Misma jerarquía que el módulo `java/` de [ClasesParticulares](https://github.com/Agu1406/ClasesParticulares).
+- [`python/`](python/) — RD 566/2024 + paridad pedagógica con Java (EV1–EV4). Misma jerarquía que el módulo `python/` del remoto histórico.
 
-Abre `java/` en el IDE (`src` como Sources Root). Editas `.java`, ves `ev1` / `ev2` / `ev3`, `teoria/`, `ejercicios/`, `practicas/` y PDF.
+Abre `java/` o `python/` en el IDE (`src` como Sources Root). Editas código, ves `ev1` / `ev2` / `ev3` (y `ev4` en Python), `teoria/`, `ejercicios/`, `practicas/` y PDF.
 
 ## Qué no va aquí
 

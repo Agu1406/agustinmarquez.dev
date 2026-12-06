@@ -111,6 +111,7 @@ Detalle: `design/ia/navigation.md`.
 | Qué | Dónde | Notas |
 |-----|--------|--------|
 | Trabajo docente Java (EV1–EV3) | `material/java/` | Misma jerarquía que ClasesParticulares; código + PDF de prácticas; sin zip/mp4 |
+| Trabajo docente Python (EV1–EV4) | `material/python/` | RD 566/2024; espejo de carpetas con Java; sin zip/mp4 ni `__pycache__` |
 | Teoría publicada | `frontend/app/lib/teoria/temarios/java.ts` | Destilado; regenerar con `node scripts/material-to-teoria-java.mjs` desde `frontend/` |
 | Tests Java | `frontend/app/lib/tests/java.ts` | `noindex` en `/clases/java/test` |
 | PDF de centros | Solo en `material/` | No se sirven en bloque en la web (copyright); uso aula |

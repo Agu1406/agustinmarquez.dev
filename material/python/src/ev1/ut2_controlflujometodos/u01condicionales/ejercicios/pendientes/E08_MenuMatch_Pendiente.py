@@ -1,0 +1,11 @@
+"""
+OBJETIVO: Menu texto: "1" Hola, "2" Adios, "0" Fin, otro caso invalido (match/case).
+TIPO: match / case.
+Autor: Agustin. A. Marquez. Pina
+Contacto: agu1406@outlook.es
+Repositorio GitHub: https://github.com/Agu1406/ClasesParticulares
+Sitio web: https://www.agustinmarquez.dev
+"""
+
+op = input("Opcion (1/2/0): ")
+# TODO: match op con case y case _
