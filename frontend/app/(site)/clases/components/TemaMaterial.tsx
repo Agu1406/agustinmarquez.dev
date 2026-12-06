@@ -4,8 +4,9 @@ import type {
   MaterialArchivo,
   MaterialPaquete,
 } from "../../../lib/teoria/materialJava";
-import { listarPendientesDescarga } from "../../../lib/teoria/materialJava";
+import { contarPacks } from "../../../lib/teoria/materialJava";
 import { MaterialCodigo } from "./MaterialCodigo";
+import { MaterialDescargaPacks } from "./MaterialDescargaPacks";
 
 type Props = {
   paquete: MaterialPaquete;
@@ -28,39 +29,16 @@ function esOscura(indice: number, total: number): boolean {
   return dark;
 }
 
-function DescargaPendientes({
-  nPendientes,
-  hrefZip,
-}: {
-  nPendientes: number;
-  hrefZip: string;
-}) {
-  if (nPendientes <= 0) return null;
-  return (
-    <>
-      <p className="s-muted text-sm leading-relaxed">
-        Cuando hayas visto la teoría, descarga los pendientes para trabajarlos
-        en tu equipo.
-      </p>
-      <p className="mt-5">
-        <a className="s-btn s-btn-secondary" href={hrefZip} download>
-          Descargar pendientes ({nPendientes})
-        </a>
-      </p>
-    </>
-  );
-}
-
 /**
  * Franja padre (anclas) + franjas de teoría + descarga + ejercicios + prácticas.
  */
 export function TemaMaterial({ paquete }: Props) {
-  const nPendientes = listarPendientesDescarga(paquete).length;
-  const hrefZip = `/api/clases/java/material/${paquete.temaSlug}/pendientes`;
+  const conteos = contarPacks(paquete);
+  const hayAlgoDescargable = Object.values(conteos).some((n) => n > 0);
 
-  /** Tras la teoría si hay U0N; si no hay teoría, el CTA va en ejercicios. */
+  /** Tras la teoría si hay U0N. Si no hay teoría, el CTA va en ejercicios. */
   const franjaDescargaTrasTeoria =
-    nPendientes > 0 && paquete.teoria.length > 0;
+    hayAlgoDescargable && paquete.teoria.length > 0;
   const totalHijas =
     paquete.teoria.length + (franjaDescargaTrasTeoria ? 1 : 0) + 2;
   const indiceDescarga = paquete.teoria.length;
@@ -78,8 +56,8 @@ export function TemaMaterial({ paquete }: Props) {
           Material del tema
         </h2>
         <p className="s-muted mt-2 text-sm leading-relaxed">
-          Fuentes originales de este U0X. Cada bloque de teoría es una franja;
-          la descarga de pendientes va al terminar la teoría.
+          Código y enunciados de este U0X. Cada bloque de teoría es una franja.
+          Al final puedes elegir qué descargar.
         </p>
         <ul className="s-tema-material-anclas-list mt-5">
           {paquete.teoria.map((archivo) => (
@@ -178,7 +156,10 @@ export function TemaMaterial({ paquete }: Props) {
             Descarga
           </h2>
           <div className="mt-4">
-            <DescargaPendientes nPendientes={nPendientes} hrefZip={hrefZip} />
+            <MaterialDescargaPacks
+              temaSlug={paquete.temaSlug}
+              conteos={conteos}
+            />
           </div>
         </SiteBand>
       ) : null}
@@ -196,12 +177,15 @@ export function TemaMaterial({ paquete }: Props) {
           Ejercicios
         </h2>
         <p className="s-muted mt-2 text-sm leading-relaxed">
-          Pendiente a la vista; solución en un desplegable. El ZIP de pendientes
-          no incluye soluciones.
+          Pendiente a la vista. Solución en un desplegable. El pack de
+          pendientes no incluye soluciones.
         </p>
-        {!franjaDescargaTrasTeoria && nPendientes > 0 ? (
+        {!franjaDescargaTrasTeoria && hayAlgoDescargable ? (
           <div className="mt-4">
-            <DescargaPendientes nPendientes={nPendientes} hrefZip={hrefZip} />
+            <MaterialDescargaPacks
+              temaSlug={paquete.temaSlug}
+              conteos={conteos}
+            />
           </div>
         ) : null}
         {paquete.ejercicios.length === 0 ? (
@@ -244,7 +228,7 @@ export function TemaMaterial({ paquete }: Props) {
         </h2>
         <p className="s-muted mt-2 text-sm leading-relaxed">
           Proyectos de <span className="s-mono">practicas/</span>. Enunciado en
-          PDF — próximamente.
+          PDF, próximamente.
         </p>
         {paquete.practicas.length === 0 ? (
           <p className="mt-6 s-muted">
@@ -256,7 +240,7 @@ export function TemaMaterial({ paquete }: Props) {
               <li key={pr.id}>
                 <h3 className="s-teoria-h3">{pr.titulo}</h3>
                 <p className="s-muted s-mono text-sm">
-                  Enunciado en PDF — próximamente
+                  Enunciado en PDF, próximamente
                 </p>
                 {pr.pendiente ? (
                   <div className="mt-4">

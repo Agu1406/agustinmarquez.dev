@@ -75,16 +75,19 @@ export function TemarioRail({
   const [hidratado, setHidratado] = useState(false);
 
   useEffect(() => {
-    const preferencia = leerPreferencia();
-    if (preferencia !== null) {
-      setAbierto(preferencia);
-    } else {
-      setAbierto(window.matchMedia("(min-width: 768px)").matches);
+    const esDesktop = window.matchMedia("(min-width: 768px)").matches;
+    if (!esDesktop) {
+      setAbierto(false);
+      setHidratado(true);
+      return;
     }
+    const preferencia = leerPreferencia();
+    setAbierto(preferencia !== null ? preferencia : true);
     setHidratado(true);
   }, []);
 
   function alternar() {
+    if (!window.matchMedia("(min-width: 768px)").matches) return;
     setAbierto((prev) => {
       const next = !prev;
       guardarPreferencia(next);

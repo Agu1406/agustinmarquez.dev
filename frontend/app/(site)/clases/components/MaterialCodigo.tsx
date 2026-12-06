@@ -10,8 +10,10 @@ type Props = {
 /** Código .java del material con Monaco (editable + restaurar / copiar / descargar). */
 export function MaterialCodigo({ nombre, codigo }: Props) {
   return (
-    <figure className="s-code-fig s-monaco-vista-fig">
-      <figcaption className="s-muted s-mono text-sm">{nombre}</figcaption>
+    <figure
+      className="s-code-fig s-monaco-vista-fig"
+      aria-label={nombre}
+    >
       <JavaMonacoVista nombre={nombre} codigo={codigo} readOnly={false} />
     </figure>
   );

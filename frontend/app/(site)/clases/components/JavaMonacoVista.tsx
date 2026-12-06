@@ -199,6 +199,11 @@ export function JavaMonacoVista({
   return (
     <div className="s-monaco-vista">
       <div className="s-monaco-vista-chrome">
+        <div className="s-monaco-vista-tabs">
+          <span className="s-monaco-vista-tab" title={nombre}>
+            {nombre}
+          </span>
+        </div>
         <div
           className="s-monaco-vista-frame"
           style={{ minHeight: alturaCss }}
@@ -264,9 +269,6 @@ export function JavaMonacoVista({
               <span>Restaurar</span>
             </button>
           ) : null}
-          <span className="s-monaco-vista-bar-file s-mono" title={nombre}>
-            {nombre}
-          </span>
         </div>
       </div>
       {estadoCopia === "ok" ? (

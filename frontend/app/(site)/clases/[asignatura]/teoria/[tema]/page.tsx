@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "../../../../../components/JsonLd";
 import { PageIntro } from "../../../../../components/PageIntro";
 import { ProgresoTemaEfecto } from "../../../components/ProgresoTemaEfecto";
 import { TemaMaterial } from "../../../components/TemaMaterial";
@@ -9,12 +10,14 @@ import TeoriaRenderer from "../../../components/TeoriaRenderer";
 import { getClase } from "../../../../../lib/clases";
 import {
   buildPageMetadata,
+  teoriaTemaJsonLd,
   teoriaTemaSeoDescription,
+  teoriaTemaSeoTitle,
 } from "../../../../../lib/seo";
 import { getBanco } from "../../../../../lib/tests/bancos";
 import { allTemaParams, getTemario, getTema } from "../../../../../lib/teoria";
 import { getMaterialPaquete } from "../../../../../lib/teoria/materialJava";
-import type { TeoriaEvaluacion } from "../../../../../lib/teoria/types";
+import type { TeoriaEvaluacion, TeoriaTema } from "../../../../../lib/teoria/types";
 
 type Props = { params: Promise<{ asignatura: string; tema: string }> };
 
@@ -24,14 +27,45 @@ export function generateStaticParams() {
   return allTemaParams();
 }
 
+function resumenUnaLinea(resumen: string): string {
+  return resumen.replace(/\s+/g, " ").trim();
+}
+
+/** Lead visible: objetivo + entidad materia (sin duplicar el H2 Material). */
+function leadTema(
+  tema: TeoriaTema,
+  claseNombre: string,
+  esJava: boolean,
+): string {
+  const objetivo = resumenUnaLinea(tema.resumen).replace(/\.$/, "");
+  if (!esJava) return `${objetivo}.`;
+  const curso =
+    tema.evaluacion && tema.unidad
+      ? `${tema.evaluacion}, ${tema.unidad}`
+      : tema.evaluacion ?? tema.unidad;
+  const contexto = curso
+    ? `Apunte de ${claseNombre} del temario (${curso}).`
+    : `Apunte de ${claseNombre} del temario.`;
+  return `${objetivo}. ${contexto}`;
+}
+
+function eyebrowTema(tema: TeoriaTema): string {
+  const partes: string[] = [];
+  if (tema.evaluacion) partes.push(tema.evaluacion);
+  if (tema.unidad) partes.push(tema.unidad);
+  partes.push(tema.nivel);
+  partes.push(`${tema.lecturaMin} min`);
+  return partes.join(" · ");
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { asignatura, tema: temaSlug } = await params;
   const clase = getClase(asignatura);
   const tema = getTema(asignatura, temaSlug);
   if (!clase || !tema) return {};
   return buildPageMetadata({
-    title: `${tema.titulo} · ${clase.nombre}`,
-    description: teoriaTemaSeoDescription(tema.resumen),
+    title: teoriaTemaSeoTitle(tema.titulo, clase.nombre),
+    description: teoriaTemaSeoDescription(tema.resumen, clase.nombre),
     path: `/clases/${asignatura}/teoria/${temaSlug}`,
     absoluteTitle: true,
   });
@@ -61,11 +95,21 @@ export default async function TeoriaTemaPage({ params }: Props) {
   const esJava = slug === "java";
   const hrefTemario = esJava ? hrefTemarioJava(tema.evaluacion) : null;
   const hrefApuntes = hrefTemario ?? `/clases/${slug}/teoria`;
-  const material =
-    esJava ? getMaterialPaquete(tema.slug) : null;
+  const material = esJava ? getMaterialPaquete(tema.slug) : null;
+  const pathTema = `/clases/${slug}/teoria/${temaSlug}`;
+  const descriptionSeo = teoriaTemaSeoDescription(tema.resumen, clase.nombre);
 
   return (
     <>
+      <JsonLd
+        data={teoriaTemaJsonLd({
+          temaTitulo: tema.titulo,
+          description: descriptionSeo,
+          path: pathTema,
+          claseSlug: clase.slug,
+          claseNombre: clase.nombre,
+        })}
+      />
       <TemarioRail
         slug={slug}
         temas={ordenados}
@@ -82,33 +126,25 @@ export default async function TeoriaTemaPage({ params }: Props) {
                 { label: "Apuntes", href: hrefApuntes },
                 { label: tema.titulo },
               ]}
-              eyebrow={
-                <>
-                  {tema.evaluacion && tema.unidad
-                    ? `${tema.evaluacion} · ${tema.unidad} · `
-                    : ""}
-                  Tema {String(tema.orden).padStart(2, "0")} · {tema.nivel} ·{" "}
-                  {tema.lecturaMin} min lectura
-                </>
-              }
+              eyebrow={eyebrowTema(tema)}
               title={tema.titulo}
-              leads={[tema.resumen]}
+              leads={[leadTema(tema, clase.nombre, esJava)]}
             />
             {esJava ? (
-              <div className="mt-4 flex flex-wrap items-center gap-3">
+              <div className="s-tema-acciones mt-4">
                 <ProgresoTemaEfecto
                   temaSlug={tema.slug}
                   temaTitulo={tema.titulo}
                 />
+                {material ? (
+                  <a href="#material" className="s-btn">
+                    Ir al material
+                  </a>
+                ) : null}
                 {hrefTemario ? (
-                  <Link href={hrefTemario} className="s-btn s-btn-secondary">
+                  <Link href={hrefTemario} className="s-btn-secondary">
                     Volver al temario
                   </Link>
-                ) : null}
-                {material ? (
-                  <a href="#material" className="s-link s-mono text-sm">
-                    Material del tema
-                  </a>
                 ) : null}
               </div>
             ) : null}

@@ -155,11 +155,94 @@ export function claseSeoDescription(clase: Clase): string {
   return `Clases particulares de ${clase.nombre} online en Madrid (España). Temario de Grado Superior y universitario, apuntes o tests según la ficha, y reserva de hora.`;
 }
 
-/** Meta description de tema de teoría: una línea, sin saltos. */
-export function teoriaTemaSeoDescription(resumen: string): string {
+/** Title SERP de apunte: tema + materia, sin stuffing geo. */
+export function teoriaTemaSeoTitle(
+  temaTitulo: string,
+  claseNombre: string,
+): string {
+  const title = `${temaTitulo} · ${claseNombre} (apuntes)`;
+  if (title.length <= 60) return title;
+  const short = `${temaTitulo} · ${claseNombre}`;
+  if (short.length <= 60) return short;
+  return `${temaTitulo.slice(0, 40).trimEnd()}… · ${claseNombre}`;
+}
+
+/** Meta description de tema: objetivo + «Apuntes de {materia}.», ≤160. */
+export function teoriaTemaSeoDescription(
+  resumen: string,
+  claseNombre?: string,
+): string {
   const oneLine = resumen.replace(/\s+/g, " ").trim();
-  if (oneLine.length <= 160) return oneLine;
-  return `${oneLine.slice(0, 157).trimEnd()}...`;
+  const base = oneLine.replace(/\.$/, "");
+  const withContext = claseNombre
+    ? `${base}. Apuntes de ${claseNombre}.`
+    : `${base}.`;
+  if (withContext.length <= 160) return withContext;
+  const budget = 160 - (claseNombre ? `…. Apuntes de ${claseNombre}.`.length : 1);
+  const clipped = base.slice(0, Math.max(40, budget)).trimEnd();
+  return claseNombre
+    ? `${clipped}…. Apuntes de ${claseNombre}.`
+    : `${clipped}…`;
+}
+
+/** JSON-LD de apunte: LearningResource + BreadcrumbList. Solo hechos visibles. */
+export function teoriaTemaJsonLd(opts: {
+  temaTitulo: string;
+  description: string;
+  path: string;
+  claseSlug: string;
+  claseNombre: string;
+}): Record<string, unknown> {
+  const url = `${SITE.url}${opts.path}`;
+  const claseUrl = `${SITE.url}/clases/${opts.claseSlug}`;
+  const apuntesUrl = `${SITE.url}/clases/${opts.claseSlug}/teoria`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LearningResource",
+        name: opts.temaTitulo,
+        description: opts.description,
+        url,
+        inLanguage: "es",
+        learningResourceType: "Apunte",
+        isPartOf: {
+          "@type": "Course",
+          name: `Clases de ${opts.claseNombre} online en Madrid`,
+          url: claseUrl,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Clases",
+            item: `${SITE.url}/clases`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: opts.claseNombre,
+            item: claseUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "Apuntes",
+            item: apuntesUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 4,
+            name: opts.temaTitulo,
+            item: url,
+          },
+        ],
+      },
+    ],
+  };
 }
 
 export function claseSeoPath(slug: string): string {

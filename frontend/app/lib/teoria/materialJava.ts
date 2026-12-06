@@ -228,18 +228,109 @@ export function getMaterialPaquete(
   };
 }
 
-/** Archivos pendientes para descarga (teoría + ejercicios + prácticas). */
+export type MaterialPackId =
+  | "teoria"
+  | "pendientes"
+  | "resueltos"
+  | "practicas";
+
+export const MATERIAL_PACK_IDS: readonly MaterialPackId[] = [
+  "teoria",
+  "pendientes",
+  "resueltos",
+  "practicas",
+] as const;
+
+function dedupePorRel(archivos: MaterialArchivo[]): MaterialArchivo[] {
+  const seen = new Set<string>();
+  const out: MaterialArchivo[] = [];
+  for (const a of archivos) {
+    if (seen.has(a.rel)) continue;
+    seen.add(a.rel);
+    out.push(a);
+  }
+  return out;
+}
+
+/** Solo ejercicios/prácticas pendientes (sin teoría). */
 export function listarPendientesDescarga(
   paquete: MaterialPaquete,
 ): MaterialArchivo[] {
-  const out: MaterialArchivo[] = [...paquete.teoria];
+  const out: MaterialArchivo[] = [];
   for (const ej of paquete.ejercicios) {
     out.push(ej.pendiente);
   }
   for (const pr of paquete.practicas) {
     if (pr.pendiente) out.push(pr.pendiente);
   }
+  return dedupePorRel(out);
+}
+
+export function listarResueltosDescarga(
+  paquete: MaterialPaquete,
+): MaterialArchivo[] {
+  const out: MaterialArchivo[] = [];
+  for (const ej of paquete.ejercicios) {
+    if (ej.resuelto) out.push(ej.resuelto);
+  }
+  for (const pr of paquete.practicas) {
+    if (pr.resuelto) out.push(pr.resuelto);
+  }
+  return dedupePorRel(out);
+}
+
+/** Fuentes bajo practicas/ (pendiente y/o resuelto de cada práctica). */
+export function listarPracticasDescarga(
+  paquete: MaterialPaquete,
+): MaterialArchivo[] {
+  const out: MaterialArchivo[] = [];
+  for (const pr of paquete.practicas) {
+    if (pr.pendiente) out.push(pr.pendiente);
+    if (pr.resuelto) out.push(pr.resuelto);
+  }
+  return dedupePorRel(out);
+}
+
+export function contarPacks(paquete: MaterialPaquete): Record<
+  MaterialPackId,
+  number
+> {
+  return {
+    teoria: paquete.teoria.length,
+    pendientes: listarPendientesDescarga(paquete).length,
+    resueltos: listarResueltosDescarga(paquete).length,
+    practicas: listarPracticasDescarga(paquete).length,
+  };
+}
+
+export function parsePacksQuery(
+  raw: string | null,
+): MaterialPackId[] {
+  if (!raw) return [];
+  const valid = new Set<string>(MATERIAL_PACK_IDS);
+  const out: MaterialPackId[] = [];
+  const seen = new Set<MaterialPackId>();
+  for (const part of raw.split(",")) {
+    const id = part.trim().toLowerCase() as MaterialPackId;
+    if (!valid.has(id) || seen.has(id)) continue;
+    seen.add(id);
+    out.push(id);
+  }
   return out;
+}
+
+export function listarArchivosPorPacks(
+  paquete: MaterialPaquete,
+  packs: readonly MaterialPackId[],
+): MaterialArchivo[] {
+  const out: MaterialArchivo[] = [];
+  for (const pack of packs) {
+    if (pack === "teoria") out.push(...paquete.teoria);
+    else if (pack === "pendientes") out.push(...listarPendientesDescarga(paquete));
+    else if (pack === "resueltos") out.push(...listarResueltosDescarga(paquete));
+    else if (pack === "practicas") out.push(...listarPracticasDescarga(paquete));
+  }
+  return dedupePorRel(out);
 }
 
 export function tieneMaterialUt1(temaSlug: string): boolean {
