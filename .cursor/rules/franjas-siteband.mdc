@@ -1,0 +1,22 @@
+---
+description: Alternar franjas SiteBand clara/oscura en páginas full-bleed. Remite a DESIGN.md.
+alwaysApply: true
+---
+
+# Franjas SiteBand (clara ↔ oscura)
+
+Fuente: bloque «Franjas (estándar del sitio)» en `DESIGN.md`. Si choca con la ley ES o `IGNORAR.md`, ganan esas.
+
+## Ritmo
+
+1. Primera franja de contenido **siempre clara** (crema `--s-bg`).
+2. Alternar **clara ↔ oscura** (`SiteBand` / `SiteBand dark` = tinta `--s-header-bg`).
+3. Preferir **última franja de contenido clara** antes del footer (número impar de franjas, o fusionar la cola).
+4. No aplicar a páginas legales ni a fichas que aún no usen franjas.
+
+## Al implementar
+
+- Usar [`SiteBand`](frontend/app/components/SiteBand.tsx); no inventar fondos ad hoc.
+- Si una sección debe cambiar de tono respecto a la anterior, **nueva** `SiteBand` (no mezclar clara y oscura dentro de la misma).
+- En oscuro: tipografía/links vía tokens ya definidos (`.s-band-dark .s-muted`, `.s-link`, etc.); completar CSS de componentes nuevos bajo `.s-band-dark`.
+- `/clases/java` y `/proceso` siguen este patrón; anclas de portada también.

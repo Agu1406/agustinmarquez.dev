@@ -161,19 +161,11 @@ export default async function ClasePage({ params }: Props) {
         </SiteBand>
 
         {grupos.length > 0 ? (
-          <SiteBand as="div" className="scroll-mt-16">
-            <JavaTemario slug={slug} mapaEv={mapaEv} grupos={grupos} />
-          </SiteBand>
+          <JavaTemario slug={slug} mapaEv={mapaEv} grupos={grupos} />
         ) : null}
 
-        <SiteBand dark as="div">
+        <SiteBand as="div" innerClassName="flex flex-col gap-12">
           <JavaAcciones acciones={javaAcciones} />
-        </SiteBand>
-
-        <SiteBand
-          as="div"
-          innerClassName="flex flex-col gap-12"
-        >
           <JavaParaQuien />
           <section
             id="consulta-java"

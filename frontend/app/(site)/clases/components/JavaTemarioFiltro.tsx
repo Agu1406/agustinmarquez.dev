@@ -39,9 +39,7 @@ export function JavaTemarioFiltro({ value, onChange, children }: Props) {
           );
         })}
       </div>
-      <div className="s-java-temario-grupos mt-8 flex flex-col gap-12">
-        {children}
-      </div>
+      <div className="s-java-temario-grupos mt-8">{children}</div>
     </div>
   );
 }

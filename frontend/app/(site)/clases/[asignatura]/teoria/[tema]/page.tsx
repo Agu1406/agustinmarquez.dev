@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageIntro } from "../../../../../components/PageIntro";
+import { ProgresoTemaEfecto } from "../../../components/ProgresoTemaEfecto";
 import { TemarioLateral } from "../../../components/TemarioLateral";
 import TeoriaRenderer from "../../../components/TeoriaRenderer";
 import { getClase } from "../../../../../lib/clases";
@@ -89,6 +90,12 @@ export default async function TeoriaTemaPage({ params }: Props) {
           title={tema.titulo}
           leads={[tema.resumen]}
         />
+        {slug === "java" ? (
+          <ProgresoTemaEfecto
+            temaSlug={tema.slug}
+            temaTitulo={tema.titulo}
+          />
+        ) : null}
       </header>
 
       <TeoriaRenderer bloques={tema.bloques} />

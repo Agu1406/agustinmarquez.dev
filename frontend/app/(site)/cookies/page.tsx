@@ -3,6 +3,7 @@ import Link from "next/link";
 import LegalPage from "../../components/LegalPage";
 import { buildPageMetadata } from "../../lib/seo";
 import { SITE } from "../../lib/site";
+import { PROGRESO_JAVA_KEY } from "../../lib/teoria/progresoLocal";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Política de cookies",
@@ -70,6 +71,26 @@ export default function Cookies() {
           política de privacidad
         </Link>{" "}
         de este sitio.
+      </p>
+
+      <h2>Almacenamiento local del temario</h2>
+      <p>
+        En{" "}
+        <Link href="/clases/java#temas-java" className="s-link">
+          /clases/java
+        </Link>{" "}
+        puedes marcar cada tema como no visto, en curso o hecho. Ese progreso
+        se guarda solo en tu navegador con{" "}
+        <code>localStorage</code> (clave <code>{PROGRESO_JAVA_KEY}</code>). No
+        es una cookie
+        HTTP, no se envía al servidor y no se usa para analítica ni
+        publicidad. Sirve para que el camino del temario recuerde lo que ya
+        marcaste en este dispositivo.
+      </p>
+      <p>
+        Puedes borrarlo con el enlace «Borrar progreso de este dispositivo» en
+        la sección Temas, o borrando los datos de este sitio desde los ajustes
+        del navegador.
       </p>
 
       <h2>Cómo gestionar las cookies</h2>

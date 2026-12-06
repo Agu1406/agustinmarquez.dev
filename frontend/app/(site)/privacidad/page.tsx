@@ -34,8 +34,8 @@ export default function Privacidad() {
         publicidad. El formulario de derechos solo abre tu programa de correo
         y no envía datos a este servidor. No se recogen datos personales de
         forma automática más allá de los registros técnicos descritos abajo.
-        Las excepciones son la reserva de clases con Cal.com y el formulario
-        de consulta de Java, descritos abajo.
+        Las excepciones son la reserva de clases con Cal.com, el formulario
+        de consulta de Java y el progreso local del temario, descritos abajo.
       </p>
       <ul>
         <li>
@@ -68,6 +68,19 @@ export default function Privacidad() {
           <strong>Correos electrónicos.</strong> Si escribes a {mail} o usas
           el formulario de consulta, se tratarán tu dirección, el contenido
           del mensaje y, en su caso, el adjunto para responderte.
+        </li>
+        <li>
+          <strong>Progreso del temario Java.</strong> En{" "}
+          <Link href="/clases/java#temas-java" className="s-link">
+            /clases/java
+          </Link>{" "}
+          puedes marcar temas como no visto, en curso o hecho. Ese estado se
+          guarda solo en tu dispositivo (<code>localStorage</code>); no se
+          envía a este servidor ni a terceros. Detalles en la{" "}
+          <Link href="/cookies" className="s-link">
+            política de cookies
+          </Link>
+          .
         </li>
         <li>
           <strong>Registros técnicos.</strong> El proveedor de alojamiento

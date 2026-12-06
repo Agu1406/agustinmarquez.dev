@@ -1,11 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { IndexedLinkList } from "../../../components/IndexedLinkList";
+import { SiteBand } from "../../../components/SiteBand";
 import { JAVA_EVALUACIONES } from "../../../lib/teoria/javaEvaluaciones";
+import { contarProgreso } from "../../../lib/teoria/progresoLocal";
 import type { TeoriaEvaluacion, TeoriaTema } from "../../../lib/teoria/types";
-import { unaLinea } from "../../../lib/text";
 import { JavaTemarioFiltro } from "./JavaTemarioFiltro";
+import { TemarioCamino } from "./TemarioCamino";
+import { useProgresoTemario } from "./useProgresoTemario";
 
 type MapaBloque = {
   ev: TeoriaEvaluacion;
@@ -31,10 +34,11 @@ function parseEv(raw: string | null): TeoriaEvaluacion | null {
 }
 
 /**
- * Alcance por EV + listado filtrable (chips). Sin «Ir a EVX» duplicado.
+ * Alcance (franja clara) + Temas camino (franja oscura); progreso local.
  */
 export function JavaTemario({ slug, mapaEv, grupos }: Props) {
   const [ev, setEv] = useState<TeoriaEvaluacion>("EV1");
+  const { mapa, estadoDe, ciclar, borrarTodo, listo } = useProgresoTemario();
 
   useEffect(() => {
     const fromQuery = parseEv(
@@ -61,68 +65,82 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  return (
-    <div id="temario-java" className="flex flex-col gap-12">
-      <section aria-labelledby="titulo-alcance-java" id="alcance-java">
-        <h2
-          id="titulo-alcance-java"
-          className="s-muted s-mono text-sm uppercase tracking-wider"
-        >
-          Alcance
-        </h2>
-        <p className="s-muted mt-3 max-w-xl text-base leading-relaxed">
-          Tres evaluaciones del temario de aula. Resumen de qué cubre cada una
-          y cuánto material hay publicado.
-        </p>
-        <ol className="s-proceso-list mt-6">
-          {mapaEv.map((bloque) => {
-            const meta = JAVA_EVALUACIONES[bloque.ev];
-            return (
-              <li key={bloque.ev} className="s-proceso-step">
-                <div className="s-proceso-step-body">
-                  <h3 className="text-xl font-medium tracking-tight">
-                    {bloque.ev}
-                    <span className="s-muted font-normal">
-                      {" "}
-                      · {meta.titulo}
-                    </span>
-                  </h3>
-                  <p className="s-muted mt-2 max-w-xl text-base leading-relaxed">
-                    {meta.resumen}
-                  </p>
-                  <p className="s-muted s-mono mt-3 text-sm tracking-wider">
-                    {bloque.count > 0
-                      ? `${bloque.count} tema${bloque.count === 1 ? "" : "s"} · ~${bloque.minutosTotal} min`
-                      : "Sin temas aún"}
-                  </p>
-                  {bloque.unidades.length > 0 ? (
-                    <ul className="s-muted mt-3 max-w-xl list-disc space-y-1 pl-5 text-sm leading-relaxed">
-                      {bloque.unidades.map((unidad) => (
-                        <li key={unidad}>{unidad}</li>
-                      ))}
-                    </ul>
-                  ) : null}
-                  {bloque.count > 0 ? (
-                    <p className="mt-4">
-                      <button
-                        type="button"
-                        className="s-link"
-                        onClick={() => verTemas(bloque.ev)}
-                      >
-                        Ver temas de {bloque.ev}
-                      </button>
-                    </p>
-                  ) : null}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
+  const gruposEv = grupos.filter((g) => g.temas[0]?.evaluacion === ev);
+  const slugsEv = gruposEv.flatMap((g) => g.temas.map((t) => t.slug));
+  const resumen = contarProgreso(slugsEv, mapa);
+  const hayProgreso = Object.keys(mapa).length > 0;
 
-      <section
-        aria-labelledby="titulo-temas-java"
+  return (
+    <>
+      <SiteBand
+        as="div"
+        id="temario-java"
+        labelledBy="titulo-alcance-java"
+        className="scroll-mt-16"
+      >
+        <div id="alcance-java">
+          <h2
+            id="titulo-alcance-java"
+            className="s-muted s-mono text-sm uppercase tracking-wider"
+          >
+            Alcance
+          </h2>
+          <p className="s-muted mt-3 max-w-xl text-base leading-relaxed">
+            Tres evaluaciones del temario de aula. Resumen de qué cubre cada
+            una y cuánto material hay publicado.
+          </p>
+          <ol className="s-proceso-list mt-6">
+            {mapaEv.map((bloque) => {
+              const meta = JAVA_EVALUACIONES[bloque.ev];
+              return (
+                <li key={bloque.ev} className="s-proceso-step">
+                  <div className="s-proceso-step-body">
+                    <h3 className="text-xl font-medium tracking-tight">
+                      {bloque.ev}
+                      <span className="s-muted font-normal">
+                        {" "}
+                        · {meta.titulo}
+                      </span>
+                    </h3>
+                    <p className="s-muted mt-2 max-w-xl text-base leading-relaxed">
+                      {meta.resumen}
+                    </p>
+                    <p className="s-muted s-mono mt-3 text-sm tracking-wider">
+                      {bloque.count > 0
+                        ? `${bloque.count} tema${bloque.count === 1 ? "" : "s"} · ~${bloque.minutosTotal} min`
+                        : "Sin temas aún"}
+                    </p>
+                    {bloque.unidades.length > 0 ? (
+                      <ul className="s-muted mt-3 max-w-xl list-disc space-y-1 pl-5 text-sm leading-relaxed">
+                        {bloque.unidades.map((unidad) => (
+                          <li key={unidad}>{unidad}</li>
+                        ))}
+                      </ul>
+                    ) : null}
+                    {bloque.count > 0 ? (
+                      <p className="mt-4">
+                        <button
+                          type="button"
+                          className="s-link"
+                          onClick={() => verTemas(bloque.ev)}
+                        >
+                          Ver temas de {bloque.ev}
+                        </button>
+                      </p>
+                    ) : null}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </SiteBand>
+
+      <SiteBand
+        dark
+        as="div"
         id="temas-java"
+        labelledBy="titulo-temas-java"
         className="scroll-mt-16"
       >
         <h2
@@ -132,43 +150,80 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
           Temas
         </h2>
         <p className="s-muted mt-3 max-w-xl text-base leading-relaxed">
-          Elige la evaluación; solo se listan sus temas. Cada uno abre los
-          apuntes.
+          Elige la evaluación y marca tu camino: no visto, en curso o hecho.
+          El progreso se guarda solo en este dispositivo.
         </p>
-        <div className="mt-6">
+
+        <div className="s-java-progreso-resumen mt-6 flex flex-wrap items-baseline justify-between gap-3">
+          <p
+            className="s-muted s-mono text-sm tracking-wider"
+            aria-live="polite"
+          >
+            {listo
+              ? `${resumen.hechos} hechos · ${resumen.enCurso} en curso · ${resumen.porVer} por ver`
+              : "Cargando progreso…"}
+          </p>
+          {listo && hayProgreso ? (
+            <button
+              type="button"
+              className="s-link s-mono text-sm"
+              onClick={() => {
+                if (
+                  window.confirm(
+                    "¿Borrar todo el progreso del temario Java en este dispositivo?",
+                  )
+                ) {
+                  borrarTodo();
+                }
+              }}
+            >
+              Borrar progreso de este dispositivo
+            </button>
+          ) : (
+            <Link href="/cookies" className="s-link s-mono text-sm">
+              Cómo se guarda
+            </Link>
+          )}
+        </div>
+
+        <div className="mt-4">
           <JavaTemarioFiltro value={ev} onChange={seleccionar}>
-            {grupos.map((grupo, grupoIndex) => {
-              const grupoEv = grupo.temas[0]?.evaluacion;
-              return (
-                <section
-                  key={grupo.titulo}
-                  data-ev={grupoEv ?? ""}
-                  className="s-java-grupo"
-                  aria-labelledby={`titulo-grupo-${grupoIndex}`}
-                >
-                  <h3
-                    id={`titulo-grupo-${grupoIndex}`}
-                    className="s-muted s-mono text-sm uppercase tracking-wider font-normal"
-                  >
-                    {grupo.titulo}
-                  </h3>
-                  <IndexedLinkList
-                    chevron
-                    items={grupo.temas.map((tema) => ({
-                      key: tema.slug,
-                      href: `/clases/${slug}/teoria/${tema.slug}`,
-                      indexLabel: String(tema.orden).padStart(2, "0"),
-                      title: tema.titulo,
-                      subtitle: unaLinea(tema.resumen),
-                      meta: `${tema.nivel} · ${tema.lecturaMin} min`,
-                    }))}
-                  />
-                </section>
-              );
-            })}
+            <div className="s-java-capitulos flex flex-col gap-12">
+              {gruposEv.length === 0 ? (
+                <p className="s-muted text-base">
+                  Sin temas en esta evaluación.
+                </p>
+              ) : (
+                gruposEv.map((grupo, index) => {
+                  const capId = `titulo-capitulo-${ev}-${index}`;
+                  return (
+                    <section
+                      key={grupo.titulo}
+                      className="s-java-capitulo"
+                      aria-labelledby={capId}
+                    >
+                      <header className="s-java-cap-head">
+                        <span className="s-java-cap-num" aria-hidden="true">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <h3 id={capId} className="s-java-cap-title">
+                          {grupo.titulo}
+                        </h3>
+                      </header>
+                      <TemarioCamino
+                        slugAsignatura={slug}
+                        temas={grupo.temas}
+                        estadoDe={estadoDe}
+                        onCiclar={ciclar}
+                      />
+                    </section>
+                  );
+                })
+              )}
+            </div>
           </JavaTemarioFiltro>
         </div>
-      </section>
-    </div>
+      </SiteBand>
+    </>
   );
 }
