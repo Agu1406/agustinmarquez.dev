@@ -1,8 +1,34 @@
 "use client";
 
 import Link from "next/link";
+import { useState, type ReactNode } from "react";
 import { gruposPorUnidad } from "../../../lib/teoria/grupos";
 import type { TeoriaTema } from "../../../lib/teoria/types";
+
+function GrupoDetails({
+  titulo,
+  abiertoInicial,
+  children,
+}: {
+  titulo: string;
+  abiertoInicial: boolean;
+  children: ReactNode;
+}) {
+  const [abierto, setAbierto] = useState(abiertoInicial);
+
+  return (
+    <details
+      className="s-rail-grupo"
+      open={abierto}
+      onToggle={(evento) => {
+        setAbierto(evento.currentTarget.open);
+      }}
+    >
+      <summary className="s-rail-grupo-summary">{titulo}</summary>
+      {children}
+    </details>
+  );
+}
 
 export function TemarioLateral({
   slug,
@@ -33,12 +59,11 @@ export function TemarioLateral({
       {grupos.map((grupo) => {
         const tieneActual = grupo.temas.some((tema) => tema.slug === actual);
         return (
-          <details
+          <GrupoDetails
             key={grupo.titulo}
-            className="s-rail-grupo"
-            defaultOpen={tieneActual}
+            titulo={grupo.titulo}
+            abiertoInicial={tieneActual}
           >
-            <summary className="s-rail-grupo-summary">{grupo.titulo}</summary>
             <ol className="mt-2">
               {grupo.temas.map((tema) => (
                 <li key={tema.slug}>
@@ -54,7 +79,7 @@ export function TemarioLateral({
                 </li>
               ))}
             </ol>
-          </details>
+          </GrupoDetails>
         );
       })}
       {hayTest && (

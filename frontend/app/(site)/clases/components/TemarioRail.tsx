@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useId, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { TEMARIO_RAIL_KEY } from "../../../lib/teoria/temarioRail";
 import type { TeoriaTema } from "../../../lib/teoria/types";
 import { TemarioLateral } from "./TemarioLateral";
@@ -61,6 +67,7 @@ function Chevron({ abierto }: { abierto: boolean }) {
 
 /**
  * Shell del temario: panel izquierdo abrible/cerrable (preferencia en localStorage).
+ * Rail fixed bajo el header y recortado encima del footer.
  */
 export function TemarioRail({
   slug,
@@ -71,6 +78,7 @@ export function TemarioRail({
   children,
 }: Props) {
   const panelId = useId();
+  const railRef = useRef<HTMLElement>(null);
   const [abierto, setAbierto] = useState(true);
   const [hidratado, setHidratado] = useState(false);
 
@@ -85,6 +93,41 @@ export function TemarioRail({
     setAbierto(preferencia !== null ? preferencia : true);
     setHidratado(true);
   }, []);
+
+  /** Ajusta altura: debajo del header, encima del footer. */
+  useEffect(() => {
+    if (!hidratado) return;
+
+    const syncRailBox = () => {
+      const rail = railRef.current;
+      if (!rail) return;
+      if (!window.matchMedia("(min-width: 768px)").matches) {
+        rail.style.top = "";
+        rail.style.height = "";
+        return;
+      }
+
+      const header = document.querySelector<HTMLElement>(".s-header");
+      const footer = document.querySelector<HTMLElement>(".s-footer");
+      const top = header ? header.getBoundingClientRect().bottom : 60;
+      const footerTop = footer
+        ? footer.getBoundingClientRect().top
+        : window.innerHeight;
+      const bottomLimit = Math.min(window.innerHeight, footerTop);
+      const height = Math.max(0, bottomLimit - top);
+
+      rail.style.top = `${top}px`;
+      rail.style.height = `${height}px`;
+    };
+
+    syncRailBox();
+    window.addEventListener("scroll", syncRailBox, { passive: true });
+    window.addEventListener("resize", syncRailBox);
+    return () => {
+      window.removeEventListener("scroll", syncRailBox);
+      window.removeEventListener("resize", syncRailBox);
+    };
+  }, [hidratado]);
 
   function alternar() {
     if (!window.matchMedia("(min-width: 768px)").matches) return;
@@ -105,7 +148,9 @@ export function TemarioRail({
 
   return (
     <div className={shellClass}>
-      <aside className="s-temario-rail">
+      {/* Hueco en flujo: el aside va fixed y no ocupa sitio */}
+      <div className="s-temario-rail-slot" aria-hidden />
+      <aside ref={railRef} className="s-temario-rail">
         <button
           type="button"
           className="s-temario-rail-toggle"

@@ -1173,6 +1173,49 @@
   min-height: 44px;
 }
 
+.site-theme .s-tema-acciones > .s-btn-secondary {
+  background: var(--s-header-bg);
+  border-color: var(--s-header-line);
+  color: var(--s-header-fg);
+}
+
+.site-theme .s-tema-acciones > .s-btn-secondary:hover {
+  background: var(--s-header-line);
+  border-color: var(--s-header-fg);
+  color: var(--s-header-fg);
+}
+
+/* Chip de progreso (estilo cabecera de nodo del roadmap) */
+.site-theme .s-tema-acciones .s-java-marca--etiqueta {
+  border-color: transparent;
+  background: var(--s-line);
+  color: var(--s-text);
+}
+
+.site-theme .s-tema-acciones .s-java-marca--etiqueta:hover {
+  color: var(--s-text);
+  filter: brightness(0.95);
+}
+
+.site-theme .s-tema-acciones .s-java-marca--etiqueta.s-java-marca--learning {
+  background: var(--s-warn);
+  color: var(--s-on-dark);
+}
+
+.site-theme .s-tema-acciones .s-java-marca--etiqueta.s-java-marca--done {
+  background: var(--s-ok);
+  color: var(--s-on-dark);
+}
+
+.site-theme .s-tema-acciones .s-java-marca--etiqueta .s-java-marca-ring {
+  border-color: currentColor;
+}
+
+.site-theme .s-tema-acciones .s-java-marca--etiqueta .s-java-marca-dot,
+.site-theme .s-tema-acciones .s-java-marca--etiqueta .s-java-marca-icon {
+  color: inherit;
+}
+
 .site-theme .s-java-marca-texto {
   font-family: var(--font-jetbrains), ui-monospace, monospace;
   font-size: 0.75rem;
@@ -1513,57 +1556,72 @@
   margin-top: 0.35rem;
 }
 
-/* Apuntes: shell temario (panel colapsable tipo VS Code) */
+/* Apuntes: shell full-bleed; rail fixed oscuro (tipo header) */
 .site-theme .s-temario-shell {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 0;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+.site-theme .s-temario-rail-slot {
+  flex-shrink: 0;
+  /* Solo la franja del toggle; al abrir el panel hace overlay */
+  width: 2.75rem;
 }
 
 .site-theme .s-temario-rail {
-  position: sticky;
-  top: 1.5rem;
-  z-index: 2;
+  position: fixed;
+  /* top/height los ajusta TemarioRail (bajo header, encima del footer) */
+  top: 3.75rem;
+  left: 0;
+  z-index: 30;
   display: flex;
-  flex-shrink: 0;
   flex-direction: row;
   align-items: stretch;
-  max-height: calc(100vh - 3rem);
-  background: var(--s-bg);
-}
-
-.site-theme .s-temario-shell--abierto .s-temario-rail {
-  width: 16rem;
-  border-right: 2px solid var(--s-line);
+  height: calc(100vh - 3.75rem);
+  max-height: calc(100vh - 3.75rem);
+  overflow: hidden;
+  background: var(--s-header-bg);
+  color: var(--s-header-fg);
+  border-right: 1px solid var(--s-header-line);
 }
 
 .site-theme .s-temario-shell--cerrado .s-temario-rail {
   width: 2.75rem;
-  border-right: 2px solid var(--s-line);
+}
+
+.site-theme .s-temario-shell--abierto .s-temario-rail {
+  width: 16rem;
 }
 
 .site-theme .s-temario-rail-toggle {
   display: inline-flex;
+  position: relative;
   flex-shrink: 0;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
+  align-self: stretch;
   gap: 0.5rem;
   box-sizing: border-box;
   width: 2.75rem;
+  height: 100%;
   min-height: 44px;
   margin: 0;
   padding: 0.65rem 0.25rem;
   border: none;
   border-radius: 0;
-  background: transparent;
-  color: var(--s-muted);
+  background: var(--s-header-bg);
+  color: var(--s-muted-on-dark);
   cursor: pointer;
 }
 
 .site-theme .s-temario-rail-toggle:hover {
-  color: var(--s-text);
-  background: var(--s-surface);
+  color: var(--s-header-fg);
+  background: var(--s-header-line);
 }
 
 .site-theme .s-temario-rail-toggle:focus-visible {
@@ -1596,36 +1654,112 @@
 .site-theme .s-temario-rail-panel {
   flex: 1;
   min-width: 0;
+  min-height: 0;
   overflow: auto;
   padding: 0.25rem 0.75rem 1rem 0.15rem;
+  background: var(--s-header-bg);
+  color: var(--s-header-fg);
 }
 
 .site-theme .s-temario-shell--cerrado .s-temario-rail-panel {
   display: none;
 }
 
+.site-theme .s-temario-rail .s-muted {
+  color: var(--s-muted-on-dark);
+}
+
+.site-theme .s-temario-rail .s-link {
+  color: var(--s-header-fg);
+  text-decoration-color: var(--s-muted-on-dark);
+}
+
+.site-theme .s-temario-rail .s-link:hover {
+  color: var(--s-accent);
+  text-decoration-color: var(--s-accent);
+}
+
+.site-theme .s-temario-rail .s-rail-grupo-summary {
+  color: var(--s-muted-on-dark);
+}
+
+.site-theme .s-temario-rail .s-rail-grupo-summary:hover {
+  color: var(--s-header-fg);
+  background: var(--s-header-line);
+}
+
+.site-theme .s-temario-rail .s-rail-nav a {
+  color: var(--s-header-fg);
+}
+
+.site-theme .s-temario-rail .s-rail-nav a:hover {
+  color: var(--s-accent);
+}
+
+.site-theme .s-temario-rail .s-rail-nav a[aria-current="page"] {
+  background: var(--s-header-line);
+  color: var(--s-header-fg);
+}
+
+.site-theme .s-temario-rail .s-rail-acciones {
+  border-top-color: var(--s-header-line);
+}
+
+.site-theme .s-temario-rail a:focus-visible,
+.site-theme .s-temario-rail button:focus-visible {
+  outline-color: var(--s-accent);
+}
+
 .site-theme .s-temario-main {
   flex: 1;
   min-width: 0;
-  padding-left: 1.25rem;
+  padding-inline: 1.5rem;
 }
 
-.site-theme .s-temario-shell--cerrado .s-temario-main {
-  padding-left: 0.85rem;
+.site-theme .s-temario-article {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+/* Franjas a tope de columna (cancelan padding-inline; no bajo el rail) */
+.site-theme .s-temario-main .s-band {
+  width: auto;
+  margin-left: -1.5rem;
+  margin-right: -1.5rem;
+}
+
+.site-theme .s-temario-main .s-band-inner {
+  max-width: 48rem;
+  margin-inline: auto;
 }
 
 @media (max-width: 767px) {
-  /* Rail solo desktop: en móvil navegan migas + CTAs + prev/next. */
+  /* Móvil / tablet estrecha: sin rail, sin breakout */
   .site-theme .s-temario-shell {
     display: block;
+    width: auto;
+    margin-left: 0;
+    margin-right: 0;
   }
 
-  .site-theme .s-temario-rail {
+  .site-theme .s-temario-rail,
+  .site-theme .s-temario-rail-slot {
     display: none;
   }
 
   .site-theme .s-temario-main {
-    padding-left: 0;
+    padding-inline: 0;
+  }
+
+  .site-theme .s-temario-article {
+    max-width: none;
+  }
+
+  .site-theme .s-temario-main .s-band {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
   }
 }
 

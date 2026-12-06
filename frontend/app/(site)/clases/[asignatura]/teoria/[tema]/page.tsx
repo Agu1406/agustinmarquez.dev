@@ -117,7 +117,7 @@ export default async function TeoriaTemaPage({ params }: Props) {
         hayTest={hayTest}
         hrefMapa={hrefTemario ?? undefined}
       >
-        <article className="flex min-w-0 flex-col gap-10">
+        <article className="s-temario-article flex min-w-0 flex-col gap-10">
           <header>
             <PageIntro
               items={[
@@ -132,10 +132,6 @@ export default async function TeoriaTemaPage({ params }: Props) {
             />
             {esJava ? (
               <div className="s-tema-acciones mt-4">
-                <ProgresoTemaEfecto
-                  temaSlug={tema.slug}
-                  temaTitulo={tema.titulo}
-                />
                 {material ? (
                   <a href="#material" className="s-btn">
                     Ir al material
@@ -146,50 +142,54 @@ export default async function TeoriaTemaPage({ params }: Props) {
                     Volver al temario
                   </Link>
                 ) : null}
+                <ProgresoTemaEfecto
+                  temaSlug={tema.slug}
+                  temaTitulo={tema.titulo}
+                />
               </div>
             ) : null}
           </header>
 
           {material ? null : <TeoriaRenderer bloques={tema.bloques} />}
         </article>
+
+        {material ? <TemaMaterial paquete={material} /> : null}
+
+        <nav
+          className="s-teoria-nav s-band"
+          aria-label="Navegación del temario"
+        >
+          <div className="s-band-inner max-w-3xl flex flex-col gap-4 border-t-0 pt-0 md:flex-row md:items-center md:justify-between">
+            {anterior ? (
+              <Link
+                href={`/clases/${slug}/teoria/${anterior.slug}`}
+                className="s-link"
+              >
+                ← {anterior.titulo}
+              </Link>
+            ) : (
+              <span />
+            )}
+            {hrefTemario ? (
+              <Link href={hrefTemario} className="s-link md:text-center">
+                Volver al temario
+              </Link>
+            ) : null}
+            {siguiente ? (
+              <Link
+                href={`/clases/${slug}/teoria/${siguiente.slug}`}
+                className="s-link md:text-right"
+              >
+                {siguiente.titulo} →
+              </Link>
+            ) : (
+              <Link href={`/clases/${slug}`} className="s-link md:text-right">
+                Ficha y test →
+              </Link>
+            )}
+          </div>
+        </nav>
       </TemarioRail>
-
-      {material ? <TemaMaterial paquete={material} /> : null}
-
-      <nav
-        className="s-teoria-nav s-band"
-        aria-label="Navegación del temario"
-      >
-        <div className="s-band-inner max-w-3xl flex flex-col gap-4 border-t-0 pt-0 md:flex-row md:items-center md:justify-between">
-          {anterior ? (
-            <Link
-              href={`/clases/${slug}/teoria/${anterior.slug}`}
-              className="s-link"
-            >
-              ← {anterior.titulo}
-            </Link>
-          ) : (
-            <span />
-          )}
-          {hrefTemario ? (
-            <Link href={hrefTemario} className="s-link md:text-center">
-              Volver al temario
-            </Link>
-          ) : null}
-          {siguiente ? (
-            <Link
-              href={`/clases/${slug}/teoria/${siguiente.slug}`}
-              className="s-link md:text-right"
-            >
-              {siguiente.titulo} →
-            </Link>
-          ) : (
-            <Link href={`/clases/${slug}`} className="s-link md:text-right">
-              Ficha y test →
-            </Link>
-          )}
-        </div>
-      </nav>
     </>
   );
 }

@@ -101,16 +101,16 @@ function cargarTeoria(
   srcRoot: string,
 ): MaterialArchivo[] {
   const teoriaDir = path.join(subtemaDir, "teoria");
-  return listarJava(teoriaDir)
-    .map((nombre) => {
-      const archivo = leerArchivo(path.join(teoriaDir, nombre), srcRoot);
-      if (!archivo) return null;
-      return {
-        ...archivo,
-        explicacion: parseJavaDocTeoria(archivo.codigo),
-      };
-    })
-    .filter((a): a is MaterialArchivo => a !== null);
+  const salida: MaterialArchivo[] = [];
+  for (const nombre of listarJava(teoriaDir)) {
+    const archivo = leerArchivo(path.join(teoriaDir, nombre), srcRoot);
+    if (!archivo) continue;
+    salida.push({
+      ...archivo,
+      explicacion: parseJavaDocTeoria(archivo.codigo),
+    });
+  }
+  return salida;
 }
 
 function cargarEjercicios(
