@@ -62,7 +62,7 @@ export function TemaMaterial({
         labelledBy="titulo-material"
         className="scroll-mt-16"
       >
-        <h2 id="titulo-material" className="s-tema-material-h2 s-tema-material-h2--seccion">
+        <h2 id="titulo-material" className="s-band-heading">
           Material del tema
         </h2>
         <p className="s-muted mt-3 text-sm leading-relaxed s-tema-material-lead">
@@ -108,7 +108,7 @@ export function TemaMaterial({
         >
           <h2
             id="titulo-material-descarga"
-            className="s-tema-material-h2 s-tema-material-h2--seccion"
+            className="s-band-heading"
           >
             Descarga
           </h2>
@@ -187,7 +187,7 @@ export function TemaMaterial({
       >
         <h2
           id="titulo-material-ejercicios"
-          className="s-tema-material-h2 s-tema-material-h2--seccion"
+          className="s-band-heading"
         >
           Ejercicios
         </h2>
@@ -233,7 +233,7 @@ export function TemaMaterial({
       >
         <h2
           id="titulo-material-practicas"
-          className="s-tema-material-h2 s-tema-material-h2--seccion"
+          className="s-band-heading"
         >
           Prácticas
         </h2>

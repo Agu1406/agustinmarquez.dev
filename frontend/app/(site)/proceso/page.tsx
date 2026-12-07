@@ -31,7 +31,7 @@ export default function ProcesoPage() {
       <SiteBand dark labelledBy="titulo-pasos-proceso">
         <h2
           id="titulo-pasos-proceso"
-          className="s-muted s-mono text-sm uppercase tracking-wider"
+          className="s-band-heading"
         >
           Pasos
         </h2>
@@ -51,7 +51,7 @@ export default function ProcesoPage() {
       <SiteBand labelledBy="titulo-proceso-contacto">
         <h2
           id="titulo-proceso-contacto"
-          className="text-3xl font-bold tracking-tight md:text-4xl"
+          className="s-band-heading"
         >
           Empezar
         </h2>

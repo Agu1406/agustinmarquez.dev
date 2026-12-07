@@ -92,7 +92,7 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
         <div id="alcance-java">
           <h2
             id="titulo-alcance-java"
-            className="s-muted s-mono text-sm uppercase tracking-wider"
+            className="s-band-heading"
           >
             Alcance del temario Java (EV1 a EV3)
           </h2>
@@ -155,7 +155,7 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
       >
         <h2
           id="titulo-temas-java"
-          className="s-muted s-mono text-sm uppercase tracking-wider"
+          className="s-band-heading"
         >
           Temario Java: unidades y apuntes
         </h2>

@@ -84,7 +84,7 @@ export default async function ReservarPage({ searchParams }: Props) {
       <SiteBand dark labelledBy="titulo-calendario">
         <h2
           id="titulo-calendario"
-          className="s-muted s-mono text-sm uppercase tracking-wider"
+          className="s-band-heading"
         >
           Calendario
         </h2>

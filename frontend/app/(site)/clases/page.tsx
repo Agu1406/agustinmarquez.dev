@@ -42,7 +42,7 @@ export default function ClasesIndex() {
       <SiteBand id="faq" labelledBy="titulo-faq" className="scroll-mt-16">
         <h2
           id="titulo-faq"
-          className="text-3xl font-bold tracking-tight md:text-4xl"
+          className="s-band-heading"
         >
           Preguntas frecuentes
         </h2>

@@ -9,7 +9,7 @@ export function JavaParaQuien() {
     <section aria-labelledby="titulo-para-quien-java">
       <h2
         id="titulo-para-quien-java"
-        className="s-muted s-mono text-sm uppercase tracking-wider"
+        className="s-band-heading"
       >
         Para quién son las clases de Java
       </h2>

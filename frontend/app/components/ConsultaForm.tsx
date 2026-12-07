@@ -133,14 +133,12 @@ export function ConsultaForm({
       {headingId ? (
         <h2
           id={headingId}
-          className="s-muted s-mono text-sm uppercase tracking-wider"
+          className="s-band-heading"
         >
           {title}
         </h2>
       ) : (
-        <p className="s-muted s-mono text-sm uppercase tracking-wider">
-          {title}
-        </p>
+        <p className="s-band-heading">{title}</p>
       )}
       <p className="s-muted mt-3 text-sm leading-relaxed">
         Dudas o enunciados. También puedes{" "}

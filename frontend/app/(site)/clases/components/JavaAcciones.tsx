@@ -28,7 +28,7 @@ export function JavaAcciones({ acciones }: Props) {
     <section aria-labelledby="titulo-java-acciones">
       <h2
         id="titulo-java-acciones"
-        className="s-muted s-mono text-sm uppercase tracking-wider"
+        className="s-band-heading"
       >
         Qué puedes hacer en estas clases de Java
       </h2>

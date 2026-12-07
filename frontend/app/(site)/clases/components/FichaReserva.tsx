@@ -19,7 +19,7 @@ export function FichaReserva({ clase }: Props) {
     <section aria-labelledby="titulo-reserva">
       <h2
         id="titulo-reserva"
-        className="text-center text-3xl font-bold tracking-tight md:text-4xl"
+        className="s-band-heading"
       >
         Reservar clase de {clase.nombre}
       </h2>

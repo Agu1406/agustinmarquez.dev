@@ -91,10 +91,7 @@ export default function Home() {
           className="scroll-mt-16"
           data-home="panel"
         >
-          <h2
-            id="titulo-servicios"
-            className="text-3xl font-bold tracking-tight md:text-4xl"
-          >
+          <h2 id="titulo-servicios" className="s-band-heading">
             {HOME_SERVICIOS.title}
           </h2>
           <p className="s-muted mt-4 text-lg leading-relaxed">
@@ -161,10 +158,7 @@ export default function Home() {
           className="scroll-mt-16"
           data-home="panel"
         >
-          <h2
-            id="titulo-proceso"
-            className="text-3xl font-bold tracking-tight md:text-4xl"
-          >
+          <h2 id="titulo-proceso" className="s-band-heading">
             {HOME_PROCESO.title}
           </h2>
           <p className="s-muted mt-4 text-lg leading-relaxed">
@@ -199,10 +193,7 @@ export default function Home() {
           image={HOME_SOBRE.image}
           className="scroll-mt-16"
         >
-          <h2
-            id="titulo-sobre"
-            className="text-3xl font-bold tracking-tight md:text-4xl"
-          >
+          <h2 id="titulo-sobre" className="s-band-heading">
             {HOME_SOBRE.title}
           </h2>
           <p className="s-muted mt-4 text-lg leading-relaxed">
@@ -216,10 +207,7 @@ export default function Home() {
           className="scroll-mt-16"
           data-home="panel"
         >
-          <h2
-            id="titulo-contacto"
-            className="s-muted s-mono text-sm uppercase tracking-wider"
-          >
+          <h2 id="titulo-contacto" className="s-band-heading">
             Contacto
           </h2>
           <p className="s-muted mt-4 max-w-xl text-base leading-relaxed">

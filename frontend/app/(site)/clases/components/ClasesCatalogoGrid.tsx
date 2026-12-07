@@ -37,7 +37,7 @@ export function ClasesCatalogoGrid() {
       <div className="s-band-inner">
         <h2
           id="titulo-materias"
-          className="s-muted s-mono text-sm uppercase tracking-wider"
+          className="s-band-heading"
         >
           Materias
         </h2>
