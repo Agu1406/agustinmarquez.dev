@@ -92,6 +92,12 @@ export const HOME_HERO_IMAGE = {
   alt: "Pantalla de editor de código en modo oscuro",
 } as const;
 
+/** Intro split de la ficha `/clases/java`. */
+export const JAVA_HERO_IMAGE = {
+  src: "/clases/java/hero-escritorio.jpg",
+  alt: "Portátil con editor de código abierto sobre un escritorio de madera",
+} as const;
+
 /** Franja Servicios (home). Dos ofertas; solo hechos CONTEXT / LEGAL. Ancla: #servicios. */
 export const HOME_SERVICIOS = {
   title: "Webs y clases",

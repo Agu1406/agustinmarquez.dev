@@ -53,7 +53,10 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
     const fromQuery = parseEv(
       new URLSearchParams(window.location.search).get("ev"),
     );
-    if (fromQuery) setEv(fromQuery);
+    if (!fromQuery) return;
+    queueMicrotask(() => {
+      setEv(fromQuery);
+    });
   }, []);
 
   function seleccionar(next: TeoriaEvaluacion) {

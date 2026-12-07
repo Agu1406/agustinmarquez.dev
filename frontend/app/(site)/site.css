@@ -1486,6 +1486,11 @@
   object-fit: cover;
 }
 
+/* Ficha asignatura: menos alto que el hero de portada */
+.site-theme .s-hero-diagonal--ficha {
+  min-height: min(70svh, 520px);
+}
+
 @media (min-width: 768px) {
   .site-theme .s-hero-diagonal {
     display: grid;
@@ -1493,6 +1498,10 @@
     align-items: stretch;
     min-height: min(72vh, 640px);
     color: var(--s-text);
+  }
+
+  .site-theme .s-hero-diagonal--ficha {
+    min-height: min(56vh, 520px);
   }
 
   .site-theme .s-hero-diagonal .s-muted {

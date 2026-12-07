@@ -1,7 +1,7 @@
 "use client";
 
 import Editor, { type OnMount } from "@monaco-editor/react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 
 type Alternativa = {
   nombre: string;
@@ -140,29 +140,27 @@ export function JavaMonacoVista({
   const [estadoCopia, setEstadoCopia] = useState<"idle" | "ok" | "error">(
     "idle",
   );
-  const vistaRef = useRef(vista);
-  vistaRef.current = vista;
+  const [codigoBaseVisto, setCodigoBaseVisto] = useState(codigo);
+  const [codigoAltVisto, setCodigoAltVisto] = useState(alternativa?.codigo);
 
   const codigoAlt = alternativa?.codigo;
 
-  useEffect(() => {
+  /* Sync borradores cuando cambian las fuentes (patrón props→state en render). */
+  if (codigo !== codigoBaseVisto) {
+    setCodigoBaseVisto(codigo);
     setBorradorBase(codigo);
-    if (vistaRef.current === "base") {
-      setAlturaPx(estimarAltura(codigo));
-    }
-  }, [codigo]);
-
-  useEffect(() => {
+    if (vista === "base") setAlturaPx(estimarAltura(codigo));
+  }
+  if (codigoAlt !== codigoAltVisto) {
+    setCodigoAltVisto(codigoAlt);
     if (codigoAlt === undefined) {
       setVista("base");
       setBorradorAlt("");
-      return;
+    } else {
+      setBorradorAlt(codigoAlt);
+      if (vista === "alternativa") setAlturaPx(estimarAltura(codigoAlt));
     }
-    setBorradorAlt(codigoAlt);
-    if (vistaRef.current === "alternativa") {
-      setAlturaPx(estimarAltura(codigoAlt));
-    }
-  }, [codigoAlt]);
+  }
 
   const fuenteActiva =
     vista === "alternativa" && alternativa

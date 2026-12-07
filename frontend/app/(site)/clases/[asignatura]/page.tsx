@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ConsultaForm } from "../../../components/ConsultaForm";
@@ -19,6 +20,7 @@ import {
   claseSeoPath,
   claseSeoTitle,
 } from "../../../lib/seo";
+import { JAVA_HERO_IMAGE } from "../../../lib/site";
 import { gruposPorUnidad } from "../../../lib/teoria/grupos";
 import { getTemario } from "../../../lib/teoria";
 import type { TeoriaEvaluacion, TeoriaTema } from "../../../lib/teoria/types";
@@ -147,14 +149,31 @@ export default async function ClasePage({ params }: Props) {
       <div className="s-clases-home">
         <JsonLd data={claseJsonLd(clase)} />
 
-        <SiteBand labelledBy="titulo-clase-java">
-          <PageIntro
-            items={crumbs}
-            titleId="titulo-clase-java"
-            title={`Clases de ${clase.nombre} online en Madrid`}
-            leads={leads}
-          />
-        </SiteBand>
+        <section
+          aria-labelledby="titulo-clase-java"
+          className="s-band"
+        >
+          <div className="s-hero-diagonal s-hero-diagonal--ficha">
+            <div className="s-hero-diagonal__copy">
+              <PageIntro
+                items={crumbs}
+                titleId="titulo-clase-java"
+                title={`Clases de ${clase.nombre} online en Madrid`}
+                leads={leads}
+              />
+            </div>
+            <div className="s-hero-diagonal__media">
+              <Image
+                src={JAVA_HERO_IMAGE.src}
+                alt={JAVA_HERO_IMAGE.alt}
+                fill
+                priority
+                sizes="(max-width: 767px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </section>
 
         <SiteBand dark maxWidth="5xl" as="div">
           <FichaReserva clase={clase} />

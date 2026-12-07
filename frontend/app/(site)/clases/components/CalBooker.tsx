@@ -40,11 +40,8 @@ export function CalBooker({
   hideIntro = false,
 }: Props) {
   const ns = useId().replace(/:/g, "");
-  const [mostrar, setMostrar] = useState(autoStart || Boolean(selectedDate));
-
-  useEffect(() => {
-    if (selectedDate) setMostrar(true);
-  }, [selectedDate]);
+  const [mostrarManual, setMostrar] = useState(autoStart || Boolean(selectedDate));
+  const mostrar = mostrarManual || Boolean(selectedDate);
 
   useEffect(() => {
     if (!mostrar) return;

@@ -85,7 +85,7 @@ Cada proyecto en `PROJECTS` usa una captura del viewport de su URL principal (`f
 
 ## Covers del hub `/clases` (logos / marcas)
 
-En `frontend/public/clases/covers/<slug>.svg`. Campo `image` en `CLASES` (`kind: "logo" | "type"`; `brandHex` puede existir en datos pero la rejilla no lo usa). Uso **informativo**; **no** endorsement. Pozo `--s-logo-well`; pictogramas `logo` tintados con `--s-accent` vía máscara CSS. Sin pictograma (`type`): texto del nombre en `--s-accent` sobre el pozo (no SVG rojo). Java hub: taza genérica propia (no el Coffee Cup de Oracle ni Duke/OpenJDK). Créditos en el FAQ del hub. Ficha `/clases/java`: franjas estándar C–O–C (sin hero wallpaper).
+En `frontend/public/clases/covers/<slug>.svg`. Campo `image` en `CLASES` (`kind: "logo" | "type"`; `brandHex` puede existir en datos pero la rejilla no lo usa). Uso **informativo**; **no** endorsement. Pozo `--s-logo-well`; pictogramas `logo` tintados con `--s-accent` vía máscara CSS. Sin pictograma (`type`): texto del nombre en `--s-accent` sobre el pozo (no SVG rojo). Java hub: taza genérica propia (no el Coffee Cup de Oracle ni Duke/OpenJDK). Créditos en el FAQ del hub. Ficha `/clases/java`: intro con split texto|imagen (`.s-hero-diagonal--ficha`, `JAVA_HERO_IMAGE` / `clases/java/hero-escritorio.jpg`); luego franjas C–O–C. Sin wallpaper a pantalla completa ni split en apuntes/temario.
 
 ## Código
 

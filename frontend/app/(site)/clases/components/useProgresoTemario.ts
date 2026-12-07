@@ -19,8 +19,11 @@ export function useProgresoTemario() {
   const [listo, setListo] = useState(false);
 
   useEffect(() => {
-    setMapa(leerProgreso());
-    setListo(true);
+    const cargado = leerProgreso();
+    queueMicrotask(() => {
+      setMapa(cargado);
+      setListo(true);
+    });
   }, []);
 
   const estadoDe = useCallback(

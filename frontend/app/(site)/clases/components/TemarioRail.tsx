@@ -84,14 +84,16 @@ export function TemarioRail({
 
   useEffect(() => {
     const esDesktop = window.matchMedia("(min-width: 768px)").matches;
-    if (!esDesktop) {
-      setAbierto(false);
-      setHidratado(true);
-      return;
-    }
     const preferencia = leerPreferencia();
-    setAbierto(preferencia !== null ? preferencia : true);
-    setHidratado(true);
+    const siguiente = !esDesktop
+      ? false
+      : preferencia !== null
+        ? preferencia
+        : true;
+    queueMicrotask(() => {
+      setAbierto(siguiente);
+      setHidratado(true);
+    });
   }, []);
 
   /** Ajusta altura: debajo del header, encima del footer. */
