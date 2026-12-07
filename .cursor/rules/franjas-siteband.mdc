@@ -18,7 +18,7 @@ Fuente: bloque «Franjas (estándar del sitio)» en `DESIGN.md`. Si choca con la
 
 - Usar [`SiteBand`](frontend/app/components/SiteBand.tsx); no inventar fondos ad hoc.
 - `SiteBand` es **siempre** `<section>` (no hay prop `as`, no usar `div.s-band` como franja). El ancho del contenido va en `div.s-band-inner`.
-- Excepción tipada: hero diagonal a sangre (`section.s-band` + `.s-hero-diagonal` / `__copy` / `__media`) sin el `s-band-inner` de `SiteBand`.
+- Excepción tipada: hero diagonal a sangre (`section.s-band` + `.s-hero-diagonal` / `__copy` / `__media`) y hub de material (`section.s-band` + `.s-tema-material-diagonal` / `__indice` / `__descarga`, tinta|rojo) sin el `s-band-inner` de `SiteBand`.
 - Si la franja tiene título, pasar `labelledBy` al id del heading.
 - Título de franja: H2 con **`.s-band-heading`** (centrado, bold, ~text-3xl / md:text-4xl). No en legales (`.s-prose`) ni demos de teoría (`.s-tema-material-h2--demo`).
 - Si una sección debe cambiar de tono respecto a la anterior, **nueva** `SiteBand` (no mezclar clara y oscura dentro de la misma).

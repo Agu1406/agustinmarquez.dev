@@ -16,12 +16,12 @@ type BotonPack = {
 };
 
 /**
- * Tres descargas: teoría, ejercicios (pendientes + resueltos) y prácticas.
+ * Lead + botones de packs (teoría / ejercicios / prácticas).
+ * Sin wrapper extra: hijos directos del panel (como el índice del hub).
  */
 export function MaterialDescargaPacks({
   temaSlug,
   temaTitulo,
-  contextoUnidad,
   conteos,
 }: Props) {
   const nEjercicios = conteos.pendientes + conteos.resueltos;
@@ -54,26 +54,23 @@ export function MaterialDescargaPacks({
 
   if (botones.length === 0) {
     return (
-      <p className="s-muted text-sm leading-relaxed s-tema-material-lead">
+      <p className="s-muted mt-3 text-sm leading-relaxed">
         Este tema aún no tiene ficheros para descargar.
       </p>
     );
   }
 
-  const contexto = contextoUnidad ? ` (${contextoUnidad})` : "";
-
   return (
-    <div className="s-material-descarga">
-      <p className="s-muted text-sm leading-relaxed s-tema-material-lead">
-        Puedes descargar gratuitamente la teoría, los ejercicios y las prácticas
-        de {temaTitulo}
-        {contexto}. Sin registro ni cuenta.
+    <>
+      <p className="s-muted mt-3 text-sm leading-relaxed">
+        Puedes descargar gratis la teoría, los ejercicios y las prácticas de{" "}
+        {temaTitulo}. Sin registro ni cuenta. Elige el pack que necesites.
       </p>
-      <ul className="s-material-descarga-acciones mt-5">
+      <ul className="s-material-descarga-acciones">
         {botones.map((boton) => (
           <li key={boton.id}>
             <a
-              className="s-btn s-btn-secondary"
+              className="s-btn"
               href={`/api/clases/java/material/${temaSlug}/zip?packs=${boton.packs}`}
               download
             >
@@ -82,6 +79,6 @@ export function MaterialDescargaPacks({
           </li>
         ))}
       </ul>
-    </div>
+    </>
   );
 }

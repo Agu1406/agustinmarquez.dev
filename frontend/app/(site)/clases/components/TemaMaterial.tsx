@@ -44,7 +44,7 @@ function esOscura(indice: number, total: number): boolean {
 }
 
 /**
- * Intro (índice) + descarga (si hay packs) + teoría + ejercicios + prácticas.
+ * Hub (índice + descarga) + teoría + ejercicios + prácticas.
  */
 export function TemaMaterial({
   paquete,
@@ -55,38 +55,28 @@ export function TemaMaterial({
   const conteos = contarPacks(paquete);
   const hayDescarga = Object.values(conteos).some((n) => n > 0);
 
-  /** [offset] + material + [descarga] + N teorías + ejercicios + prácticas. */
-  const totalBandas =
-    bandOffset + 1 + (hayDescarga ? 1 : 0) + paquete.teoria.length + 2;
+  /** [offset] + hub material + N teorías + ejercicios + prácticas. */
+  const totalBandas = bandOffset + 1 + paquete.teoria.length + 2;
   const indiceMaterial = bandOffset;
-  const indiceDescarga = bandOffset + 1;
-  const indiceTeoria0 = bandOffset + 1 + (hayDescarga ? 1 : 0);
+  const indiceTeoria0 = bandOffset + 1;
   const indiceEjercicios = indiceTeoria0 + paquete.teoria.length;
   const indicePracticas = indiceEjercicios + 1;
 
-  return (
-    <div className="s-tema-material">
-      <SiteBand
-        id="material"
-        dark={esOscura(indiceMaterial, totalBandas)}
-        labelledBy="titulo-material"
-        className="scroll-mt-16"
-      >
-        <h2 id="titulo-material" className="s-band-heading">
-          Material del tema
-        </h2>
-        <p className="s-muted mt-3 text-sm leading-relaxed s-tema-material-lead">
-          Salta a descarga, ejercicios o a cada demo de teoría.
-        </p>
+  const bloqueIndice = (conNav: boolean) => (
+    <>
+      <h2 id="titulo-material" className="s-tema-material-hub__titulo">
+        Material del tema
+      </h2>
+      <p className="s-muted mt-3 text-sm leading-relaxed">
+        {conNav
+          ? "Salta a ejercicios, prácticas o a cada demo de teoría."
+          : "Demos de teoría de este tema, en orden. Elige una para saltar a su franja. Abajo siguen ejercicios y prácticas."}
+      </p>
+      {conNav ? (
         <nav
-          className="s-tema-material-nav s-tema-acciones mt-6"
+          className="s-tema-material-nav s-tema-acciones mt-5"
           aria-label="Secciones del material"
         >
-          {hayDescarga ? (
-            <a href="#material-descarga" className="s-btn-secondary">
-              Descarga
-            </a>
-          ) : null}
           <a href="#material-ejercicios" className="s-btn-secondary">
             Ejercicios
           </a>
@@ -94,68 +84,100 @@ export function TemaMaterial({
             Prácticas
           </a>
         </nav>
-        {paquete.teoria.length > 0 ? (
-          <div className="s-tema-material-indice mt-8">
-            <h3
-              id="titulo-material-indice"
-              className="s-tema-material-indice-label"
-            >
-              Teoría
-            </h3>
-            <ul
-              className="s-tema-material-indice-list"
-              aria-labelledby="titulo-material-indice"
-            >
-              {paquete.teoria.map((archivo) => {
-                const codigo = codigoDemoTeoria(archivo);
-                return (
-                  <li key={archivo.rel}>
-                    <a
-                      className="s-tema-material-indice-link"
-                      href={`#${idTeoria(archivo)}`}
-                    >
-                      {codigo ? (
-                        <span className="s-mono s-tema-material-indice-codigo">
-                          {codigo}
-                        </span>
-                      ) : null}
-                      <span>{etiquetaTeoriaLegible(archivo.rel)}</span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ) : (
-          <p className="s-muted mt-6 text-sm s-tema-material-lead">
-            No hay ficheros de teoría en el material.
-          </p>
-        )}
-      </SiteBand>
+      ) : null}
+      {paquete.teoria.length > 0 ? (
+        <div className={`s-tema-material-indice ${conNav ? "mt-8" : "mt-6"}`}>
+          <h3
+            id="titulo-material-indice"
+            className="s-tema-material-indice-label"
+          >
+            Teoría
+          </h3>
+          <ul
+            className="s-tema-material-indice-list"
+            aria-labelledby="titulo-material-indice"
+          >
+            {paquete.teoria.map((archivo) => {
+              const codigo = codigoDemoTeoria(archivo);
+              return (
+                <li key={archivo.rel}>
+                  <a
+                    className="s-tema-material-indice-link"
+                    href={`#${idTeoria(archivo)}`}
+                  >
+                    {codigo ? (
+                      <span className="s-mono s-tema-material-indice-codigo">
+                        {codigo}
+                      </span>
+                    ) : null}
+                    <span className="s-tema-material-indice-titulo">
+                      {etiquetaTeoriaLegible(archivo.rel)}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ) : (
+        <p className="s-muted mt-6 text-sm">
+          No hay ficheros de teoría en el material.
+        </p>
+      )}
+    </>
+  );
 
+  const bloqueDescarga = (
+    <>
+      <h2
+        id="titulo-material-descarga"
+        className="s-tema-material-hub__titulo"
+      >
+        Descarga
+      </h2>
+      <MaterialDescargaPacks
+        temaSlug={paquete.temaSlug}
+        temaTitulo={temaTitulo}
+        contextoUnidad={contextoUnidad}
+        conteos={conteos}
+      />
+    </>
+  );
+
+  return (
+    <div className="s-tema-material">
       {hayDescarga ? (
+        <section
+          id="material"
+          aria-labelledby="titulo-material"
+          className="s-band s-tema-material-diagonal scroll-mt-16"
+        >
+          <div className="s-band-inner max-w-3xl s-tema-material-diagonal__frame">
+            <div className="s-tema-material-diagonal__indice">
+              <div className="s-tema-material-diagonal__panel">
+                {bloqueIndice(false)}
+              </div>
+            </div>
+            <div
+              id="material-descarga"
+              className="s-tema-material-diagonal__descarga scroll-mt-16"
+            >
+              <div className="s-tema-material-diagonal__panel">
+                {bloqueDescarga}
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : (
         <SiteBand
-          id="material-descarga"
-          dark={esOscura(indiceDescarga, totalBandas)}
-          labelledBy="titulo-material-descarga"
+          id="material"
+          dark={esOscura(indiceMaterial, totalBandas)}
+          labelledBy="titulo-material"
           className="scroll-mt-16"
         >
-          <h2
-            id="titulo-material-descarga"
-            className="s-band-heading"
-          >
-            Descarga
-          </h2>
-          <div className="mt-4">
-            <MaterialDescargaPacks
-              temaSlug={paquete.temaSlug}
-              temaTitulo={temaTitulo}
-              contextoUnidad={contextoUnidad}
-              conteos={conteos}
-            />
-          </div>
+          <div className="s-tema-material-hub">{bloqueIndice(true)}</div>
         </SiteBand>
-      ) : null}
+      )}
 
       {paquete.teoria.map((archivo, i) => {
         const tituloId = `titulo-${idTeoria(archivo)}`;
