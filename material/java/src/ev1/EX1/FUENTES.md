@@ -31,7 +31,10 @@ En este repo las carpetas de simulacro usan el **mapa RA del alumno (catalán / 
 
 | Sufijo carpeta | Qué cubre | Evaluación típica |
 |----------------|-----------|-------------------|
-| `ExamenRA2` (`E01`–`E07`, `E10`, `E12`) | RA2 — programas sencillos (tipos, if, bucles, métodos, Scanner) | 1.ª |
+| `ExamenRA2` (`E01`–`E07`, `E10`, `E12`, `E13`) | RA2 — programas sencillos (tipos, if, bucles, métodos, arrays, Scanner) | 1.ª |
+
+`E13` adapta el **exame práctico U2** del CIFP Adolfo Ucha Piñeiro (Galicia, torneo de videojuegos): enunciado en castellano propio; PDF y plantillas `U2E*_usuario` en  
+`ev1/ut2_controlflujometodos/u05repaso/practicas/galiciacifprodolfouchapineiroexameu2torneovideoxogos/`.
 
 En el **BOE**, RA4 es POO con clases propias y RA5 es E/S con librerías (ficheros). No confundir con el sufijo `RA2` de las carpetas: aquí refleja el listado que le dieron al alumno.
 

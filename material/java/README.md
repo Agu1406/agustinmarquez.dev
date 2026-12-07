@@ -47,7 +47,7 @@ java/
 
 Dentro de cada `evN`, la carpeta **`EX1` / `EX2` / `EX3`** (3 caracteres, hermana de las `ut*`) concentra los **simulacros de evaluacion**. Por orden alfabetico queda **antes** que las UT.
 
-- `ev1/EX1/` — `ExamenRA2` (`E01`–`E07`, `E10`): 1.ª eval
+- `ev1/EX1/` — `ExamenRA2` (`E01`–`E07`, `E10`, `E12`, `E13`): 1.ª eval
 - `ev2/EX2/` — `ExamenRA246` (`E08`, `E09`, `E10`, `E11`, `E12`): 2.ª eval
 - `ev3/EX3/` — stub documentado; examenes de centro de 3EV siguen en `u08examenes` / practicas de UT
 
@@ -311,6 +311,7 @@ Sufijo del examen = RA que entran (mapa catalan del centro: RA2 programas sencil
 | `ev1/EX1/E07_ExamenRA2` | RA2 (1.ª eval) | `E01_FacturaLuz`, `E02_ContadorPasos`, `E03_SimplificarFracciones`, `E04_DiaDelAno` (2 h / 10 pts; permite metodos) |
 | `ev1/EX1/E10_ExamenRA2` | RA2 (1.ª eval) | `E01_TarifaAparcamiento`, `E02_RegistroTemperaturas`, `E03_PrimosGemelos`, `E04_CajeroAutomatico` |
 | `ev1/EX1/E12_ExamenRA2` | RA2 (1.ª eval, apuntesdam Modelo A) | `E01_IndiceMasaCorporal`, `E02_TicketCompra`, `E03_NumerosCapicua`, `E04_MaquinaExpendedora` |
+| `ev1/EX1/E13_ExamenRA2` | RA2 (1.ª eval, Galicia CIFP Adolfo Ucha · U2 torneo) | `E01_PremioPartida`, `E02_RondasTorneo`, `E03_MaximoAnotador`, `E04_ActaPartido` |
 | `ev2/EX2/E08_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_ButacasCine`, `E02_CifradoCesar`, `E03_InventarioTienda`, `E04_SociosGimnasio` |
 | `ev2/EX2/E09_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_NotasGrupo`, `E02_ContrasenaSegura`, `E03_CuentaBanco`, `E04_NominasEmpresa` |
 | `ev2/EX2/E10_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_ParkingPlazas`, `E02_PalabraFrecuente`, `E03_BibliotecaLibros`, `E04_VehiculosPeaje` |

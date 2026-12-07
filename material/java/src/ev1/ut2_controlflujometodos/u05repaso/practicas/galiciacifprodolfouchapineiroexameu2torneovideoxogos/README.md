@@ -5,3 +5,6 @@ Como indica el centro: trabajar y entregar `U2E1_usuario.java` … `U2E4_usuario
 - **pendiente/** — plantillas del aula (cuerpo provisional).
 - **resuelto/** — mismos ficheros ya completados (referencia de clase).
 - PDF del enunciado y test de teoría en esta carpeta.
+
+Simulacro del banco EX1 (enunciado en castellano + `Main`/`Done` por ejercicio):  
+[`ev1/EX1/E13_ExamenRA2/enunciado.md`](../../../../EX1/E13_ExamenRA2/enunciado.md).
