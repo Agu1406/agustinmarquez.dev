@@ -14,6 +14,8 @@ import { MaterialDescargaPacks } from "./MaterialDescargaPacks";
 
 type Props = {
   paquete: MaterialPaquete;
+  temaTitulo: string;
+  contextoUnidad?: string;
 };
 
 function idTeoria(archivo: MaterialArchivo): string {
@@ -30,15 +32,18 @@ function esOscura(indice: number, total: number): boolean {
 }
 
 /**
- * Franja intro (anclas + descarga compacta) + teoría + ejercicios + prácticas.
+ * Intro (índice) + descarga (si hay packs) + teoría + ejercicios + prácticas.
  */
-export function TemaMaterial({ paquete }: Props) {
+export function TemaMaterial({ paquete, temaTitulo, contextoUnidad }: Props) {
   const conteos = contarPacks(paquete);
-  const hayAlgoDescargable = Object.values(conteos).some((n) => n > 0);
+  const hayDescarga = Object.values(conteos).some((n) => n > 0);
 
-  /** Intro + demos de teoría + ejercicios + prácticas. */
-  const totalHijas = paquete.teoria.length + 2;
-  const indiceEjercicios = paquete.teoria.length;
+  /** material(0) + [descarga] + N teorías + ejercicios + prácticas. */
+  const totalBandas =
+    1 + (hayDescarga ? 1 : 0) + paquete.teoria.length + 2;
+  const indiceDescarga = 1;
+  const indiceTeoria0 = hayDescarga ? 2 : 1;
+  const indiceEjercicios = indiceTeoria0 + paquete.teoria.length;
   const indicePracticas = indiceEjercicios + 1;
 
   return (
@@ -49,7 +54,6 @@ export function TemaMaterial({ paquete }: Props) {
         </h2>
         <p className="s-muted mt-3 text-sm leading-relaxed s-tema-material-lead">
           Código y enunciados de este U0X. Cada bloque de teoría es una franja.
-          Abajo puedes descargar pendientes u otros packs.
         </p>
         <ul className="s-tema-material-anclas-list mt-5">
           {paquete.teoria.map((archivo) => (
@@ -59,7 +63,7 @@ export function TemaMaterial({ paquete }: Props) {
               </a>
             </li>
           ))}
-          {hayAlgoDescargable ? (
+          {hayDescarga ? (
             <li>
               <a className="s-link" href="#material-descarga">
                 Descarga
@@ -80,15 +84,31 @@ export function TemaMaterial({ paquete }: Props) {
         {paquete.teoria.length === 0 ? (
           <p className="s-muted mt-4">No hay ficheros de teoría en el material.</p>
         ) : null}
-        {hayAlgoDescargable ? (
-          <div className="mt-8">
+      </SiteBand>
+
+      {hayDescarga ? (
+        <SiteBand
+          id="material-descarga"
+          dark={esOscura(indiceDescarga, totalBandas)}
+          labelledBy="titulo-material-descarga"
+          className="scroll-mt-16"
+        >
+          <h2
+            id="titulo-material-descarga"
+            className="s-tema-material-h2 s-tema-material-h2--seccion"
+          >
+            Descarga
+          </h2>
+          <div className="mt-4">
             <MaterialDescargaPacks
               temaSlug={paquete.temaSlug}
+              temaTitulo={temaTitulo}
+              contextoUnidad={contextoUnidad}
               conteos={conteos}
             />
           </div>
-        ) : null}
-      </SiteBand>
+        </SiteBand>
+      ) : null}
 
       {paquete.teoria.map((archivo, i) => {
         const tituloId = `titulo-${idTeoria(archivo)}`;
@@ -97,7 +117,7 @@ export function TemaMaterial({ paquete }: Props) {
           <SiteBand
             key={archivo.rel}
             id={idTeoria(archivo)}
-            dark={esOscura(i, totalHijas)}
+            dark={esOscura(indiceTeoria0 + i, totalBandas)}
             labelledBy={tituloId}
             className="scroll-mt-16"
           >
@@ -148,7 +168,7 @@ export function TemaMaterial({ paquete }: Props) {
 
       <SiteBand
         id="material-ejercicios"
-        dark={esOscura(indiceEjercicios, totalHijas)}
+        dark={esOscura(indiceEjercicios, totalBandas)}
         labelledBy="titulo-material-ejercicios"
         className="scroll-mt-16"
       >
@@ -194,7 +214,7 @@ export function TemaMaterial({ paquete }: Props) {
 
       <SiteBand
         id="material-practicas"
-        dark={esOscura(indicePracticas, totalHijas)}
+        dark={esOscura(indicePracticas, totalBandas)}
         labelledBy="titulo-material-practicas"
         className="scroll-mt-16"
       >

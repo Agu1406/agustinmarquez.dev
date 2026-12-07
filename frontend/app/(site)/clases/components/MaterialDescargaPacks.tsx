@@ -1,116 +1,87 @@
-"use client";
-
-import { useMemo, useState } from "react";
 import type { MaterialPackId } from "../../../lib/teoria/materialJava";
 
 type Props = {
   temaSlug: string;
+  temaTitulo: string;
+  /** P. ej. «UT1 · Elementos de un programa». */
+  contextoUnidad?: string;
   conteos: Record<MaterialPackId, number>;
 };
 
-const ETIQUETAS: Record<MaterialPackId, string> = {
-  teoria: "Teoría",
-  pendientes: "Pendientes",
-  resueltos: "Resueltos",
-  practicas: "Prácticas",
+type BotonPack = {
+  id: string;
+  etiqueta: string;
+  packs: string;
+  cantidad: number;
 };
 
-const ORDEN: MaterialPackId[] = [
-  "teoria",
-  "pendientes",
-  "resueltos",
-  "practicas",
-];
-
 /**
- * Descarga compacta: CTA a pendientes + details para elegir packs (solo no vacíos).
+ * Tres descargas: teoría, ejercicios (pendientes + resueltos) y prácticas.
  */
-export function MaterialDescargaPacks({ temaSlug, conteos }: Props) {
-  const disponibles = useMemo(
-    () => ORDEN.filter((id) => conteos[id] > 0),
-    [conteos],
-  );
+export function MaterialDescargaPacks({
+  temaSlug,
+  temaTitulo,
+  contextoUnidad,
+  conteos,
+}: Props) {
+  const nEjercicios = conteos.pendientes + conteos.resueltos;
+  const botones: BotonPack[] = [
+    {
+      id: "teoria",
+      etiqueta: "Teoría",
+      packs: "teoria",
+      cantidad: conteos.teoria,
+    },
+    {
+      id: "ejercicios",
+      etiqueta: "Ejercicios",
+      packs:
+        [
+          conteos.pendientes > 0 ? "pendientes" : null,
+          conteos.resueltos > 0 ? "resueltos" : null,
+        ]
+          .filter(Boolean)
+          .join(",") || "pendientes",
+      cantidad: nEjercicios,
+    },
+    {
+      id: "practicas",
+      etiqueta: "Prácticas",
+      packs: "practicas",
+      cantidad: conteos.practicas,
+    },
+  ].filter((b) => b.cantidad > 0);
 
-  const [seleccion, setSeleccion] = useState<Set<MaterialPackId>>(() => {
-    const inicial = new Set<MaterialPackId>();
-    if (conteos.pendientes > 0) inicial.add("pendientes");
-    else if (conteos.teoria > 0) inicial.add("teoria");
-    return inicial;
-  });
-
-  if (disponibles.length === 0) {
+  if (botones.length === 0) {
     return (
-      <p className="s-muted text-sm leading-relaxed">
+      <p className="s-muted text-sm leading-relaxed s-tema-material-lead">
         Este U0X aún no tiene ficheros para descargar.
       </p>
     );
   }
 
-  function toggle(id: MaterialPackId) {
-    setSeleccion((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  }
-
-  const packs = ORDEN.filter((id) => seleccion.has(id) && conteos[id] > 0);
-  const hrefSeleccion =
-    packs.length > 0
-      ? `/api/clases/java/material/${temaSlug}/zip?packs=${packs.join(",")}`
-      : null;
-  const hrefPendientes =
-    conteos.pendientes > 0
-      ? `/api/clases/java/material/${temaSlug}/zip?packs=pendientes`
-      : null;
+  const contexto = contextoUnidad ? ` (${contextoUnidad})` : "";
 
   return (
-    <div className="s-material-descarga" id="material-descarga">
-      <p className="s-muted text-sm leading-relaxed">
-        Baja el pack de pendientes o elige qué mezclar (teoría, resueltos,
-        prácticas).
+    <div className="s-material-descarga">
+      <p className="s-muted text-sm leading-relaxed s-tema-material-lead">
+        Puedes descargar gratuitamente la teoría, los ejercicios y las prácticas
+        de {temaTitulo}
+        {contexto}. Sin registro ni cuenta.
       </p>
-      {hrefPendientes ? (
-        <p className="mt-4">
-          <a className="s-btn s-btn-secondary" href={hrefPendientes} download>
-            Descargar pendientes ({conteos.pendientes})
-          </a>
-        </p>
-      ) : null}
-      <details className="s-material-descarga-details mt-4">
-        <summary>Elegir packs</summary>
-        <ul className="s-material-descarga-list mt-3">
-          {disponibles.map((id) => {
-            const n = conteos[id];
-            return (
-              <li key={id}>
-                <label className="s-material-descarga-item">
-                  <input
-                    type="checkbox"
-                    checked={seleccion.has(id)}
-                    onChange={() => toggle(id)}
-                  />
-                  <span>
-                    {ETIQUETAS[id]} ({n})
-                  </span>
-                </label>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="mt-4">
-          {hrefSeleccion ? (
-            <a className="s-btn s-btn-secondary" href={hrefSeleccion} download>
-              Descargar selección
+      <ul className="s-material-descarga-acciones mt-5">
+        {botones.map((boton) => (
+          <li key={boton.id}>
+            <a
+              className="s-btn s-btn-secondary"
+              href={`/api/clases/java/material/${temaSlug}/zip?packs=${boton.packs}`}
+              download
+            >
+              {boton.etiqueta} ({boton.cantidad})
             </a>
-          ) : (
-            <button type="button" className="s-btn-secondary" disabled>
-              Descargar selección
-            </button>
-          )}
-        </p>
-      </details>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

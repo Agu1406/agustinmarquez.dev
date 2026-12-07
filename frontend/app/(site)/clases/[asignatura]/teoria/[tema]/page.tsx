@@ -153,7 +153,13 @@ export default async function TeoriaTemaPage({ params }: Props) {
           {material ? null : <TeoriaRenderer bloques={tema.bloques} />}
         </article>
 
-        {material ? <TemaMaterial paquete={material} /> : null}
+        {material ? (
+          <TemaMaterial
+            paquete={material}
+            temaTitulo={tema.titulo}
+            contextoUnidad={tema.unidad}
+          />
+        ) : null}
 
         <nav
           className="s-teoria-nav s-band"
