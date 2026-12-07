@@ -107,7 +107,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "Java",
     grupo: "Lenguaje",
     descripcion:
-      "Clases particulares de Java online desde Madrid: teoría y práctica de Grado Superior (DAM/DAW) y universidad. Objetos, colecciones e interfaces con enunciados de clase y de examen; apuntes, tests y editor en esta ficha.",
+      "Clases particulares de Java online desde Madrid: teoría y práctica del módulo Programación (LOE 0485) para DAM/DAW y universidad. Objetos, colecciones e interfaces con enunciados de clase y de examen; apuntes y tests en esta ficha.",
     image: logo("java", "Pictograma de taza (Java)", "ED8B00"),
   },
   {

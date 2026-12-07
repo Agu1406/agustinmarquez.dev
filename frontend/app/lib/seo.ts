@@ -150,7 +150,7 @@ export function claseSeoTitle(clase: Clase): string {
 /** Meta description SERP: geo + modalidad; el body de la ficha sigue con descripcion/temario. */
 export function claseSeoDescription(clase: Clase): string {
   if (clase.slug === "java") {
-    return `Clases particulares de Java online en Madrid (España): apuntes DAM/DAW y universidad, tests y práctica. Reserva hora con ${LEGAL.titular}.`;
+    return `Clases particulares de Java online en Madrid (España): módulo Programación LOE 0485, apuntes DAM/DAW y universidad, tests. Reserva hora con ${LEGAL.titular}.`;
   }
   return `Clases particulares de ${clase.nombre} online en Madrid (España). Temario de Grado Superior y universitario, apuntes o tests según la ficha, y reserva de hora.`;
 }

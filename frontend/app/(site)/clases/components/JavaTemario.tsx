@@ -97,8 +97,9 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
             Alcance del temario Java (EV1 a EV3)
           </h2>
           <p className="s-muted mt-3 max-w-xl text-base leading-relaxed">
-            Tres evaluaciones del temario de aula. Resumen de qué cubre cada
-            una y cuánto material hay publicado.
+            Módulo Programación (código LOE 0485): tres evaluaciones (EV1–EV3)
+            y resultados de aprendizaje RA1–RA9. Resumen de qué cubre cada una
+            y cuánto material hay publicado.
           </p>
           <ol className="s-proceso-list mt-6">
             {mapaEv.map((bloque) => {

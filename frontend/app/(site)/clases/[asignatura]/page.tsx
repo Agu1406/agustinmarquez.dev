@@ -118,20 +118,6 @@ export default async function ClasePage({ params }: Props) {
                 },
               ]
             : []),
-          {
-            icon: "practica" as const,
-            title: "Editor en el navegador",
-            text: "Escribe Java con resaltado en el navegador. No ejecuta ni corrige en el servidor.",
-            href: `/clases/${slug}/practica`,
-            label: "Practicar",
-          },
-          {
-            icon: "consulta" as const,
-            title: "Enviar enunciado",
-            text: "Consulta o PDF/ZIP del ejercicio (máx. 3 MB). Respuesta por correo.",
-            href: "#consulta-java",
-            label: "Enviar consulta",
-          },
         ]
       : [];
 
@@ -183,21 +169,25 @@ export default async function ClasePage({ params }: Props) {
           <JavaTemario slug={slug} mapaEv={mapaEv} grupos={grupos} />
         ) : null}
 
-        <SiteBand innerClassName="flex flex-col gap-12">
+        <SiteBand labelledBy="titulo-java-acciones">
           <JavaAcciones acciones={javaAcciones} />
+        </SiteBand>
+
+        <SiteBand dark labelledBy="titulo-para-quien-java">
           <JavaParaQuien />
-          <section
-            id="consulta-java"
-            aria-labelledby="titulo-consulta-java"
-            className="scroll-mt-16"
-          >
-            <ConsultaForm
-              idPrefix="java-consulta"
-              asignatura="java"
-              headingId="titulo-consulta-java"
-              title="Consulta sobre clases de Java"
-            />
-          </section>
+        </SiteBand>
+
+        <SiteBand
+          id="consulta-java"
+          labelledBy="titulo-consulta-java"
+          className="scroll-mt-16"
+        >
+          <ConsultaForm
+            idPrefix="java-consulta"
+            asignatura="java"
+            headingId="titulo-consulta-java"
+            title="Consulta sobre clases de Java"
+          />
         </SiteBand>
       </div>
     );

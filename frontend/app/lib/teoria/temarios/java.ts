@@ -8,7 +8,7 @@ export const temarioJava: TeoriaTemario = {
   slug: "java",
   titulo: "Java",
   descripcion:
-    "Programación 0485. EV1–EV3: fundamentos, control de flujo, colecciones, POO, persistencia y programación funcional. Alineado con material/java.",
+    "Módulo Programación (código LOE 0485). EV1–EV3 y RA1–RA9: fundamentos, control de flujo, colecciones, POO, persistencia y programación funcional. Alineado con material/java.",
   temas: [
     {
       evaluacion: "EV1",
