@@ -6,29 +6,42 @@ import { DiasLibresAviso } from "./DiasLibresAviso";
 import { FichaReservaAccion } from "./FichaReservaAccion";
 
 type Props = {
-  /** Materia de la ficha; Cal y URLs salen de aquí. */
-  clase: Clase;
+  /** Materia de la ficha o de `/clases/reservar?asignatura=`; si falta, reserva general. */
+  clase?: Clase;
+  /** `ficha` en `/clases/<slug>`; `pagina` en `/clases/reservar`. */
+  contexto?: "ficha" | "pagina";
+  /** Día preseleccionado YYYY-MM-DD (query `date`). */
+  selectedDate?: string;
+  /** Id del H2 (por defecto titulo-reserva). */
+  headingId?: string;
 };
 
 /**
- * Reserva en cualquier ficha `/clases/<slug>`.
- * Móvil: columna. Desktop: instrucciones izq. / acciones der.; calendario a ancho completo al abrir.
+ * Bloque de reserva compartido: ventana «Cómo reservar» + días + calendario.
  */
-export function FichaReserva({ clase }: Props) {
+export function FichaReserva({
+  clase,
+  contexto = "ficha",
+  selectedDate,
+  headingId = "titulo-reserva",
+}: Props) {
+  const nombre = clase?.nombre ?? "programación";
+  const titulo =
+    contexto === "pagina"
+      ? "Disponibilidad y calendario"
+      : `Reservar clase de ${nombre}`;
+
   return (
-    <section aria-labelledby="titulo-reserva">
-      <h2
-        id="titulo-reserva"
-        className="s-band-heading"
-      >
-        Reservar clase de {clase.nombre}
+    <section aria-labelledby={headingId}>
+      <h2 id={headingId} className="s-band-heading">
+        {titulo}
       </h2>
 
       <div className="s-ficha-reserva-split mt-6">
         <SiteAviso
           chrome="ventana"
           className="s-ficha-reserva-info"
-          titleId="titulo-como-reservar"
+          titleId={`${headingId}-como`}
           title="Cómo reservar"
         >
           <p>
@@ -66,8 +79,16 @@ export function FichaReserva({ clase }: Props) {
           </p>
         </SiteAviso>
 
-        <FichaReservaAccion clase={clase}>
-          <DiasLibresAviso asignaturaSlug={clase.slug} compact bare />
+        <FichaReservaAccion
+          clase={clase}
+          contexto={contexto}
+          selectedDate={selectedDate}
+        >
+          <DiasLibresAviso
+            asignaturaSlug={clase?.slug}
+            compact
+            bare
+          />
         </FichaReservaAccion>
       </div>
     </section>

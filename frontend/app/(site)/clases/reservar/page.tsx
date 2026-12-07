@@ -3,16 +3,12 @@ import Link from "next/link";
 import { PageIntro } from "../../../components/PageIntro";
 import { SiteBand } from "../../../components/SiteBand";
 import {
-  calLinkReserva,
   getClase,
   isFechaReserva,
   pathReserva,
-  urlReserva,
 } from "../../../lib/clases";
 import { RESERVA_SEO, buildPageMetadata } from "../../../lib/seo";
-import { AvisoRevisionNocturna } from "../components/AvisoRevisionNocturna";
-import { CalBooker } from "../components/CalBooker";
-import { DiasLibresAviso } from "../components/DiasLibresAviso";
+import { FichaReserva } from "../components/FichaReserva";
 
 type Props = {
   searchParams: Promise<{ asignatura?: string; date?: string }>;
@@ -28,9 +24,6 @@ export const metadata: Metadata = buildPageMetadata({
 export default async function ReservarPage({ searchParams }: Props) {
   const { asignatura: slug, date: dateRaw } = await searchParams;
   const clase = slug ? getClase(slug) : undefined;
-  const materia = clase?.nombre ?? "programación";
-  const calLink = calLinkReserva(clase);
-  const fallback = urlReserva(clase);
   const selectedDate = isFechaReserva(dateRaw) ? dateRaw : undefined;
 
   return (
@@ -81,25 +74,13 @@ export default async function ReservarPage({ searchParams }: Props) {
         </PageIntro>
       </SiteBand>
 
-      <SiteBand dark labelledBy="titulo-calendario">
-        <h2
-          id="titulo-calendario"
-          className="s-band-heading"
-        >
-          Calendario
-        </h2>
-        <div className="mt-4">
-          <DiasLibresAviso asignaturaSlug={clase?.slug} />
-          <AvisoRevisionNocturna />
-          <CalBooker
-            calLink={calLink}
-            urlFallback={fallback}
-            materia={materia}
-            asignaturaPrefill={clase?.nombre}
-            selectedDate={selectedDate}
-            autoStart
-          />
-        </div>
+      <SiteBand dark maxWidth="5xl" labelledBy="titulo-reserva-pagina">
+        <FichaReserva
+          clase={clase}
+          contexto="pagina"
+          selectedDate={selectedDate}
+          headingId="titulo-reserva-pagina"
+        />
       </SiteBand>
     </div>
   );

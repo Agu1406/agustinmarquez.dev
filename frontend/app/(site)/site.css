@@ -716,6 +716,14 @@
   width: 100%;
   margin-top: auto;
   padding-top: 1rem;
+  /* Evita que el sticky CTA (~104px) tape «Mostrar calendario» en móvil */
+  padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  .site-theme .s-ficha-reserva-ctas {
+    padding-bottom: 0;
+  }
 }
 
 .site-theme .s-ficha-reserva-ctas .s-btn,
@@ -1192,27 +1200,14 @@
 
 .site-theme .s-java-progreso-resumen {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  min-height: 3.25rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .site-theme .s-java-progreso-resumen-conteo {
   font-variant-numeric: tabular-nums;
-}
-
-.site-theme .s-java-progreso-resumen-acciones {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.5rem 1rem;
-}
-
-.site-theme .s-java-progreso-borrar--slot {
-  visibility: hidden;
-  pointer-events: none;
 }
 
 .site-theme .s-java-progreso-leyenda-list {
@@ -2529,7 +2524,12 @@
 
 .site-theme .s-cal-booker {
   min-height: 720px;
-  background: var(--s-bg);
+  background: var(--s-surface);
+}
+
+.site-theme .s-band-dark .s-cal-booker {
+  background: var(--s-header-bg);
+  border-color: var(--s-header-line);
 }
 
 .site-theme .s-cal-booker iframe {
@@ -2858,6 +2858,58 @@
 .site-theme .s-proceso-step-body {
   min-width: 0;
   flex: 1;
+}
+
+/* Alcance Java: paneles EV estilo ventana (barra índice a la izquierda) */
+.site-theme .s-java-alcance-list {
+  gap: 1rem;
+}
+
+.site-theme .s-java-alcance-ev {
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid var(--s-accent);
+  border-radius: 4px;
+  background: var(--s-bg);
+}
+
+.site-theme .s-java-alcance-ev-index {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: 3.5rem;
+  margin: 0;
+  padding: 0.75rem 0.35rem;
+  background: var(--s-accent);
+  color: var(--s-accent-fg);
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.site-theme .s-java-alcance-ev > .s-proceso-step-body {
+  flex: 1;
+  min-width: 0;
+  padding: 1.1rem 1.2rem 1.2rem;
+  background: var(--s-bg);
+}
+
+@media (min-width: 768px) {
+  .site-theme .s-java-alcance-ev-index {
+    width: 4rem;
+    font-size: 1.35rem;
+  }
+
+  .site-theme .s-java-alcance-ev > .s-proceso-step-body {
+    padding: 1.25rem 1.4rem 1.35rem;
+  }
 }
 
 .site-theme .s-stack-marquee-chunk {

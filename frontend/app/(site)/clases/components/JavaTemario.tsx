@@ -80,7 +80,6 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
   const gruposEv = grupos.filter((g) => g.temas[0]?.evaluacion === ev);
   const slugsEv = gruposEv.flatMap((g) => g.temas.map((t) => t.slug));
   const resumen = contarProgreso(slugsEv, mapa);
-  const hayProgreso = Object.keys(mapa).length > 0;
 
   return (
     <>
@@ -98,11 +97,17 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
             resultados de aprendizaje RA1–RA9. Abajo, un resumen de cada bloque
             y cuánto material hay publicado.
           </p>
-          <ol className="s-proceso-list mt-6">
+          <ol className="s-proceso-list s-java-alcance-list mt-6">
             {mapaEv.map((bloque) => {
               const meta = JAVA_EVALUACIONES[bloque.ev];
               return (
-                <li key={bloque.ev} className="s-proceso-step">
+                <li
+                  key={bloque.ev}
+                  className="s-proceso-step s-java-alcance-ev"
+                >
+                  <span className="s-java-alcance-ev-index" aria-hidden="true">
+                    {bloque.ev}
+                  </span>
                   <div className="s-proceso-step-body">
                     <h3 className="text-xl font-medium tracking-tight">
                       {bloque.ev}
@@ -150,10 +155,30 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
         >
           Temario Java: unidades y apuntes
         </h2>
-        <p className="s-muted mt-3 max-w-xl text-base leading-relaxed">
-          Elige la evaluación. Cada caja es un tema: el título abre el apunte
-          y la marca de la esquina cicla tu progreso. Se guarda solo en este
-          dispositivo.
+        <p className="s-muted mx-auto mt-3 max-w-xl text-center text-base leading-relaxed">
+          Elige la evaluación. Cada caja es un tema: el título abre el apunte y
+          la marca de la esquina cicla tu progreso. ¿Te gustaría saber{" "}
+          <Link href="/cookies" className="s-link">
+            cómo guardamos estos datos
+          </Link>
+          ? Puedes eliminar tus datos{" "}
+          <button
+            type="button"
+            className="s-link"
+            disabled={!listo}
+            onClick={() => {
+              if (
+                window.confirm(
+                  "¿Borrar todo el progreso del temario Java en este dispositivo?",
+                )
+              ) {
+                borrarTodo();
+              }
+            }}
+          >
+            haciendo clic aquí
+          </button>
+          .
         </p>
 
         <div
@@ -188,7 +213,7 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
               </div>
             </li>
           </ul>
-          <p className="s-muted mt-2 text-sm leading-relaxed">
+          <p className="s-muted mt-2 text-center text-sm leading-relaxed">
             Pulsa la marca para cambiar de estado (en este orden).
           </p>
         </div>
@@ -202,33 +227,6 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
               ? `${resumen.hechos} completados · ${resumen.enCurso} en progreso · ${resumen.porVer} pendientes`
               : "Cargando progreso…"}
           </p>
-          <div className="s-java-progreso-resumen-acciones">
-            <Link href="/cookies" className="s-link s-mono text-sm">
-              Cómo se guarda
-            </Link>
-            <button
-              type="button"
-              className={
-                listo && hayProgreso
-                  ? "s-link s-mono text-sm"
-                  : "s-link s-mono text-sm s-java-progreso-borrar--slot"
-              }
-              disabled={!listo || !hayProgreso}
-              aria-hidden={!listo || !hayProgreso}
-              tabIndex={!listo || !hayProgreso ? -1 : undefined}
-              onClick={() => {
-                if (
-                  window.confirm(
-                    "¿Borrar todo el progreso del temario Java en este dispositivo?",
-                  )
-                ) {
-                  borrarTodo();
-                }
-              }}
-            >
-              Borrar progreso de este dispositivo
-            </button>
-          </div>
         </div>
 
         <div className="mt-4">

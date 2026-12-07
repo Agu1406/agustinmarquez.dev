@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { SiteAviso } from "../../../components/SiteAviso";
 import {
   calLinkReserva,
@@ -11,7 +11,12 @@ import {
 import { CalBooker } from "./CalBooker";
 
 type Props = {
-  clase: Pick<Clase, "slug" | "nombre" | "evento">;
+  /** Materia; si falta, reserva general. */
+  clase?: Pick<Clase, "slug" | "nombre" | "evento">;
+  /** `ficha`: calendario bajo demanda. `pagina`: abre tras el primer paint (sin enlace a /reservar). */
+  contexto?: "ficha" | "pagina";
+  /** Día preseleccionado YYYY-MM-DD. */
+  selectedDate?: string;
   /** Contenido del aviso de días (bare), sin aside propio. */
   children: ReactNode;
 };
@@ -19,8 +24,23 @@ type Props = {
 /**
  * Callout derecho: días libres + botones dentro; calendario a ancho completo.
  */
-export function FichaReservaAccion({ clase, children }: Props) {
-  const [mostrar, setMostrar] = useState(false);
+export function FichaReservaAccion({
+  clase,
+  contexto = "ficha",
+  selectedDate,
+  children,
+}: Props) {
+  const esPagina = contexto === "pagina";
+  const [mostrar, setMostrar] = useState(Boolean(selectedDate));
+  const materia = clase?.nombre ?? "programación";
+
+  // En /reservar: primer paint sin iframe; luego monta Cal (el sticky CTA
+  // tapaba «Mostrar calendario» en móvil y parecía que no cargaba).
+  useEffect(() => {
+    if (!esPagina || selectedDate) return;
+    const id = window.setTimeout(() => setMostrar(true), 0);
+    return () => window.clearTimeout(id);
+  }, [esPagina, selectedDate]);
 
   return (
     <>
@@ -38,12 +58,14 @@ export function FichaReservaAccion({ clase, children }: Props) {
               onClick={() => setMostrar(true)}
             >
               Mostrar calendario
-              <span className="sr-only"> de reserva de {clase.nombre}</span>
+              <span className="sr-only"> de reserva de {materia}</span>
             </button>
           ) : null}
-          <a href={pathReserva(clase)} className="s-btn-secondary">
-            Página de reservas
-          </a>
+          {!esPagina && clase ? (
+            <a href={pathReserva(clase)} className="s-btn-secondary">
+              Página de reservas
+            </a>
+          ) : null}
         </div>
       </SiteAviso>
       {mostrar ? (
@@ -51,8 +73,9 @@ export function FichaReservaAccion({ clase, children }: Props) {
           <CalBooker
             calLink={calLinkReserva(clase)}
             urlFallback={urlReserva(clase)}
-            materia={clase.nombre}
-            asignaturaPrefill={clase.nombre}
+            materia={materia}
+            asignaturaPrefill={clase?.nombre}
+            selectedDate={selectedDate}
             autoStart
             hideIntro
           />
