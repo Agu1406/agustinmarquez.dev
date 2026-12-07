@@ -175,7 +175,7 @@ export default async function ClasePage({ params }: Props) {
           </div>
         </section>
 
-        <SiteBand dark maxWidth="5xl" as="div">
+        <SiteBand dark maxWidth="5xl">
           <FichaReserva clase={clase} />
         </SiteBand>
 
@@ -183,7 +183,7 @@ export default async function ClasePage({ params }: Props) {
           <JavaTemario slug={slug} mapaEv={mapaEv} grupos={grupos} />
         ) : null}
 
-        <SiteBand as="div" innerClassName="flex flex-col gap-12">
+        <SiteBand innerClassName="flex flex-col gap-12">
           <JavaAcciones acciones={javaAcciones} />
           <JavaParaQuien />
           <section

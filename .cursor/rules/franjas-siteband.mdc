@@ -17,6 +17,9 @@ Fuente: bloque «Franjas (estándar del sitio)» en `DESIGN.md`. Si choca con la
 ## Al implementar
 
 - Usar [`SiteBand`](frontend/app/components/SiteBand.tsx); no inventar fondos ad hoc.
+- `SiteBand` es **siempre** `<section>` (no hay prop `as`, no usar `div.s-band` como franja). El ancho del contenido va en `div.s-band-inner`.
+- Excepción tipada: hero diagonal a sangre (`section.s-band` + `.s-hero-diagonal` / `__copy` / `__media`) sin el `s-band-inner` de `SiteBand`.
+- Si la franja tiene título, pasar `labelledBy` al id del heading.
 - Si una sección debe cambiar de tono respecto a la anterior, **nueva** `SiteBand` (no mezclar clara y oscura dentro de la misma).
 - En oscuro: tipografía/links vía tokens ya definidos (`.s-band-dark .s-muted`, `.s-link`, etc.); completar CSS de componentes nuevos bajo `.s-band-dark`.
 - `/clases/java` y `/proceso` siguen este patrón; anclas de portada también.

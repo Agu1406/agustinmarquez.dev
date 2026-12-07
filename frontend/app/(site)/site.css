@@ -936,12 +936,14 @@
   flex: 1;
   flex-wrap: nowrap;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem 0.55rem;
   min-width: 0;
   padding: 0.35rem 0.5rem 0.35rem 0;
   font-family: var(--font-jetbrains), ui-monospace, monospace;
   font-size: 0.8125rem;
   letter-spacing: 0.05em;
+  text-align: center;
   text-transform: uppercase;
   color: var(--s-on-dark);
 }
@@ -960,6 +962,7 @@
   min-width: 12ch;
   overflow: hidden;
   font-weight: 500;
+  text-align: center;
   white-space: nowrap;
   color: inherit;
 }
@@ -1008,8 +1011,10 @@
   display: flex;
   flex: 1;
   align-items: center;
+  justify-content: center;
   min-height: 3rem;
   padding: 0.65rem 0.75rem;
+  text-align: center;
   text-decoration: none;
   color: inherit;
 }
@@ -1021,6 +1026,7 @@
 
 .site-theme .s-java-diagrama-nodo-title {
   display: -webkit-box;
+  width: 100%;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   line-clamp: 3;
@@ -1029,6 +1035,7 @@
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.35;
+  text-align: center;
   color: var(--s-text);
 }
 

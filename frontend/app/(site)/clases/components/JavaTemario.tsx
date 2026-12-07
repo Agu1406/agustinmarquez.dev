@@ -85,7 +85,6 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
   return (
     <>
       <SiteBand
-        as="div"
         id="temario-java"
         labelledBy="titulo-alcance-java"
         className="scroll-mt-16"
@@ -150,7 +149,6 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
 
       <SiteBand
         dark
-        as="div"
         id="temas-java"
         labelledBy="titulo-temas-java"
         className="scroll-mt-16"

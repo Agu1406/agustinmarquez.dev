@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "../../../../../components/JsonLd";
 import { PageIntro } from "../../../../../components/PageIntro";
+import { SiteBand } from "../../../../../components/SiteBand";
 import { ProgresoTemaEfecto } from "../../../components/ProgresoTemaEfecto";
 import { TemaMaterial } from "../../../components/TemaMaterial";
 import { TemarioRail } from "../../../components/TemarioRail";
@@ -117,8 +118,8 @@ export default async function TeoriaTemaPage({ params }: Props) {
         hayTest={hayTest}
         hrefMapa={hrefTemario ?? undefined}
       >
-        <article className="s-temario-article flex min-w-0 flex-col gap-10">
-          <header>
+        <SiteBand labelledBy="titulo-tema-apunte" className="scroll-mt-16">
+          <div className="s-temario-article">
             <PageIntro
               items={[
                 { label: "Clases", href: "/clases" },
@@ -126,6 +127,7 @@ export default async function TeoriaTemaPage({ params }: Props) {
                 { label: "Apuntes", href: hrefApuntes },
                 { label: tema.titulo },
               ]}
+              titleId="titulo-tema-apunte"
               eyebrow={eyebrowTema(tema)}
               title={tema.titulo}
               leads={[leadTema(tema, clase.nombre, esJava)]}
@@ -148,18 +150,21 @@ export default async function TeoriaTemaPage({ params }: Props) {
                 />
               </div>
             ) : null}
-          </header>
-
-          {material ? null : <TeoriaRenderer bloques={tema.bloques} />}
-        </article>
+          </div>
+        </SiteBand>
 
         {material ? (
           <TemaMaterial
             paquete={material}
             temaTitulo={tema.titulo}
             contextoUnidad={tema.unidad}
+            bandOffset={1}
           />
-        ) : null}
+        ) : (
+          <article className="s-temario-article">
+            <TeoriaRenderer bloques={tema.bloques} />
+          </article>
+        )}
 
         <nav
           className="s-teoria-nav s-band"

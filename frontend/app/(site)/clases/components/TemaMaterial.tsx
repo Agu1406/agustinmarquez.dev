@@ -16,6 +16,8 @@ type Props = {
   paquete: MaterialPaquete;
   temaTitulo: string;
   contextoUnidad?: string;
+  /** Índice de la primera franja de este bloque (p. ej. 1 si la intro del apunte es 0). */
+  bandOffset?: number;
 };
 
 function idTeoria(archivo: MaterialArchivo): string {
@@ -34,21 +36,32 @@ function esOscura(indice: number, total: number): boolean {
 /**
  * Intro (índice) + descarga (si hay packs) + teoría + ejercicios + prácticas.
  */
-export function TemaMaterial({ paquete, temaTitulo, contextoUnidad }: Props) {
+export function TemaMaterial({
+  paquete,
+  temaTitulo,
+  contextoUnidad,
+  bandOffset = 0,
+}: Props) {
   const conteos = contarPacks(paquete);
   const hayDescarga = Object.values(conteos).some((n) => n > 0);
 
-  /** material(0) + [descarga] + N teorías + ejercicios + prácticas. */
+  /** [offset] + material + [descarga] + N teorías + ejercicios + prácticas. */
   const totalBandas =
-    1 + (hayDescarga ? 1 : 0) + paquete.teoria.length + 2;
-  const indiceDescarga = 1;
-  const indiceTeoria0 = hayDescarga ? 2 : 1;
+    bandOffset + 1 + (hayDescarga ? 1 : 0) + paquete.teoria.length + 2;
+  const indiceMaterial = bandOffset;
+  const indiceDescarga = bandOffset + 1;
+  const indiceTeoria0 = bandOffset + 1 + (hayDescarga ? 1 : 0);
   const indiceEjercicios = indiceTeoria0 + paquete.teoria.length;
   const indicePracticas = indiceEjercicios + 1;
 
   return (
     <div className="s-tema-material">
-      <SiteBand id="material" labelledBy="titulo-material" className="scroll-mt-16">
+      <SiteBand
+        id="material"
+        dark={esOscura(indiceMaterial, totalBandas)}
+        labelledBy="titulo-material"
+        className="scroll-mt-16"
+      >
         <h2 id="titulo-material" className="s-tema-material-h2 s-tema-material-h2--seccion">
           Material del tema
         </h2>
