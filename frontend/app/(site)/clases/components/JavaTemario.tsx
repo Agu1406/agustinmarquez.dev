@@ -90,15 +90,12 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
         className="scroll-mt-16"
       >
         <div id="alcance-java">
-          <h2
-            id="titulo-alcance-java"
-            className="s-band-heading"
-          >
-            Alcance del temario Java (EV1 a EV3)
+          <h2 id="titulo-alcance-java" className="s-band-heading">
+            Qué cubre el temario
           </h2>
-          <p className="s-muted mt-3 max-w-xl text-base leading-relaxed">
-            Módulo Programación (código LOE 0485): tres evaluaciones (EV1–EV3)
-            y resultados de aprendizaje RA1–RA9. Resumen de qué cubre cada una
+          <p className="s-muted mx-auto mt-3 max-w-xl text-center text-base leading-relaxed">
+            Módulo Programación (LOE 0485), en tres evaluaciones (EV1–EV3) y
+            resultados de aprendizaje RA1–RA9. Abajo, un resumen de cada bloque
             y cuánto material hay publicado.
           </p>
           <ol className="s-proceso-list mt-6">
@@ -122,13 +119,6 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
                         ? `${bloque.count} tema${bloque.count === 1 ? "" : "s"} · ~${bloque.minutosTotal} min`
                         : "Sin temas aún"}
                     </p>
-                    {bloque.unidades.length > 0 ? (
-                      <ul className="s-muted mt-3 max-w-xl list-disc space-y-1 pl-5 text-sm leading-relaxed">
-                        {bloque.unidades.map((unidad) => (
-                          <li key={unidad}>{unidad}</li>
-                        ))}
-                      </ul>
-                    ) : null}
                     {bloque.count > 0 ? (
                       <p className="mt-4">
                         <button
@@ -216,23 +206,28 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
             <Link href="/cookies" className="s-link s-mono text-sm">
               Cómo se guarda
             </Link>
-            {listo && hayProgreso ? (
-              <button
-                type="button"
-                className="s-link s-mono text-sm"
-                onClick={() => {
-                  if (
-                    window.confirm(
-                      "¿Borrar todo el progreso del temario Java en este dispositivo?",
-                    )
-                  ) {
-                    borrarTodo();
-                  }
-                }}
-              >
-                Borrar progreso de este dispositivo
-              </button>
-            ) : null}
+            <button
+              type="button"
+              className={
+                listo && hayProgreso
+                  ? "s-link s-mono text-sm"
+                  : "s-link s-mono text-sm s-java-progreso-borrar--slot"
+              }
+              disabled={!listo || !hayProgreso}
+              aria-hidden={!listo || !hayProgreso}
+              tabIndex={!listo || !hayProgreso ? -1 : undefined}
+              onClick={() => {
+                if (
+                  window.confirm(
+                    "¿Borrar todo el progreso del temario Java en este dispositivo?",
+                  )
+                ) {
+                  borrarTodo();
+                }
+              }}
+            >
+              Borrar progreso de este dispositivo
+            </button>
           </div>
         </div>
 

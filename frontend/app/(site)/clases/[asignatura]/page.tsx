@@ -173,9 +173,7 @@ export default async function ClasePage({ params }: Props) {
           <JavaAcciones acciones={javaAcciones} />
         </SiteBand>
 
-        <SiteBand dark labelledBy="titulo-para-quien-java">
-          <JavaParaQuien />
-        </SiteBand>
+        <JavaParaQuien />
 
         <SiteBand
           id="consulta-java"
@@ -186,7 +184,6 @@ export default async function ClasePage({ params }: Props) {
             idPrefix="java-consulta"
             asignatura="java"
             headingId="titulo-consulta-java"
-            title="Consulta sobre clases de Java"
           />
         </SiteBand>
       </div>

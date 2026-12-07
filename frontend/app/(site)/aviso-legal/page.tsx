@@ -62,6 +62,10 @@ export default function AvisoLegal() {
         Tipografías utilizadas: Schibsted Grotesk y JetBrains Mono, ambas
         distribuidas bajo la licencia SIL Open Font License 1.1.
       </p>
+      <p>
+        Fotografía de la franja «Para quién» en clases de Java: Mikhail Nilov
+        (Pexels), usada bajo la licencia de Pexels.
+      </p>
 
       <h2>Enlaces externos</h2>
       <p>

@@ -1,11 +1,17 @@
 import Link from "next/link";
+import { HomePanel } from "../../../components/HomePanel";
+import { JAVA_PARA_QUIEN_IMAGE } from "../../../lib/site";
 
 /**
- * Bloque «Para quién» de la ficha Java.
+ * Bloque «Para quién» de la ficha Java (split texto | imagen).
  */
 export function JavaParaQuien() {
   return (
-    <section aria-labelledby="titulo-para-quien-java">
+    <HomePanel
+      dark
+      labelledBy="titulo-para-quien-java"
+      image={JAVA_PARA_QUIEN_IMAGE}
+    >
       <h2 id="titulo-para-quien-java" className="s-band-heading">
         Para quién son las clases de Java
       </h2>
@@ -17,7 +23,9 @@ export function JavaParaQuien() {
         Tecnologías de la Información.
       </p>
       <ul className="s-muted mt-4 max-w-xl list-disc space-y-2 pl-5 text-base leading-relaxed">
-        <li>Apuntes por unidades alineados con el material de aula (EV1–EV3).</li>
+        <li>
+          Apuntes por unidades alineados con el material de aula (EV1–EV3).
+        </li>
         <li>Tests de teoría y práctica, con modo examen.</li>
         <li>
           Reserva de hora en esta misma página o desde{" "}
@@ -27,6 +35,6 @@ export function JavaParaQuien() {
           .
         </li>
       </ul>
-    </section>
+    </HomePanel>
   );
 }

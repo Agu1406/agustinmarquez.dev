@@ -98,6 +98,12 @@ export const JAVA_HERO_IMAGE = {
   alt: "Portátil con editor de código abierto sobre un escritorio de madera",
 } as const;
 
+/** Franja «Para quién» de `/clases/java` (Pexels / Mikhail Nilov). */
+export const JAVA_PARA_QUIEN_IMAGE = {
+  src: "/clases/java/para-quien.jpg",
+  alt: "Dos personas programando en monitores en un aula o coworking",
+} as const;
+
 /** Franja Servicios (home). Dos ofertas; solo hechos CONTEXT / LEGAL. Ancla: #servicios. */
 export const HOME_SERVICIOS = {
   title: "Webs y clases",
