@@ -75,9 +75,21 @@ export function partesNombreMaterial(nombreOBase: string): PartesNombreMaterial 
   return { codigo, numero, titulo };
 }
 
-/** Etiqueta de ancla / listado para demos de teoría. */
-export function etiquetaTeoriaLegible(nombreArchivo: string): string {
-  return partesNombreMaterial(nombreArchivo).titulo;
+/**
+ * Etiqueta de ancla / listado para demos de teoría.
+ * Acepta nombre (`U01_If.java`) o ruta relativa (`…/U01_Clases/Main.java`).
+ */
+export function etiquetaTeoriaLegible(nombreORel: string): string {
+  const partesRuta = nombreORel.replace(/\\/g, "/").split("/");
+  const nombre = partesRuta[partesRuta.length - 1] ?? nombreORel;
+  const padre =
+    partesRuta.length >= 2 ? partesRuta[partesRuta.length - 2]! : null;
+  if (padre && /^U\d+_/i.test(padre)) {
+    const carpeta = partesNombreMaterial(padre).titulo;
+    if (/^Main\.java$/i.test(nombre)) return carpeta;
+    return `${carpeta} · ${partesNombreMaterial(nombre).titulo}`;
+  }
+  return partesNombreMaterial(nombre).titulo;
 }
 
 /** «Ejercicio 9: Objetivos de hoy». */

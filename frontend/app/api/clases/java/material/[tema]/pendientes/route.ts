@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
-import { tieneMaterialUt1 } from "../../../../../../lib/teoria/materialJava";
+import { tieneMaterialJava } from "../../../../../../lib/teoria/materialJava";
 
 type Ctx = { params: Promise<{ tema: string }> };
 
 /** Compat: redirige al ZIP con packs=pendientes. */
 export async function GET(_req: Request, ctx: Ctx) {
   const { tema } = await ctx.params;
-  if (!tieneMaterialUt1(tema)) {
+  if (!tieneMaterialJava(tema)) {
     return NextResponse.json(
-      { error: "Tema fuera del piloto UT1" },
+      { error: "Tema sin material de aula" },
       { status: 404 },
     );
   }

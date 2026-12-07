@@ -210,58 +210,15 @@ export default function Home() {
           <h2 id="titulo-contacto" className="s-band-heading">
             Contacto
           </h2>
-          <p className="s-muted mt-4 max-w-xl text-base leading-relaxed">
-            {LEGAL.titular}. {legalLocalidadProvincia()}.
+          <p className="s-muted mx-auto mt-4 max-w-xl text-center text-base leading-relaxed">
+            {LEGAL.titular}. {legalLocalidadProvincia()}. Correo, WhatsApp,
+            redes y formulario en una sola página.
           </p>
-          <ul className="mt-6 flex flex-col gap-3 text-lg">
-            <li>
-              <a href={`mailto:${SITE.email}`} className="s-link">
-                {SITE.email}
-              </a>
-            </li>
-            <li>
-              <a
-                href={SITE.whatsappUrl}
-                className="s-link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp {SITE.phoneDisplay}
-                <span className="sr-only">
-                  {" "}
-                  (se abre en una pestaña nueva)
-                </span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={SITE.linkedin}
-                className="s-link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                LinkedIn
-                <span className="sr-only">
-                  {" "}
-                  (se abre en una pestaña nueva)
-                </span>
-              </a>
-            </li>
-            <li>
-              <a
-                href={SITE.github}
-                className="s-link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub
-                <span className="sr-only">
-                  {" "}
-                  (se abre en una pestaña nueva)
-                </span>
-              </a>
-            </li>
-          </ul>
+          <p className="mt-6 text-center">
+            <Link href="/contacto" className="s-btn">
+              Ir a contacto
+            </Link>
+          </p>
         </SiteBand>
       </div>
     </HomeMotion>

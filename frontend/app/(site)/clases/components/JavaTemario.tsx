@@ -110,31 +110,37 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
                   </span>
                   <div className="s-proceso-step-body">
                     <h3 className="text-xl font-medium tracking-tight">
-                      {bloque.ev}
-                      <span className="s-muted font-normal">
-                        {" "}
-                        · {meta.titulo}
-                      </span>
+                      {meta.titulo}
                     </h3>
                     <p className="s-muted mt-2 max-w-xl text-base leading-relaxed">
                       {meta.resumen}
                     </p>
-                    <p className="s-muted s-mono mt-3 text-sm tracking-wider">
-                      {bloque.count > 0
-                        ? `${bloque.count} tema${bloque.count === 1 ? "" : "s"} · ~${bloque.minutosTotal} min`
-                        : "Sin temas aún"}
-                    </p>
-                    {bloque.count > 0 ? (
-                      <p className="mt-4">
+                    <ul className="s-muted mt-3 max-w-xl list-disc space-y-2 pl-5 text-sm leading-relaxed">
+                      {meta.ras.map((ra) => (
+                        <li key={ra.codigo}>
+                          <span className="font-medium text-[var(--s-text)]">
+                            {ra.codigo} — {ra.titulo}.
+                          </span>{" "}
+                          {ra.cubre}
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                      <p className="s-muted s-mono m-0 text-sm tracking-wider">
+                        {bloque.count > 0
+                          ? `${bloque.count} tema${bloque.count === 1 ? "" : "s"} · ~${bloque.minutosTotal} min`
+                          : "Sin temas aún"}
+                      </p>
+                      {bloque.count > 0 ? (
                         <button
                           type="button"
-                          className="s-link"
+                          className="s-btn-secondary"
                           onClick={() => verTemas(bloque.ev)}
                         >
                           Ver temas de {bloque.ev}
                         </button>
-                      </p>
-                    ) : null}
+                      ) : null}
+                    </div>
                   </div>
                 </li>
               );

@@ -34,6 +34,7 @@ export function GET() {
 - [Inicio](${SITE.url}/): desarrollo web y proyectos publicados
 - [Clases](${SITE.url}/clases): ${CLASES_HUB.title}
 - [Reservar clase](${SITE.url}/clases/reservar): calendario embebido (Cal.com)
+- [Contacto](${SITE.url}/contacto): formulario, correo, WhatsApp y redes
 
 ## Clases destacadas
 
@@ -43,6 +44,7 @@ ${lineasFichas}
 
 ## Contacto
 
+- [Página de contacto](${SITE.url}/contacto)
 - Email: ${SITE.email}
 - WhatsApp: ${SITE.whatsappUrl}
 - LinkedIn: ${SITE.linkedin}

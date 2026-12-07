@@ -55,7 +55,7 @@ export function MaterialDescargaPacks({
   if (botones.length === 0) {
     return (
       <p className="s-muted text-sm leading-relaxed s-tema-material-lead">
-        Este U0X aún no tiene ficheros para descargar.
+        Este tema aún no tiene ficheros para descargar.
       </p>
     );
   }

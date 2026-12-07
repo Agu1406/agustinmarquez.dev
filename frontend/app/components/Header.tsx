@@ -10,7 +10,7 @@ const NAV = [
   { label: "Servicios", href: "/#servicios" },
   { label: "Sobre", href: "/#sobre" },
   { label: "Clases", href: "/clases" },
-  { label: "Contacto", href: "/#contacto" },
+  { label: "Contacto", href: "/contacto" },
 ] as const;
 
 function IconMenu() {

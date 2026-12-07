@@ -11,7 +11,7 @@ Fuente de verdad del mapa de rutas de este portfolio (clases + webs). Look y CTA
 | Servicios | `/#servicios` |
 | Sobre | `/#sobre` |
 | Clases | `/clases` |
-| Contacto | `/#contacto` |
+| Contacto | `/contacto` |
 
 Móvil: hamburguesa accesible (drawer solo con esos enlaces). Sticky inferior: Reservar (`/clases/reservar`) | WhatsApp. Ver `DESIGN.md` § CTAs móviles.
 
@@ -27,7 +27,8 @@ Móvil: hamburguesa accesible (drawer solo con esos enlaces). Sticky inferior: R
 | `/#proceso` | Resumen del proceso de encargo (enlace a `/proceso`) | Alta (existe) |
 | `/proceso` | Cómo encargar una web (briefing → propuesta → diseño → publicación) | Alta (existe) |
 | `/#sobre` | Bio breve (formación, Las Rozas) | Alta (existe) |
-| `/#contacto` | Email, WhatsApp, LinkedIn, GitHub | Alta (existe) |
+| `/#contacto` | Teaser + enlace a `/contacto` | Media (ancla estable) |
+| `/contacto` | Formulario, email, WhatsApp, LinkedIn, GitHub | Alta (existe) |
 
 ### Clases
 

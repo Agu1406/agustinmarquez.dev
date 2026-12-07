@@ -2498,14 +2498,86 @@
   font-weight: 600;
 }
 
-.site-theme .s-tema-material-anclas-list {
-  display: flex;
-  flex-wrap: wrap;
+.site-theme .s-tema-material-nav {
   justify-content: center;
-  gap: 0.75rem 1.25rem;
+}
+
+.site-theme .s-tema-material-indice {
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.site-theme .s-tema-material-indice-label {
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--s-muted);
+}
+
+.site-theme .s-tema-material-indice-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem 1.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+@media (min-width: 768px) {
+  .site-theme .s-tema-material-indice-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.site-theme .s-tema-material-indice-link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--s-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.site-theme .s-tema-material-indice-link:hover {
+  color: var(--s-text);
+}
+
+.site-theme .s-tema-material-indice-codigo {
+  flex: 0 0 2.5rem;
+  color: var(--s-muted);
+  font-size: 0.8125rem;
+}
+
+.site-theme .s-band-dark .s-tema-material-indice-label,
+.site-theme .s-band-dark .s-tema-material-indice-codigo {
+  color: color-mix(in srgb, var(--s-header-fg) 65%, transparent);
+}
+
+.site-theme .s-band-dark .s-tema-material-indice-link {
+  color: var(--s-header-fg);
+}
+
+.site-theme .s-band-dark .s-tema-material-indice-link:hover {
+  color: var(--s-header-fg);
+  text-decoration-thickness: 2px;
+}
+
+.site-theme .s-band-dark .s-tema-material-nav > .s-btn-secondary {
+  background: transparent;
+  border-color: var(--s-header-line);
+  color: var(--s-header-fg);
+}
+
+.site-theme .s-band-dark .s-tema-material-nav > .s-btn-secondary:hover {
+  background: var(--s-header-line);
+  border-color: var(--s-header-fg);
+  color: var(--s-header-fg);
 }
 
 .site-theme .s-band-dark .s-teoria-h3 {

@@ -52,14 +52,60 @@ export type MaterialPaquete = {
   practicas: MaterialPractica[];
 };
 
-/** Slug web → carpeta bajo `ev1/ut1_fundamentosjava` (piloto UT1). */
-export const MATERIAL_UT1_POR_SLUG: Record<
-  string,
-  { carpeta: string }
-> = {
-  "entorno-jvm-jdk": { carpeta: "u01entornojvmjdk" },
-  "tipos-variables-conversion": { carpeta: "u02tiposvariablesconversion" },
-  comentarios: { carpeta: "u03comentariosestilo" },
+/** Slug web → ruta relativa a `material/java/src` (carpeta del subtema). */
+export const MATERIAL_JAVA_POR_SLUG: Record<string, { rel: string }> = {
+  "entorno-jvm-jdk": { rel: "ev1/ut1_fundamentosjava/u01entornojvmjdk" },
+  "tipos-variables-conversion": {
+    rel: "ev1/ut1_fundamentosjava/u02tiposvariablesconversion",
+  },
+  comentarios: { rel: "ev1/ut1_fundamentosjava/u03comentariosestilo" },
+  "operadores-y-basicos": {
+    rel: "ev1/ut2_controlflujometodos/u01operadoresybasicos",
+  },
+  condicionales: { rel: "ev1/ut2_controlflujometodos/u02condicionales" },
+  bucles: { rel: "ev1/ut2_controlflujometodos/u03bucles" },
+  metodos: { rel: "ev1/ut2_controlflujometodos/u04metodos" },
+  "repaso-control-flujo": { rel: "ev1/ut2_controlflujometodos/u05repaso" },
+  "depuracion-aserciones": {
+    rel: "ev1/ut2_controlflujometodos/u06depuracionaserciones",
+  },
+  "strings-y-envolventes": { rel: "ev1/ut3_stringsyenvolventes" },
+  arrays: { rel: "ev2/ut4_colecciones/u01arrays" },
+  "arraylist-y-mapas": { rel: "ev2/ut4_colecciones/u02arraylistymapas" },
+  "estructuras-avanzadas": { rel: "ev2/ut4_colecciones/u03avanzadodatos" },
+  "repaso-colecciones": { rel: "ev2/ut4_colecciones/u04repaso" },
+  "poo-basica": { rel: "ev2/ut5_pooexcepcionesio/u01poobasica" },
+  excepciones: { rel: "ev2/ut5_pooexcepcionesio/u02excepciones" },
+  "ficheros-io": { rel: "ev2/ut5_pooexcepcionesio/u03ficherosio" },
+  "gui-eventos-basico": { rel: "ev2/ut5_pooexcepcionesio/u04guieventosbasico" },
+  "repaso-poo-io": { rel: "ev2/ut5_pooexcepcionesio/u05repaso" },
+  herencia: { rel: "ev3/ut6_pooavanzadaestructuras/u01herencia" },
+  polimorfismo: { rel: "ev3/ut6_pooavanzadaestructuras/u02polimorfismo" },
+  abstraccion: { rel: "ev3/ut6_pooavanzadaestructuras/u03abstraccion" },
+  interfaces: { rel: "ev3/ut6_pooavanzadaestructuras/u04interfaces" },
+  "colecciones-estructuras": {
+    rel: "ev3/ut6_pooavanzadaestructuras/u05coleccionesestructuras",
+  },
+  concurrencia: {
+    rel: "ev3/ut6_pooavanzadaestructuras/u06concurrenciamultihilo",
+  },
+  "repaso-poo-avanzada": { rel: "ev3/ut6_pooavanzadaestructuras/u07repaso" },
+  jdbc: { rel: "ev3/ut7_persistenciajdbcapi/u01jdbc" },
+  "bases-de-datos": { rel: "ev3/ut7_persistenciajdbcapi/u02basesdatos" },
+  "poo-avanzado-persistencia": {
+    rel: "ev3/ut7_persistenciajdbcapi/u03pooavanzado",
+  },
+  bdoo: { rel: "ev3/ut7_persistenciajdbcapi/u04bdoo" },
+  "repaso-persistencia": { rel: "ev3/ut7_persistenciajdbcapi/u05repaso" },
+  spring: { rel: "ev3/ut8_frameworksspring/u01spring" },
+  "repaso-spring": { rel: "ev3/ut8_frameworksspring/u02repaso" },
+  lambdas: { rel: "ev3/ut9_programacionfuncional/pf/u01lambda" },
+  streams: { rel: "ev3/ut9_programacionfuncional/pf/u02streams" },
+  optional: { rel: "ev3/ut9_programacionfuncional/pf/u03optional" },
+  "principios-funcionales": {
+    rel: "ev3/ut9_programacionfuncional/pf/u04principios",
+  },
+  "repaso-funcional": { rel: "ev3/ut9_programacionfuncional/pf/u05repaso" },
 };
 
 function javaSrcRoot(): string {
@@ -71,10 +117,6 @@ function javaSrcRoot(): string {
     if (fs.existsSync(candidato)) return candidato;
   }
   return candidatos[1]!;
-}
-
-function ut1Root(): string {
-  return path.join(javaSrcRoot(), "ev1", "ut1_fundamentosjava");
 }
 
 function leerArchivo(abs: string, srcRoot: string): MaterialArchivo | null {
@@ -109,14 +151,40 @@ function baseEjercicio(nombre: string): string {
     .replace(/_RESUELTO\.java$/i, "");
 }
 
+/** .java en `teoria/` y, si hay, en subcarpetas `U0N_*` (demos multi-clase). */
+function listarJavaTeoria(teoriaDir: string): string[] {
+  if (!fs.existsSync(teoriaDir)) return [];
+  const out: string[] = [];
+  for (const nombre of listarJava(teoriaDir)) {
+    out.push(path.join(teoriaDir, nombre));
+  }
+  let entradas;
+  try {
+    entradas = fs.readdirSync(teoriaDir, { withFileTypes: true });
+  } catch {
+    return out;
+  }
+  const subdirs = entradas
+    .filter((e) => e.isDirectory() && /^U\d+_/i.test(e.name))
+    .map((e) => e.name)
+    .sort((a, b) => a.localeCompare(b, "es"));
+  for (const sub of subdirs) {
+    const dir = path.join(teoriaDir, sub);
+    for (const nombre of listarJava(dir)) {
+      out.push(path.join(dir, nombre));
+    }
+  }
+  return out;
+}
+
 function cargarTeoria(
   subtemaDir: string,
   srcRoot: string,
 ): MaterialArchivo[] {
   const teoriaDir = path.join(subtemaDir, "teoria");
   const salida: MaterialArchivo[] = [];
-  for (const nombre of listarJava(teoriaDir)) {
-    const archivo = leerArchivo(path.join(teoriaDir, nombre), srcRoot);
+  for (const abs of listarJavaTeoria(teoriaDir)) {
+    const archivo = leerArchivo(abs, srcRoot);
     if (!archivo) continue;
     salida.push({
       ...archivo,
@@ -228,16 +296,16 @@ function cargarPracticas(
 export function getMaterialPaquete(
   temaSlug: string,
 ): MaterialPaquete | null {
-  const meta = MATERIAL_UT1_POR_SLUG[temaSlug];
+  const meta = MATERIAL_JAVA_POR_SLUG[temaSlug];
   if (!meta) return null;
 
   const srcRoot = javaSrcRoot();
-  const subtemaDir = path.join(ut1Root(), meta.carpeta);
+  const subtemaDir = path.join(srcRoot, ...meta.rel.split("/"));
   if (!fs.existsSync(subtemaDir)) return null;
 
   return {
     temaSlug,
-    carpeta: meta.carpeta,
+    carpeta: meta.rel,
     teoria: cargarTeoria(subtemaDir, srcRoot),
     ejercicios: cargarEjercicios(subtemaDir, srcRoot),
     practicas: cargarPracticas(subtemaDir, srcRoot),
@@ -349,6 +417,6 @@ export function listarArchivosPorPacks(
   return dedupePorRel(out);
 }
 
-export function tieneMaterialUt1(temaSlug: string): boolean {
-  return temaSlug in MATERIAL_UT1_POR_SLUG;
+export function tieneMaterialJava(temaSlug: string): boolean {
+  return temaSlug in MATERIAL_JAVA_POR_SLUG;
 }

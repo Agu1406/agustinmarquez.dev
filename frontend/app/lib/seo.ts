@@ -73,6 +73,11 @@ export const PROCESO_SEO = {
     "Briefing, propuesta por escrito, diseño con tu contenido real y publicación en tu dominio. Cómo encargar una web para un negocio local en Madrid.",
 } as const;
 
+export const CONTACTO_SEO = {
+  title: "Contacto",
+  description: `Escribe a ${LEGAL.titular} desde Madrid: formulario, correo, WhatsApp, LinkedIn y GitHub. Dudas sobre webs locales o clases de programación online.`,
+} as const;
+
 /** Slugs del pie: Java y C primero (temario publicado); luego catálogo útil. */
 export const CLASES_FOOTER_SLUGS = [
   "java",

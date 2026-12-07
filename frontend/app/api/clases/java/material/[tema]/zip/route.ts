@@ -3,7 +3,7 @@ import {
   getMaterialPaquete,
   listarArchivosPorPacks,
   parsePacksQuery,
-  tieneMaterialUt1,
+  tieneMaterialJava,
 } from "../../../../../../lib/teoria/materialJava";
 import { buildZipStore } from "../../../../../../lib/zipStore";
 
@@ -11,9 +11,9 @@ type Ctx = { params: Promise<{ tema: string }> };
 
 export async function GET(req: Request, ctx: Ctx) {
   const { tema } = await ctx.params;
-  if (!tieneMaterialUt1(tema)) {
+  if (!tieneMaterialJava(tema)) {
     return NextResponse.json(
-      { error: "Tema fuera del piloto UT1" },
+      { error: "Tema sin material de aula" },
       { status: 404 },
     );
   }

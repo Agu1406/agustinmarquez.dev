@@ -21,8 +21,18 @@ type Props = {
 };
 
 function idTeoria(archivo: MaterialArchivo): string {
-  const base = archivo.nombre.replace(/\.java$/i, "").toLowerCase();
+  const base = archivo.rel.replace(/\.java$/i, "").toLowerCase();
   return `material-teoria-${base.replace(/[^a-z0-9]+/g, "-")}`;
+}
+
+/** Código U0N: carpeta padre si es demo multi-clase; si no, el propio fichero. */
+function codigoDemoTeoria(archivo: MaterialArchivo): string | null {
+  const trozos = archivo.rel.replace(/\\/g, "/").split("/");
+  const padre = trozos.length >= 2 ? trozos[trozos.length - 2]! : null;
+  if (padre && /^U\d+_/i.test(padre)) {
+    return partesNombreMaterial(padre).codigo;
+  }
+  return partesNombreMaterial(archivo.nombre).codigo;
 }
 
 /** Alterna clara/oscura; fuerza la última franja clara. */
@@ -66,37 +76,61 @@ export function TemaMaterial({
           Material del tema
         </h2>
         <p className="s-muted mt-3 text-sm leading-relaxed s-tema-material-lead">
-          Código y enunciados de este U0X. Cada bloque de teoría es una franja.
+          Salta a descarga, ejercicios o a cada demo de teoría.
         </p>
-        <ul className="s-tema-material-anclas-list mt-5">
-          {paquete.teoria.map((archivo) => (
-            <li key={archivo.rel}>
-              <a className="s-link text-sm" href={`#${idTeoria(archivo)}`}>
-                {etiquetaTeoriaLegible(archivo.nombre)}
-              </a>
-            </li>
-          ))}
+        <nav
+          className="s-tema-material-nav s-tema-acciones mt-6"
+          aria-label="Secciones del material"
+        >
           {hayDescarga ? (
-            <li>
-              <a className="s-link" href="#material-descarga">
-                Descarga
-              </a>
-            </li>
+            <a href="#material-descarga" className="s-btn-secondary">
+              Descarga
+            </a>
           ) : null}
-          <li>
-            <a className="s-link" href="#material-ejercicios">
-              Ejercicios
-            </a>
-          </li>
-          <li>
-            <a className="s-link" href="#material-practicas">
-              Prácticas
-            </a>
-          </li>
-        </ul>
-        {paquete.teoria.length === 0 ? (
-          <p className="s-muted mt-4">No hay ficheros de teoría en el material.</p>
-        ) : null}
+          <a href="#material-ejercicios" className="s-btn-secondary">
+            Ejercicios
+          </a>
+          <a href="#material-practicas" className="s-btn-secondary">
+            Prácticas
+          </a>
+        </nav>
+        {paquete.teoria.length > 0 ? (
+          <div className="s-tema-material-indice mt-8">
+            <h3
+              id="titulo-material-indice"
+              className="s-tema-material-indice-label"
+            >
+              Teoría
+            </h3>
+            <ul
+              className="s-tema-material-indice-list"
+              aria-labelledby="titulo-material-indice"
+            >
+              {paquete.teoria.map((archivo) => {
+                const codigo = codigoDemoTeoria(archivo);
+                return (
+                  <li key={archivo.rel}>
+                    <a
+                      className="s-tema-material-indice-link"
+                      href={`#${idTeoria(archivo)}`}
+                    >
+                      {codigo ? (
+                        <span className="s-mono s-tema-material-indice-codigo">
+                          {codigo}
+                        </span>
+                      ) : null}
+                      <span>{etiquetaTeoriaLegible(archivo.rel)}</span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ) : (
+          <p className="s-muted mt-6 text-sm s-tema-material-lead">
+            No hay ficheros de teoría en el material.
+          </p>
+        )}
       </SiteBand>
 
       {hayDescarga ? (
@@ -125,7 +159,8 @@ export function TemaMaterial({
 
       {paquete.teoria.map((archivo, i) => {
         const tituloId = `titulo-${idTeoria(archivo)}`;
-        const partes = partesNombreMaterial(archivo.nombre);
+        const etiqueta = etiquetaTeoriaLegible(archivo.rel);
+        const codigoDemo = codigoDemoTeoria(archivo);
         return (
           <SiteBand
             key={archivo.rel}
@@ -134,14 +169,14 @@ export function TemaMaterial({
             labelledBy={tituloId}
             className="scroll-mt-16"
           >
-            {partes.codigo ? (
-              <p className="s-muted s-mono text-sm">{partes.codigo}</p>
+            {codigoDemo ? (
+              <p className="s-muted s-mono text-sm">{codigoDemo}</p>
             ) : null}
             <h2
               id={tituloId}
               className="s-tema-material-h2 s-tema-material-h2--demo"
             >
-              {partes.titulo}
+              {etiqueta}
             </h2>
             {archivo.explicacion &&
             (archivo.explicacion.objetivo ||
@@ -243,7 +278,7 @@ export function TemaMaterial({
         </p>
         {paquete.practicas.length === 0 ? (
           <p className="mt-6 s-muted">
-            Este U0X aún no tiene prácticas en el material.
+            Este tema aún no tiene prácticas en el material.
           </p>
         ) : (
           <ul className="mt-8 flex flex-col gap-10">
