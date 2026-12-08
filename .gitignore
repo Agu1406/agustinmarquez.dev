@@ -9,6 +9,10 @@ __pycache__/
 venv/
 ENV/
 
+# Material Java: salidas locales de javac / stubs
+material/java/build-stub-check/
+material/java/**/*.class
+
 # Editables and non finished materials (psd for example)
 *.krt
 *.psd
