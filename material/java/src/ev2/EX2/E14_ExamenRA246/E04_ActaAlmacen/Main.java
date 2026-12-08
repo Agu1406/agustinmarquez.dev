@@ -15,6 +15,7 @@ public class Main {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        // Lee n, nombres y precios; imprime toString y Mas caro
+        // TODO: completar segun enunciado.md — leer n, nombres y precios; imprime toString y Mas caro
+        throw new UnsupportedOperationException("Ejercicio pendiente");
     }
 }

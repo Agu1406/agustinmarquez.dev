@@ -1,5 +1,5 @@
 package ev3.EX3.E01_ExamenRA3ev.E01_TarifasAparcamiento;
-import java.util.*;
+import java.util.Scanner;
 /**
  * Tarifas — pendiente.
  *
@@ -12,7 +12,7 @@ import java.util.*;
 public class Main {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        teclado.useLocale(Locale.US);
-        // TODO
+        // TODO: completar segun enunciado.md — leer n vehiculos Cobrable; tickets, total y mas caro
+        throw new UnsupportedOperationException("Ejercicio pendiente");
     }
 }

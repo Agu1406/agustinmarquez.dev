@@ -1,6 +1,5 @@
 package ev3.EX3.E01_ExamenRA3ev.E02_LecturasContador;
-import java.io.*;
-import java.util.*;
+import java.util.Scanner;
 /**
  * Lecturas — pendiente.
  *
@@ -11,8 +10,9 @@ import java.util.*;
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Main {
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) throws Exception {
         Scanner teclado = new Scanner(System.in);
-        // TODO
+        // TODO: completar segun enunciado.md — validar lecturas hasta FIN; fichero y consumos
+        throw new UnsupportedOperationException("Ejercicio pendiente");
     }
 }

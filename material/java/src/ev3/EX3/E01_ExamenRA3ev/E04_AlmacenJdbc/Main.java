@@ -1,8 +1,7 @@
 package ev3.EX3.E01_ExamenRA3ev.E04_AlmacenJdbc;
-import java.sql.*;
-import java.util.*;
+import java.util.Scanner;
 /**
- * Almacén JDBC — pendiente. Requiere H2 en runtime.
+ * Almacen JDBC — pendiente. Requiere H2.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
@@ -11,14 +10,9 @@ import java.util.*;
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Main {
-    public static void main(String[] args) throws SQLException {
+    public static void main(String[] args) throws Exception {
         Scanner teclado = new Scanner(System.in);
-        teclado.useLocale(Locale.US);
-        try (Connection con = DriverManager.getConnection("jdbc:h2:mem:almacen;MODE=MySQL", "sa", "")) {
-            try (Statement st = con.createStatement()) {
-                st.execute("CREATE TABLE producto (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(40) NOT NULL, stock INT NOT NULL, precio DECIMAL(8,2) NOT NULL)");
-            }
-            // TODO
-        }
+        // TODO: completar segun enunciado.md — crear tabla H2, insertar productos y consultas
+        throw new UnsupportedOperationException("Ejercicio pendiente");
     }
 }

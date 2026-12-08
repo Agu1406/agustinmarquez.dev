@@ -1,5 +1,5 @@
 package ev3.EX3.E01_ExamenRA3ev.E03_InscripcionesCampus;
-import java.util.*;
+import java.util.Scanner;
 /**
  * Campus — pendiente.
  *
@@ -12,6 +12,7 @@ import java.util.*;
 public class Main {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        // TODO
+        // TODO: completar segun enunciado.md — ALTA/BAJA/LISTAR hasta FIN con colecciones
+        throw new UnsupportedOperationException("Ejercicio pendiente");
     }
 }

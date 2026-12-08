@@ -1,8 +1,7 @@
 package ev3.EX3.E02_ExamenRA3ev.E02_EstacionMeteorologica;
-import java.io.*;
-import java.util.*;
+import java.util.Scanner;
 /**
- * Estación — pendiente.
+ * Estacion — pendiente.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
@@ -11,10 +10,9 @@ import java.util.*;
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Main {
-    static void comprobar(int hora, double temperatura) throws MedidaException {}
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) throws Exception {
         Scanner teclado = new Scanner(System.in);
-        teclado.useLocale(Locale.US);
-        // TODO
+        // TODO: completar segun enunciado.md — validar medidas, binario y resumen
+        throw new UnsupportedOperationException("Ejercicio pendiente");
     }
 }

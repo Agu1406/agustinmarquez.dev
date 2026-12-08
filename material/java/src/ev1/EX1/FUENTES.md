@@ -4,8 +4,8 @@
 
 **Autorizadas:** material del titular y exámenes de [apuntesdam.com](https://apuntesdam.com) (permiso explícito del autor) **sí** pueden guardarse completos aquí con atribución y enlace.
 **Resto de centros:** sin permiso → no republicar enunciados ajenos verbatim; solo enlaces y adaptaciones propias.
-Los exámenes `E04`–`E06` de este repo son **originales**, del mismo nivel que una 1.ª evaluación típica (tipos, control, `Scanner`), inspirados en patrones habituales de centros.
-`E07` y `E10` adaptan modelos de **1.ª evaluación**.
+Los exámenes `E01`–`E06` de este repo son **originales**, del mismo nivel que una 1.ª evaluación típica (tipos, control, `Scanner`), inspirados en patrones habituales de centros; enunciados nivel E10 (Instrucciones + Entrada/Salida).
+`E07`, `E10` y `E12` adaptan modelos de **1.ª evaluación** (apuntesdam); enunciados nivel E10.
 
 ## Exámenes y bancos online
 

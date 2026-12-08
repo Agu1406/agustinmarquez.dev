@@ -1,5 +1,5 @@
 package ev3.EX3.E02_ExamenRA3ev.E03_ColaImpresion;
-import java.util.*;
+import java.util.Scanner;
 /**
  * Cola — pendiente.
  *
@@ -12,6 +12,7 @@ import java.util.*;
 public class Main {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        // TODO
+        // TODO: completar segun enunciado.md — cola ENVIAR/IMPRIMIR/LISTAR/RESUMEN hasta FIN
+        throw new UnsupportedOperationException("Ejercicio pendiente");
     }
 }

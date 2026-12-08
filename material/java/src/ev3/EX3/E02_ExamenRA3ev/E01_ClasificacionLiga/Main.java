@@ -1,5 +1,5 @@
 package ev3.EX3.E02_ExamenRA3ev.E01_ClasificacionLiga;
-import java.util.*;
+import java.util.Scanner;
 /**
  * Liga — pendiente.
  *
@@ -12,6 +12,7 @@ import java.util.*;
 public class Main {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        // TODO
+        // TODO: completar segun enunciado.md — leer equipos Comparable y mostrar clasificacion
+        throw new UnsupportedOperationException("Ejercicio pendiente");
     }
 }
