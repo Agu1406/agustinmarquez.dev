@@ -34,6 +34,7 @@ Un cine de barrio tiene una sala pequeña de 4 filas con 6 butacas cada una. La 
 ### Tu programa tiene que
 
 - Guarda la sala en una matriz `boolean[4][6]`. Lee reservas `fila butaca` (empezando en 1) hasta `0 0`.
+- Comprueba si existe con `sala.length` y `sala[0].length` (no escribas a ojo `4` ni `6` en el `if` ni en los bucles del plano). Misma idea para el contador inicial de libres (`sala.length * sala[0].length`).
 - Si la butaca no existe, muestra `Butaca 5-1 no existe`; si ya está ocupada, `Butaca 1-3 ya ocupada`. Si no, se reserva sin mostrar nada.
 - Al terminar, muestra cada fila con su número y sus butacas (`X` ocupada, `.` libre), como `1 ..X...`, y después `Libres: ` con cuántas quedan.
 

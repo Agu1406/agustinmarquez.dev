@@ -6,7 +6,7 @@ import java.util.Scanner;
  * Enunciado: {@code enunciado.md}.
  *
  * OBJETIVO: RA6.1 — sala {@code boolean[4][6]}, reservas hasta {@code 0 0},
- * mensajes de error y plano final con libres.
+ * validar con {@code length}, mensajes de error y plano final con libres.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
@@ -20,9 +20,9 @@ public class Main {
         Scanner teclado;
 
         teclado = new Scanner(System.in);
-        // TODO: print "Introduce ... => " sin salto extra; matriz boolean[4][6] hasta 0 0
-        // TODO: validar existencia y ocupación; marcar reserva
-        // TODO: imprimir plano X/. y Libres:
+        // TODO: matriz boolean[4][6]; reservas hasta 0 0
+        // TODO: validar con sala.length / sala[0].length (no literales 4/6); ocupación; marcar
+        // TODO: imprimir plano con bucles por length; Libres desde length*length
         throw new UnsupportedOperationException("Ejercicio 1 pendiente");
     }
 }

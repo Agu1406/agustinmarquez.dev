@@ -348,12 +348,12 @@ public class Done {
         boolean[][] sala = new boolean[4][6];
         int fila = teclado.nextInt();
         int butaca = teclado.nextInt();
-        int libres = 24;
-        int f;
-        int b;
+        int libres = sala.length * sala[0].length;
+        int indiceFila;
+        int indiceButaca;
 
         while (!(fila == 0 && butaca == 0)) {
-            if (fila < 1 || fila > 4 || butaca < 1 || butaca > 6) {
+            if (fila < 1 || fila > sala.length || butaca < 1 || butaca > sala[0].length) {
                 System.out.println("Butaca " + fila + "-" + butaca + " no existe");
             } else if (sala[fila - 1][butaca - 1]) {
                 System.out.println("Butaca " + fila + "-" + butaca + " ya ocupada");
@@ -365,16 +365,16 @@ public class Done {
             butaca = teclado.nextInt();
         }
 
-        f = 0;
-        while (f < 4) {
-            System.out.print((f + 1) + " ");
-            b = 0;
-            while (b < 6) {
-                System.out.print(sala[f][b] ? "X" : ".");
-                b++;
+        indiceFila = 0;
+        while (indiceFila < sala.length) {
+            System.out.print((indiceFila + 1) + " ");
+            indiceButaca = 0;
+            while (indiceButaca < sala[indiceFila].length) {
+                System.out.print(sala[indiceFila][indiceButaca] ? "X" : ".");
+                indiceButaca++;
             }
             System.out.println();
-            f++;
+            indiceFila++;
         }
         System.out.println("Libres: " + libres);
     }
