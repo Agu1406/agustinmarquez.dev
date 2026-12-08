@@ -26,10 +26,13 @@ export type PartesNombreMaterial = {
   titulo: string;
 };
 
-function humanizarCamel(trozo: string): string {
+/** CamelCase + letra↔dígito (Programa1 → Programa 1). No parte U01/E09. */
+export function humanizarCamel(trozo: string): string {
   const palabras = trozo
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
+    .replace(/([a-z])(\d)/g, "$1 $2")
+    .replace(/(\d)([A-Za-z])/g, "$1 $2")
     .split(/\s+/)
     .filter(Boolean);
 
@@ -43,8 +46,8 @@ function humanizarCamel(trozo: string): string {
 }
 
 /**
- * `U04_CompilarYEjecutarTerminal.java` → codigo U04, título «Compilar y ejecutar terminal».
- * `E09_ObjetivosDeHoy` → codigo E09, numero 9, título «Objetivos de hoy».
+ * `U04_CompilarYEjecutarTerminal.java` → codigo U04, título «Compilar y Ejecutar Terminal».
+ * `E09_ObjetivosDeHoy` → codigo E09, numero 9, título «Objetivos de Hoy».
  */
 export function partesNombreMaterial(nombreOBase: string): PartesNombreMaterial {
   const base = nombreOBase
@@ -73,6 +76,34 @@ export function partesNombreMaterial(nombreOBase: string): PartesNombreMaterial 
     : humanizarCamel(base.replace(/_/g, " "));
 
   return { codigo, numero, titulo };
+}
+
+/**
+ * Título de H3 / ejercicio en temario: `U01_Programa1` → «U01 Programa 1».
+ * También acepta texto ya con espacios (`U01 Programa1`).
+ */
+export function tituloTemarioDesdeNombre(nombreOTexto: string): string {
+  const normalizado = nombreOTexto
+    .replace(/\.java$/i, "")
+    .replace(/_Pendiente$/i, "")
+    .replace(/_SIN_RESOLVER$/i, "")
+    .replace(/_Resuelto$/i, "")
+    .replace(/_RESUELTO$/i, "")
+    .trim();
+
+  const conGuiones = normalizado.includes("_")
+    ? normalizado
+    : normalizado.replace(/^([UE]\d+)\s+/i, "$1_");
+
+  const partes = partesNombreMaterial(conGuiones);
+  if (partes.codigo && partes.titulo) {
+    const tituloSinCodigo = partes.titulo.replace(
+      new RegExp(`^${partes.codigo}\\s+`, "i"),
+      "",
+    );
+    return `${partes.codigo} ${tituloSinCodigo}`.trim();
+  }
+  return partes.titulo || humanizarCamel(normalizado.replace(/_/g, " "));
 }
 
 /**

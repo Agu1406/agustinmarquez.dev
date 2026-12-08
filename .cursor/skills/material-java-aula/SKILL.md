@@ -18,6 +18,11 @@ Al añadir o reescribir `.java` bajo `material/java/src/`, sobre todo `teoria/` 
 2. `material/java/.cursor/rules/estilo-codigo-aula.mdc` — estilo de código.
 3. `material/java/.cursor/rules/ejercicios-javadoc.mdc` — JavaDoc Pendiente/Resuelto.
 
+## Títulos visibles (web / temario)
+
+- IDs y clases Java pueden seguir `U01_Programa1` / CamelCase.
+- **Headings** (H1–H6, H3 de temario, H2 de demos, títulos de ejercicio en UI): siempre humanizados con espacios (`Programa 1`, `Compilar y ejecutar terminal`). Nunca CamelCase ni letra+dígito pegados en el texto visible. Fuente: `frontend/app/lib/teoria/titulosMaterial.ts`; chequeo: `npm run check:titulos` en `frontend/`.
+
 ## Checklist teoría
 
 - [ ] Mono-clase: `U{NN}_Nombre.java` **sin** sufijo `Intro`.

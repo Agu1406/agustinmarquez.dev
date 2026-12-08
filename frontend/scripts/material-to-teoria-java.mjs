@@ -14,6 +14,61 @@ const JAVA_SRC = path.join(REPO, "material/java/src");
 const OUT = path.join(REPO, "frontend/app/lib/teoria/temarios/java.ts");
 const MAX_EJERCICIOS = 10;
 
+/** Alineado con frontend/app/lib/teoria/titulosMaterial.ts (sin deps TS). */
+const PARTICULAS = new Set([
+  "y",
+  "de",
+  "del",
+  "la",
+  "el",
+  "en",
+  "a",
+  "al",
+  "un",
+  "una",
+  "o",
+  "u",
+]);
+
+function humanizarCamel(trozo) {
+  const palabras = trozo
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
+    .replace(/([a-z])(\d)/g, "$1 $2")
+    .replace(/(\d)([A-Za-z])/g, "$1 $2")
+    .split(/\s+/)
+    .filter(Boolean);
+
+  return palabras
+    .map((palabra, indice) => {
+      const baja = palabra.toLocaleLowerCase("es");
+      if (indice > 0 && PARTICULAS.has(baja)) return baja;
+      return baja.charAt(0).toLocaleUpperCase("es") + baja.slice(1);
+    })
+    .join(" ");
+}
+
+/** `U01_Programa1.java` → «U01 Programa 1». */
+function tituloTemarioDesdeNombre(nombreOBase) {
+  const base = nombreOBase
+    .replace(/\.java$/i, "")
+    .replace(/_Pendiente$/i, "")
+    .replace(/_SIN_RESOLVER$/i, "")
+    .replace(/_Resuelto$/i, "")
+    .replace(/_RESUELTO$/i, "");
+
+  const match = base.match(/^([UE])(\d+)(?:_(.+))?$/i);
+  if (!match) {
+    return humanizarCamel(base.replace(/_/g, " ")) || base;
+  }
+  const letra = (match[1] ?? "U").toUpperCase();
+  const digitos = match[2] ?? "0";
+  const resto = match[3] ?? "";
+  const codigo = `${letra}${digitos.padStart(2, "0")}`;
+  if (!resto) return codigo;
+  return `${codigo} ${humanizarCamel(resto)}`;
+}
+
 /** Metadatos por carpeta de subtema (o UT3). */
 const META = {
   u01entornojvmjdk: {
@@ -516,9 +571,7 @@ function collectEjercicios(subtemaDir) {
         .trim();
     }
 
-    const titulo = p
-      .replace(/_Pendiente|_SIN_RESOLVER|\.java/g, "")
-      .replace(/_/g, " ");
+    const titulo = tituloTemarioDesdeNombre(p);
 
     exercises.push({
       titulo,
@@ -586,7 +639,7 @@ function blocksForTheme(teoriaDir, subtemaDir) {
         bloques,
         seenText,
         path.join(teoriaDir, unit.name),
-        unit.name.replace(/\.java$/, "").replace(/_/g, " "),
+        tituloTemarioDesdeNombre(unit.name),
       );
       continue;
     }
@@ -595,7 +648,7 @@ function blocksForTheme(teoriaDir, subtemaDir) {
       fs.readdirSync(dirPath).filter((f) => f.endsWith(".java")),
     );
     if (javaFiles.length === 0) continue;
-    bloques.push({ kind: "h3", texto: unit.name.replace(/_/g, " ") });
+    bloques.push({ kind: "h3", texto: tituloTemarioDesdeNombre(unit.name) });
     // Párrafos del primer archivo con JavaDoc (suele ser Main o el modelo principal)
     const docSource =
       javaFiles.find((f) => /^Main|^Demo/i.test(f)) || javaFiles[0];

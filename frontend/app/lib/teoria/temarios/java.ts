@@ -22,7 +22,7 @@ export const temarioJava: TeoriaTemario = {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 Programa1",
+          texto: "U01 Programa 1",
         },
         {
           kind: "p",
@@ -51,7 +51,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "h3",
-          texto: "U02 Programa2",
+          texto: "U02 Programa 2",
         },
         {
           kind: "p",
@@ -80,7 +80,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "h3",
-          texto: "U03 Programa3",
+          texto: "U03 Programa 3",
         },
         {
           kind: "p",
@@ -102,7 +102,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "h3",
-          texto: "U04 CompilarYEjecutarTerminal",
+          texto: "U04 Compilar y Ejecutar Terminal",
         },
         {
           kind: "p",
@@ -135,7 +135,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 MiPrimerPrograma",
+          titulo: "E01 Mi Primer Programa",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Recuerda, hay que memorizar como escribir las primeras cuatro líneas de código\nque aprendimos en teoría aunque no entendamos por ahora que significan: te darán vida al programa.\nIntenta escribir / crear / declarar la clase Java aquí y él main.",
           solucion: `public class E01_MiPrimerPrograma_Resuelto {
@@ -146,7 +146,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 MiSegundoPrograma",
+          titulo: "E02 Mi Segundo Programa",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Seguimos practicando escribir y declarar la clase y el main de memoria y\naprovechamos de imprimir mensajes y ejecutar el código para comprobar que el JVM y el JDK\nestán instalados y funcionan correctamente.",
           solucion: `public class E02_MiSegundoPrograma_Resuelto {
@@ -162,7 +162,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 MiTercerPrograma",
+          titulo: "E03 Mi Tercer Programa",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Ultima practica para memorizar como declarar una clase Java, escribir el main\ne imprimir mensajes. Muestra que puedes usar System.out.println tantas veces como quieras.\nIdeal para familiarizarte con el IDE y lo básico del lenguaje.",
           solucion: `public class E03_MiTercerPrograma_Resuelto {
@@ -177,7 +177,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 MiNombreCompleto",
+          titulo: "E04 Mi Nombre Completo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Imprime tu nombre completo y un saludo con dos System.out.println. Escribe la clase y el main de memoria, ejecuta el programa y comprueba el resultado en la consola.",
           solucion: `public class E04_MiNombreCompleto_Resuelto {
@@ -189,7 +189,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 PresentacionPersonal",
+          titulo: "E05 Presentacion Personal",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Imprime cinco líneas que te describan: nombre, edad, ciudad, un hobby y por qué quieres aprender Java. Una línea por cada System.out.println.",
           solucion: `public class E05_PresentacionPersonal_Resuelto {
@@ -204,7 +204,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 FiguraConPrintln",
+          titulo: "E06 Figura Con Println",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Dibuja un triángulo de asteriscos de cuatro filas usando solo System.out.println. Cada fila es un println distinto; ajusta los espacios del principio para centrar la figura.",
           solucion: `public class E06_FiguraConPrintln_Resuelto {
@@ -218,7 +218,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 TablaDelCinco",
+          titulo: "E07 Tabla del Cinco",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Imprime la tabla de multiplicar del 5, del 5 x 1 al 5 x 10, con un System.out.println por línea. Escribe los resultados a mano dentro del texto; todavía no usamos operaciones ni bucles.",
           solucion: `public class E07_TablaDelCinco_Resuelto {
@@ -238,7 +238,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 LlavesFaltantes",
+          titulo: "E08 Llaves Faltantes",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Este programa no compila porque faltan las llaves que abren y cierran la clase y el main. Compruébalo con el IDE o con javac y lee con atención el mensaje de error. Copia la idea en tu archivo, arréglala y haz que imprima el mensaje.\n\npublic class E08_LlavesFaltantes_Pendiente\n    public static void main(String[] args)\n        System.out.println(\"Mi programa tiene llaves\");\n\nPista: toda llave de apertura necesita su llave de cierre.",
           solucion: `public class E08_LlavesFaltantes_Resuelto {
@@ -249,7 +249,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 ObjetivosDeHoy",
+          titulo: "E09 Objetivos de Hoy",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Imprime tres líneas con tus objetivos de aprendizaje de hoy, por ejemplo qué quieres entender o practicar. Un System.out.println por objetivo.",
           solucion: `public class E09_ObjetivosDeHoy_Resuelto {
@@ -262,7 +262,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 CompiloYEjecuto",
+          titulo: "E10 Compilo y Ejecuto",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Mini programa final de la unidad: imprime Compilé con javac y Ejecuté con java. Después compílalo y ejecútalo desde la terminal siguiendo los pasos de U04_CompilarYEjecutarTerminal.",
           solucion: `public class E10_CompiloYEjecuto_Resuelto {
@@ -286,7 +286,7 @@ export const temarioJava: TeoriaTemario = {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 DatosPrimitivos",
+          texto: "U01 Datos Primitivos",
         },
         {
           kind: "p",
@@ -366,7 +366,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "h3",
-          texto: "U02 DatosEnvolventes",
+          texto: "U02 Datos Envolventes",
         },
         {
           kind: "p",
@@ -417,7 +417,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "h3",
-          texto: "U03 CasteoPrimitivos",
+          texto: "U03 Casteo Primitivos",
         },
         {
           kind: "p",
@@ -527,7 +527,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "h3",
-          texto: "U04 CasteoEnvolventes",
+          texto: "U04 Casteo Envolventes",
         },
         {
           kind: "p",
@@ -608,7 +608,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 OchoPrimitivos",
+          titulo: "E01 Ocho Primitivos",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Declara e imprime un byte 42, un short 32000,\nun char A, un int 123456, un long 123456789, un float 3.14,\nun double 3.1415926535 y un boolean true. Una linea por valor.",
           solucion: `public class E01_OchoPrimitivos_Resuelto {
@@ -635,7 +635,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 RangosEnteros",
+          titulo: "E02 Rangos Enteros",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Declara el minimo y el maximo de los cuatro enteros: byte\n(-128 y 127), short (-32768 y 32767), int (-2147483648 y 2147483647) y\nlong (-9223372036854775808 y 9223372036854775807). Imprime los ocho valores,\nuno por linea.",
           solucion: `public class E02_RangosEnteros_Resuelto {
@@ -662,7 +662,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 CharYBoolean",
+          titulo: "E03 Char y Boolean",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Declara un char con la letra Z, otro char con el\nnumero 66 (Java lo muestra como letra), un boolean con valor true y otro con\nvalor false. Imprime los cuatro, uno por linea.",
           solucion: `public class E03_CharYBoolean_Resuelto {
@@ -681,7 +681,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 EnvolventesBasicas",
+          titulo: "E04 Envolventes Basicas",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Declara un Integer 123456, un Double 3.1415926535,\nun Character A, un Boolean true y un String con el texto\nHola, soy un texto. Imprime los cinco, uno por linea.",
           solucion: `public class E04_EnvolventesBasicas_Resuelto {
@@ -702,7 +702,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 ConstantesEnvolventes",
+          titulo: "E05 Constantes Envolventes",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Sin escribir ningun numero a mano, imprime con las constantes de las\nenvolventes el maximo de Byte, el minimo de Short, el maximo de\nInteger, el maximo de Long y el maximo de Double. Usa el formato\nClase.MAX_VALUE o Clase.MIN_VALUE.",
           solucion: `public class E05_ConstantesEnvolventes_Resuelto {
@@ -717,7 +717,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 CasteoAmpliacion",
+          titulo: "E06 Casteo Ampliacion",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con el int 14, el byte 42 y el char A ya\ndeclarados, convierte el 14 a double, el 14 a long, el 42 a int\ny la A a int. Imprime los cuatro resultados, uno por linea.",
           solucion: `public class E06_CasteoAmpliacion_Resuelto {
@@ -744,7 +744,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 CasteoEstrechamiento",
+          titulo: "E07 Casteo Estrechamiento",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con el double 9.99, el int 300 y el double 2.5\nya declarados, convierte el 9.99 a int, el 300 a byte y el 2.5 a\nfloat. Imprime los tres resultados e indica en un comentario cual pierde\ninformacion y por que.",
           solucion: `public class E07_CasteoEstrechamiento_Resuelto {
@@ -770,7 +770,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 CasteoChar",
+          titulo: "E08 Casteo Char",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con el char a y el int 100 ya declarados, obten el\ncodigo numerico de la a, el char que corresponde al 100, la letra siguiente a la a\ny la a en mayuscula. Para la mayuscula resta 32 al codigo. Imprime los cuatro resultados,\nuno por linea.",
           solucion: `public class E08_CasteoChar_Resuelto {
@@ -796,7 +796,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 AutoboxingValueOf",
+          titulo: "E09 Autoboxing Value Of",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con el int 25 y el Double 7.9 ya declarados, crea un\nInteger con valueOf, otro Integer por autoboxing, vuelve a sacar un\nint por unboxing y obten con intValue y doubleValue los primitivos\ndel Double. Imprime los cinco resultados, uno por linea.",
           solucion: `public class E09_AutoboxingValueOf_Resuelto {
@@ -825,7 +825,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 ParseTextos",
+          titulo: "E10 Parse Textos",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con los textos \"2026\", \"19.95\", \"true\", \"20\" y \"22\" ya declarados,\nconviertelos con parseInt, parseDouble y parseBoolean. Despues\nsuma los textos \"20\" y \"22\" ya convertidos a numero. Imprime el entero, el decimal, el\nlogico y la suma, uno por linea.",
           solucion: `public class E10_ParseTextos_Resuelto {
@@ -906,7 +906,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 ComentariosEstilo",
+          titulo: "E01 Comentarios Estilo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Escribe los tres comentarios de Java: uno de linea con //,\nuno de bloque con /* y un JavaDoc sobre main. El programa imprime Listo.",
           solucion: `public class E01_ComentariosEstilo_Resuelto {
@@ -925,7 +925,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 ComentarioLinea",
+          titulo: "E02 Comentario Linea",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Declara tres enteros al inicio de main: numeroA, numeroB\ny sumaTotal. Asigna 7 y 5 a los dos primeros, calcula la suma y muestra\n\"La suma es 12\". Usa comentarios de una linea con // encima de cada paso\ny uno al final de la linea de la suma.",
           solucion: `public class E02_ComentarioLinea_Resuelto {
@@ -948,7 +948,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 ComentarioBloque",
+          titulo: "E03 Comentario Bloque",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Escribe al principio de main un comentario de bloque de varias lineas\nque explique que hace el programa (nombre, descripcion y que muestra por pantalla).\nDespues declara nombrePrograma con el valor \"Bienvenida\" y muestra\n\"Programa: Bienvenida\".",
           solucion: `public class E03_ComentarioBloque_Resuelto {
@@ -966,7 +966,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 JavaDocBasico",
+          titulo: "E04 Java Doc Basico",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Escribe un JavaDoc sobre main con una descripcion de una frase y la\netiqueta @param args. Dentro del texto cita el nombre del metodo con la\nmarca inline {@code}. El programa muestra \"Documentado\".",
           solucion: `public class E04_JavaDocBasico_Resuelto {
@@ -983,7 +983,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 CodigoDesactivado",
+          titulo: "E05 Codigo Desactivado",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Escribe tres println con los textos \"Uno\", \"Dos\" y \"Tres\". Desactiva\nel segundo con un comentario de linea // y el tercero con un comentario de\nbloque. Al ejecutar solo debe verse \"Uno\".",
           solucion: `public class E05_CodigoDesactivado_Resuelto {
@@ -998,7 +998,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 NoComentarLoObvio",
+          titulo: "E06 No Comentar Lo Obvio",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Calcula el precio final de un producto de 50.0 euros con IVA del 21 por ciento.\nDeclara precioBase, porcentajeIva y precioFinal al inicio y\nmuestra \"Precio final: 60.5\". Comenta solo el porque del 21 por ciento y no escribas\ncomentarios que repitan lo que ya dice el codigo.",
           solucion: `public class E06_NoComentarLoObvio_Resuelto {
@@ -1018,7 +1018,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 NombresDescriptivos",
+          titulo: "E07 Nombres Descriptivos",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Declara al inicio nombreAlumno con \"Lucia\", edadAlumno con 17 y\nnotaFinal con 8.5. Usa nombres descriptivos en camelCase (nada de\na, x ni i) y muestra \"Lucia tiene 17 anios y nota 8.5\".",
           solucion: `public class E07_NombresDescriptivos_Resuelto {
@@ -1033,7 +1033,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 VariablesAlInicio",
+          titulo: "E08 Variables al Inicio",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Calcula el area de un rectangulo de base 6 y altura 4. Declara las tres\nvariables baseRectangulo, alturaRectangulo y areaRectangulo\ntodas juntas al inicio de main, justo debajo de la firma, y asigna los\nvalores despues. Muestra \"Area: 24\".",
           solucion: `public class E08_VariablesAlInicio_Resuelto {
@@ -1052,7 +1052,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 ScannerTeclado",
+          titulo: "E09 Scanner Teclado",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Pide el nombre por teclado con un Scanner llamado teclado y\nmuestra \"Hola, \" seguido del nombre. Declara teclado y nombreAlumno\nal inicio de main, no cierres el Scanner y explica con un\ncomentario de linea por que el nombre de la variable es teclado.",
           solucion: `import java.util.Scanner;
@@ -1072,7 +1072,7 @@ public class E09_ScannerTeclado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 RepasoComentariosEstilo",
+          titulo: "E10 Repaso Comentarios Estilo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Repaso del subtema. Escribe un JavaDoc sobre main, declara al inicio\nnombreCurso con \"Programacion\" y horasSemana con 6, y usa un comentario\nde bloque y uno de linea con sentido (sin comentar lo obvio). Muestra con un solo\nprintln y saltos \\n, sin banners de inicio ni fin:\nuna linea en blanco, \"Curso: Programacion\" y \"Horas por semana: 6\".",
           solucion: `public class E10_RepasoComentariosEstilo_Resuelto {
@@ -1109,7 +1109,7 @@ public class E09_ScannerTeclado_Resuelto {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 OperadoresBasicos",
+          texto: "U01 Operadores Basicos",
         },
         {
           kind: "p",
@@ -1288,7 +1288,7 @@ public class E09_ScannerTeclado_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U02 AsignacionEIncremento",
+          texto: "U02 Asignacion E Incremento",
         },
         {
           kind: "p",
@@ -1449,7 +1449,7 @@ public class E09_ScannerTeclado_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U03 ExpresionesYPrecedencia",
+          texto: "U03 Expresiones y Precedencia",
         },
         {
           kind: "p",
@@ -1576,7 +1576,7 @@ public class E09_ScannerTeclado_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U04 OperadoresBitABit",
+          texto: "U04 Operadores Bit a Bit",
         },
         {
           kind: "p",
@@ -1782,7 +1782,7 @@ public class E09_ScannerTeclado_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U05 BibliotecaMath",
+          texto: "U05 Biblioteca Math",
         },
         {
           kind: "p",
@@ -1924,7 +1924,7 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 SumarNumeros",
+          titulo: "E01 Sumar Numeros",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea dos enteros, asígnales valores y muestra su suma.",
           solucion: `public class E01_SumarNumeros_Resuelto {
@@ -1938,7 +1938,7 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 RestarNumeros",
+          titulo: "E02 Restar Numeros",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea dos enteros, asígnales valores y muestra su resta.",
           solucion: `public class E02_RestarNumeros_Resuelto {
@@ -1952,7 +1952,7 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 MultiplicarNumeros",
+          titulo: "E03 Multiplicar Numeros",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea dos enteros, asígnales valores y muestra su producto.",
           solucion: `public class E03_MultiplicarNumeros_Resuelto {
@@ -1966,7 +1966,7 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 DividirNumeros",
+          titulo: "E04 Dividir Numeros",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea dos enteros y muestra la división entera y la división real.",
           solucion: `public class E04_DividirNumeros_Resuelto {
@@ -1995,7 +1995,7 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 OperacionesConVariables",
+          titulo: "E06 Operaciones Con Variables",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea dos enteros y muestra su suma, resta, producto,\ncociente entero y resto.",
           solucion: `public class E06_OperacionesConVariables_Resuelto {
@@ -2032,7 +2032,7 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 OperadoresLogicos",
+          titulo: "E08 Operadores Logicos",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con mayorDeEdad = true, tieneEntrada = false y\nesSocio = true, muestra mayorDeEdad && tieneEntrada,\nmayorDeEdad || tieneEntrada, !tieneEntrada y\ntieneEntrada || esSocio.",
           solucion: `public class E08_OperadoresLogicos_Resuelto {
@@ -2050,7 +2050,7 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 MayorDeTresTernario",
+          titulo: "E09 Mayor de Tres Ternario",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con los enteros 8, 15 y 3, muestra el mayor y el menor\nusando solo el operador ternario.",
           solucion: `public class E09_MayorDeTresTernario_Resuelto {
@@ -2072,7 +2072,7 @@ public class U05_BibliotecaMath {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 AprobadoOSuspenso",
+          titulo: "E10 Aprobado o Suspenso",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Lee una nota entera por teclado y muestra «Aprobado» si es 5 o más\ny «Suspenso» si no, usando el operador ternario.",
           solucion: `import java.util.Scanner;
@@ -2138,7 +2138,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U02 IfElse",
+          texto: "U02 If Else",
         },
         {
           kind: "p",
@@ -2204,7 +2204,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U04 SwitchExpresion",
+          texto: "U04 Switch Expresion",
         },
         {
           kind: "p",
@@ -2465,7 +2465,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 NumeroPositivo",
+          titulo: "E01 Numero Positivo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con el entero 8, usa un if para mostrar Es positivo si es mayor que 0.",
           solucion: `public class E01_NumeroPositivo_Resuelto {
@@ -2479,7 +2479,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 MayorDeEdad",
+          titulo: "E02 Mayor de Edad",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con la edad 20, usa un if para mostrar Mayor de edad si es 18 o mas.",
           solucion: `public class E02_MayorDeEdad_Resuelto {
@@ -2493,7 +2493,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 MultiploDeCinco",
+          titulo: "E03 Multiplo de Cinco",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con el entero 35, usa un if para mostrar Multiplo de 5 si el resto al dividir entre 5 es 0.",
           solucion: `public class E03_MultiploDeCinco_Resuelto {
@@ -2507,7 +2507,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 NotaMinima",
+          titulo: "E04 Nota Minima",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con la nota 5.0, usa un if para mostrar Aprobado si es 5 o mas.",
           solucion: `public class E04_NotaMinima_Resuelto {
@@ -2521,7 +2521,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 CaracterVocal",
+          titulo: "E05 Caracter Vocal",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con el caracter e, pasalo a minuscula y usa un if para mostrar Es vocal si es a, e, i, o o u.",
           solucion: `public class E05_CaracterVocal_Resuelto {
@@ -2536,7 +2536,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 NumeroEnRango",
+          titulo: "E06 Numero en Rango",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con el entero 14, usa un if para mostrar Esta en rango si esta entre 10 y 20, incluidos.",
           solucion: `public class E06_NumeroEnRango_Resuelto {
@@ -2550,7 +2550,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 CadenaNoVacia",
+          titulo: "E07 Cadena No Vacia",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con el texto Java, usa un if para mostrar Cadena con contenido si no esta vacio.",
           solucion: `public class E07_CadenaNoVacia_Resuelto {
@@ -2564,7 +2564,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 BisiestoSimple",
+          titulo: "E08 Bisiesto Simple",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con el anio 2024, usa un if para mostrar Puede ser bisiesto si es divisible entre 4.",
           solucion: `public class E08_BisiestoSimple_Resuelto {
@@ -2578,7 +2578,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 NumeroPar",
+          titulo: "E09 Numero Par",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con el entero 12, usa un if para mostrar Es par si el resto al dividir entre 2 es 0.",
           solucion: `public class E09_NumeroPar_Resuelto {
@@ -2592,7 +2592,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 ContrasenaLarga",
+          titulo: "E10 Contrasena Larga",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con la contrasena abc12345, usa un if para mostrar Longitud valida si tiene 8 caracteres o mas.",
           solucion: `public class E10_ContrasenaLarga_Resuelto {
@@ -2666,7 +2666,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U02 DoWhile",
+          texto: "U02 Do While",
         },
         {
           kind: "p",
@@ -2803,7 +2803,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U05 ValidarEntradaScanner",
+          texto: "U05 Validar Entrada Scanner",
         },
         {
           kind: "p",
@@ -2842,7 +2842,7 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 Numeros1A10",
+          titulo: "E01 Numeros 1 A10",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Usa un while para mostrar los numeros del 1 al 10, uno por linea.",
           solucion: `public class E01_Numeros1A10_Resuelto {
@@ -2857,7 +2857,7 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 Pares2A20",
+          titulo: "E02 Pares 2 A20",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Usa un while para mostrar los numeros pares del 2 al 20, uno por linea.",
           solucion: `public class E02_Pares2A20_Resuelto {
@@ -2872,7 +2872,7 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 CuentaAtras",
+          titulo: "E03 Cuenta Atras",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Usa un while para mostrar una cuenta atras del 10 al 1, uno por linea.",
           solucion: `public class E03_CuentaAtras_Resuelto {
@@ -2887,7 +2887,7 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 Suma1A100",
+          titulo: "E04 Suma 1 A100",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Usa un while para sumar los numeros del 1 al 100 y muestra Suma: con el resultado.",
           solucion: `public class E04_Suma1A100_Resuelto {
@@ -2904,7 +2904,7 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 TablaDel5",
+          titulo: "E05 Tabla del 5",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Usa un while para mostrar la tabla de multiplicar del 5, del 1 al 10, con el formato 5 x numero = resultado.",
           solucion: `public class E05_TablaDel5_Resuelto {
@@ -2919,7 +2919,7 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 PotenciasDe2",
+          titulo: "E06 Potencias de 2",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Usa un while para mostrar las potencias de 2 desde 1 hasta 1024, una por linea.",
           solucion: `public class E06_PotenciasDe2_Resuelto {
@@ -2934,7 +2934,7 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 ContarDigitos",
+          titulo: "E07 Contar Digitos",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Usa un while para contar los digitos de 98765 y muestra Digitos: con el total.",
           solucion: `public class E07_ContarDigitos_Resuelto {
@@ -2951,7 +2951,7 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 InvertirNumero",
+          titulo: "E08 Invertir Numero",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Usa un while para invertir el numero 1234 y muestra Invertido: con el resultado.",
           solucion: `public class E08_InvertirNumero_Resuelto {
@@ -2970,7 +2970,7 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 DivisoresDe30",
+          titulo: "E09 Divisores de 30",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Usa un while para mostrar los divisores de 30, uno por linea.",
           solucion: `public class E09_DivisoresDe30_Resuelto {
@@ -2988,7 +2988,7 @@ public class U05_ValidarEntradaScanner {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 SumaHasta100",
+          titulo: "E10 Suma Hasta 100",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Usa un while para sumar 1, 2, 3... hasta que la suma supere 100. Muestra Suma final: con el resultado.",
           solucion: `public class E10_SumaHasta100_Resuelto {
@@ -3068,7 +3068,7 @@ public class U01_Metodos {
         },
         {
           kind: "h3",
-          texto: "U02 MetodosVoid",
+          texto: "U02 Metodos Void",
         },
         {
           kind: "p",
@@ -3119,7 +3119,7 @@ public class U02_MetodosVoid {
         },
         {
           kind: "h3",
-          texto: "U03 MetodosReturn",
+          texto: "U03 Metodos Return",
         },
         {
           kind: "p",
@@ -3183,7 +3183,7 @@ public class U02_MetodosVoid {
         },
         {
           kind: "h3",
-          texto: "U04 MetodosParametros",
+          texto: "U04 Metodos Parametros",
         },
         {
           kind: "p",
@@ -3238,7 +3238,7 @@ public class U02_MetodosVoid {
         },
         {
           kind: "h3",
-          texto: "U05 MetodosEstructuras",
+          texto: "U05 Metodos Estructuras",
         },
         {
           kind: "p",
@@ -3318,7 +3318,7 @@ public class U02_MetodosVoid {
         },
         {
           kind: "h3",
-          texto: "U06 MetodosSobrecarga",
+          texto: "U06 Metodos Sobrecarga",
         },
         {
           kind: "p",
@@ -3377,7 +3377,7 @@ public class U02_MetodosVoid {
         },
         {
           kind: "h3",
-          texto: "U07 MetodosComparacion",
+          texto: "U07 Metodos Comparacion",
         },
         {
           kind: "p",
@@ -3467,7 +3467,7 @@ public class U07_MetodosComparacion {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 MetodoBienvenida",
+          titulo: "E01 Metodo Bienvenida",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea el metodo void mostrarBienvenida, sin parametros, que imprima Bienvenido al\nprograma. Llamalo desde main.",
           solucion: `public class E01_MetodoBienvenida_Resuelto {
@@ -3482,7 +3482,7 @@ public class U07_MetodosComparacion {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 LlamarVariasVeces",
+          titulo: "E02 Llamar Varias Veces",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea el metodo void mostrarLinea, que imprima 20 guiones. Llamalo tres veces desde\nmain, intercalando dos textos entre las lineas.",
           solucion: `public class E02_LlamarVariasVeces_Resuelto {
@@ -3501,7 +3501,7 @@ public class U07_MetodosComparacion {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 OrdenDeLlamadas",
+          titulo: "E03 Orden de Llamadas",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea tres metodos void, paso1, paso2 y paso3, que impriman Paso 1, Paso 2 y Paso 3. En\nmain llama a paso1, paso2, paso3 y otra vez paso2.",
           solucion: `public class E03_OrdenDeLlamadas_Resuelto {
@@ -3527,7 +3527,7 @@ public class U07_MetodosComparacion {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 SumarDosEnteros",
+          titulo: "E04 Sumar Dos Enteros",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea el metodo int sumar, con dos int, que devuelva la suma. En main lee dos enteros\ncon teclado e imprime Suma: con el resultado.",
           solucion: `import java.util.Scanner;
@@ -3553,7 +3553,7 @@ public class E04_SumarDosEnteros_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 DobleEnPrintln",
+          titulo: "E05 Doble en Println",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea el metodo int doble, que reciba un entero y devuelva su doble. En main lee un\nnumero e imprime El doble es: llamando al metodo dentro del println.",
           solucion: `import java.util.Scanner;
@@ -3574,7 +3574,7 @@ public class E05_DobleEnPrintln_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 CuadradoGuardado",
+          titulo: "E06 Cuadrado Guardado",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea el metodo int cuadrado, que reciba un entero y devuelva su cuadrado. En main lee\nun numero, guarda el resultado en una variable e imprimela.",
           solucion: `import java.util.Scanner;
@@ -3597,7 +3597,7 @@ public class E06_CuadradoGuardado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 MetodoLlamaAMetodo",
+          titulo: "E07 Metodo Llama a Metodo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea los metodos void mostrarTitulo y mostrarOpciones, y un tercero mostrarMenu que\nllame a los dos anteriores. Desde main llama solo a mostrarMenu.",
           solucion: `public class E07_MetodoLlamaAMetodo_Resuelto {
@@ -3623,7 +3623,7 @@ public class E06_CuadradoGuardado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 PerimetroRectangulo",
+          titulo: "E08 Perimetro Rectangulo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea el metodo double calcularPerimetro, que reciba base y altura y devuelva el\nperimetro de un rectangulo. En main lee los dos datos e imprime el resultado.",
           solucion: `import java.util.Scanner;
@@ -3649,7 +3649,7 @@ public class E08_PerimetroRectangulo_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 MayorDeEdadModular",
+          titulo: "E09 Mayor de Edad Modular",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea el metodo boolean esMayorDeEdad, que reciba la edad, y el metodo void\nmostrarResultado, que reciba un boolean e imprima Mayor de edad o Menor de edad. main solo lee,\nllama e imprime.",
           solucion: `import java.util.Scanner;
@@ -3678,7 +3678,7 @@ public class E09_MayorDeEdadModular_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 CalculadoraModular",
+          titulo: "E10 Calculadora Modular",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea los metodos int sumar, restar y multiplicar, con dos enteros cada uno, y el\nmetodo void mostrarResultados, que reciba los tres resultados e imprima uno por linea. En main\nlee dos enteros y llama a todos.",
           solucion: `import java.util.Scanner;
@@ -3728,7 +3728,7 @@ public class E10_CalculadoraModular_Resuelto {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 RepasoMixto",
+          texto: "U01 Repaso Mixto",
         },
         {
           kind: "p",
@@ -3786,7 +3786,7 @@ public class E10_CalculadoraModular_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U02 ForConCondicionales",
+          texto: "U02 For Con Condicionales",
         },
         {
           kind: "p",
@@ -3849,7 +3849,7 @@ public class E10_CalculadoraModular_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U03 WhileConCondicionales",
+          texto: "U03 While Con Condicionales",
         },
         {
           kind: "p",
@@ -3918,7 +3918,7 @@ public class E10_CalculadoraModular_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U04 DoWhileConCondicionales",
+          texto: "U04 Do While Con Condicionales",
         },
         {
           kind: "p",
@@ -3987,7 +3987,7 @@ public class E10_CalculadoraModular_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U05 AcumuladoresYContadores",
+          texto: "U05 Acumuladores y Contadores",
         },
         {
           kind: "p",
@@ -4040,7 +4040,7 @@ public class E10_CalculadoraModular_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U06 BreakYContinue",
+          texto: "U06 Break y Continue",
         },
         {
           kind: "p",
@@ -4100,7 +4100,7 @@ public class E10_CalculadoraModular_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U07 MenusConTeclado",
+          texto: "U07 Menus Con Teclado",
         },
         {
           kind: "p",
@@ -4151,7 +4151,7 @@ public class U07_MenusConTeclado {
         },
         {
           kind: "h3",
-          texto: "U08 MatrizCombinaciones",
+          texto: "U08 Matriz Combinaciones",
         },
         {
           kind: "p",
@@ -4185,7 +4185,7 @@ public class U07_MenusConTeclado {
         },
         {
           kind: "h3",
-          texto: "U09 EstrategiaRepaso",
+          texto: "U09 Estrategia Repaso",
         },
         {
           kind: "p",
@@ -4653,7 +4653,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 ForConIf",
+          titulo: "E01 For Con If",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Recorre del 1 al 30 con un for y muestra solo los multiplos de 3.",
           solucion: `public class E01_ForConIf_Resuelto {
@@ -4671,7 +4671,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 WhileConIfElse",
+          titulo: "E02 While Con If Else",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con un while cuenta del 1 al 20 y muestra si cada numero es PAR o IMPAR con if-else.",
           solucion: `public class E02_WhileConIfElse_Resuelto {
@@ -4693,7 +4693,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 ForConSwitch",
+          titulo: "E03 For Con Switch",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con un for recorre del 1 al 7 y muestra el nombre del dia de la semana con switch (1 = Lunes).",
           solucion: `public class E03_ForConSwitch_Resuelto {
@@ -4718,7 +4718,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 DoWhileConIf",
+          titulo: "E04 Do While Con If",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con un do-while cuenta del 10 al 1 y muestra solo los numeros mayores que 5.",
           solucion: `public class E04_DoWhileConIf_Resuelto {
@@ -4738,7 +4738,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 ForConIfElse",
+          titulo: "E05 For Con If Else",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con un for recorre del 1 al 15 y muestra si cada numero es mayor que 8 o menor o igual que 8 con if-else.",
           solucion: `public class E05_ForConIfElse_Resuelto {
@@ -4758,7 +4758,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 WhileConSwitch",
+          titulo: "E06 While Con Switch",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con un while recorre los meses 1..12 y muestra el nombre de cada mes con switch.",
           solucion: `public class E06_WhileConSwitch_Resuelto {
@@ -4790,7 +4790,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 DoWhileConIfElse",
+          titulo: "E07 Do While Con If Else",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con un do-while recorre del 1 al 12; en cada vuelta calcula la nota simulada 4 + (numero % 7) y muestra Aprobado si es 5 o mas, o Suspenso si no, con if-else.",
           solucion: `public class E07_DoWhileConIfElse_Resuelto {
@@ -4814,7 +4814,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 ForConIfVocales",
+          titulo: "E08 For Con If Vocales",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Recorre con un for el String \"programacion\", cuenta las vocales con if y muestra el total.",
           solucion: `public class E08_ForConIfVocales_Resuelto {
@@ -4840,7 +4840,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 WhileConIfPositivos",
+          titulo: "E09 While Con If Positivos",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con un while recorre el array {3, -1, 0, 7, -4, 2} y muestra solo los valores positivos con if.",
           solucion: `public class E09_WhileConIfPositivos_Resuelto {
@@ -4863,7 +4863,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 DoWhileConSwitchMenu",
+          titulo: "E10 Do While Con Switch Menu",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con un do-while simula las opciones 1..4 de un menu (Alta, Baja, Consulta, Salir) con switch.",
           solucion: `public class E10_DoWhileConSwitchMenu_Resuelto {
@@ -4899,7 +4899,7 @@ public class U10_Repaso {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 DepuracionAserciones",
+          texto: "U01 Depuracion Aserciones",
         },
         {
           kind: "p",
@@ -5105,7 +5105,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 AsercionesBasicas",
+          titulo: "E01 Aserciones Basicas",
           dificultad: "Medio",
           enunciado: "OBJETIVO: La variable n vale 5. Añade una aserción con mensaje que compruebe que n es\npositivo e imprime \"n = \" seguido de su valor. Ejecuta con -ea y cambia n a -1 para ver\nel AssertionError.",
           solucion: `public class E01_AsercionesBasicas_Resuelto {
@@ -5119,7 +5119,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 AsercionPrecondicion",
+          titulo: "E02 Asercion Precondicion",
           dificultad: "Medio",
           enunciado: "OBJETIVO: El método calcularMedia divide la suma entre la cantidad de notas. Añade dentro\ndel método una aserción (precondición) que compruebe que cantidad es mayor que cero, con\nun mensaje claro. Después prueba con -ea llamando con cantidad 0.",
           solucion: `public class E02_AsercionPrecondicion_Resuelto {
@@ -5141,7 +5141,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 AsercionPrePost",
+          titulo: "E03 Asercion Pre Post",
           dificultad: "Medio",
           enunciado: "OBJETIVO: El método aplicarDescuento calcula el precio final. Añade una precondición\n(precio mayor que cero y porcentaje entre 0 y 100) y una postcondición (el precio final\nno es negativo ni supera al precio original). Usa mensajes claros en cada aserción.",
           solucion: `public class E03_AsercionPrePost_Resuelto {
@@ -5168,7 +5168,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 BugMaximoNegativos",
+          titulo: "E04 Bug Maximo Negativos",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Este programa debería imprimir el máximo del array (-2), pero imprime otro\nvalor. Ejecútalo, encuentra el bug lógico y corrígelo. Después añade una aserción que\ncompruebe que el máximo es -2.",
           solucion: `public class E04_BugMaximoNegativos_Resuelto {
@@ -5189,7 +5189,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 OffByOneSuma",
+          titulo: "E05 Off By One Suma",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Este programa debería sumar los elementos del array (resultado 30), pero se\ndetiene con una excepción. Ejecútalo, lee el mensaje de error, localiza el off-by-one\nen el bucle y corrígelo.",
           solucion: `public class E05_OffByOneSuma_Resuelto {
@@ -5207,7 +5207,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 OffByOneMultiplos",
+          titulo: "E06 Off By One Multiplos",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Este programa debería contar los múltiplos de 3 entre 1 y 30, ambos incluidos\n(son 10), pero cuenta uno menos. Encuentra el off-by-one y corrígelo. Después añade una\naserción que compruebe que el total es 10.",
           solucion: `public class E06_OffByOneMultiplos_Resuelto {
@@ -5228,7 +5228,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 TrazaSumaPares",
+          titulo: "E07 Traza Suma Pares",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Este programa suma los números pares del 1 al 10 (resultado 30). Añade dentro\ndel bucle una traza con System.out.println que muestre, en cada vuelta, el valor de\nnumero y de acumulado, con el prefijo [TRAZA]. Fíjate en qué vueltas cambia acumulado.",
           solucion: `public class E07_TrazaSumaPares_Resuelto {
@@ -5250,7 +5250,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 TrazaFactorial",
+          titulo: "E08 Traza Factorial",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Este programa debería calcular el factorial de 5 (120), pero imprime otro\nvalor. Añade una traza con System.out.println dentro del bucle (contador y acumulado),\núsala para descubrir el bug y corrígelo. Cuando funcione, borra la traza.",
           solucion: `public class E08_TrazaFactorial_Resuelto {
@@ -5270,7 +5270,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 BugPuntoYComaIf",
+          titulo: "E09 Bug Punto y Coma If",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Este programa imprime \"Aprobado\" aunque la nota es 3. Encuentra el error de\nsintaxis que cambia el significado del if y corrígelo. Debe imprimir \"Suspenso\" cuando\nla nota es menor que 5.",
           solucion: `public class E09_BugPuntoYComaIf_Resuelto {
@@ -5288,7 +5288,7 @@ public class U10_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 BugDivisionEntera",
+          titulo: "E10 Bug Division Entera",
           dificultad: "Medio",
           enunciado: "OBJETIVO: La media de 7 y 8 debería ser 7.5, pero el programa imprime 7.0. Encuentra el\nbug lógico (división entera) y corrígelo. Después añade una aserción que compruebe que\nla media está entre el valor mínimo y el máximo de las dos notas.",
           solucion: `public class E10_BugDivisionEntera_Resuelto {
@@ -5317,7 +5317,7 @@ public class U10_Repaso {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 StringInmutabilidad",
+          texto: "U01 String Inmutabilidad",
         },
         {
           kind: "p",
@@ -5379,7 +5379,7 @@ public class U10_Repaso {
         },
         {
           kind: "h3",
-          texto: "U02 MetodosString",
+          texto: "U02 Metodos String",
         },
         {
           kind: "p",
@@ -5479,7 +5479,7 @@ public class U02_MetodosString {
         },
         {
           kind: "h3",
-          texto: "U03 StringBuilder",
+          texto: "U03 String Builder",
         },
         {
           kind: "p",
@@ -5617,7 +5617,7 @@ public class U04_Envolventes {
         },
         {
           kind: "h3",
-          texto: "U05 CompararStringsEquals",
+          texto: "U05 Comparar Strings Equals",
         },
         {
           kind: "p",
@@ -5718,7 +5718,7 @@ public class U04_Envolventes {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 CrearYConcatenarStrings",
+          titulo: "E01 Crear y Concatenar Strings",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea dos String, Juan y Perez, concatenalos con un espacio y muestra Nombre\ncompleto: y Hola, con el resultado.",
           solucion: `public class E01_CrearYConcatenarStrings_Resuelto {
@@ -5735,7 +5735,7 @@ public class U04_Envolventes {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 ConcatNoModifica",
+          titulo: "E02 Concat No Modifica",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea el String Hola y otro con concat(\" mundo\") sin tocar el original. Muestra los\ndos y comprueba con equals que el original sigue siendo Hola.",
           solucion: `public class E02_ConcatNoModifica_Resuelto {
@@ -5754,7 +5754,7 @@ public class U04_Envolventes {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 ConcatSinAsignar",
+          titulo: "E03 Concat Sin Asignar",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Llama a concat sobre Agustin sin guardar el resultado y muestra que el nombre no\ncambia. Despues asigna el resultado a la misma variable y vuelve a mostrarlo.",
           solucion: `public class E03_ConcatSinAsignar_Resuelto {
@@ -5770,7 +5770,7 @@ public class U04_Envolventes {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 MasIgualCreaNuevo",
+          titulo: "E04 Mas Igual Crea Nuevo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Parte de Daniel, guarda una copia de la referencia y usa += para anadir un espacio\ny Masso. Muestra la variable y la copia para comprobar que el texto original no se ha\nmodificado.",
           solucion: `public class E04_MasIgualCreaNuevo_Resuelto {
@@ -5787,7 +5787,7 @@ public class U04_Envolventes {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 ReferenciaMisma",
+          titulo: "E05 Referencia Misma",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Guarda Java en una variable y copia la referencia en otra. Comprueba con == que\napuntan al mismo objeto, modifica la primera con + y comprueba que la segunda no cambia.",
           solucion: `public class E05_ReferenciaMisma_Resuelto {
@@ -5805,7 +5805,7 @@ public class U04_Envolventes {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 LiteralesPool",
+          titulo: "E06 Literales Pool",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea dos variables con el literal Ana y compara con == y con equals. Explica en un\ncomentario por que == suele dar true con literales.",
           solucion: `public class E06_LiteralesPool_Resuelto {
@@ -5821,7 +5821,7 @@ public class U04_Envolventes {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 NewStringDistinto",
+          titulo: "E07 New String Distinto",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea Ana como literal y otro String con new String(\"Ana\"). Muestra el resultado de\n== y de equals y observa la diferencia.",
           solucion: `public class E07_NewStringDistinto_Resuelto {
@@ -5836,7 +5836,7 @@ public class U04_Envolventes {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 ReasignarVariable",
+          titulo: "E08 Reasignar Variable",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Declara un String con Lunes, copia la referencia, reasigna la variable original a\nMartes y muestra las dos. Aclara en un comentario que cambia la referencia, no el objeto.",
           solucion: `public class E08_ReasignarVariable_Resuelto {
@@ -5853,7 +5853,7 @@ public class U04_Envolventes {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 MetodosNoMutan",
+          titulo: "E09 Metodos No Mutan",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Aplica toUpperCase y trim a '  hola  ' sin guardar el resultado y muestra que el\noriginal no cambia. Repite guardando el resultado en otra variable.",
           solucion: `public class E09_MetodosNoMutan_Resuelto {
@@ -5874,7 +5874,7 @@ public class U04_Envolventes {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 InmutabilidadEnMetodo",
+          titulo: "E10 Inmutabilidad en Metodo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Escribe el metodo anadirSigno(String) que anade ! al texto recibido y lo devuelve.\nLlamalo sin guardar el resultado y comprueba que la variable de main no cambia. Despues\nasignalo y vuelve a mostrarla.",
           solucion: `public class E10_InmutabilidadEnMetodo_Resuelto {
@@ -5965,7 +5965,7 @@ public class U04_Envolventes {
         },
         {
           kind: "h3",
-          texto: "U02 ArraysBucles",
+          texto: "U02 Arrays Bucles",
         },
         {
           kind: "p",
@@ -6023,7 +6023,7 @@ public class U02_ArraysBucles {
         },
         {
           kind: "h3",
-          texto: "U03 ArraysLiteralesYLength",
+          texto: "U03 Arrays Literales y Length",
         },
         {
           kind: "p",
@@ -6063,7 +6063,7 @@ public class U02_ArraysBucles {
         },
         {
           kind: "h3",
-          texto: "U04 CopiarArrays",
+          texto: "U04 Copiar Arrays",
         },
         {
           kind: "p",
@@ -6125,7 +6125,7 @@ public class U02_ArraysBucles {
         },
         {
           kind: "h3",
-          texto: "U05 SumarArrays",
+          texto: "U05 Sumar Arrays",
         },
         {
           kind: "p",
@@ -6169,7 +6169,7 @@ public class U02_ArraysBucles {
         },
         {
           kind: "h3",
-          texto: "U06 InsertarArrayEnOtro",
+          texto: "U06 Insertar Array en Otro",
         },
         {
           kind: "p",
@@ -6218,7 +6218,7 @@ public class U02_ArraysBucles {
         },
         {
           kind: "h3",
-          texto: "U07 IndicesExtremos",
+          texto: "U07 Indices Extremos",
         },
         {
           kind: "p",
@@ -6293,7 +6293,7 @@ public class U02_ArraysBucles {
         },
         {
           kind: "h3",
-          texto: "U08 ArraysBidimensionales",
+          texto: "U08 Arrays Bidimensionales",
         },
         {
           kind: "p",
@@ -6359,7 +6359,7 @@ public class U02_ArraysBucles {
         },
         {
           kind: "h3",
-          texto: "U09 RecorridosArrays",
+          texto: "U09 Recorridos Arrays",
         },
         {
           kind: "p",
@@ -6404,7 +6404,7 @@ public class U02_ArraysBucles {
         },
         {
           kind: "h3",
-          texto: "U10 ArrayBurbuja",
+          texto: "U10 Array Burbuja",
         },
         {
           kind: "p",
@@ -6457,7 +6457,7 @@ public class U10_ArrayBurbuja {
         },
         {
           kind: "h3",
-          texto: "U11 BuscarYContar",
+          texto: "U11 Buscar y Contar",
         },
         {
           kind: "p",
@@ -6526,7 +6526,7 @@ public class U10_ArrayBurbuja {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 Intro1",
+          titulo: "E01 Intro 1",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 1 de arrays.",
           solucion: `public class E01_Intro1_Resuelto {
@@ -6538,7 +6538,7 @@ public class U10_ArrayBurbuja {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 Intro2",
+          titulo: "E02 Intro 2",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 2 de arrays.",
           solucion: `public class E02_Intro2_Resuelto {
@@ -6550,7 +6550,7 @@ public class U10_ArrayBurbuja {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 Intro3",
+          titulo: "E03 Intro 3",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 3 de arrays.",
           solucion: `public class E03_Intro3_Resuelto {
@@ -6562,7 +6562,7 @@ public class U10_ArrayBurbuja {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 Intro4",
+          titulo: "E04 Intro 4",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 4 de arrays.",
           solucion: `public class E04_Intro4_Resuelto {
@@ -6574,7 +6574,7 @@ public class U10_ArrayBurbuja {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 Intro5",
+          titulo: "E05 Intro 5",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 5 de arrays.",
           solucion: `public class E05_Intro5_Resuelto {
@@ -6586,7 +6586,7 @@ public class U10_ArrayBurbuja {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 Intro6",
+          titulo: "E06 Intro 6",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 6 de arrays.",
           solucion: `public class E06_Intro6_Resuelto {
@@ -6598,7 +6598,7 @@ public class U10_ArrayBurbuja {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 Intro7",
+          titulo: "E07 Intro 7",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 7 de arrays.",
           solucion: `public class E07_Intro7_Resuelto {
@@ -6610,7 +6610,7 @@ public class U10_ArrayBurbuja {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 Intro8",
+          titulo: "E08 Intro 8",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 8 de arrays.",
           solucion: `public class E08_Intro8_Resuelto {
@@ -6622,7 +6622,7 @@ public class U10_ArrayBurbuja {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 Intro9",
+          titulo: "E09 Intro 9",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 9 de arrays.",
           solucion: `public class E09_Intro9_Resuelto {
@@ -6634,7 +6634,7 @@ public class U10_ArrayBurbuja {
         },
         {
           kind: "ejercicio",
-          titulo: "E100 Burbuja10",
+          titulo: "E100 Burbuja 10",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Burbuja: practica 10 de arrays.",
           solucion: `public class E100_Burbuja10_Resuelto {
@@ -6667,7 +6667,7 @@ public class U10_ArrayBurbuja {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 ArrayList",
+          texto: "U01 Array List",
         },
         {
           kind: "p",
@@ -6733,7 +6733,7 @@ public class U01_ArrayList {
         },
         {
           kind: "h3",
-          texto: "U02 ArrayListOperaciones",
+          texto: "U02 Array List Operaciones",
         },
         {
           kind: "p",
@@ -6795,7 +6795,7 @@ public class U02_ArrayListOperaciones {
         },
         {
           kind: "h3",
-          texto: "U03 ArrayListRecorridos",
+          texto: "U03 Array List Recorridos",
         },
         {
           kind: "p",
@@ -6853,7 +6853,7 @@ public class U03_ArrayListRecorridos {
         },
         {
           kind: "h3",
-          texto: "U04 ArrayListCoches",
+          texto: "U04 Array List Coches",
         },
         {
           kind: "p",
@@ -6947,7 +6947,7 @@ public class U04_ArrayListCoches {
         },
         {
           kind: "h3",
-          texto: "U05 ArrayListConcesionario",
+          texto: "U05 Array List Concesionario",
         },
         {
           kind: "p",
@@ -7122,7 +7122,7 @@ public class U06_Mapas {
         },
         {
           kind: "h3",
-          texto: "U07 MapasOperacionesYRecorridos",
+          texto: "U07 Mapas Operaciones y Recorridos",
         },
         {
           kind: "p",
@@ -7244,7 +7244,7 @@ public class U08_Set {
         },
         {
           kind: "h3",
-          texto: "U09 SetOperacionesYRecorridos",
+          texto: "U09 Set Operaciones y Recorridos",
         },
         {
           kind: "p",
@@ -7319,7 +7319,7 @@ public class U09_SetOperacionesYRecorridos {
         },
         {
           kind: "h3",
-          texto: "U10 LinkedList",
+          texto: "U10 Linked List",
         },
         {
           kind: "p",
@@ -7383,7 +7383,7 @@ public class U10_LinkedList {
         },
         {
           kind: "h3",
-          texto: "U11 LinkedListOperacionesYExtremos",
+          texto: "U11 Linked List Operaciones y Extremos",
         },
         {
           kind: "p",
@@ -7491,7 +7491,7 @@ public class U12_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 ArrayListBasico",
+          titulo: "E01 Array List Basico",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea un ArrayList de Integer, anade 4, 6, 5, 7 y 2, y muestralos con un for usando",
           solucion: `import java.util.ArrayList;
@@ -7515,7 +7515,7 @@ public class E01_ArrayListBasico_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 ArrayListDeTextos",
+          titulo: "E02 Array List de Textos",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea un ArrayList de String con Madrid, Valencia y Bilbao. Muestralos con un\nfor-each.",
           solucion: `import java.util.ArrayList;
@@ -7535,7 +7535,7 @@ public class E02_ArrayListDeTextos_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 ArrayListVacia",
+          titulo: "E03 Array List Vacia",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea un ArrayList de Integer vacio, comprueba isEmpty y size, anade 5 y vuelve a\nmostrar size.",
           solucion: `import java.util.ArrayList;
@@ -7553,7 +7553,7 @@ public class E03_ArrayListVacia_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 ArrayListPrimerUltimo",
+          titulo: "E04 Array List Primer Ultimo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Anade 10, 20 y 30 a un ArrayList de Integer. Imprime el primero con get(0) y el\nultimo con get(size()-1).",
           solucion: `import java.util.ArrayList;
@@ -7574,7 +7574,7 @@ public class E04_ArrayListPrimerUltimo_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 ArrayListClear",
+          titulo: "E05 Array List Clear",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Rellena un ArrayList con tres textos, muestra size, llama a clear y comprueba que\nqueda vacia.",
           solucion: `import java.util.ArrayList;
@@ -7594,7 +7594,7 @@ public class E05_ArrayListClear_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 ArrayListConFuncion",
+          titulo: "E06 Array List Con Funcion",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea un ArrayList con Java, SQL, HTML y CSS, y una funcion mostrarLista que reciba la lista y la imprima.",
           solucion: `import java.util.ArrayList;
@@ -7620,7 +7620,7 @@ public class E06_ArrayListConFuncion_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 ArrayListContains",
+          titulo: "E07 Array List Contains",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea una lista con perro, gato y loro. Pregunta con contains si hay gato y si hay\npez.",
           solucion: `import java.util.ArrayList;
@@ -7639,7 +7639,7 @@ public class E07_ArrayListContains_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 ArrayListIndexOf",
+          titulo: "E08 Array List Index Of",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con la lista rojo, azul, verde, azul muestra indexOf de azul y lastIndexOf de azul.",
           solucion: `import java.util.ArrayList;
@@ -7659,7 +7659,7 @@ public class E08_ArrayListIndexOf_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 ArrayListSet",
+          titulo: "E09 Array List Set",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Lista con A, B y C. Sustituye la posicion 1 por Z con set y muestra la lista con\nfor por indice.",
           solucion: `import java.util.ArrayList;
@@ -7681,7 +7681,7 @@ public class E09_ArrayListSet_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E100 LinkedListIterator",
+          titulo: "E100 Linked List Iterator",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Iterator sobre LinkedList.",
           solucion: `import java.util.Iterator;
@@ -7892,7 +7892,7 @@ public class U01_Genericos {
         },
         {
           kind: "h3",
-          texto: "U02 PatternMatcher",
+          texto: "U02 Pattern Matcher",
         },
         {
           kind: "p",
@@ -8016,7 +8016,7 @@ public class U02_PatternMatcher {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 CajaGenerica",
+          titulo: "E01 Caja Generica",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Crea una clase generica Caja<T> con los metodos guardar(T) y obtener(). Pide por\nteclado un nombre y una edad, guardalos en una Caja<String> y en una Caja y\nmuestralos.",
           solucion: `import java.util.Scanner;
@@ -8056,7 +8056,7 @@ public class E01_CajaGenerica_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 ListaStringsTeclado",
+          titulo: "E02 Lista Strings Teclado",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Crea un ArrayList<String>, pide tres palabras por teclado, guardalas y muestra la\nlista completa y su tamano. Comprueba que el compilador no deja anadir un Integer.",
           solucion: `import java.util.ArrayList;
@@ -8082,7 +8082,7 @@ public class E02_ListaStringsTeclado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 ParGenerico",
+          titulo: "E03 Par Generico",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Crea una clase generica Par con dos campos de tipos distintos. Pide un nombre\ny una nota decimal por teclado, guardalos en un Par<String, Double> y muestra ambos con los\ngetters.",
           solucion: `import java.util.Scanner;
@@ -8126,7 +8126,7 @@ public class E03_ParGenerico_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 MetodoGenericoMostrar",
+          titulo: "E04 Metodo Generico Mostrar",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Escribe un metodo generico static <T> void mostrarLista(List<T> lista) que imprima\ncada elemento con su posicion. Usalo con una lista de Integer y otra de String leidas por\nteclado (dos datos de cada tipo).",
           solucion: `import java.util.ArrayList;
@@ -8166,7 +8166,7 @@ public class E04_MetodoGenericoMostrar_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 MetodoGenericoMayor",
+          titulo: "E05 Metodo Generico Mayor",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Escribe un metodo generico <T extends Comparable<T>> T mayor(T primero, T segundo)\nque devuelva el mayor de los dos. Usalo con dos enteros y con dos palabras leidos por teclado\n(en Strings, mayor es el que va despues alfabeticamente).",
           solucion: `import java.util.Scanner;
@@ -8206,7 +8206,7 @@ public class E05_MetodoGenericoMayor_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 HashMapGenerico",
+          titulo: "E06 Hash Map Generico",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Crea un HashMap<String, Integer> de stock. Pide por teclado tres productos con sus\nunidades, guardalos y recorre el mapa mostrando cada clave y su valor.",
           solucion: `import java.util.HashMap;
@@ -8237,7 +8237,7 @@ public class E06_HashMapGenerico_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 IntercambiarGenerico",
+          titulo: "E07 Intercambiar Generico",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Escribe un metodo generico static <T> void intercambiar(T[] datos, int posicionA,\nint posicionB). Lee dos posiciones (0 a 3) por teclado y aplicalo a un Integer[] y a un\nString[] de cuatro elementos, mostrando antes y despues.",
           solucion: `import java.util.Arrays;
@@ -8272,7 +8272,7 @@ public class E07_IntercambiarGenerico_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 ComodinSumaNumeros",
+          titulo: "E08 Comodin Suma Numeros",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Escribe un metodo static double sumar(List<? extends Number> lista) que sume\ncualquier lista de numeros. Pide dos enteros y dos decimales por teclado y muestra la suma de\nla lista de Integer y la de Double.",
           solucion: `import java.util.ArrayList;
@@ -8311,7 +8311,7 @@ public class E08_ComodinSumaNumeros_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 PilaGenerica",
+          titulo: "E09 Pila Generica",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Crea una clase generica Pila<T> con apilar(T), desapilar() y estaVacia() apoyada en\nun ArrayList. Apila tres palabras leidas por teclado y desapilalas todas: saldran en orden\ninverso.",
           solucion: `import java.util.ArrayList;
@@ -8353,7 +8353,7 @@ public class E09_PilaGenerica_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 ContarAparicionesGenerico",
+          titulo: "E10 Contar Apariciones Generico",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Escribe un metodo generico static <T> int contar(List<T> lista, T buscado) que\ndevuelva cuantas veces aparece un elemento. Lee cinco palabras y una palabra a buscar por\nteclado y muestra el resultado.",
           solucion: `import java.util.ArrayList;
@@ -8403,7 +8403,7 @@ public class E10_ContarAparicionesGenerico_Resuelto {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 RepasoArraysYListas",
+          texto: "U01 Repaso Arrays y Listas",
         },
         {
           kind: "p",
@@ -8513,7 +8513,7 @@ public class U01_RepasoArraysYListas {
         },
         {
           kind: "h3",
-          texto: "U02 RepasoMapasSetsYRegex",
+          texto: "U02 Repaso Mapas Sets y Regex",
         },
         {
           kind: "p",
@@ -8635,7 +8635,7 @@ public class U02_RepasoMapasSetsYRegex {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 ArrayEstadisticas",
+          titulo: "E01 Array Estadisticas",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Lee cinco enteros por teclado en un array y muestra la suma, la media, el maximo y\nel minimo.",
           solucion: `import java.util.Scanner;
@@ -8677,7 +8677,7 @@ public class E01_ArrayEstadisticas_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 ArrayInvertido",
+          titulo: "E02 Array Invertido",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Lee cinco enteros por teclado en un array y muestralos en orden inverso, del ultimo\nal primero, sin crear un segundo array.",
           solucion: `import java.util.Scanner;
@@ -8702,7 +8702,7 @@ public class E02_ArrayInvertido_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 MatrizSumaFilas",
+          titulo: "E03 Matriz Suma Filas",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Lee por teclado los seis valores de una matriz de 2 filas y 3 columnas. Muestra la\nsuma de cada fila y la suma total.",
           solucion: `import java.util.Scanner;
@@ -8737,7 +8737,7 @@ public class E03_MatrizSumaFilas_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 ListaNombresOrdenados",
+          titulo: "E04 Lista Nombres Ordenados",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Lee cuatro nombres por teclado en un ArrayList<String>. Muestralos ordenados\nalfabeticamente, elimina el primero de la lista ordenada y muestra la lista final.",
           solucion: `import java.util.ArrayList;
@@ -8765,7 +8765,7 @@ public class E04_ListaNombresOrdenados_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 ListaFiltrarPares",
+          titulo: "E05 Lista Filtrar Pares",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Lee seis enteros por teclado en un ArrayList. Crea una segunda lista solo\ncon los pares y muestra las dos listas y cuantos pares hay.",
           solucion: `import java.util.ArrayList;
@@ -8797,7 +8797,7 @@ public class E05_ListaFiltrarPares_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 MapaFrecuenciaPalabras",
+          titulo: "E06 Mapa Frecuencia Palabras",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Lee una frase por teclado, separala en palabras y cuenta cuantas veces aparece cada\nuna con un mapa. Muestra el resultado ordenado alfabeticamente por palabra.",
           solucion: `import java.util.Map;
@@ -8828,7 +8828,7 @@ public class E06_MapaFrecuenciaPalabras_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 MapaAgendaTelefonos",
+          titulo: "E07 Mapa Agenda Telefonos",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Lee por teclado tres contactos (nombre y telefono) y guardalos en un HashMap<String,\nString>. Despues pide un nombre y muestra su telefono o avisa de que no existe.",
           solucion: `import java.util.HashMap;
@@ -8864,7 +8864,7 @@ public class E07_MapaAgendaTelefonos_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 SetSinDuplicados",
+          titulo: "E08 Set Sin Duplicados",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Lee seis enteros por teclado y guardalos en un HashSet. Cuenta cuantos\nestaban repetidos (add devuelve false) y muestra los valores unicos ordenados con un TreeSet.",
           solucion: `import java.util.HashSet;
@@ -8896,7 +8896,7 @@ public class E08_SetSinDuplicados_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 GenericoMaximoLista",
+          titulo: "E09 Generico Maximo Lista",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Escribe un metodo generico <T extends Comparable<T>> T maximo(List<T> lista) y usalo\ncon una lista de cuatro enteros leidos por teclado. Muestra el mayor.",
           solucion: `import java.util.ArrayList;
@@ -8931,7 +8931,7 @@ public class E09_GenericoMaximoLista_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 EmailsValidosLista",
+          titulo: "E10 Emails Validos Lista",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Lee tres emails por teclado. Con una expresion regular guarda en un ArrayList los\nque tengan formato valido y cuenta los descartados. Muestra la lista final y el numero de\ndescartados.",
           solucion: `import java.util.ArrayList;
@@ -9404,7 +9404,7 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U11 EjemploObjetosJuego",
+          texto: "U11 Ejemplo Objetos Juego",
         },
         {
           kind: "p",
@@ -9444,7 +9444,7 @@ public class Main {
         },
         {
           kind: "h3",
-          texto: "U12 PooBasica",
+          texto: "U12 Poo Basica",
         },
         {
           kind: "p",
@@ -9473,7 +9473,7 @@ public class Main {
         },
         {
           kind: "h3",
-          texto: "U13 RepasoMoto",
+          texto: "U13 Repaso Moto",
         },
         {
           kind: "p",
@@ -9555,7 +9555,7 @@ public class Main {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 ClaseYObjeto",
+          titulo: "E01 Clase y Objeto",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Define una clase Coche con los atributos marca (String) y\nvelocidad (int). En main crea un objeto con new, asígnale marca\ny velocidad con el operador punto y muestra los datos por consola.",
           solucion: `public class E01_ClaseYObjeto_Resuelto {
@@ -9578,7 +9578,7 @@ public class Main {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 ObjetosPersona",
+          titulo: "E02 Objetos Persona",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea dos objetos de la clase Persona (atributos nombre y\nedad) con datos diferentes y muestra ambos por consola.",
           solucion: `public class E02_ObjetosPersona_Resuelto {
@@ -9605,7 +9605,7 @@ public class Main {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 InstanciasIndependientes",
+          titulo: "E03 Instancias Independientes",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Comprueba que dos instancias de ContadorSimple mantienen estado\nindependiente. Incrementa solo el primero dos veces y muestra el valor de ambos\ncontadores.",
           solucion: `public class E03_InstanciasIndependientes_Resuelto {
@@ -9632,7 +9632,7 @@ public class Main {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 MetodosBasicos",
+          titulo: "E04 Metodos Basicos",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Completa los métodos de instancia de Rectangulo para calcular el área\ny el perímetro. En main crea un rectángulo de base 8 y altura 5 y muestra ambos\nresultados.",
           solucion: `public class E04_MetodosBasicos_Resuelto {
@@ -9665,7 +9665,7 @@ public class Main {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 ClaseMascota",
+          titulo: "E05 Clase Mascota",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Define una clase Mascota con nombre (String), edad\n(int) y vacunada (boolean). Crea dos mascotas, una vacunada y otra no, y\nmuestra todos sus datos.",
           solucion: `public class E05_ClaseMascota_Resuelto {
@@ -9695,7 +9695,7 @@ public class Main {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 ObjetoAlumnoTeclado",
+          titulo: "E06 Objeto Alumno Teclado",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Lee por teclado el nombre y la nota de un alumno, guárdalos en un objeto\nAlumno y muestra si ha aprobado (nota mayor o igual que 5).",
           solucion: `import java.util.Scanner;
@@ -9726,7 +9726,7 @@ public class E06_ObjetoAlumnoTeclado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 ReferenciasDeObjetos",
+          titulo: "E07 Referencias de Objetos",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea un objeto Persona llamado original y una segunda\nvariable alias que apunte al mismo objeto. Cambia la edad usando alias\ny muestra la de original. Después crea otra con new y comprueba\nque no cambia.",
           solucion: `public class E07_ReferenciasDeObjetos_Resuelto {
@@ -9757,7 +9757,7 @@ public class E06_ObjetoAlumnoTeclado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 ToStringPersona",
+          titulo: "E08 To String Persona",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Sobrescribe toString en la clase Persona para que devuelva el\ntexto Persona{nombre=Ana, edad=20}. Imprime el objeto directamente con\nprintln.",
           solucion: `public class E08_ToStringPersona_Resuelto {
@@ -9784,7 +9784,7 @@ public class E06_ObjetoAlumnoTeclado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 MetodosDeEstado",
+          titulo: "E09 Metodos de Estado",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea una clase Luz con un atributo booleano encendida y los\nmétodos encender, apagar y alternar. Úsalos en main y\nmuestra el estado después de cada llamada.",
           solucion: `public class E09_MetodosDeEstado_Resuelto {
@@ -9819,7 +9819,7 @@ public class E06_ObjetoAlumnoTeclado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 ObjetoComoParametro",
+          titulo: "E10 Objeto Como Parametro",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Escribe dos métodos estáticos en la clase del ejercicio:\nmostrarPersona(Persona) que imprime nombre y edad, y\ncumplirAnios(Persona) que suma 1 a la edad. Llama a ambos desde main y\ncomprueba que la edad cambia fuera del método.",
           solucion: `public class E10_ObjetoComoParametro_Resuelto {
@@ -9895,7 +9895,7 @@ public class E06_ObjetoAlumnoTeclado_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U02 ExcepcionesConceptos",
+          texto: "U02 Excepciones Conceptos",
         },
         {
           kind: "p",
@@ -9978,7 +9978,7 @@ public class E06_ObjetoAlumnoTeclado_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U03 TryCatchFinally",
+          texto: "U03 Try Catch Finally",
         },
         {
           kind: "p",
@@ -10094,7 +10094,7 @@ public class U03_TryCatchFinally {
         },
         {
           kind: "h3",
-          texto: "U04 ThrowThrowsYExcepcionesPropias",
+          texto: "U04 Throw Throws y Excepciones Propias",
         },
         {
           kind: "p",
@@ -10210,7 +10210,7 @@ public class U03_TryCatchFinally {
         },
         {
           kind: "h3",
-          texto: "U05 ExcepcionesYPooDemo",
+          texto: "U05 Excepciones y Poo Demo",
         },
         {
           kind: "p",
@@ -10570,7 +10570,7 @@ public class Main {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 NumberFormat",
+          titulo: "E01 Number Format",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Convierte el texto \"abc\" a entero con Integer.parseInt dentro de un\r\ntry. Captura el fallo con UN solo catch de NumberFormatException y\r\nmuestra un mensaje claro.",
           solucion: `public class E01_NumberFormat_Resuelto {
@@ -10612,7 +10612,7 @@ public class Main {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 ArrayIndice",
+          titulo: "E03 Array Indice",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Accede a la posicion 5 de un array de tres elementos dentro de un try.\r\nCaptura ArrayIndexOutOfBoundsException con UN solo catch y muestra un\r\nmensaje claro.",
           solucion: `public class E03_ArrayIndice_Resuelto {
@@ -10631,7 +10631,7 @@ public class Main {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 ParseODivision",
+          titulo: "E04 Parse o Division",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Convierte el texto \"0\" a entero y usalo como divisor de 10 dentro de un\r\ntry. Anade VARIOS catch (al menos dos) para NumberFormatException y\r\nArithmeticException, con mensajes distintos.",
           solucion: `public class E04_ParseODivision_Resuelto {
@@ -10656,7 +10656,7 @@ public class Main {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 NullOIndice",
+          titulo: "E05 Null o Indice",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea un metodo consultar(String texto, int[] valores, int posicion) con un\r\ntry que lea la longitud del texto y un valor del array. Captura\r\nNullPointerException y ArrayIndexOutOfBoundsException con mensajes\r\ndistintos. Llamalo con (null, valores, 0) y con (\"hola\", valores, 2).",
           solucion: `public class E05_NullOIndice_Resuelto {
@@ -10683,7 +10683,7 @@ public class Main {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 ParseOIndice",
+          titulo: "E06 Parse o Indice",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea un metodo leerValor(String texto, int[] valores) que convierta el\r\ntexto en posicion y muestre ese elemento del array. Captura NumberFormatException y\r\nArrayIndexOutOfBoundsException con mensajes distintos. Llamalo con \"hola\" y con \"3\"\r\nsobre un array de una posicion.",
           solucion: `public class E06_ParseOIndice_Resuelto {
@@ -10712,7 +10712,7 @@ public class Main {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 FinallyLecturaNumerica",
+          titulo: "E07 Finally Lectura Numerica",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Convierte el texto \"456\" a entero dentro de un try. Captura\r\nNumberFormatException y anade un finally que SIEMPRE muestre un mensaje\r\nfinal.",
           solucion: `public class E07_FinallyLecturaNumerica_Resuelto {
@@ -10735,7 +10735,7 @@ public class Main {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 FinallyDivision",
+          titulo: "E08 Finally Division",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea un metodo dividir(int dividendo, int divisor) con try,\r\ncatch de ArithmeticException y finally. Llamalo con (100, 5)\r\ny con (100, 0) para comprobar que el finally se ejecuta en ambos casos.",
           solucion: `public class E08_FinallyDivision_Resuelto {
@@ -10762,7 +10762,7 @@ public class Main {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 FinallyParseDivision",
+          titulo: "E09 Finally Parse Division",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea un metodo calcular(String texto) que convierta el texto a entero y\r\ncalcule 10 / numero. Usa varios catch (NumberFormatException y\r\nArithmeticException) y un finally. Pruebalo con \"2\", \"0\" y \"x\".",
           solucion: `public class E09_FinallyParseDivision_Resuelto {
@@ -10794,7 +10794,7 @@ public class Main {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 FinallyNullIndice",
+          titulo: "E10 Finally Null Indice",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea un metodo leer(String texto, int[] valores, int posicion) que muestre\r\nla primera letra del texto y un valor del array. Captura NullPointerException y\r\nArrayIndexOutOfBoundsException y anade un finally. Llamalo con un caso\r\ncorrecto, uno con texto null y uno con posicion fuera de rango.",
           solucion: `public class E10_FinallyNullIndice_Resuelto {
@@ -10983,7 +10983,7 @@ public class U01_Ficheros {
         },
         {
           kind: "h3",
-          texto: "U02 FicherosTexto",
+          texto: "U02 Ficheros Texto",
         },
         {
           kind: "p",
@@ -11091,7 +11091,7 @@ public class U02_FicherosTexto {
         },
         {
           kind: "h3",
-          texto: "U03 FicherosObjeto",
+          texto: "U03 Ficheros Objeto",
         },
         {
           kind: "p",
@@ -11249,7 +11249,7 @@ public class U03_FicherosObjeto {
         },
         {
           kind: "h3",
-          texto: "U04 FicherosBinarios",
+          texto: "U04 Ficheros Binarios",
         },
         {
           kind: "p",
@@ -11405,7 +11405,7 @@ public class U05_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 EscribirUnaLinea",
+          titulo: "E01 Escribir una Linea",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea la carpeta de trabajo y un fichero de texto salida_una_linea.txt con\r\nuna sola linea: \"Hola fichero\". Usa BufferedWriter con try-with-resources y\r\ncaptura IOException.",
           solucion: `import java.io.BufferedWriter;
@@ -11438,7 +11438,7 @@ public class E01_EscribirUnaLinea_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 EscribirVariasLineas",
+          titulo: "E02 Escribir Varias Lineas",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Escribe cinco lineas (\"Linea 1\" a \"Linea 5\") en salida_lineas.txt con\r\nBufferedWriter y un bucle. Este fichero lo usaran los ejercicios E03 a E10.",
           solucion: `import java.io.BufferedWriter;
@@ -11475,7 +11475,7 @@ public class E02_EscribirVariasLineas_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 AnadirLineaAppend",
+          titulo: "E03 Anadir Linea Append",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Anade una linea al final de salida_lineas.txt sin borrar lo que ya hay.\r\nUsa el segundo parametro true (modo append) de FileWriter. Ejecuta antes\r\nE02.",
           solucion: `import java.io.BufferedWriter;
@@ -11509,7 +11509,7 @@ public class E03_AnadirLineaAppend_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 LeerLineaALinea",
+          titulo: "E04 Leer Linea a Linea",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Lee salida_lineas.txt linea a linea con BufferedReader y muestra\r\ncada linea por consola. Comprueba antes que el fichero existe. Ejecuta antes E02.",
           solucion: `import java.io.BufferedReader;
@@ -11543,7 +11543,7 @@ public class E04_LeerLineaALinea_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 CopiarTexto",
+          titulo: "E05 Copiar Texto",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Copia el contenido de salida_lineas.txt en copia_lineas.txt: lee\r\ncon BufferedReader y escribe con BufferedWriter en el mismo\r\ntry-with-resources. Ejecuta antes E02.",
           solucion: `import java.io.BufferedReader;
@@ -11583,7 +11583,7 @@ public class E05_CopiarTexto_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 ContarLineas",
+          titulo: "E06 Contar Lineas",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Cuenta cuantas lineas tiene salida_lineas.txt y muestra el total. Usa un\r\ncontador descriptivo y readLine(). Ejecuta antes E02.",
           solucion: `import java.io.BufferedReader;
@@ -11619,7 +11619,7 @@ public class E06_ContarLineas_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 CopiarBinarioByteAByte",
+          titulo: "E07 Copiar Binario Byte a Byte",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Copia salida_lineas.txt en copia_byte.dat leyendo y escribiendo UN\r\nbyte cada vez con FileInputStream y FileOutputStream. La tecnica es la misma\r\npara una imagen .jpg: solo cambia la ruta. Ejecuta antes E02.",
           solucion: `import java.io.File;
@@ -11655,7 +11655,7 @@ public class E07_CopiarBinarioByteAByte_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 CopiarBinarioConBuffer",
+          titulo: "E08 Copiar Binario Con Buffer",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Copia salida_lineas.txt en copia_buffer.dat con un byte[]\r\nde 4096 posiciones. Escribe solo los bytes realmente leidos. Ejecuta antes E02.",
           solucion: `import java.io.File;
@@ -11693,7 +11693,7 @@ public class E08_CopiarBinarioConBuffer_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 CopiarSiExiste",
+          titulo: "E09 Copiar Si Existe",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea un metodo copiarSiExiste(String origen, String destino) que devuelva\r\nboolean: false si el origen no existe y true si copia el fichero con\r\nbuffer. Pruebalo con salida_lineas.txt y con no_existe.dat.",
           solucion: `import java.io.File;
@@ -11742,7 +11742,7 @@ public class E09_CopiarSiExiste_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 ReporteTrasCopiar",
+          titulo: "E10 Reporte Tras Copiar",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Tras copiar salida_lineas.txt en copia_reporte.dat, crea\r\nreporte_copia.txt con dos lineas: el nombre de la copia y su tamano en bytes\r\n(File.length()). Ejecuta antes E02.",
           solucion: `import java.io.BufferedWriter;
@@ -11806,7 +11806,7 @@ public class E10_ReporteTrasCopiar_Resuelto {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 GuiEventos",
+          texto: "U01 Gui Eventos",
         },
         {
           kind: "p",
@@ -11847,7 +11847,7 @@ public class E10_ReporteTrasCopiar_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 IdeaDeEvento",
+          titulo: "E01 Idea de Evento",
           dificultad: "Medio",
           enunciado: "OBJETIVO: BotonConsola, listener, simularClick.",
           solucion: `public class E01_IdeaDeEvento_Resuelto {
@@ -11879,7 +11879,7 @@ public class E10_ReporteTrasCopiar_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 ListenerRunnable",
+          titulo: "E02 Listener Runnable",
           dificultad: "Medio",
           enunciado: "OBJETIVO: TemporizadorConsola y Runnable.",
           solucion: `public class E02_ListenerRunnable_Resuelto {
@@ -11898,7 +11898,7 @@ public class E10_ReporteTrasCopiar_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 FlujoClick",
+          titulo: "E03 Flujo Click",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Vista, Controlador, tres pasos del flujo.",
           solucion: `public class E03_FlujoClick_Resuelto {
@@ -11926,7 +11926,7 @@ public class E10_ReporteTrasCopiar_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 SepararModeloVista",
+          titulo: "E04 Separar Modelo Vista",
           dificultad: "Medio",
           enunciado: "OBJETIVO: ModeloContador y VistaConsola separados.",
           solucion: `public class E04_SepararModeloVista_Resuelto {
@@ -11959,7 +11959,7 @@ public class E10_ReporteTrasCopiar_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 CallbackSimple",
+          titulo: "E05 Callback Simple",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Callback onExito tras tarea.",
           solucion: `public class E05_CallbackSimple_Resuelto {
@@ -11982,7 +11982,7 @@ public class E10_ReporteTrasCopiar_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 ListaObservadores",
+          titulo: "E06 Lista Observadores",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Lista de observadores y notificar.",
           solucion: `public class E06_ListaObservadores_Resuelto {
@@ -12013,7 +12013,7 @@ public class E10_ReporteTrasCopiar_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 SinBloquearHilo",
+          titulo: "E07 Sin Bloquear Hilo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Thread con Runnable y join.",
           solucion: `public class E07_SinBloquearHilo_Resuelto {
@@ -12039,7 +12039,7 @@ public class E10_ReporteTrasCopiar_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 EnlaceJavaFxModulo",
+          titulo: "E08 Enlace Java Fx Modulo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Ruta material/javafx y setOnAction.",
           solucion: `public class E08_EnlaceJavaFxModulo_Resuelto {
@@ -12053,7 +12053,7 @@ public class E10_ReporteTrasCopiar_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 FormularioConcepto",
+          titulo: "E09 Formulario Concepto",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Scanner teclado, enviar nombre.",
           solucion: `public class E09_FormularioConcepto_Resuelto {
@@ -12081,7 +12081,7 @@ public class E10_ReporteTrasCopiar_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 RepasoGuiEventos",
+          titulo: "E10 Repaso Gui Eventos",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Runnable listener y mencion JavaFX.",
           solucion: `public class E10_RepasoGuiEventos_Resuelto {
@@ -12109,7 +12109,7 @@ public class E10_ReporteTrasCopiar_Resuelto {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 RepasoPooYExcepciones",
+          texto: "U01 Repaso Poo y Excepciones",
         },
         {
           kind: "p",
@@ -12256,7 +12256,7 @@ public class U01_RepasoPooYExcepciones {
         },
         {
           kind: "h3",
-          texto: "U02 RepasoFicherosIO",
+          texto: "U02 Repaso Ficheros Io",
         },
         {
           kind: "p",
@@ -12396,7 +12396,7 @@ public class U02_RepasoFicherosIO {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 CuentaBancariaEncapsulada",
+          titulo: "E01 Cuenta Bancaria Encapsulada",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Crea una clase CuentaBancaria con titular y saldo privados, constructor, getters y\nlos metodos ingresar(double) y retirar(double) (este devuelve false si no hay saldo). Lee por\nteclado titular, saldo inicial, un ingreso y una retirada, y muestra el saldo final.",
           solucion: `import java.util.Scanner;
@@ -12465,7 +12465,7 @@ public class E01_CuentaBancariaEncapsulada_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 ContadorInstanciasStatic",
+          titulo: "E02 Contador Instancias Static",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Crea una clase Producto con nombre, precio y un atributo static totalCreados que\naumente en el constructor. Lee tres productos por teclado, guardalos en un array, muestralos\ny escribe cuantos se han creado usando el metodo static.",
           solucion: `import java.util.Scanner;
@@ -12516,7 +12516,7 @@ public class E02_ContadorInstanciasStatic_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 HerenciaYPolimorfismoAnimales",
+          titulo: "E03 Herencia y Polimorfismo Animales",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Crea una clase Animal con nombre y un metodo hablar(), y dos subclases Perro y Gato\nque lo sobrescriban. Lee por teclado el nombre de un perro y de un gato, guardalos en un\nArrayList y recorre la lista llamando a hablar().",
           solucion: `import java.util.ArrayList;
@@ -12579,7 +12579,7 @@ public class E03_HerenciaYPolimorfismoAnimales_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 PuntoToStringEquals",
+          titulo: "E04 Punto To String Equals",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Crea una clase Punto con x e y que sobrescriba toString (devuelve (x, y)) y equals\n(dos puntos son iguales si coinciden x e y). Lee las coordenadas de dos puntos por teclado y\nmuestra el resultado de comparar con == y con equals.",
           solucion: `import java.util.Objects;
@@ -12645,7 +12645,7 @@ public class E04_PuntoToStringEquals_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 TryCatchDivision",
+          titulo: "E05 Try Catch Division",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Lee dos numeros enteros como texto y dividelos. Controla con try-catch tanto el\ntexto que no es un numero (NumberFormatException) como la division entre cero\n(ArithmeticException), con un mensaje distinto para cada caso.",
           solucion: `import java.util.Scanner;
@@ -12679,7 +12679,7 @@ public class E05_TryCatchDivision_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 ExcepcionPropiaSaldo",
+          titulo: "E06 Excepcion Propia Saldo",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Crea una excepcion propia SaldoInsuficienteException (hereda de Exception) y una\nclase Monedero cuyo metodo retirar la lance si la cantidad supera el saldo. Lee por teclado\nel saldo y una retirada, y captura la excepcion en main.",
           solucion: `import java.util.Scanner;
@@ -12733,7 +12733,7 @@ public class E06_ExcepcionPropiaSaldo_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 FinallyIndiceArray",
+          titulo: "E07 Finally Indice Array",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Tienes un array con tres nombres. Pide un indice por teclado y muestra el nombre.\nControla el indice fuera de rango (ArrayIndexOutOfBoundsException) y el texto que no es\nnumero (NumberFormatException). En todos los casos, un bloque finally debe escribir Consulta\nterminada.",
           solucion: `import java.util.Scanner;
@@ -12763,7 +12763,7 @@ public class E07_FinallyIndiceArray_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 EscribirYLeerFicheroTexto",
+          titulo: "E08 Escribir y Leer Fichero Texto",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Crea un fichero temporal, escribe en el tres lineas leidas por teclado con\nBufferedWriter y despues leelo con BufferedReader mostrando cada linea. Usa\ntry-with-resources, captura IOException y borra el fichero al final.",
           solucion: `import java.io.BufferedReader;
@@ -12813,7 +12813,7 @@ public class E08_EscribirYLeerFicheroTexto_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 ContarLineasYFicheroInexistente",
+          titulo: "E09 Contar Lineas y Fichero Inexistente",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Crea un fichero temporal con tres lineas de texto fijas y cuenta cuantas lineas y\ncuantas palabras tiene leyendolo con BufferedReader. Despues pide por teclado la ruta de otro\nfichero e intentalo abrir: si no existe, captura FileNotFoundException y avisa.",
           solucion: `import java.io.BufferedReader;
@@ -12869,7 +12869,7 @@ public class E09_ContarLineasYFicheroInexistente_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 SerializarObjetoAlumno",
+          titulo: "E10 Serializar Objeto Alumno",
           dificultad: "Medio",
           enunciado: "OBJETIVO:Crea una clase Alumno (nombre y edad) que implemente Serializable. Lee los datos por\nteclado, guarda el objeto en un fichero temporal con ObjectOutputStream, recuperalo con\nObjectInputStream y muestra la copia leida. Borra el fichero al final.",
           solucion: `import java.io.File;
@@ -12946,7 +12946,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
       bloques: [
         {
           kind: "h3",
-          texto: "U00 HerenciaPolimorfismoIndice",
+          texto: "U00 Herencia Polimorfismo Indice",
         },
         {
           kind: "p",
@@ -13057,7 +13057,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 ClaseBase",
+          titulo: "E01 Clase Base",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Define una clase base Vehiculo con marca y toString.",
           solucion: `public class E01_ClaseBase_Resuelto {
@@ -13103,7 +13103,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 SuperConstructor",
+          titulo: "E03 Super Constructor",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Obliga a llamar super(...) en la subclase.",
           solucion: `public class E03_SuperConstructor_Resuelto {
@@ -13129,7 +13129,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 OverrideToString",
+          titulo: "E04 Override To String",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Sobrescribe toString en la subclase.",
           solucion: `public class E04_OverrideToString_Resuelto {
@@ -13151,7 +13151,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 JerarquiaAnimal",
+          titulo: "E05 Jerarquia Animal",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Jerarquia Animal <- Perro y Gato; imprime ambos.",
           solucion: `public class E05_JerarquiaAnimal_Resuelto {
@@ -13179,7 +13179,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 ProtectedVsPrivate",
+          titulo: "E06 Protected Vs Private",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Muestra que protected es visible en la subclase y private no.",
           solucion: `public class E06_ProtectedVsPrivate_Resuelto {
@@ -13203,7 +13203,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 CastingSeguro",
+          titulo: "E07 Casting Seguro",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Haz cast de Animal a Perro solo tras instanceof.",
           solucion: `public class E07_CastingSeguro_Resuelto {
@@ -13237,7 +13237,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 FinalClase",
+          titulo: "E09 Final Clase",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Documenta con codigo que una clase final no se puede extender (comentario + demo).",
           solucion: `public class E09_FinalClase_Resuelto {
@@ -13254,7 +13254,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 RepasoHerencia",
+          titulo: "E10 Repaso Herencia",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Repaso: base, subclase, override y instanceof.",
           solucion: `public class E10_RepasoHerencia_Resuelto {
@@ -13315,7 +13315,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 ListaBase",
+          titulo: "E01 Lista Base",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Lista Figura con cuadrado y circulo; imprime areas con for-each.",
           solucion: `import java.util.ArrayList;
@@ -13353,7 +13353,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 OverrideMetodo",
+          titulo: "E02 Override Metodo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Instrumento con tocar(); Guitarra y Piano sobrescriben.",
           solucion: `public class E02_OverrideMetodo_Resuelto {
@@ -13372,7 +13372,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 ArrayPolimorfico",
+          titulo: "E03 Array Polimorfico",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Figura[] y suma de areas.",
           solucion: `public class E03_ArrayPolimorfico_Resuelto {
@@ -13404,7 +13404,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 ParametroBase",
+          titulo: "E04 Parametro Base",
           dificultad: "Medio",
           enunciado: "OBJETIVO: mostrarArea(Figura f).",
           solucion: `public class E04_ParametroBase_Resuelto {
@@ -13433,7 +13433,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 RetornoBase",
+          titulo: "E05 Retorno Base",
           dificultad: "Medio",
           enunciado: "OBJETIVO: fabricarFigura devuelve Figura.",
           solucion: `public class E05_RetornoBase_Resuelto {
@@ -13466,7 +13466,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 InstanceofPattern",
+          titulo: "E06 Instanceof Pattern",
           dificultad: "Medio",
           enunciado: "OBJETIVO: describirFigura con pattern instanceof.",
           solucion: `public class E06_InstanceofPattern_Resuelto {
@@ -13501,7 +13501,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 AbstractVsConcrete",
+          titulo: "E07 Abstract Vs Concrete",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Figura ref vs Cuadrado concreto.",
           solucion: `public class E07_AbstractVsConcrete_Resuelto {
@@ -13530,7 +13530,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 InterfacesPoli",
+          titulo: "E08 Interfaces Poli",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Dibujable y polimorfismo.",
           solucion: `public class E08_InterfacesPoli_Resuelto {
@@ -13552,7 +13552,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 DemoFiguras",
+          titulo: "E09 Demo Figuras",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Tres figuras: nombre de clase y area.",
           solucion: `public class E09_DemoFiguras_Resuelto {
@@ -13582,7 +13582,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 RepasoPolimorfismo",
+          titulo: "E10 Repaso Polimorfismo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: sumarAreas(Figura[]).",
           solucion: `public class E10_RepasoPolimorfismo_Resuelto {
@@ -13651,7 +13651,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 ClaseAbstracta",
+          titulo: "E01 Clase Abstracta",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Declarar Cuenta abstracta con retirar abstracto e imprimir tras operaciones.",
           solucion: `public class E01_ClaseAbstracta_Resuelto {
@@ -13717,7 +13717,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 MetodoAbstracto",
+          titulo: "E02 Metodo Abstracto",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Implementa retirar en CuentaCorriente con comprobacion de saldo.",
           solucion: `public class E02_MetodoAbstracto_Resuelto {
@@ -13783,7 +13783,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 MetodoConcreto",
+          titulo: "E03 Metodo Concreto",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Anade depositar concreto en Cuenta y usalo antes de retirar.",
           solucion: `public class E03_MetodoConcreto_Resuelto {
@@ -13849,7 +13849,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 NoInstanciar",
+          titulo: "E04 No Instanciar",
           dificultad: "Medio",
           enunciado: "OBJETIVO: En main solo crea CuentaCorriente; no uses new Cuenta.",
           solucion: `public class E04_NoInstanciar_Resuelto {
@@ -13915,7 +13915,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 CuentaBancaria",
+          titulo: "E05 Cuenta Bancaria",
           dificultad: "Medio",
           enunciado: "OBJETIVO: CuentaCorriente y CuentaAhorro con retirar distinto.",
           solucion: `public class E05_CuentaBancaria_Resuelto {
@@ -13981,7 +13981,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 PlantillaMetodo",
+          titulo: "E06 Plantilla Metodo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Informe abstracto con plantilla generar() que llama a encabezado(), cuerpo(), pie().",
           solucion: `public class E06_PlantillaMetodo_Resuelto {
@@ -14024,7 +14024,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 VsInterfaz",
+          titulo: "E07 Vs Interfaz",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Cuenta abstracta frente a interfaz Transferible con transferir; clase lo implementa.",
           solucion: `public class E07_VsInterfaz_Resuelto {
@@ -14079,7 +14079,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 HeredarAbstracta",
+          titulo: "E08 Heredar Abstracta",
           dificultad: "Medio",
           enunciado: "OBJETIVO: CuentaPremium extends Cuenta con retirar que aplica comision.",
           solucion: `public class E08_HeredarAbstracta_Resuelto {
@@ -14145,7 +14145,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 ForzarImplementacion",
+          titulo: "E09 Forzar Implementacion",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Nueva subclase debe implementar retirar o no compila (comentario en pendiente).",
           solucion: `public class E09_ForzarImplementacion_Resuelto {
@@ -14211,7 +14211,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 RepasoAbstraccion",
+          titulo: "E10 Repaso Abstraccion",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Array Cuenta[] con Corriente y Ahorro; operaciones y mostrar.",
           solucion: `public class E10_RepasoAbstraccion_Resuelto {
@@ -14317,7 +14317,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 DefinirInterfaz",
+          titulo: "E01 Definir Interfaz",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Define la interfaz Impuesto con double aplicar(double base). Implementa una clase\r\nIva21 y calcula el importe sobre 100 euros en main.",
           solucion: `public class E01_DefinirInterfaz_Resuelto {
@@ -14367,7 +14367,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 VariasInterfaces",
+          titulo: "E03 Varias Interfaces",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Impuesto y Formateable en la misma clase.",
           solucion: `public class E03_VariasInterfaces_Resuelto {
@@ -14385,7 +14385,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 DefaultMethod",
+          titulo: "E04 Default Method",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Interfaz con default descripcion() y override opcional.",
           solucion: `public class E04_DefaultMethod_Resuelto {
@@ -14407,7 +14407,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 FuncionalRunnable",
+          titulo: "E05 Funcional Runnable",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Runnable con lambda que imprime mensaje; ejecuta en Thread.",
           solucion: `public class E05_FuncionalRunnable_Resuelto {
@@ -14424,7 +14424,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 VolableDemo",
+          titulo: "E06 Volable Demo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Interfaz Volador con volar(); Pajaro y Avion.",
           solucion: `public class E06_VolableDemo_Resuelto {
@@ -14446,7 +14446,7 @@ public class E01_ListaBase_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 ComparableIdea",
+          titulo: "E07 Comparable Idea",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Producto implements Comparable por precio; ordena array.",
           solucion: `import java.util.Arrays;
@@ -14477,7 +14477,7 @@ public class E07_ComparableIdea_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 SegregarInterfaces",
+          titulo: "E08 Segregar Interfaces",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Imprimible y Escaneable en vez de una gigante.",
           solucion: `public class E08_SegregarInterfaces_Resuelto {
@@ -14496,7 +14496,7 @@ public class E07_ComparableIdea_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 CastAInterfaz",
+          titulo: "E09 Cast a Interfaz",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Objeto concreto guardado como Interfaz y cast de vuelta.",
           solucion: `public class E09_CastAInterfaz_Resuelto {
@@ -14519,7 +14519,7 @@ public class E07_ComparableIdea_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 RepasoInterfaces",
+          titulo: "E10 Repaso Interfaces",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Array de Impuesto[] con dos implementaciones y total.",
           solucion: `public class E10_RepasoInterfaces_Resuelto {
@@ -14556,7 +14556,7 @@ public class E07_ComparableIdea_Resuelto {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 ArrayList",
+          texto: "U01 Array List",
         },
         {
           kind: "p",
@@ -14615,7 +14615,7 @@ public class U01_ArrayList {
         },
         {
           kind: "h3",
-          texto: "U01 ColeccionesEstructuras",
+          texto: "U01 Colecciones Estructuras",
         },
         {
           kind: "p",
@@ -14632,7 +14632,7 @@ public class U01_ArrayList {
         },
         {
           kind: "h3",
-          texto: "U02 LinkedList",
+          texto: "U02 Linked List",
         },
         {
           kind: "p",
@@ -14791,7 +14791,7 @@ public class U04_Mapas {
         },
         {
           kind: "h3",
-          texto: "U05 ColasPilas",
+          texto: "U05 Colas Pilas",
         },
         {
           kind: "p",
@@ -14917,7 +14917,7 @@ public class U06_Ordenacion {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 FrecuenciaMap",
+          titulo: "E01 Frecuencia Map",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Cuenta frecuencias de palabras con Map.",
           solucion: `public class E01_FrecuenciaMap_Resuelto {
@@ -14934,7 +14934,7 @@ public class U06_Ordenacion {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 FrecuenciasMap",
+          titulo: "E01 Frecuencias Map",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Recorre un array de palabras y devuelve un mapa con cuantas veces aparece cada una.\nUsa getOrDefault o containsKey para acumular.",
           solucion: `import java.util.HashMap;
@@ -14962,7 +14962,7 @@ public class E01_FrecuenciasMap_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 ListaNombres",
+          titulo: "E02 Lista Nombres",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea un ArrayList de nombres con Ana, Luis, Marta y Pedro. Elimina a Luis, inserta\na Sara en la posicion 1 y muestra el tamano y cada nombre con su posicion.",
           solucion: `import java.util.ArrayList;
@@ -14991,7 +14991,7 @@ public class E02_ListaNombres_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 SetUnicos",
+          titulo: "E02 Set Unicos",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Elimina duplicados con Set.",
           solucion: `public class E02_SetUnicos_Resuelto {
@@ -15004,7 +15004,7 @@ public class E02_ListaNombres_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 QueueCola",
+          titulo: "E03 Queue Cola",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Usa una cola (Queue) FIFO.",
           solucion: `public class E03_QueueCola_Resuelto {
@@ -15019,7 +15019,7 @@ public class E02_ListaNombres_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 SumaMediaMaximo",
+          titulo: "E03 Suma Media Maximo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Dada una lista de notas 7, 4, 9, 6 y 10, calcula la suma, la media y la nota\nmaxima. Usa Collections.max para el maximo.",
           solucion: `import java.util.ArrayList;
@@ -15050,7 +15050,7 @@ public class E03_SumaMediaMaximo_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 SinDuplicadosSet",
+          titulo: "E04 Sin Duplicados Set",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Dado un array de correos con repetidos, guarda solo los distintos respetando el\norden de llegada y cuenta cuantos duplicados se han descartado.",
           solucion: `import java.util.LinkedHashSet;
@@ -15080,7 +15080,7 @@ public class E04_SinDuplicadosSet_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 StackIdea",
+          titulo: "E04 Stack Idea",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Simula una pila LIFO con Deque.",
           solucion: `public class E04_StackIdea_Resuelto {
@@ -15095,7 +15095,7 @@ public class E04_SinDuplicadosSet_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 TablaHashIdea",
+          titulo: "E05 Tabla Hash Idea",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Explica tabla hash con Map put/get.",
           solucion: `public class E05_TablaHashIdea_Resuelto {
@@ -15109,7 +15109,7 @@ public class E04_SinDuplicadosSet_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 UnionInterseccion",
+          titulo: "E05 Union Interseccion",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con los numeros del 1 al 12, crea el conjunto de pares y el de multiplos de 3.\nMuestra la union, la interseccion y los pares que no son multiplo de 3.",
           solucion: `import java.util.Set;
@@ -15183,7 +15183,7 @@ public class E05_UnionInterseccion_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U01 HiloThread",
+          texto: "U01 Hilo Thread",
         },
         {
           kind: "p",
@@ -15284,7 +15284,7 @@ public class E05_UnionInterseccion_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U03 JoinYSleep",
+          texto: "U03 Join y Sleep",
         },
         {
           kind: "p",
@@ -15379,7 +15379,7 @@ public class E05_UnionInterseccion_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U05 AtomicYExecutor",
+          texto: "U05 Atomic y Executor",
         },
         {
           kind: "p",
@@ -15428,7 +15428,7 @@ public class U05_AtomicYExecutor {
         },
         {
           kind: "h3",
-          texto: "U06 ProductorConsumidor",
+          texto: "U06 Productor Consumidor",
         },
         {
           kind: "p",
@@ -15494,7 +15494,7 @@ public class U06_ProductorConsumidor {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 ContadorHilos",
+          titulo: "E01 Contador Hilos",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Dos hilos incrementan 1000 veces un contador compartido. Protege el incremento para\r\nque el resultado final sea siempre 2000 y muestralo tras esperar a ambos hilos.",
           solucion: `public class E01_ContadorHilos_Resuelto {
@@ -15530,7 +15530,7 @@ public class U06_ProductorConsumidor {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 CrearThread",
+          titulo: "E01 Crear Thread",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea un Thread con Runnable que imprima su nombre y arrancalo con start.",
           solucion: `public class E01_CrearThread_Resuelto {
@@ -15547,7 +15547,7 @@ public class U06_ProductorConsumidor {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 HiloExtendsThread",
+          titulo: "E02 Hilo Extends Thread",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea una clase HiloSaludo que extienda Thread, reciba un nombre y un saludo y los\nimprima tres veces. Lanza dos hilos distintos y espera a que terminen.",
           solucion: `public class E02_HiloExtendsThread_Resuelto {
@@ -15567,7 +15567,7 @@ public class U06_ProductorConsumidor {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 RunnableLambda",
+          titulo: "E02 Runnable Lambda",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Mismo ejercicio con lambda como Runnable.",
           solucion: `public class E02_RunnableLambda_Resuelto {
@@ -15582,7 +15582,7 @@ public class U06_ProductorConsumidor {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 RunnableTablas",
+          titulo: "E03 Runnable Tablas",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Runnable imprime tabla del 5 en un hilo.",
           solucion: `public class E03_RunnableTablas_Resuelto {
@@ -15619,7 +15619,7 @@ public class U06_ProductorConsumidor {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 StartVsRun",
+          titulo: "E03 Start Vs Run",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Compara run() (sincrono) y start() (nuevo hilo) imprimiendo el nombre del hilo.",
           solucion: `public class E03_StartVsRun_Resuelto {
@@ -15639,7 +15639,7 @@ public class U06_ProductorConsumidor {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 JoinBasico",
+          titulo: "E04 Join Basico",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Espera a un hilo con join.",
           solucion: `public class E04_JoinBasico_Resuelto {
@@ -15653,7 +15653,7 @@ public class U06_ProductorConsumidor {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 JoinSumaParcial",
+          titulo: "E04 Join Suma Parcial",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Dos hilos suman mitades de 1..100; join y total.",
           solucion: `public class E04_JoinSumaParcial_Resuelto {
@@ -15713,7 +15713,7 @@ public class U06_ProductorConsumidor {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 SleepCuentaAtras",
+          titulo: "E05 Sleep Cuenta Atras",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Un hilo debe hacer una cuenta atras de 5 a 1 con una pausa de 400 ms entre numeros.\nEl principal espera a que acabe y despues escribe Despegue.",
           solucion: `public class E05_SleepCuentaAtras_Resuelto {
@@ -15730,7 +15730,7 @@ public class U06_ProductorConsumidor {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 SleepIdea",
+          titulo: "E05 Sleep Idea",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Hilo que hace Sleep 500 ms entre mensajes.",
           solucion: `public class E05_SleepIdea_Resuelto {
@@ -15765,7 +15765,7 @@ public class U06_ProductorConsumidor {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 RepasoPoo",
+          texto: "U01 Repaso Poo",
         },
         {
           kind: "p",
@@ -15851,7 +15851,7 @@ public class U01_RepasoPoo {
         },
         {
           kind: "h3",
-          texto: "U01 RepasoUt6",
+          texto: "U01 Repaso Ut 6",
         },
         {
           kind: "p",
@@ -15874,7 +15874,7 @@ public class U01_RepasoPoo {
         },
         {
           kind: "h3",
-          texto: "U02 RepasoColecciones",
+          texto: "U02 Repaso Colecciones",
         },
         {
           kind: "p",
@@ -15926,7 +15926,7 @@ public class U02_RepasoColecciones {
         },
         {
           kind: "h3",
-          texto: "U03 RepasoHilos",
+          texto: "U03 Repaso Hilos",
         },
         {
           kind: "p",
@@ -15982,7 +15982,7 @@ public class U02_RepasoColecciones {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 AnimalesPolimorfismo",
+          titulo: "E01 Animales Polimorfismo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea una clase abstracta Animal con un metodo abstracto sonido y las subclases\r\nPerro y Gato. Guarda varios animales en una List y haz que cada uno diga su\r\nsonido.",
           solucion: `import java.util.ArrayList;
@@ -16038,7 +16038,7 @@ public class E01_AnimalesPolimorfismo_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 HerenciaRapida",
+          titulo: "E01 Herencia Rapida",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Clase Forma con color; Circulo extends y muestra color heredado.",
           solucion: `public class E01_HerenciaRapida_Resuelto {
@@ -16061,7 +16061,7 @@ public class E01_AnimalesPolimorfismo_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 FigurasAreaMayor",
+          titulo: "E02 Figuras Area Mayor",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Define una clase abstracta Figura con area() y las subclases Circulo y Rectangulo.\r\nCon una lista de figuras muestra la suma de areas y cual es la figura de mayor area.",
           solucion: `import java.util.ArrayList;
@@ -16135,7 +16135,7 @@ public class E02_FigurasAreaMayor_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 PoliRapido",
+          titulo: "E02 Poli Rapido",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Metodo pintar(Forma f) imprime color.",
           solucion: `public class E02_PoliRapido_Resuelto {
@@ -16149,7 +16149,7 @@ public class E02_FigurasAreaMayor_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 AbstractRapido",
+          titulo: "E03 Abstract Rapido",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Figura abstracta y Cuadrado.",
           solucion: `public class E03_AbstractRapido_Resuelto {
@@ -16167,7 +16167,7 @@ public class E02_FigurasAreaMayor_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 InterfazPagable",
+          titulo: "E03 Interfaz Pagable",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea la interfaz Pagable con importe(). Haz que Empleado (salario mensual) y\r\nFactura (base mas IVA del 21 por ciento) la implementen. Suma lo que hay que pagar en total\r\nde una List.",
           solucion: `import java.util.ArrayList;
@@ -16225,7 +16225,7 @@ public class E03_InterfazPagable_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 InterfazRapida",
+          titulo: "E04 Interfaz Rapida",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Mostrable con mostrar().",
           solucion: `public class E04_InterfazRapida_Resuelto {
@@ -16243,7 +16243,7 @@ public class E03_InterfazPagable_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 InventarioMapa",
+          titulo: "E04 Inventario Mapa",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Gestiona un inventario con un Map producto-stock. Anade tres productos, registra\r\nuna venta de 4 unidades y una reposicion de 10, y muestra los productos con menos de 5\r\nunidades.",
           solucion: `import java.util.Map;
@@ -16273,7 +16273,7 @@ public class E04_InventarioMapa_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 EmpleadosSinDuplicados",
+          titulo: "E05 Empleados Sin Duplicados",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea la clase Empleado con dni y nombre. Sobrescribe equals y hashCode usando solo\r\nel dni y comprueba con un HashSet que dos empleados con el mismo dni no se guardan dos veces.",
           solucion: `import java.util.HashSet;
@@ -16332,7 +16332,7 @@ public class E05_EmpleadosSinDuplicados_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 MapFrecuencias",
+          titulo: "E05 Map Frecuencias",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Map palabra->frecuencia con tres palabras repetidas.",
           solucion: `import java.util.HashMap;
@@ -16372,7 +16372,7 @@ public class E05_MapFrecuencias_Resuelto {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 EntornoXampp",
+          texto: "U01 Entorno Xampp",
         },
         {
           kind: "p",
@@ -16433,7 +16433,7 @@ public class E05_MapFrecuencias_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U02 JdbcTeoriaConnection",
+          texto: "U02 Jdbc Teoria Connection",
         },
         {
           kind: "p",
@@ -16502,7 +16502,7 @@ public class U02_JdbcTeoriaConnection {
         },
         {
           kind: "h3",
-          texto: "U03 ConexionJdbc",
+          texto: "U03 Conexion Jdbc",
         },
         {
           kind: "p",
@@ -16576,7 +16576,7 @@ public class U03_ConexionJdbc {
         },
         {
           kind: "h3",
-          texto: "U04 StatementSelect",
+          texto: "U04 Statement Select",
         },
         {
           kind: "p",
@@ -16681,7 +16681,7 @@ public class U04_StatementSelect {
         },
         {
           kind: "h3",
-          texto: "U05 PreparedStatementCrud",
+          texto: "U05 Prepared Statement Crud",
         },
         {
           kind: "p",
@@ -16918,7 +16918,7 @@ public class U06_Transacciones {
         },
         {
           kind: "h3",
-          texto: "U07 TiposSqlYJava",
+          texto: "U07 Tipos Sql y Java",
         },
         {
           kind: "p",
@@ -16977,7 +16977,7 @@ public class U07_TiposSqlYJava {
         },
         {
           kind: "h3",
-          texto: "U08 CierreDeRecursos",
+          texto: "U08 Cierre de Recursos",
         },
         {
           kind: "p",
@@ -17042,7 +17042,7 @@ public class U07_TiposSqlYJava {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 ProbarConexion",
+          titulo: "E01 Probar Conexion",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Abre una conexion a JdbcTeoria con try-with-resources e imprime Conexion OK si no esta\ncerrada. Si falla, imprime getMessage y getSQLState de la SQLException.",
           solucion: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U02_JdbcTeoriaConnection;
@@ -17065,7 +17065,7 @@ public class E01_ProbarConexion_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 ListarLibros",
+          titulo: "E02 Listar Libros",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Lista los libros de la tabla libros ordenados por id con el formato [id] titulo, una\nlinea por libro. Usa Statement, ResultSet y while (filas.next()).",
           solucion: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U02_JdbcTeoriaConnection;
@@ -17100,7 +17100,7 @@ public class E02_ListarLibros_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 InsertarLibro",
+          titulo: "E03 Insertar Libro",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Inserta un libro con PreparedStatement: titulo Introduccion a JDBC, autor Clase FP,\nprecio 19.99 y stock 10. Imprime Nuevo id: X con el id generado, o Nuevo id: -1 si no se\nobtiene.",
           solucion: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U02_JdbcTeoriaConnection;
@@ -17143,7 +17143,7 @@ public class E03_InsertarLibro_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 MetadatosBd",
+          titulo: "E04 Metadatos Bd",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Imprime el nombre del producto, la version y el nombre del driver de la base de datos\nusando DatabaseMetaData, una linea para cada dato.",
           solucion: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U02_JdbcTeoriaConnection;
@@ -17169,7 +17169,7 @@ public class E04_MetadatosBd_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 ContarLibros",
+          titulo: "E05 Contar Libros",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Imprime Total de libros: N usando SELECT COUNT(*). Recuerda que COUNT devuelve una\nsola fila.",
           solucion: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U02_JdbcTeoriaConnection;
@@ -17200,7 +17200,7 @@ public class E05_ContarLibros_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 LibrosCaros",
+          titulo: "E06 Libros Caros",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Lista titulo y precio de los libros con precio mayor que un minimo (30.0), del mas\ncaro al mas barato. El minimo debe ir como parametro de un PreparedStatement, no concatenado.",
           solucion: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U02_JdbcTeoriaConnection;
@@ -17236,7 +17236,7 @@ public class E06_LibrosCaros_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 ActualizarPrecio",
+          titulo: "E07 Actualizar Precio",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Cambia el precio del libro con id 1 a 25.50 con un UPDATE parametrizado e imprime\ncuantas filas se han modificado. Si son 0, avisa de que el id no existe.",
           solucion: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U02_JdbcTeoriaConnection;
@@ -17271,7 +17271,7 @@ public class E07_ActualizarPrecio_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 EliminarPorTitulo",
+          titulo: "E08 Eliminar Por Titulo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Elimina de la tabla libros los que tengan el titulo Introduccion a JDBC (los\ninsertados en E03) con un DELETE parametrizado e imprime cuantos se han borrado.",
           solucion: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U02_JdbcTeoriaConnection;
@@ -17302,7 +17302,7 @@ public class E08_EliminarPorTitulo_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 TransferirStock",
+          titulo: "E09 Transferir Stock",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Mueve 3 unidades de stock del libro 1 al libro 2 en una transaccion: desactiva el\nautocommit, resta al origen (solo si hay stock), suma al destino y haz commit. Si algo falla,\nrollback.",
           solucion: `import ev3.ut7_persistenciajdbcapi.u01jdbc.teoria.U02_JdbcTeoriaConnection;
@@ -17355,7 +17355,7 @@ public class E09_TransferirStock_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 InyeccionSql",
+          titulo: "E10 Inyeccion Sql",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Sin base de datos. Dado el texto de entrada ' OR '1'='1, imprime la consulta\nconstruida concatenando, la consulta con marcador ? y el aviso Entrada peligrosa si el texto\ncontiene una comilla simple.",
           solucion: `public class E10_InyeccionSql_Resuelto {
@@ -17392,7 +17392,7 @@ public class E09_TransferirStock_Resuelto {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 ModeloRelacional",
+          texto: "U01 Modelo Relacional",
         },
         {
           kind: "p",
@@ -17476,7 +17476,7 @@ public class U01_ModeloRelacional {
         },
         {
           kind: "h3",
-          texto: "U02 SqlBasico",
+          texto: "U02 Sql Basico",
         },
         {
           kind: "p",
@@ -17589,7 +17589,7 @@ public class U03_Normalizacion {
         },
         {
           kind: "h3",
-          texto: "U04 CapasYDao",
+          texto: "U04 Capas y Dao",
         },
         {
           kind: "p",
@@ -17693,7 +17693,7 @@ public class U04_CapasYDao {
         },
         {
           kind: "h3",
-          texto: "U05 ProyectosConBd",
+          texto: "U05 Proyectos Con Bd",
         },
         {
           kind: "p",
@@ -17741,7 +17741,7 @@ public class U04_CapasYDao {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 TablaEnMemoria",
+          titulo: "E01 Tabla en Memoria",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con la clase Alumno y la lista tabla ya creada, imprime una cabecera id | nombre |\r\ncurso y despues una linea por alumno.",
           solucion: `import java.util.ArrayList;
@@ -17781,7 +17781,7 @@ public class E01_TablaEnMemoria_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 BuscarPorId",
+          titulo: "E02 Buscar Por Id",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Completa buscarPorId para que devuelva el alumno con la clave primaria indicada o null\r\nsi no existe (equivale a SELECT ... WHERE id = ?). Imprime el resultado para el id 3 y para el\r\nid 9.",
           solucion: `import java.util.ArrayList;
@@ -17831,7 +17831,7 @@ public class E02_BuscarPorId_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 FiltrarPorCurso",
+          titulo: "E03 Filtrar Por Curso",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Completa filtrarPorCurso para que devuelva una lista nueva con los alumnos del curso\r\nindicado (equivale a WHERE id_curso = ?). Imprime los nombres del curso 1.",
           solucion: `import java.util.ArrayList;
@@ -17883,7 +17883,7 @@ public class E03_FiltrarPorCurso_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 ClavePrimariaUnica",
+          titulo: "E04 Clave Primaria Unica",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Simula la restriccion de clave primaria: insertar(tabla, id, nombre) debe devolver\r\nfalse y no tocar nada si el id ya existe, y true si lo guarda. El Map hace de tabla (clave =\r\nid).",
           solucion: `import java.util.HashMap;
@@ -17912,7 +17912,7 @@ public class E04_ClavePrimariaUnica_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 ActualizarFila",
+          titulo: "E05 Actualizar Fila",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Completa actualizarNombre para cambiar el nombre del alumno con el id indicado\r\n(equivale a UPDATE ... WHERE id = ?). Devuelve true si encontro la fila y false si no. Imprime\r\nla tabla despues de actualizar el id 2.",
           solucion: `import java.util.ArrayList;
@@ -17964,7 +17964,7 @@ public class E05_ActualizarFila_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 BajaLogica",
+          titulo: "E06 Baja Logica",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Completa darDeBaja para marcar activo = false en el alumno con ese id sin quitarlo de\r\nla lista (la D de CRUD inactiva, no borra). Despues cuenta e imprime cuantos alumnos siguen\r\nactivos.",
           solucion: `import java.util.ArrayList;
@@ -18023,7 +18023,7 @@ public class E06_BajaLogica_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 ClaveForanea",
+          titulo: "E07 Clave Foranea",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Cada alumno tiene un idCurso que es clave foranea hacia el Map de cursos. Imprime\r\nnombre -> curso para cada alumno y, si el idCurso no existe en cursos, imprime nombre -> curso\r\ninexistente.",
           solucion: `import java.util.HashMap;
@@ -18055,7 +18055,7 @@ public class E07_ClaveForanea_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 ContarPorCurso",
+          titulo: "E08 Contar Por Curso",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Simula SELECT id_curso, COUNT(*) FROM alumnos GROUP BY id_curso: cuenta cuantos\r\nalumnos hay por curso con un Map y muestra el resultado ordenado por curso.",
           solucion: `import java.util.Map;
@@ -18084,7 +18084,7 @@ public class E08_ContarPorCurso_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 SqlComoTexto",
+          titulo: "E09 Sql Como Texto",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Sin base de datos. Completa los cuatro metodos para que devuelvan el SQL de la tabla\r\nalumnos (id, nombre, id_curso, activo): buscar por curso ordenado por nombre, insertar, cambiar\r\nnombre por id y dar de baja logica. Usa marcadores ? para los valores.",
           solucion: `public class E09_SqlComoTexto_Resuelto {
@@ -18115,7 +18115,7 @@ public class E08_ContarPorCurso_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 DaoEnMemoria",
+          titulo: "E10 Dao en Memoria",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Implementa AlumnoDaoMemoria, que cumple la interface AlumnoDao guardando los alumnos\r\nen una lista: insertar anade, buscarPorId devuelve el alumno o null y listar devuelve todos.",
           solucion: `import java.util.ArrayList;
@@ -18192,7 +18192,7 @@ public class E10_DaoEnMemoria_Resuelto {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 PooAvanzado",
+          texto: "U01 Poo Avanzado",
         },
         {
           kind: "p",
@@ -18228,7 +18228,7 @@ public class E10_DaoEnMemoria_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 InterfazDao",
+          titulo: "E01 Interfaz Dao",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Declara interfaz AlumnoDao con insertar, buscarPorId y listar.",
           solucion: `import java.util.ArrayList;
@@ -18289,7 +18289,7 @@ public class E01_InterfazDao_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 ImplJdbcDao",
+          titulo: "E02 Impl Jdbc Dao",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea AlumnoDaoJdbcSimulado que imprime SQL con ?.",
           solucion: `public class E02_ImplJdbcDao_Resuelto {
@@ -18333,7 +18333,7 @@ public class E01_InterfazDao_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 DtoAlumno",
+          titulo: "E03 Dto Alumno",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea AlumnoDto con id, nombre, curso y getters.",
           solucion: `public class E03_DtoAlumno_Resuelto {
@@ -18360,7 +18360,7 @@ public class E01_InterfazDao_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 ServicioUsaDao",
+          titulo: "E04 Servicio Usa Dao",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Interfaz AlumnoDao e implementacion en memoria.",
           solucion: `import java.util.ArrayList;
@@ -18410,7 +18410,7 @@ public class E04_ServicioUsaDao_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 TransaccionIdea",
+          titulo: "E05 Transaccion Idea",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Dos cuentas en memoria.",
           solucion: `public class E05_TransaccionIdea_Resuelto {
@@ -18443,7 +18443,7 @@ public class E04_ServicioUsaDao_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 CerrarRecursos",
+          titulo: "E06 Cerrar Recursos",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Dos clases AutoCloseable simulando Connection y PreparedStatement. Usa try-with-resources\npara ejecutar una consulta y comprobar que close se invoca al salir.",
           solucion: `public class E06_CerrarRecursos_Resuelto {
@@ -18476,7 +18476,7 @@ public class E04_ServicioUsaDao_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 ExcepcionSql",
+          titulo: "E07 Excepcion Sql",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Metodo que lanza SQLException con SQLState.",
           solucion: `import java.sql.SQLException;
@@ -18497,7 +18497,7 @@ public class E07_ExcepcionSql_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 MapearResultSet",
+          titulo: "E08 Mapear Result Set",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Map String,Object como fila simulada.",
           solucion: `import java.util.LinkedHashMap;
@@ -18529,7 +18529,7 @@ public class E08_MapearResultSet_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 ListaDtos",
+          titulo: "E09 Lista Dtos",
           dificultad: "Medio",
           enunciado: "OBJETIVO: List de AlumnoDto.",
           solucion: `import java.util.ArrayList;
@@ -18557,7 +18557,7 @@ public class E09_ListaDtos_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 RepasoPooAvanzado",
+          titulo: "E10 Repaso Poo Avanzado",
           dificultad: "Medio",
           enunciado: "OBJETIVO: DAO + servicio + listado.",
           solucion: `import java.util.ArrayList;
@@ -18644,7 +18644,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 QueEsBdoo",
+          titulo: "E01 Que Es Bdoo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Tres println: definicion BDOO, ejemplo, contraste SQL.",
           solucion: `public class E01_QueEsBdoo_Resuelto {
@@ -18658,7 +18658,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 VsRelacional",
+          titulo: "E02 Vs Relacional",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Clase Alumno y comparar fila vs objeto.",
           solucion: `public class E02_VsRelacional_Resuelto {
@@ -18688,7 +18688,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 PersistirObjetoIdea",
+          titulo: "E03 Persistir Objeto Idea",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Mapa id->objeto y metodo store.",
           solucion: `public class E03_PersistirObjetoIdea_Resuelto {
@@ -18719,7 +18719,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 ConsultarObjetoIdea",
+          titulo: "E04 Consultar Objeto Idea",
           dificultad: "Medio",
           enunciado: "OBJETIVO: store y retrieve por id.",
           solucion: `public class E04_ConsultarObjetoIdea_Resuelto {
@@ -18754,7 +18754,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 IdentidadObjeto",
+          titulo: "E05 Identidad Objeto",
           dificultad: "Medio",
           enunciado: "OBJETIVO: == entre referencias del mismo objeto en mapa.",
           solucion: `public class E05_IdentidadObjeto_Resuelto {
@@ -18780,7 +18780,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 CascadaIdea",
+          titulo: "E06 Cascada Idea",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Borrar curso y sus alumnos hijos.",
           solucion: `public class E06_CascadaIdea_Resuelto {
@@ -18851,7 +18851,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 CuandoUsarla",
+          titulo: "E09 Cuando Usarla",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Criterios BDOO vs JDBC.",
           solucion: `public class E09_CuandoUsarla_Resuelto {
@@ -18864,7 +18864,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 RepasoBdoo",
+          titulo: "E10 Repaso Bdoo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: store, retrieve y linea SQL equivalente.",
           solucion: `public class E10_RepasoBdoo_Resuelto {
@@ -18900,7 +18900,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 RepasoUt7",
+          texto: "U01 Repaso Ut 7",
         },
         {
           kind: "p",
@@ -18923,7 +18923,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 UrlYDriver",
+          titulo: "E01 Url y Driver",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Partes de jdbc:mysql://host:puerto/base y nombre driver.",
           solucion: `public class E01_UrlYDriver_Resuelto {
@@ -18944,7 +18944,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 TryWithResources",
+          titulo: "E02 Try With Resources",
           dificultad: "Medio",
           enunciado: "OBJETIVO: AutoCloseable simulado y try-with-resources.",
           solucion: `public class E02_TryWithResources_Resuelto {
@@ -18963,7 +18963,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 SelectBasico",
+          titulo: "E03 Select Basico",
           dificultad: "Medio",
           enunciado: "OBJETIVO: SQL SELECT y lista que simula ResultSet.",
           solucion: `public class E03_SelectBasico_Resuelto {
@@ -18994,7 +18994,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 InsertBasico",
+          titulo: "E04 Insert Basico",
           dificultad: "Medio",
           enunciado: "OBJETIVO: INSERT con ? y println de parametros.",
           solucion: `public class E04_InsertBasico_Resuelto {
@@ -19011,7 +19011,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 PreparedStatement",
+          titulo: "E05 Prepared Statement",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Concatenada vs consulta con ?.",
           solucion: `public class E05_PreparedStatement_Resuelto {
@@ -19030,7 +19030,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 DaoPatron",
+          titulo: "E06 Dao Patron",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Interfaz LibroDao e implementacion memoria.",
           solucion: `public class E06_DaoPatron_Resuelto {
@@ -19063,7 +19063,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 DtoPatron",
+          titulo: "E07 Dto Patron",
           dificultad: "Medio",
           enunciado: "OBJETIVO: LibroDto solo datos.",
           solucion: `public class E07_DtoPatron_Resuelto {
@@ -19120,7 +19120,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 BdooVsSql",
+          titulo: "E09 Bdoo Vs Sql",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Tabla comparativa en println.",
           solucion: `public class E09_BdooVsSql_Resuelto {
@@ -19135,7 +19135,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 RepasoUt7",
+          titulo: "E10 Repaso Ut 7",
           dificultad: "Medio",
           enunciado: "OBJETIVO: URL + try-with-resources + mensaje DAO.",
           solucion: `public class E10_RepasoUt7_Resuelto {
@@ -19385,7 +19385,7 @@ public class U01_Spring {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 DefinirIoC",
+          titulo: "E01 Definir Io C",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Explica IoC imprimiendo quien controla la creacion del objeto.",
           solucion: `public class E01_DefinirIoC_Resuelto {
@@ -19397,7 +19397,7 @@ public class U01_Spring {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 InyeccionConstructor",
+          titulo: "E01 Inyeccion Constructor",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea la interfaz Saludador con dos implementaciones (formal e informal) y la clase Recepcion, que recibe el Saludador por constructor. Desde main, crea dos recepciones con saludos distintos.",
           solucion: `public class E01_InyeccionConstructor_Resuelto {
@@ -19445,7 +19445,7 @@ public class U01_Spring {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 AcopladoVsInyectado",
+          titulo: "E02 Acoplado Vs Inyectado",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Compara una clase que crea su impuesto con new (acoplada) con otra que lo recibe de fuera (inyectada). Calcula el precio final de 100 euros con IVA general (21) y con IVA reducido (10).",
           solucion: `public class E02_AcopladoVsInyectado_Resuelto {
@@ -19506,7 +19506,7 @@ public class U01_Spring {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 InyeccionConstructor",
+          titulo: "E02 Inyeccion Constructor",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Inyecta un repositorio en un servicio por constructor.",
           solucion: `public class E02_InyeccionConstructor_Resuelto {
@@ -19537,7 +19537,7 @@ public class U01_Spring {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 BeanSingleton",
+          titulo: "E03 Bean Singleton",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Demuestra que el mismo bean se reutiliza (misma instancia).",
           solucion: `public class E03_BeanSingleton_Resuelto {
@@ -19553,7 +19553,7 @@ public class U01_Spring {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 InyeccionSetter",
+          titulo: "E03 Inyeccion Setter",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea la clase Informe con un Formateador opcional inyectado por setter. Sin formateador devuelve el texto tal cual; con formateador lo transforma a mayusculas.",
           solucion: `public class E03_InyeccionSetter_Resuelto {
@@ -19596,7 +19596,7 @@ public class U01_Spring {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 BeanNoRegistrado",
+          titulo: "E04 Bean No Registrado",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Detecta un bean ausente y muestra un mensaje claro.",
           solucion: `public class E04_BeanNoRegistrado_Resuelto {
@@ -19611,7 +19611,7 @@ public class U01_Spring {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 RegistrarYObtenerBean",
+          titulo: "E04 Registrar y Obtener Bean",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea un contenedor con un Map que registre beans por nombre y los devuelva con su tipo. Si el nombre no existe, debe lanzar IllegalStateException. Registra un bean Registro y pide uno que no existe.",
           solucion: `import java.util.HashMap;
@@ -19662,7 +19662,7 @@ public class E04_RegistrarYObtenerBean_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 BeanSingleton",
+          titulo: "E05 Bean Singleton",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Haz que el contenedor cree el bean la primera vez que se pide y reutilice la misma instancia despues. Comprueba con == y con un contador de instancias creadas.",
           solucion: `import java.util.function.Supplier;
@@ -19711,7 +19711,7 @@ public class E05_BeanSingleton_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 ServicioSaludo",
+          titulo: "E05 Servicio Saludo",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea un servicio de saludo y usalo desde main.",
           solucion: `public class E05_ServicioSaludo_Resuelto {
@@ -19747,7 +19747,7 @@ public class E05_BeanSingleton_Resuelto {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 RepasoUt8",
+          texto: "U01 Repaso Ut 8",
         },
         {
           kind: "p",
@@ -20076,7 +20076,7 @@ public class U01_RepasoUt8 {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 CapasManuales",
+          titulo: "E01 Capas Manuales",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Monta a mano una aplicacion por capas: RepositorioTareas guarda, ServicioTareas valida (no acepta textos vacios) y ControladorTareas muestra. Conecta las tres capas desde main con new, de dentro hacia fuera.",
           solucion: `import java.util.ArrayList;
@@ -20148,7 +20148,7 @@ public class E01_CapasManuales_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 ChecklistIoC",
+          titulo: "E01 Checklist Io C",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Imprime un checklist de IoC (3 puntos).",
           solucion: `public class E01_ChecklistIoC_Resuelto {
@@ -20164,7 +20164,7 @@ public class E01_CapasManuales_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 BajaLogica",
+          titulo: "E02 Baja Logica",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea un repositorio de clientes con baja logica: dar de baja no borra el cliente, lo marca como inactivo. Debe poder listar solo los activos y contar los inactivos.",
           solucion: `import java.util.ArrayList;
@@ -20252,7 +20252,7 @@ public class E02_BajaLogica_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 DiVsNew",
+          titulo: "E02 Di Vs New",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Contrasta DI frente a new directo.",
           solucion: `public class E02_DiVsNew_Resuelto {
@@ -20263,7 +20263,7 @@ public class E02_BajaLogica_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 CapaServicio",
+          titulo: "E03 Capa Servicio",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Servicio que solo orquesta (delega).",
           solucion: `public class E03_CapaServicio_Resuelto {
@@ -20288,7 +20288,7 @@ public class E02_BajaLogica_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 ReglasDeNegocio",
+          titulo: "E03 Reglas de Negocio",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea ServicioCuentas con saldo, ingresar y retirar. Ingresar y retirar deben rechazar importes menores o iguales que cero, y retirar tambien debe rechazar si no hay saldo. Usa IllegalArgumentException e IllegalStateException y captura los errores en main.",
           solucion: `public class E03_ReglasDeNegocio_Resuelto {
@@ -20343,7 +20343,7 @@ public class E02_BajaLogica_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 CapaRepositorio",
+          titulo: "E04 Capa Repositorio",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Repositorio en memoria con add/list.",
           solucion: `public class E04_CapaRepositorio_Resuelto {
@@ -20357,7 +20357,7 @@ public class E02_BajaLogica_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 LeerAnotacion",
+          titulo: "E04 Leer Anotacion",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea tu propia anotacion @Componente (visible en tiempo de ejecucion) y aplicala a dos de tres clases. Con reflexion, comprueba cual de las tres esta marcada.",
           solucion: `import java.lang.annotation.Retention;
@@ -20392,7 +20392,7 @@ public class E04_LeerAnotacion_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 CicloVidaBean",
+          titulo: "E05 Ciclo Vida Bean",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Simula create-use-destroy de un bean.",
           solucion: `public class E05_CicloVidaBean_Resuelto {
@@ -20403,7 +20403,7 @@ public class E04_LeerAnotacion_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 InstanciarPorReflexion",
+          titulo: "E05 Instanciar Por Reflexion",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea objetos sin usar new en el punto de uso: a partir de una Class<?> obten su constructor sin parametros y llama a newInstance. Hazlo con dos implementaciones de la interfaz Saludo.",
           solucion: `public class E05_InstanciarPorReflexion_Resuelto {
@@ -20459,7 +20459,7 @@ public class E04_LeerAnotacion_Resuelto {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 ProgramacionFuncional",
+          texto: "U01 Programacion Funcional",
         },
         {
           kind: "p",
@@ -20638,7 +20638,7 @@ public class U02_Lambda {
         },
         {
           kind: "h3",
-          texto: "U03 InterfacesFuncionales",
+          texto: "U03 Interfaces Funcionales",
         },
         {
           kind: "p",
@@ -20751,7 +20751,7 @@ public class U03_InterfacesFuncionales {
         },
         {
           kind: "h3",
-          texto: "U04 ReferenciasMetodo",
+          texto: "U04 Referencias Metodo",
         },
         {
           kind: "p",
@@ -21058,7 +21058,7 @@ public class U05_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 OrdenarPorLongitud",
+          titulo: "E01 Ordenar Por Longitud",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Completa el TODO en main: ordena la lista palabras de menor a mayor numero de\ncaracteres usando Collections.sort y una expresion lambda. Imprime el resultado.\nSalida esperada al ejecutar main:\n[pf, java, funcional, programacion]",
           solucion: `// ArrayList: coleccion que permite cambiar tamano y orden; necesaria para sort in-place.
@@ -21081,7 +21081,7 @@ public class E01_OrdenarPorLongitud_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 OrdenAlfabetico",
+          titulo: "E02 Orden Alfabetico",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Ordena la lista nombres alfabeticamente con Collections.sort y una lambda que use\ncompareTo. Imprime la lista resultante.\nSalida esperada al ejecutar main:\n[Ana, Luis, Marta, Zoe]",
           solucion: `// ArrayList: coleccion que permite cambiar tamano y orden; necesaria para sort in-place.
@@ -21104,7 +21104,7 @@ public class E02_OrdenAlfabetico_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 RunnableLambda",
+          titulo: "E03 Runnable Lambda",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea un Thread cuya tarea (Runnable lambda) imprima \"Hola desde lambda\". Arranca el\nhilo, espera con join e imprime el mensaje desde el hilo secundario.\nSalida esperada al ejecutar main:\nHola desde lambda",
           solucion: `public class E03_RunnableLambda_Resuelto {
@@ -21128,7 +21128,7 @@ public class E02_OrdenAlfabetico_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 RemoveIfPredicate",
+          titulo: "E04 Remove If Predicate",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Elimina de palabras todas las cadenas que empiecen por \"x\" (sin distinguir mayusculas).\nUsa removeIf con lambda e imprime lo que queda.\nSalida esperada al ejecutar main:\n[casa, sol]",
           solucion: `// ArrayList importada porque removeIf y sort modifican la lista original, no una copia.
@@ -21149,7 +21149,7 @@ public class E04_RemoveIfPredicate_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 MapFunctionLongitudes",
+          titulo: "E05 Map Function Longitudes",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Convierte cada palabra de la lista en su longitud (entero) usando stream, map y\ncollect. Imprime la lista de longitudes.\nSalida esperada al ejecutar main:\n[3, 12, 2]",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
@@ -21170,7 +21170,7 @@ public class E05_MapFunctionLongitudes_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 ForEachConsumer",
+          titulo: "E06 For Each Consumer",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Recorre nums e imprime cada numero con el prefijo \"N=\" usando forEach y lambda.\nSalida esperada al ejecutar main:\nN=3\nN=1\nN=4",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
@@ -21187,7 +21187,7 @@ public class E06_ForEachConsumer_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 SupplierMensaje",
+          titulo: "E07 Supplier Mensaje",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Define un Supplier<String> que devuelva \"Programacion funcional\", obten su\nvalor con get() e imprimelo.\nSalida esperada al ejecutar main:\nProgramacion funcional",
           solucion: `// Supplier<T> es SAM sin parametros: get() produce un valor cuando se invoca.
@@ -21204,7 +21204,7 @@ public class E07_SupplierMensaje_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 SamCalculadoraMultiplicar",
+          titulo: "E08 Sam Calculadora Multiplicar",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Completa la interfaz Calculadora y en main crea una instancia lambda que multiplique\ndos enteros. Imprime calcular(6, 7).\nSalida esperada al ejecutar main:\n42",
           solucion: `public class E08_SamCalculadoraMultiplicar_Resuelto {
@@ -21226,7 +21226,7 @@ public class E07_SupplierMensaje_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 SortNumerosDescendente",
+          titulo: "E09 Sort Numeros Descendente",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Ordena nums de mayor a menor con Collections.sort y lambda. Imprime el resultado.\nSalida esperada al ejecutar main:\n[10, 8, 3, 1]",
           solucion: `// ArrayList importada porque removeIf y sort modifican la lista original, no una copia.
@@ -21249,7 +21249,7 @@ public class E09_SortNumerosDescendente_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 SortIgnoreCase",
+          titulo: "E10 Sort Ignore Case",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Ordena ciudades ignorando mayusculas con Collections.sort y compareToIgnoreCase.\nImprime la lista.\nSalida esperada al ejecutar main:\n[Almeria, barcelona, cadiz]",
           solucion: `// ArrayList importada porque removeIf y sort modifican la lista original, no una copia.
@@ -21284,7 +21284,7 @@ public class E10_SortIgnoreCase_Resuelto {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 StreamsFundamentos",
+          texto: "U01 Streams Fundamentos",
         },
         {
           kind: "p",
@@ -21354,7 +21354,7 @@ public class U01_StreamsFundamentos {
         },
         {
           kind: "h3",
-          texto: "U02 StreamsGeneracion",
+          texto: "U02 Streams Generacion",
         },
         {
           kind: "p",
@@ -21407,7 +21407,7 @@ public class U02_StreamsGeneracion {
         },
         {
           kind: "h3",
-          texto: "U03 StreamsOperacionesIntermedias",
+          texto: "U03 Streams Operaciones Intermedias",
         },
         {
           kind: "p",
@@ -21468,7 +21468,7 @@ public class U03_StreamsOperacionesIntermedias {
         },
         {
           kind: "h3",
-          texto: "U04 StreamsPereza",
+          texto: "U04 Streams Pereza",
         },
         {
           kind: "p",
@@ -21514,7 +21514,7 @@ public class U04_StreamsPereza {
         },
         {
           kind: "h3",
-          texto: "U05 StreamsBusqueda",
+          texto: "U05 Streams Busqueda",
         },
         {
           kind: "p",
@@ -21575,7 +21575,7 @@ public class U05_StreamsBusqueda {
         },
         {
           kind: "h3",
-          texto: "U06 StreamsReduce",
+          texto: "U06 Streams Reduce",
         },
         {
           kind: "p",
@@ -21627,7 +21627,7 @@ public class U06_StreamsReduce {
         },
         {
           kind: "h3",
-          texto: "U07 StreamsParalelos",
+          texto: "U07 Streams Paralelos",
         },
         {
           kind: "p",
@@ -21739,7 +21739,7 @@ public class U08_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 NombresConJ",
+          titulo: "E01 Nombres Con J",
           dificultad: "Medio",
           enunciado: "OBJETIVO: A partir de nombres, obtiene con stream solo los que empiezan por J, ordenados\nalfabeticamente y en MAYUSCULAS. Imprime la lista resultante.\nSalida esperada al ejecutar main:\n[JACK, JANE, JOHN]",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
@@ -21768,7 +21768,7 @@ public class E01_NombresConJ_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 SumaParesMultiplicados",
+          titulo: "E02 Suma Pares Multiplicados",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Calcula la suma de todos los pares de listaNumeros, cada uno multiplicado por 10,\nusando stream. Imprime el resultado (2*10 + 4*10 + 6*10 + 8*10).\nSalida esperada al ejecutar main:\n200",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
@@ -21793,7 +21793,7 @@ public class E02_SumaParesMultiplicados_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 FlatMapCuadrados",
+          titulo: "E03 Flat Map Cuadrados",
           dificultad: "Medio",
           enunciado: "OBJETIVO: A partir de grupos (listas anidadas), aplana todos los enteros, eleva cada uno al\ncuadrado y recolecta en lista que debes imprimir.\nSalida esperada al ejecutar main:\n[1, 4, 9, 16, 25]",
           solucion: `// List y Collectors: estructura de datos y utilidades para cerrar pipelines stream.
@@ -21820,7 +21820,7 @@ public class E03_FlatMapCuadrados_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 CountMayorQueCinco",
+          titulo: "E04 Count Mayor Que Cinco",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Cuenta cuantos enteros de la lista son estrictamente mayores que 5 e imprime el total.\nSalida esperada al ejecutar main:\n3",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
@@ -21860,7 +21860,7 @@ public class E05_Distinct_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 LimitSkip",
+          titulo: "E06 Limit Skip",
           dificultad: "Medio",
           enunciado: "OBJETIVO: De la lista de seis numeros, salta los dos primeros, toma los tres siguientes e imprime\nese subconjunto.\nSalida esperada al ejecutar main:\n[30, 40, 50]",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
@@ -21881,7 +21881,7 @@ public class E06_LimitSkip_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 JoiningGuiones",
+          titulo: "E07 Joining Guiones",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Une las tres palabras con guion como separador e imprime la cadena (ej. uno-dos-tres).\nSalida esperada al ejecutar main:\nuno-dos-tres",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
@@ -21902,7 +21902,7 @@ public class E07_JoiningGuiones_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 FindFirst",
+          titulo: "E08 Find First",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Obtiene el primer entero mayor que 3 de la lista; si no hubiera ninguno usa -1. Imprime\nel valor.\nSalida esperada al ejecutar main:\n4",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
@@ -21923,7 +21923,7 @@ public class E08_FindFirst_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 AnyMatchAllMatch",
+          titulo: "E09 Any Match All Match",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Sobre la lista dada, imprime si todos son pares (allMatch) y si alguno es > 10\n(anyMatch).\nSalida esperada al ejecutar main:\ntrue\nfalse",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
@@ -21946,7 +21946,7 @@ public class E09_AnyMatchAllMatch_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 MapUpperAll",
+          titulo: "E10 Map Upper All",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Convierte todos los nombres a mayusculas con stream e imprime la nueva lista.\nSalida esperada al ejecutar main:\n[ANA, BOB, CARA]",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
@@ -22038,7 +22038,7 @@ public class U01_Optional {
         },
         {
           kind: "h3",
-          texto: "U02 ComposicionFuncional",
+          texto: "U02 Composicion Funcional",
         },
         {
           kind: "p",
@@ -22216,7 +22216,7 @@ public class U03_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 BuscarEmail",
+          titulo: "E01 Buscar Email",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Implementa buscarEmail(usuario): devuelve email si usuario es \"ana\", si no empty. En\nmain imprime orElse(\"sin email\") para \"ana\" y para un usuario inexistente.\nSalida esperada al ejecutar main:\nana@test.com\nsin email",
           solucion: `// Optional evita null explicito al modelar resultados de busqueda que pueden no existir.
@@ -22245,7 +22245,7 @@ public class E01_BuscarEmail_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 OrElse",
+          titulo: "E02 Or Else",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea Optional vacio, obtiene texto con orElse(\"defecto\") e imprimelo.\nSalida esperada al ejecutar main:\ndefecto",
           solucion: `// Clase Optional para encadenar map/filter/flatMap sin NullPointerException.
@@ -22264,7 +22264,7 @@ public class E02_OrElse_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 MapOptionalLength",
+          titulo: "E03 Map Optional Length",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Dado Optional con \"Java\", obtiene longitud con map u orElse 0 e imprime.\nSalida esperada al ejecutar main:\n4",
           solucion: `// Clase Optional para encadenar map/filter/flatMap sin NullPointerException.
@@ -22283,7 +22283,7 @@ public class E03_MapOptionalLength_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 FilterOptional",
+          titulo: "E04 Filter Optional",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Si la palabra tiene mas de 3 letras devuelvela; si no, imprime \"corta\" usando filter y\norElse.\nSalida esperada al ejecutar main:\ncorta",
           solucion: `// Clase Optional para encadenar map/filter/flatMap sin NullPointerException.
@@ -22302,7 +22302,7 @@ public class E04_FilterOptional_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 OfNullable",
+          titulo: "E05 Of Nullable",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Envuelve posible (null) con ofNullable, usa orElse(\"nulo\") e imprime.\nSalida esperada al ejecutar main:\nnulo",
           solucion: `// Clase Optional para encadenar map/filter/flatMap sin NullPointerException.
@@ -22321,7 +22321,7 @@ public class E05_OfNullable_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 AndThenCompose",
+          titulo: "E06 And Then Compose",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Define dup y masUno, compone con andThen, aplica a 5 e imprime (5*2+1=11).\nSalida esperada al ejecutar main:\n11",
           solucion: `// Function<T,R> transforma un valor en otro; base para compose, andThen y pipelines.
@@ -22342,7 +22342,7 @@ public class E06_AndThenCompose_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 PredicateAnd",
+          titulo: "E07 Predicate And",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea esPar y esGrande (>10), combina con and y prueba 12 y 7; imprime ambos booleanos.\nSalida esperada al ejecutar main:\ntrue\nfalse",
           solucion: `// Predicate<T> devuelve boolean; se usa en filter, removeIf y composicion con and/or.
@@ -22365,7 +22365,7 @@ public class E07_PredicateAnd_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 ComparatorThenComparing",
+          titulo: "E08 Comparator Then Comparing",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Ordena palabras primero por numero de letras y, a igual longitud, alfabeticamente.\nImprime la lista ordenada.\nSalida esperada al ejecutar main:\n[a, b, aa, cc]",
           solucion: `// ArrayList mutable: permite sort in-place y reordenar elementos en memoria.
@@ -22388,7 +22388,7 @@ public class E08_ComparatorThenComparing_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 FlatMapOptionalChain",
+          titulo: "E09 Flat Map Optional Chain",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Implementa obtenerEmail y dominioDe. En main obtiene dominio de \"ana\" (test.com) y de\nusuario inexistente (\"?\").\nSalida esperada al ejecutar main:\ntest.com\n?",
           solucion: `// Clase Optional para encadenar map/filter/flatMap sin NullPointerException.
@@ -22424,7 +22424,7 @@ public class E09_FlatMapOptionalChain_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 IfPresentOrElse",
+          titulo: "E10 If Present Or Else",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Con dato presente imprime \"Valor: PF\"; con empty imprime \"vacio\". Usa ifPresentOrElse\nen ambos casos.\nSalida esperada al ejecutar main:\nValor: PF\nvacio",
           solucion: `// Clase Optional para encadenar map/filter/flatMap sin NullPointerException.
@@ -22455,7 +22455,7 @@ public class E10_IfPresentOrElse_Resuelto {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 ParadigmaFuncional",
+          texto: "U01 Paradigma Funcional",
         },
         {
           kind: "p",
@@ -22497,7 +22497,7 @@ public class E10_IfPresentOrElse_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U02 FuncionesPurasyInmutabilidad",
+          texto: "U02 Funciones Purasy Inmutabilidad",
         },
         {
           kind: "p",
@@ -22566,7 +22566,7 @@ public class U02_FuncionesPurasyInmutabilidad {
         },
         {
           kind: "h3",
-          texto: "U03 TransparenciaReferencial",
+          texto: "U03 Transparencia Referencial",
         },
         {
           kind: "p",
@@ -22617,7 +22617,7 @@ public class U02_FuncionesPurasyInmutabilidad {
         },
         {
           kind: "h3",
-          texto: "U04 FuncionesOrdenSuperior",
+          texto: "U04 Funciones Orden Superior",
         },
         {
           kind: "p",
@@ -22718,7 +22718,7 @@ public class U05_Currificacion {
         },
         {
           kind: "h3",
-          texto: "U06 RecursionFuncional",
+          texto: "U06 Recursion Funcional",
         },
         {
           kind: "p",
@@ -22874,7 +22874,7 @@ public class U08_Repaso {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 CollectSinEfectosSecundarios",
+          titulo: "E01 Collect Sin Efectos Secundarios",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Pasa nombres a mayusculas con stream/collect (NO forEach con add externo). Imprime\nmayusculas y luego la lista original sin cambios.\nSalida esperada al ejecutar main:\n[ANA, BOB, CARLOS]\n[ana, bob, carlos]",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
@@ -22897,7 +22897,7 @@ public class E01_CollectSinEfectosSecundarios_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 FuncionPuraCuadrado",
+          titulo: "E02 Funcion Pura Cuadrado",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Implementa cuadrado(int) puro e imprime cuadrado(4) dos veces (debe salir 16 ambas).\nSalida esperada al ejecutar main:\n16\n16",
           solucion: `public class E02_FuncionPuraCuadrado_Resuelto {
@@ -22915,7 +22915,7 @@ public class E01_CollectSinEfectosSecundarios_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 ForEachMaloACollect",
+          titulo: "E03 For Each Malo a Collect",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Transforma src a mayusculas creando dst solo con map+collect (sin forEach que muta\ndst).\nSalida esperada al ejecutar main:\n[A, B]",
           solucion: `// ArrayList mutable: permite sort in-place y reordenar elementos en memoria.
@@ -22938,7 +22938,7 @@ public class E03_ForEachMaloACollect_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 ListOf",
+          titulo: "E04 List Of",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Crea lista fija con List.of, imprimela, intenta add(\"z\") y captura excepcion\nimprimiendo \"inmutable\".\nSalida esperada al ejecutar main:\n[x, y]\ninmutable",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
@@ -22957,7 +22957,7 @@ public class E04_ListOf_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 ReduceSumaStream",
+          titulo: "E05 Reduce Suma Stream",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Suma todos los enteros de la lista con reduce e imprime el total (1+2+3+4=10).\nSalida esperada al ejecutar main:\n10",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
@@ -22976,7 +22976,7 @@ public class E05_ReduceSumaStream_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 HofEsPar",
+          titulo: "E06 Hof Es Par",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Completa filtrarCon para filtrar lista segun predicado recibido. En main filtra pares\nde [1,2,3,4] e imprime [2, 4].\nSalida esperada al ejecutar main:\n[2, 4]",
           solucion: `// Predicate<T> devuelve boolean; se usa en filter, removeIf y composicion con and/or.
@@ -22998,7 +22998,7 @@ public class E06_HofEsPar_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 VariableFinalEnLambda",
+          titulo: "E07 Variable Final en Lambda",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Define base=10 y lambda x -> x + base; imprime applyAsInt(5). No reasignes base despues\nde crear la lambda.\nSalida esperada al ejecutar main:\n15",
           solucion: `// IntUnaryOperator recibe y devuelve int; util para lambdas numericas de un solo argumento.
@@ -23017,7 +23017,7 @@ public class E07_VariableFinalEnLambda_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 ImpuroVsPuroPrint",
+          titulo: "E08 Impuro Vs Puro Print",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Define impuroImprime (imprime x y lo devuelve) y puroDoble (return x*2). Llamalos con 3\ne imprime resultado de puroDoble.\nSalida esperada al ejecutar main:\n3\n6",
           solucion: `public class E08_ImpuroVsPuroPrint_Resuelto {
@@ -23037,7 +23037,7 @@ public class E07_VariableFinalEnLambda_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 CollectMayusculas",
+          titulo: "E09 Collect Mayusculas",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Convierte tags a mayusculas funcionalmente e imprime la nueva lista.\nSalida esperada al ejecutar main:\n[JAVA, PF]",
           solucion: `// Tipo List y factory List.of para crear secuencias fijas de elementos.
@@ -23058,7 +23058,7 @@ public class E09_CollectMayusculas_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 PredicateCompuesto",
+          titulo: "E10 Predicate Compuesto",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Filtra palabras con al menos 3 letras que empiecen por \"a\" usando predicado compuesto e\nimprime resultado.\nSalida esperada al ejecutar main:\n[ana, arte]",
           solucion: `// Tipo List y factory List.of para crear secuencias fijas de elementos.
@@ -23095,7 +23095,7 @@ public class E10_PredicateCompuesto_Resuelto {
       bloques: [
         {
           kind: "h3",
-          texto: "U01 RepasoProgramacionFuncional",
+          texto: "U01 Repaso Programacion Funcional",
         },
         {
           kind: "p",
@@ -23136,7 +23136,7 @@ public class E10_PredicateCompuesto_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E01 RepasoMixto",
+          titulo: "E01 Repaso Mixto",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Calcula suma de cuadrados de numeros mayores que 5 de la lista e imprime (6^2 + 8^2 +\n9^2 = 36+64+81=181).\nSalida esperada al ejecutar main:\n181",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
@@ -23155,7 +23155,7 @@ public class E01_RepasoMixto_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E02 LambdaSort",
+          titulo: "E02 Lambda Sort",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Ordena nums ascendente con Collections.sort y lambda; imprime [1, 5, 9].\nSalida esperada al ejecutar main:\n[1, 5, 9]",
           solucion: `// ArrayList mutable: permite sort in-place y reordenar elementos en memoria.
@@ -23178,7 +23178,7 @@ public class E02_LambdaSort_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E03 StreamCount",
+          titulo: "E03 Stream Count",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Cuenta palabras con al menos 5 caracteres e imprime (programacion cumple).\nSalida esperada al ejecutar main:\n1",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
@@ -23197,7 +23197,7 @@ public class E03_StreamCount_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E04 OptionalOrElse",
+          titulo: "E04 Optional Or Else",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Obtiene valor de Optional creado desde null con orElse \"NA\" e imprime.\nSalida esperada al ejecutar main:\nNA",
           solucion: `// Clase Optional para encadenar map/filter/flatMap sin NullPointerException.
@@ -23214,7 +23214,7 @@ public class E04_OptionalOrElse_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E05 DistinctSorted",
+          titulo: "E05 Distinct Sorted",
           dificultad: "Medio",
           enunciado: "OBJETIVO: De lista con repetidos obtiene unicos ordenados e imprime [1, 2, 3].\nSalida esperada al ejecutar main:\n[1, 2, 3]",
           solucion: `// Tipo List y factory List.of para crear secuencias fijas de elementos.
@@ -23235,7 +23235,7 @@ public class E05_DistinctSorted_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E06 ParallelStreamSum",
+          titulo: "E06 Parallel Stream Sum",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Introducir parallelStream para procesamiento concurrente simple; aqui reduce\nconmutativo suma enteros. Suma 1+2+3+4+5 con parallelStream reduce e imprime 15.\nSalida esperada al ejecutar main:\n15",
           solucion: `// List.of fabrica listas inmutables de solo lectura, seguras como fuente de datos de prueba.
@@ -23254,7 +23254,7 @@ public class E06_ParallelStreamSum_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E07 ComposeFunctions",
+          titulo: "E07 Compose Functions",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Define f y g, compone f.compose(g), aplica a 3 e imprime (3*2+1=7).\nSalida esperada al ejecutar main:\n7",
           solucion: `// Function<T,R> transforma un valor en otro; base para compose, andThen y pipelines.
@@ -23275,7 +23275,7 @@ public class E07_ComposeFunctions_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E08 PureCollect",
+          titulo: "E08 Pure Collect",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Generar lista duplicada funcionalmente sin mutar origen (map *2 + collect). Duplica\ncada elemento de orig con stream e imprime [4, 8].\nSalida esperada al ejecutar main:\n[4, 8]",
           solucion: `// Tipo List y factory List.of para crear secuencias fijas de elementos.
@@ -23296,7 +23296,7 @@ public class E08_PureCollect_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E09 RepasoFinalCombinado1",
+          titulo: "E09 Repaso Final Combinado 1",
           dificultad: "Medio",
           enunciado: "OBJETIVO: De items filtra cadenas de al menos 2 caracteres, pasa a mayusculas e imprime (ab y\ncde, no f).\nSalida esperada al ejecutar main:\n[AB, CDE]",
           solucion: `// Tipo List y factory List.of para crear secuencias fijas de elementos.
@@ -23317,7 +23317,7 @@ public class E09_RepasoFinalCombinado1_Resuelto {
         },
         {
           kind: "ejercicio",
-          titulo: "E10 RepasoFinalCombinado2",
+          titulo: "E10 Repaso Final Combinado 2",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Busca usuario \"car\" en lista (no existe -> \"?\"). Imprime usuario y longitud o 0 si no\nhay valor util.\nSalida esperada al ejecutar main:\n?\n0",
           solucion: `// Tipo List y factory List.of para crear secuencias fijas de elementos.
