@@ -8,8 +8,9 @@ Los PDF de centros quedan aquí para preparar clase; **no** se sirven en bloque 
 
 - [`java/`](java/) — Programación 0485, mapa EV1–EV3 (canon). Misma jerarquía que el módulo `java/` de [ClasesParticulares](https://github.com/Agu1406/ClasesParticulares).
 - [`python/`](python/) — RD 566/2024 + paridad pedagógica con Java (EV1–EV4). Misma jerarquía que el módulo `python/` del remoto histórico.
+- [`procesamientoparalelo/`](procesamientoparalelo/) — UNED 71023051, MPI en C (UT1–UT6). Misma jerarquía que el módulo `procesamientoparalelo/` del remoto histórico.
 
-Abre `java/` o `python/` en el IDE (`src` como Sources Root). Editas código, ves `ev1` / `ev2` / `ev3` (y `ev4` en Python), `teoria/`, `ejercicios/`, `practicas/` y PDF.
+Abre `java/`, `python/` o `procesamientoparalelo/` en el IDE (`src` como Sources Root). Editas código, ves unidades/subtemas, `teoria/`, `ejercicios/`, `practicas/` y PDF.
 
 ## Qué no va aquí
 
