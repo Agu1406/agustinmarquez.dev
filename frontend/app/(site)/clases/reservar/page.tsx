@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageIntro } from "../../../components/PageIntro";
+import { ContactCtaRow } from "../../../components/ContactCtaRow";
+import { HeroDiagonal } from "../../../components/HeroDiagonal";
 import { SiteBand } from "../../../components/SiteBand";
 import {
   getClase,
@@ -8,6 +9,7 @@ import {
   pathReserva,
 } from "../../../lib/clases";
 import { RESERVA_SEO, buildPageMetadata } from "../../../lib/seo";
+import { HERO_IMAGES } from "../../../lib/site";
 import { FichaReserva } from "../components/FichaReserva";
 
 type Props = {
@@ -28,51 +30,58 @@ export default async function ReservarPage({ searchParams }: Props) {
 
   return (
     <div className="s-clases-home">
-      <SiteBand labelledBy="titulo-reservar">
-        <PageIntro
-          items={
-            clase
-              ? [
-                  { label: "Clases", href: "/clases" },
-                  {
-                    label: clase.nombre,
-                    href: `/clases/${clase.slug}`,
-                  },
-                  { label: "Reservar" },
-                ]
-              : [
-                  { label: "Clases", href: "/clases" },
-                  { label: "Reservar" },
-                ]
-          }
-          titleId="titulo-reservar"
-          title={
-            clase
-              ? `Reservar clase de ${clase.nombre}`
-              : "Reservar clase de programación online"
-          }
-          leads={[
-            `Elige día y hora para tu clase particular${
-              clase ? ` de ${clase.nombre}` : " de programación"
-            } online en Madrid. La reserva se confirma al terminar el formulario.`,
-          ]}
-        >
-          {!clase && slug ? (
-            <p role="status" className="s-muted mt-4 text-base">
-              No hay una materia con el código «{slug}». Se usa la reserva
-              general.{" "}
-              <Link href={pathReserva()} className="s-link">
-                Quitar el parámetro
-              </Link>{" "}
-              o vuelve al{" "}
-              <Link href="/clases" className="s-link">
-                catálogo
-              </Link>
-              .
-            </p>
-          ) : null}
-        </PageIntro>
-      </SiteBand>
+      <HeroDiagonal
+        labelledBy="titulo-reservar"
+        image={HERO_IMAGES.reservar}
+        variant="ficha"
+        items={
+          clase
+            ? [
+                { label: "Clases", href: "/clases" },
+                {
+                  label: clase.nombre,
+                  href: `/clases/${clase.slug}`,
+                },
+                { label: "Reservar" },
+              ]
+            : [
+                { label: "Clases", href: "/clases" },
+                { label: "Reservar" },
+              ]
+        }
+        title={
+          clase
+            ? `Reservar clase de ${clase.nombre}`
+            : "Reservar clase de programación online"
+        }
+        leads={[
+          `Elige día y hora para tu clase particular${
+            clase ? ` de ${clase.nombre}` : " de programación"
+          } online en Madrid. La reserva se confirma al terminar el formulario.`,
+        ]}
+        cta={
+          <ContactCtaRow
+            primaryHref="/clases"
+            primaryLabel="Catálogo"
+            primaryInternal
+          />
+        }
+      >
+        {!clase && slug ? (
+          <p role="status" className="s-muted mt-4 text-base">
+            No hay una materia con el código «{slug}». Se usa la reserva
+            general.{" "}
+            <Link href={pathReserva()} className="s-link">
+              Quitar el parámetro
+            </Link>{" "}
+            o vuelve al{" "}
+            <Link href="/clases" className="s-link">
+              catálogo
+            </Link>
+            .
+          </p>
+        ) : null}
+      </HeroDiagonal>
 
       <SiteBand dark maxWidth="5xl" labelledBy="titulo-reserva-pagina">
         <FichaReserva

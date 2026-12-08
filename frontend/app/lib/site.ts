@@ -98,6 +98,35 @@ export const JAVA_HERO_IMAGE = {
   alt: "Portátil con editor de código abierto sobre un escritorio de madera",
 } as const;
 
+/**
+ * Heroes de landings (Pexels genéricos en `/heroes/`).
+ * `claseFicha` apunta al mismo archivo que `clasesHub`; `reservar` al de `contacto`.
+ */
+export const HERO_IMAGES = {
+  clasesHub: {
+    src: "/heroes/clases-hub.jpg",
+    alt: "Persona programando en un portátil con código en pantalla",
+  },
+  proceso: {
+    src: "/heroes/proceso.jpg",
+    alt: "Manos escribiendo código en un teclado frente a un monitor",
+  },
+  contacto: {
+    src: "/heroes/contacto.jpg",
+    alt: "Desarrollador trabajando con varios monitores de código",
+  },
+  /** Fichas `/clases/[asignatura]` distintas de Java (mismo archivo que hub). */
+  claseFicha: {
+    src: "/heroes/clases-hub.jpg",
+    alt: "Persona programando en un portátil con código en pantalla",
+  },
+  /** Reservar / ok / no-disponible (mismo archivo que contacto). */
+  reservar: {
+    src: "/heroes/contacto.jpg",
+    alt: "Desarrollador trabajando con varios monitores de código",
+  },
+} as const;
+
 /** Franja «Para quién» de `/clases/java` (Pexels / Mikhail Nilov). */
 export const JAVA_PARA_QUIEN_IMAGE = {
   src: "/clases/java/para-quien.jpg",

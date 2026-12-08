@@ -63,8 +63,9 @@ export default function AvisoLegal() {
         distribuidas bajo la licencia SIL Open Font License 1.1.
       </p>
       <p>
-        Fotografía de la franja «Para quién» en clases de Java: Mikhail Nilov
-        (Pexels), usada bajo la licencia de Pexels.
+        Fotografías de stock (Pexels), usadas bajo la licencia de Pexels:
+        franja «Para quién» en clases de Java, Mikhail Nilov; heroes de
+        landings (carpeta heroes), cottonbro y Fotios Photos.
       </p>
 
       <h2>Enlaces externos</h2>

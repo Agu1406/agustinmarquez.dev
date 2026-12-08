@@ -104,7 +104,11 @@ Detalle: `design/ia/navigation.md`.
 |-----|--------|----------|
 | Hero `HOME_HERO_IMAGE` → `/home/home.jpg` | Foto real (editor en modo oscuro); alt factual en `site.ts` | Uso en portfolio propio |
 | Capturas `proyecto-*-shot.webp` | Capturas de portadas de clientes | Uso en portfolio propio |
-| Hero Java `JAVA_HERO_IMAGE` → `/clases/java/hero-java.webp` | Logotipo Java negro sobre blanco (asset propio local) | Uso en ficha Java; hub sigue con OpenJDK SVG |
+| Hero Java `JAVA_HERO_IMAGE` → `/clases/java/hero-escritorio.jpg` | Foto escritorio con portátil/código | Ficha `/clases/java` |
+| `HERO_IMAGES.clasesHub` / `claseFicha` → `/heroes/clases-hub.jpg` | Pexels (cottonbro) | Hub `/clases` y fichas ≠ Java |
+| `HERO_IMAGES.proceso` → `/heroes/proceso.jpg` | Pexels (Fotios Photos) | `/proceso` |
+| `HERO_IMAGES.contacto` / `reservar` → `/heroes/contacto.jpg` | Pexels (Fotios Photos) | `/contacto` y reservar (+ ok / no-disponible) |
+| `JAVA_PARA_QUIEN_IMAGE` → `/clases/java/para-quien.jpg` | Pexels (Mikhail Nilov) | Franja «Para quién» Java |
 
 ## 10. Material de clases (repo)
 

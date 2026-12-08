@@ -1,7 +1,19 @@
 "use client";
 
-import Editor from "@monaco-editor/react";
-import { useCallback, useState } from "react";
+import Editor, { type OnMount } from "@monaco-editor/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  acotarFontSize,
+  guardarFontSize,
+  leerFontSize,
+  lineHeightFor,
+  MONACO_FONT_BASE,
+  MONACO_FONT_MAX,
+  MONACO_FONT_MIN,
+  MONACO_FONT_STEP,
+} from "./monacoFontSize";
+
+type MonacoStandalone = Parameters<OnMount>[0];
 
 const ESQUELETO_JAVA = `import java.util.Scanner;
 
@@ -34,6 +46,32 @@ export function JavaMonacoEditor() {
   const [estadoCopia, setEstadoCopia] = useState<"idle" | "ok" | "error">(
     "idle",
   );
+  const [fontSize, setFontSize] = useState(MONACO_FONT_BASE);
+  const lineHeight = lineHeightFor(fontSize);
+  const editorRef = useRef<MonacoStandalone | null>(null);
+
+  useEffect(() => {
+    setFontSize(leerFontSize());
+  }, []);
+
+  const onMount: OnMount = useCallback((editor) => {
+    editorRef.current = editor;
+    return () => {
+      editorRef.current = null;
+    };
+  }, []);
+
+  const cambiarFontSize = useCallback((delta: number) => {
+    setFontSize((prev) => {
+      const next = acotarFontSize(prev + delta);
+      guardarFontSize(next);
+      editorRef.current?.updateOptions({
+        fontSize: next,
+        lineHeight: lineHeightFor(next),
+      });
+      return next;
+    });
+  }, []);
 
   const copiar = useCallback(async () => {
     try {
@@ -59,6 +97,24 @@ export function JavaMonacoEditor() {
   return (
     <div>
       <div className="s-cta-row">
+        <button
+          type="button"
+          className="s-btn-secondary"
+          onClick={() => cambiarFontSize(-MONACO_FONT_STEP)}
+          disabled={fontSize <= MONACO_FONT_MIN}
+          aria-label="Reducir tamaño del código"
+        >
+          −
+        </button>
+        <button
+          type="button"
+          className="s-btn-secondary"
+          onClick={() => cambiarFontSize(MONACO_FONT_STEP)}
+          disabled={fontSize >= MONACO_FONT_MAX}
+          aria-label="Aumentar tamaño del código"
+        >
+          +
+        </button>
         <button type="button" className="s-btn" onClick={copiar}>
           Copiar código
         </button>
@@ -87,9 +143,11 @@ export function JavaMonacoEditor() {
           language="java"
           theme="vs-dark"
           value={codigo}
+          onMount={onMount}
           onChange={(value) => setCodigo(value ?? "")}
           options={{
-            fontSize: 14,
+            fontSize,
+            lineHeight,
             minimap: { enabled: false },
             scrollBeyondLastLine: false,
             wordWrap: "on",

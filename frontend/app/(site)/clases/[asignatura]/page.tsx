@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ConsultaForm } from "../../../components/ConsultaForm";
+import { ContactCtaRow } from "../../../components/ContactCtaRow";
+import { HeroDiagonal } from "../../../components/HeroDiagonal";
 import { IndexedLinkList } from "../../../components/IndexedLinkList";
 import { JsonLd } from "../../../components/JsonLd";
-import { PageIntro } from "../../../components/PageIntro";
 import { SiteBand } from "../../../components/SiteBand";
 import { FichaReserva } from "../components/FichaReserva";
 import { JavaAcciones } from "../components/JavaAcciones";
 import { JavaParaQuien } from "../components/JavaParaQuien";
 import { JavaTemario } from "../components/JavaTemario";
 import { TestForm } from "../components/TestForm";
-import { CLASES, getClase } from "../../../lib/clases";
+import { CLASES, getClase, pathReserva } from "../../../lib/clases";
 import {
   buildPageMetadata,
   claseJsonLd,
@@ -20,7 +19,7 @@ import {
   claseSeoPath,
   claseSeoTitle,
 } from "../../../lib/seo";
-import { JAVA_HERO_IMAGE } from "../../../lib/site";
+import { HERO_IMAGES, JAVA_HERO_IMAGE } from "../../../lib/site";
 import { gruposPorUnidad } from "../../../lib/teoria/grupos";
 import { getTemario } from "../../../lib/teoria";
 import type { TeoriaEvaluacion, TeoriaTema } from "../../../lib/teoria/types";
@@ -125,41 +124,32 @@ export default async function ClasePage({ params }: Props) {
     { label: "Clases", href: "/clases" },
     { label: clase.grupo },
   ] as const;
-  const leads = [
-    clase.descripcion,
-    ...(temario ? [temario.descripcion] : []),
-  ];
+  /** Un solo lead en el hero (tipografía/caja fijas); temario va en franjas. */
+  const heroLeads = [clase.descripcion];
 
   if (esJava) {
     return (
       <div className="s-clases-home">
         <JsonLd data={claseJsonLd(clase)} />
 
-        <section
-          aria-labelledby="titulo-clase-java"
-          className="s-band"
-        >
-          <div className="s-hero-diagonal s-hero-diagonal--ficha">
-            <div className="s-hero-diagonal__copy">
-              <PageIntro
-                items={crumbs}
-                titleId="titulo-clase-java"
-                title={`Clases de ${clase.nombre} online en Madrid`}
-                leads={leads}
-              />
-            </div>
-            <div className="s-hero-diagonal__media">
-              <Image
-                src={JAVA_HERO_IMAGE.src}
-                alt={JAVA_HERO_IMAGE.alt}
-                fill
-                priority
-                sizes="(max-width: 767px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
-        </section>
+        <HeroDiagonal
+          labelledBy="titulo-clase-java"
+          image={JAVA_HERO_IMAGE}
+          variant="ficha"
+          items={crumbs}
+          title={`Clases de ${clase.nombre} online en Madrid`}
+          leads={heroLeads}
+          cta={
+            <ContactCtaRow
+              primaryHref={pathReserva(clase)}
+              primaryLabel="Reservar"
+              primaryInternal
+              secondaryHref="#temario-java"
+              secondaryLabel="Ver temario"
+              secondaryExternal={false}
+            />
+          }
+        />
 
         <SiteBand dark maxWidth="5xl">
           <FichaReserva clase={clase} />
@@ -191,106 +181,120 @@ export default async function ClasePage({ params }: Props) {
   }
 
   return (
-    <div className="flex flex-col gap-12">
+    <div className="s-clases-home">
       <JsonLd data={claseJsonLd(clase)} />
 
-      <PageIntro
+      <HeroDiagonal
+        labelledBy="titulo-clase"
+        image={HERO_IMAGES.claseFicha}
+        variant="ficha"
         items={crumbs}
         title={`Clases de ${clase.nombre} online en Madrid`}
-        leads={leads}
-      >
-        {temario && banco.length > 0 ? (
-          <p className="mt-6 text-lg">
-            <Link
-              href={`/clases/${slug}/test?entrada=ayuda`}
-              className="s-link"
+        leads={heroLeads}
+        cta={
+          banco.length > 0 ? (
+            <ContactCtaRow
+              primaryHref={pathReserva(clase)}
+              primaryLabel="Reservar"
+              primaryInternal
+              secondaryHref={`/clases/${slug}/test?entrada=ayuda`}
+              secondaryLabel="Hacer test"
+              secondaryInternal
+              secondaryExternal={false}
+            />
+          ) : (
+            <ContactCtaRow
+              primaryHref={pathReserva(clase)}
+              primaryLabel="Reservar"
+              primaryInternal
+              secondaryHref="/clases#titulo-materias"
+              secondaryLabel="Ver materias"
+              secondaryInternal
+              secondaryExternal={false}
+            />
+          )
+        }
+      />
+
+      <SiteBand dark maxWidth="5xl">
+        <FichaReserva clase={clase} />
+      </SiteBand>
+
+      <SiteBand>
+        <div className="flex flex-col gap-12">
+          {grupos.map((grupo, grupoIndex) => (
+            <section
+              key={grupo.titulo}
+              aria-labelledby={`titulo-grupo-${grupoIndex}`}
             >
-              Test
-            </Link>
-            <span aria-hidden="true"> · </span>
-            <Link
-              href={`/clases/${slug}/test?entrada=examen`}
-              className="s-link"
-            >
-              Examen
-            </Link>
-          </p>
-        ) : null}
-      </PageIntro>
+              <h2
+                id={`titulo-grupo-${grupoIndex}`}
+                className="s-muted s-mono text-sm uppercase tracking-wider"
+              >
+                {grupo.titulo}
+              </h2>
+              <IndexedLinkList
+                items={grupo.temas.map((tema) => ({
+                  key: tema.slug,
+                  href: `/clases/${slug}/teoria/${tema.slug}`,
+                  indexLabel: String(tema.orden).padStart(2, "0"),
+                  title: tema.titulo,
+                  subtitle: unaLinea(tema.resumen),
+                  meta: `${tema.nivel} · ${tema.lecturaMin} min`,
+                }))}
+              />
+            </section>
+          ))}
 
-      <FichaReserva clase={clase} />
+          {clase.pdf && (
+            <section aria-labelledby="titulo-material">
+              <h2
+                id="titulo-material"
+                className="s-muted s-mono text-sm uppercase tracking-wider"
+              >
+                Material
+              </h2>
+              <p className="s-muted mt-3 max-w-xl">
+                El PDF trae el enunciado y las soluciones. En modo examen no lo
+                abras hasta terminar.
+              </p>
+              <p className="mt-4">
+                <a
+                  href={`/clases/${slug}/${clase.pdf.archivo}`}
+                  className="s-link text-lg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {clase.pdf.etiqueta}
+                  <span className="sr-only"> (se abre en una pestaña nueva)</span>
+                </a>
+              </p>
+            </section>
+          )}
 
-      {grupos.map((grupo, grupoIndex) => (
-        <section
-          key={grupo.titulo}
-          aria-labelledby={`titulo-grupo-${grupoIndex}`}
-        >
-          <h2
-            id={`titulo-grupo-${grupoIndex}`}
-            className="s-muted s-mono text-sm uppercase tracking-wider"
-          >
-            {grupo.titulo}
-          </h2>
-          <IndexedLinkList
-            items={grupo.temas.map((tema) => ({
-              key: tema.slug,
-              href: `/clases/${slug}/teoria/${tema.slug}`,
-              indexLabel: String(tema.orden).padStart(2, "0"),
-              title: tema.titulo,
-              subtitle: unaLinea(tema.resumen),
-              meta: `${tema.nivel} · ${tema.lecturaMin} min`,
-            }))}
-          />
-        </section>
-      ))}
+          {!temario && banco.length > 0 && (
+            <section aria-labelledby="titulo-test">
+              <h2
+                id="titulo-test"
+                className="s-muted s-mono text-sm uppercase tracking-wider"
+              >
+                Test
+              </h2>
+              <p className="s-muted mt-3 max-w-xl">
+                {conteo.teoria} de teoría y {conteo.practica} de práctica.
+                Respuesta múltiple.
+              </p>
+              <TestForm slug={slug} modoInicial="ayuda" />
+            </section>
+          )}
 
-      {clase.pdf && (
-        <section aria-labelledby="titulo-material">
-          <h2
-            id="titulo-material"
-            className="s-muted s-mono text-sm uppercase tracking-wider"
-          >
-            Material
-          </h2>
-          <p className="s-muted mt-3 max-w-xl">
-            El PDF trae el enunciado y las soluciones. En modo examen no lo
-            abras hasta terminar.
-          </p>
-          <p className="mt-4">
-            <a
-              href={`/clases/${slug}/${clase.pdf.archivo}`}
-              className="s-link text-lg"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {clase.pdf.etiqueta}
-              <span className="sr-only"> (se abre en una pestaña nueva)</span>
-            </a>
-          </p>
-        </section>
-      )}
-
-      {!temario && banco.length > 0 && (
-        <section aria-labelledby="titulo-test">
-          <h2
-            id="titulo-test"
-            className="s-muted s-mono text-sm uppercase tracking-wider"
-          >
-            Test
-          </h2>
-          <p className="s-muted mt-3 max-w-xl">
-            {conteo.teoria} de teoría y {conteo.practica} de práctica. Respuesta
-            múltiple.
-          </p>
-          <TestForm slug={slug} modoInicial="ayuda" />
-        </section>
-      )}
-
-      {!temario && banco.length === 0 && (
-        <p className="s-muted max-w-xl">
-          Esta URL ya está reservada. Todavía no hay preguntas publicadas.
-        </p>
-      )}
+          {!temario && banco.length === 0 && (
+            <p className="s-muted max-w-xl">
+              Esta URL ya está reservada. Todavía no hay preguntas publicadas.
+            </p>
+          )}
+        </div>
+      </SiteBand>
     </div>
   );
 }

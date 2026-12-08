@@ -388,6 +388,25 @@
   }
 }
 
+/* Landscape &lt;1024: sin sticky (~104 px) para ganar altura (p. ej. leer código) */
+@media (max-width: 1023px) and (orientation: landscape) {
+  .site-theme .s-sticky-cta {
+    display: none;
+  }
+
+  .site-theme .s-footer {
+    padding-bottom: 0;
+  }
+
+  .site-theme .s-ficha-reserva-ctas {
+    padding-bottom: 0;
+  }
+
+  .site-theme .s-hero-diagonal__copy {
+    padding-bottom: 3rem;
+  }
+}
+
 /* Portada y hub /clases: anula el padding vertical del main para franjas a tope */
 .site-theme .s-home,
 .site-theme .s-clases-home {
@@ -1537,12 +1556,15 @@
   }
 }
 
-/* Hero: móvil = imagen a sangre + texto encima; desktop = split diagonal */
+/* Hero: móvil = imagen a sangre + texto encima; desktop = split diagonal.
+   Altura fija (misma caja en todas las landings); el copy hace scroll si no cabe. */
 .site-theme .s-hero-diagonal {
   position: relative;
   display: block;
   gap: 0;
-  min-height: calc(100svh - 104px);
+  /* Tope px real; vh alto para que en laptops no gane un 68vh ≈ 520. */
+  height: min(100svh, 720px);
+  overflow: hidden;
   background: var(--s-surface);
   color: var(--s-on-dark);
 }
@@ -1594,11 +1616,41 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
   padding: 3rem 1.5rem;
   max-width: 36rem;
   margin-inline: auto;
   width: 100%;
   background: transparent;
+}
+
+/* Tipografía única en intros de landing (un lead, clamp). */
+.site-theme .s-hero-diagonal__copy .s-hero-intro > p.s-muted {
+  margin-top: 1.5rem;
+  max-width: 36rem;
+  font-size: 1.125rem;
+  line-height: 1.625;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
+.site-theme .s-hero-diagonal__copy .s-hero-intro > h1 {
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+@media (min-width: 768px) {
+  .site-theme .s-hero-diagonal__copy .s-hero-intro > h1 {
+    font-size: 3rem;
+  }
 }
 
 /* Hueco bajo el copy para no quedar bajo la sticky (~104 px; solo &lt;1024) */
@@ -1632,11 +1684,7 @@
   object-fit: cover;
 }
 
-/* Ficha asignatura: menos alto que el hero de portada */
-.site-theme .s-hero-diagonal--ficha {
-  min-height: min(70svh, 520px);
-}
-
+/* --ficha: velo/AA en móvil (altura ya unificada en .s-hero-diagonal) */
 @media (max-width: 767px) {
   .site-theme .s-hero-diagonal--ficha .s-hero-diagonal__media::after {
     background: rgba(24, 24, 26, 0.9);
@@ -1667,12 +1715,8 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: stretch;
-    min-height: min(72vh, 640px);
+    height: min(100vh, 720px);
     color: var(--s-text);
-  }
-
-  .site-theme .s-hero-diagonal--ficha {
-    min-height: min(56vh, 520px);
   }
 
   .site-theme .s-hero-diagonal .s-muted {
@@ -2195,6 +2239,20 @@
 .site-theme .s-monaco-vista-bar-btn[aria-pressed="true"] {
   background: #37373d;
   color: #ffffff;
+}
+
+@media (max-width: 480px) {
+  .site-theme .s-monaco-vista-bar {
+    flex-wrap: nowrap;
+  }
+
+  .site-theme .s-monaco-vista-bar-label {
+    display: none;
+  }
+
+  .site-theme .s-monaco-vista-bar-btn {
+    padding-inline: 0.4rem;
+  }
 }
 
 .site-theme .s-monaco-vista-icon {

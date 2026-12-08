@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ContactCtaRow } from "../components/ContactCtaRow";
+import { HeroDiagonal } from "../components/HeroDiagonal";
 import { HomePanel } from "../components/HomePanel";
 import { ProcesoStepIcon } from "../components/ProcesoStepIcon";
 import { ProcesoStepList } from "../components/ProcesoStepList";
@@ -29,61 +29,42 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function Home() {
+  const lead = (
+    <>
+      {HOME_SEO.lead.beforeProjects}
+      <a href={HOME_SEO.lead.projectsHref} className="s-link">
+        {HOME_SEO.lead.projectsLabel}
+      </a>
+      {HOME_SEO.lead.mid}
+      <Link href={HOME_SEO.lead.clasesHref} className="s-link">
+        {HOME_SEO.lead.clasesLabel}
+      </Link>
+      {HOME_SEO.lead.after}
+    </>
+  );
+
   return (
     <HomeMotion>
       <div className="s-home">
-        <section aria-labelledby="titulo" className="s-band">
-          <div className="s-hero-diagonal">
-            <div className="s-hero-diagonal__copy">
-              <p
-                data-home="brand"
-                className="s-mono text-xl font-bold tracking-tight md:text-2xl"
-              >
-                {SITE.name}
-              </p>
-              <h1
-                id="titulo"
-                data-home="title"
-                className="mt-5 text-4xl font-bold leading-[1.05] tracking-tight md:text-5xl lg:text-6xl"
-              >
-                {HOME_SEO.h1}
-              </h1>
-              <p
-                data-home="lead"
-                className="s-muted mt-6 text-lg leading-relaxed"
-              >
-                {HOME_SEO.lead.beforeProjects}
-                <a href={HOME_SEO.lead.projectsHref} className="s-link">
-                  {HOME_SEO.lead.projectsLabel}
-                </a>
-                {HOME_SEO.lead.mid}
-                <Link href={HOME_SEO.lead.clasesHref} className="s-link">
-                  {HOME_SEO.lead.clasesLabel}
-                </Link>
-                {HOME_SEO.lead.after}
-              </p>
-              <p className="s-muted mt-4 text-sm leading-relaxed">
-                {LEGAL.titular} · {legalLocalidad()} ·{" "}
-                <a href={`tel:${SITE.phoneTel}`} className="s-link">
-                  {SITE.phoneDisplay}
-                </a>
-              </p>
-              <div data-home="cta">
-                <ContactCtaRow className="mt-8" />
-              </div>
+        <HeroDiagonal
+          labelledBy="titulo"
+          image={HOME_HERO_IMAGE}
+          mediaAttrs={{ "data-home": "hero-media" }}
+          title={HOME_SEO.h1}
+          leads={[lead]}
+          cta={
+            <div data-home="cta">
+              <ContactCtaRow />
             </div>
-            <div className="s-hero-diagonal__media" data-home="hero-media">
-              <Image
-                src={HOME_HERO_IMAGE.src}
-                alt={HOME_HERO_IMAGE.alt}
-                fill
-                priority
-                sizes="(max-width: 767px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
-        </section>
+          }
+        >
+          <p className="s-muted mt-4 text-sm leading-relaxed">
+            {legalLocalidad()} ·{" "}
+            <a href={`tel:${SITE.phoneTel}`} className="s-link">
+              {SITE.phoneDisplay}
+            </a>
+          </p>
+        </HeroDiagonal>
 
         <SiteBand
           id="servicios"

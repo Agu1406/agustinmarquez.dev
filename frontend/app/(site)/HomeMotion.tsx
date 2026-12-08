@@ -17,10 +17,13 @@ export function HomeMotion({ children }: { children: ReactNode }) {
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
-      tl.from("[data-home='brand']", { y: 14, duration: 0.45 }, 0);
-      tl.from("[data-home='title']", { y: 22, duration: 0.65 }, 0.05);
-      tl.from("[data-home='lead']", { y: 14, duration: 0.5 }, 0.15);
-      tl.from("[data-home='cta']", { y: 10, duration: 0.4 }, 0.22);
+      tl.from(".s-home .s-hero-diagonal__copy h1", { y: 22, duration: 0.65 }, 0);
+      tl.from(
+        ".s-home .s-hero-diagonal__copy .s-muted",
+        { y: 14, duration: 0.5 },
+        0.08,
+      );
+      tl.from("[data-home='cta']", { y: 10, duration: 0.4 }, 0.18);
       tl.from(
         "[data-home='hero-media']",
         { opacity: 0.35, duration: 0.55 },

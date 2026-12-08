@@ -34,10 +34,11 @@ export type Clase = {
   evento?: string;
 };
 
-/** Copy del hero de /clases (SEO + bio). */
+/** Copy del hero de /clases (SEO / keywords; bio en Sobre). */
 export const CLASES_HUB = {
   title: "Clases de programación online en Madrid",
-  description: `Me llamo ${LEGAL.titular}. Cursé DAW, DAM e Ingeniería Industrial y doy clases particulares online desde Madrid. Trabajo temario de Grado Superior y universitario: lenguajes, móvil, bases de datos, materias de apoyo y TFG. Java tiene apuntes, tests y práctica publicados; en el resto, lo que haya en cada ficha. Pulsa Reservar en la asignatura (o en TFG si es proyecto); los logos solo identifican. Si no ves tu materia exacta, usa TFG o la más cercana.`,
+  description:
+    "Clases particulares de programación online desde Madrid: Grado Superior, universidad y TFG. Lenguajes, móvil, bases de datos y materias de apoyo. Java trae apuntes, tests y práctica; el resto según cada ficha. Reserva en la asignatura (o TFG). Si no ves la tuya, elige TFG o la más cercana.",
   metaDescription: `Clases particulares de programación online en Madrid (España): Grado Superior, universitario y TFG. Apuntes, tests y reserva con ${LEGAL.titular}.`,
 } as const;
 

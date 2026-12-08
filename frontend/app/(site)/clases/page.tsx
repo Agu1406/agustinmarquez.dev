@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ContactCtaRow } from "../../components/ContactCtaRow";
+import { HeroDiagonal } from "../../components/HeroDiagonal";
 import { JsonLd } from "../../components/JsonLd";
-import { PageIntro } from "../../components/PageIntro";
 import { SiteBand } from "../../components/SiteBand";
 import { ClasesCatalogoGrid } from "./components/ClasesCatalogoGrid";
 import { CLASES_FAQ, CLASES_HUB } from "../../lib/clases";
 import { buildPageMetadata, clasesFaqJsonLd } from "../../lib/seo";
+import { HERO_IMAGES } from "../../lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: CLASES_HUB.title,
@@ -19,23 +21,22 @@ export default function ClasesIndex() {
     <div className="s-clases-home">
       <JsonLd data={clasesFaqJsonLd()} />
 
-      <SiteBand labelledBy="titulo-clases">
-        <PageIntro
-          titleId="titulo-clases"
-          title={CLASES_HUB.title}
-          leads={[CLASES_HUB.description]}
-        >
-          <p className="s-muted mt-4 text-base">
-            <a href="#faq" className="s-link">
-              Preguntas frecuentes
-            </a>
-            <span aria-hidden="true"> · </span>
-            <a href="#titulo-materias" className="s-link">
-              Ver materias
-            </a>
-          </p>
-        </PageIntro>
-      </SiteBand>
+      <HeroDiagonal
+        labelledBy="titulo-clases"
+        image={HERO_IMAGES.clasesHub}
+        variant="ficha"
+        title={CLASES_HUB.title}
+        leads={[CLASES_HUB.description]}
+        cta={
+          <ContactCtaRow
+            primaryHref="#titulo-materias"
+            primaryLabel="Ver materias"
+            secondaryHref="#faq"
+            secondaryLabel="Preguntas frecuentes"
+            secondaryExternal={false}
+          />
+        }
+      />
 
       <ClasesCatalogoGrid />
 

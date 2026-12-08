@@ -8,20 +8,65 @@ type Props = {
   primaryLabel?: string;
   /** Si true, el primario usa next/link (ruta interna). */
   primaryInternal?: boolean;
+  /**
+   * Destino del secundario. Por defecto WhatsApp.
+   * Ignorado si `hideSecondary`.
+   */
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  secondaryInternal?: boolean;
+  /** Si true, abre el secundario en pestaña nueva (p. ej. WhatsApp). */
+  secondaryExternal?: boolean;
+  /** Oculta el botón secundario por completo. */
+  hideSecondary?: boolean;
+  /** @deprecated Usa `hideSecondary`. */
   hideWhatsApp?: boolean;
 };
 
 /**
- * Fila CTA correo (o enlace interno) + WhatsApp con a11y del teléfono.
+ * Fila CTA primario + secundario (por defecto correo + WhatsApp).
  */
 export function ContactCtaRow({
   className,
   primaryHref = `mailto:${SITE.email}`,
   primaryLabel = "¡Enviar un correo!",
   primaryInternal = false,
+  secondaryHref = SITE.whatsappUrl,
+  secondaryLabel = "WhatsApp",
+  secondaryInternal = false,
+  secondaryExternal = secondaryHref === SITE.whatsappUrl,
+  hideSecondary = false,
   hideWhatsApp = false,
 }: Props) {
   const rowClass = ["s-cta-row", className].filter(Boolean).join(" ");
+  const showSecondary = !(hideSecondary || hideWhatsApp);
+  const secondaryIsWhatsApp = secondaryHref === SITE.whatsappUrl;
+
+  const secondary = showSecondary ? (
+    secondaryInternal ? (
+      <Link href={secondaryHref} className="s-btn-secondary">
+        {secondaryLabel}
+      </Link>
+    ) : (
+      <a
+        href={secondaryHref}
+        className="s-btn-secondary"
+        {...(secondaryExternal
+          ? { target: "_blank", rel: "noopener noreferrer" }
+          : {})}
+      >
+        {secondaryLabel}
+        {secondaryIsWhatsApp ? (
+          <span className="sr-only">
+            {" "}
+            ({SITE.phoneDisplay}, se abre en una pestaña nueva)
+          </span>
+        ) : secondaryExternal ? (
+          <span className="sr-only"> (se abre en una pestaña nueva)</span>
+        ) : null}
+      </a>
+    )
+  ) : null;
 
   return (
     <div className={rowClass}>
@@ -34,20 +79,7 @@ export function ContactCtaRow({
           {primaryLabel}
         </a>
       )}
-      {hideWhatsApp ? null : (
-        <a
-          href={SITE.whatsappUrl}
-          className="s-btn-secondary"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          WhatsApp
-          <span className="sr-only">
-            {" "}
-            ({SITE.phoneDisplay}, se abre en una pestaña nueva)
-          </span>
-        </a>
-      )}
+      {secondary}
     </div>
   );
 }

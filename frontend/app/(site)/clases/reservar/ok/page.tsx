@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { ContactCtaRow } from "../../../../components/ContactCtaRow";
-import { PageIntro } from "../../../../components/PageIntro";
+import { HeroDiagonal } from "../../../../components/HeroDiagonal";
 import { SiteAviso } from "../../../../components/SiteAviso";
 import { SiteBand } from "../../../../components/SiteBand";
 import { RESERVA_POLITICA, pathReserva } from "../../../../lib/clases";
 import { buildPageMetadata } from "../../../../lib/seo";
-import { CAL } from "../../../../lib/site";
+import { CAL, HERO_IMAGES } from "../../../../lib/site";
 
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -61,25 +61,32 @@ export default async function ReservaOkPage({ searchParams }: Props) {
 
   return (
     <div className="s-clases-home">
-      <SiteBand labelledBy="titulo-reserva-ok">
-        <PageIntro
-          items={[
-            { label: "Clases", href: "/clases" },
-            { label: "Reservar", href: pathReserva() },
-            { label: "Confirmada" },
-          ]}
-          titleId="titulo-reserva-ok"
-          title="Reserva confirmada"
-          leads={[lead]}
-        >
-          {cuando ? (
-            <p className="mt-4 text-lg leading-relaxed">
-              Cuando: <span className="font-semibold">{cuando}</span> (hora de
-              Madrid).
-            </p>
-          ) : null}
-        </PageIntro>
-      </SiteBand>
+      <HeroDiagonal
+        labelledBy="titulo-reserva-ok"
+        image={HERO_IMAGES.reservar}
+        variant="ficha"
+        items={[
+          { label: "Clases", href: "/clases" },
+          { label: "Reservar", href: pathReserva() },
+          { label: "Confirmada" },
+        ]}
+        title="Reserva confirmada"
+        leads={[lead]}
+        cta={
+          <ContactCtaRow
+            primaryHref="/clases"
+            primaryLabel="Volver a clases"
+            primaryInternal
+          />
+        }
+      >
+        {cuando ? (
+          <p className="mt-4 text-lg leading-relaxed">
+            Cuando: <span className="font-semibold">{cuando}</span> (hora de
+            Madrid).
+          </p>
+        ) : null}
+      </HeroDiagonal>
 
       <SiteBand dark labelledBy="titulo-reserva-ok-aviso">
         <h2 id="titulo-reserva-ok-aviso" className="sr-only">
@@ -89,12 +96,6 @@ export default async function ReservaOkPage({ searchParams }: Props) {
           <p>{RESERVA_POLITICA.medianoche}</p>
           <p>{RESERVA_POLITICA.duracion}</p>
         </SiteAviso>
-        <ContactCtaRow
-          className="mt-8"
-          primaryHref="/clases"
-          primaryLabel="Volver a clases"
-          primaryInternal
-        />
       </SiteBand>
     </div>
   );

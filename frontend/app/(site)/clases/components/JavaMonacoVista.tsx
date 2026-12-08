@@ -1,7 +1,19 @@
 "use client";
 
 import Editor, { type OnMount } from "@monaco-editor/react";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  acotarFontSize,
+  guardarFontSize,
+  leerFontSize,
+  lineHeightFor,
+  MONACO_FONT_BASE,
+  MONACO_FONT_MAX,
+  MONACO_FONT_MIN,
+  MONACO_FONT_STEP,
+} from "./monacoFontSize";
+
+type MonacoStandalone = Parameters<OnMount>[0];
 
 type Alternativa = {
   nombre: string;
@@ -19,14 +31,12 @@ type Props = {
   alternativa?: Alternativa;
 };
 
-const FONT_SIZE = 14;
-const LINE_HEIGHT = 19;
 const PAD_Y = 24;
 const MIN_HEIGHT_PX = 128;
 
-function estimarAltura(fuente: string): number {
+function estimarAltura(fuente: string, lineHeight: number): number {
   const lineas = Math.max(fuente.split("\n").length, 4);
-  const contenido = lineas * LINE_HEIGHT + PAD_Y;
+  const contenido = lineas * lineHeight + PAD_Y;
   const maxVh =
     typeof window !== "undefined" ? window.innerHeight * 0.9 : 900;
   return Math.min(Math.max(contenido, MIN_HEIGHT_PX), maxVh);
@@ -124,7 +134,7 @@ function IconoRestaurar() {
 }
 
 /**
- * Monaco Java incrustado. Barra inferior tipo VS Code; fold; restaurar.
+ * Monaco Java incrustado. Barra inferior tipo VS Code; fold; restaurar; zoom.
  * Con `alternativa`, un botón cicla pendiente ↔ solución con borradores separados.
  */
 export function JavaMonacoVista({
@@ -136,12 +146,21 @@ export function JavaMonacoVista({
   const [vista, setVista] = useState<"base" | "alternativa">("base");
   const [borradorBase, setBorradorBase] = useState(codigo);
   const [borradorAlt, setBorradorAlt] = useState(alternativa?.codigo ?? "");
-  const [alturaPx, setAlturaPx] = useState(() => estimarAltura(codigo));
+  const [fontSize, setFontSize] = useState(MONACO_FONT_BASE);
+  const lineHeight = lineHeightFor(fontSize);
+  const [alturaPx, setAlturaPx] = useState(() =>
+    estimarAltura(codigo, lineHeightFor(MONACO_FONT_BASE)),
+  );
   const [estadoCopia, setEstadoCopia] = useState<"idle" | "ok" | "error">(
     "idle",
   );
   const [codigoBaseVisto, setCodigoBaseVisto] = useState(codigo);
   const [codigoAltVisto, setCodigoAltVisto] = useState(alternativa?.codigo);
+  const editorRef = useRef<MonacoStandalone | null>(null);
+
+  useEffect(() => {
+    setFontSize(leerFontSize());
+  }, []);
 
   const codigoAlt = alternativa?.codigo;
 
@@ -149,7 +168,7 @@ export function JavaMonacoVista({
   if (codigo !== codigoBaseVisto) {
     setCodigoBaseVisto(codigo);
     setBorradorBase(codigo);
-    if (vista === "base") setAlturaPx(estimarAltura(codigo));
+    if (vista === "base") setAlturaPx(estimarAltura(codigo, lineHeight));
   }
   if (codigoAlt !== codigoAltVisto) {
     setCodigoAltVisto(codigoAlt);
@@ -158,7 +177,9 @@ export function JavaMonacoVista({
       setBorradorAlt("");
     } else {
       setBorradorAlt(codigoAlt);
-      if (vista === "alternativa") setAlturaPx(estimarAltura(codigoAlt));
+      if (vista === "alternativa") {
+        setAlturaPx(estimarAltura(codigoAlt, lineHeight));
+      }
     }
   }
 
@@ -184,6 +205,7 @@ export function JavaMonacoVista({
 
   const onMount: OnMount = useCallback(
     (editor) => {
+      editorRef.current = editor;
       const plegarComentarios = () => {
         const action = editor.getAction("editor.foldAllBlockComments");
         void action?.run();
@@ -205,9 +227,50 @@ export function JavaMonacoVista({
 
       return () => {
         disp.dispose();
+        editorRef.current = null;
       };
     },
     [ajustarAltura],
+  );
+
+  const cambiarFontSize = useCallback(
+    (delta: number) => {
+      setFontSize((prev) => {
+        const next = acotarFontSize(prev + delta);
+        guardarFontSize(next);
+        const lh = lineHeightFor(next);
+        editorRef.current?.updateOptions({
+          fontSize: next,
+          lineHeight: lh,
+        });
+        const fuente =
+          vista === "alternativa" && alternativa
+            ? readOnly
+              ? alternativa.codigo
+              : borradorAlt
+            : readOnly
+              ? codigo
+              : borradorBase;
+        window.setTimeout(() => {
+          const ed = editorRef.current;
+          if (ed) {
+            ajustarAltura(ed.getContentHeight());
+          } else {
+            setAlturaPx(estimarAltura(fuente, lh));
+          }
+        }, 0);
+        return next;
+      });
+    },
+    [
+      alternativa,
+      ajustarAltura,
+      borradorAlt,
+      borradorBase,
+      codigo,
+      readOnly,
+      vista,
+    ],
   );
 
   const copiar = useCallback(async () => {
@@ -234,12 +297,12 @@ export function JavaMonacoVista({
   const restaurar = useCallback(() => {
     if (vista === "alternativa" && alternativa) {
       setBorradorAlt(alternativa.codigo);
-      setAlturaPx(estimarAltura(alternativa.codigo));
+      setAlturaPx(estimarAltura(alternativa.codigo, lineHeight));
       return;
     }
     setBorradorBase(codigo);
-    setAlturaPx(estimarAltura(codigo));
-  }, [vista, alternativa, codigo]);
+    setAlturaPx(estimarAltura(codigo, lineHeight));
+  }, [vista, alternativa, codigo, lineHeight]);
 
   const alternarVista = useCallback(() => {
     if (!alternativa) return;
@@ -249,10 +312,10 @@ export function JavaMonacoVista({
         next === "alternativa" ? alternativa.codigo : codigo;
       const borrador =
         next === "alternativa" ? borradorAlt : borradorBase;
-      setAlturaPx(estimarAltura(readOnly ? fuente : borrador));
+      setAlturaPx(estimarAltura(readOnly ? fuente : borrador, lineHeight));
       return next;
     });
-  }, [alternativa, codigo, borradorAlt, borradorBase, readOnly]);
+  }, [alternativa, codigo, borradorAlt, borradorBase, readOnly, lineHeight]);
 
   const etiquetaToggle =
     vista === "alternativa" ? "Pendiente" : (alternativa?.etiqueta ?? "Solución");
@@ -291,8 +354,8 @@ export function JavaMonacoVista({
             }
             options={{
               readOnly,
-              fontSize: FONT_SIZE,
-              lineHeight: LINE_HEIGHT,
+              fontSize,
+              lineHeight,
               minimap: { enabled: false },
               scrollBeyondLastLine: false,
               wordWrap: "on",
@@ -312,18 +375,38 @@ export function JavaMonacoVista({
           <button
             type="button"
             className="s-monaco-vista-bar-btn"
+            onClick={() => cambiarFontSize(-MONACO_FONT_STEP)}
+            disabled={fontSize <= MONACO_FONT_MIN}
+            aria-label="Reducir tamaño del código"
+          >
+            <span aria-hidden>−</span>
+          </button>
+          <button
+            type="button"
+            className="s-monaco-vista-bar-btn"
+            onClick={() => cambiarFontSize(MONACO_FONT_STEP)}
+            disabled={fontSize >= MONACO_FONT_MAX}
+            aria-label="Aumentar tamaño del código"
+          >
+            <span aria-hidden>+</span>
+          </button>
+          <button
+            type="button"
+            className="s-monaco-vista-bar-btn"
             onClick={copiar}
+            aria-label="Copiar"
           >
             <IconoCopiar />
-            <span>Copiar</span>
+            <span className="s-monaco-vista-bar-label">Copiar</span>
           </button>
           <button
             type="button"
             className="s-monaco-vista-bar-btn"
             onClick={descargar}
+            aria-label="Descargar"
           >
             <IconoDescargar />
-            <span>Descargar</span>
+            <span className="s-monaco-vista-bar-label">Descargar</span>
           </button>
           {!readOnly ? (
             <button
@@ -331,9 +414,10 @@ export function JavaMonacoVista({
               className="s-monaco-vista-bar-btn"
               onClick={restaurar}
               disabled={!modificado}
+              aria-label="Restaurar"
             >
               <IconoRestaurar />
-              <span>Restaurar</span>
+              <span className="s-monaco-vista-bar-label">Restaurar</span>
             </button>
           ) : null}
           {alternativa ? (
@@ -342,6 +426,7 @@ export function JavaMonacoVista({
               className="s-monaco-vista-bar-btn"
               onClick={alternarVista}
               aria-pressed={mostrandoAlternativa}
+              aria-label={etiquetaToggle}
             >
               <span>{etiquetaToggle}</span>
             </button>

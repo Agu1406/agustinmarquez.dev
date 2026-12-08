@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { ContactCtaRow } from "../../components/ContactCtaRow";
-import { PageIntro } from "../../components/PageIntro";
+import { HeroDiagonal } from "../../components/HeroDiagonal";
 import { ProcesoStepIcon } from "../../components/ProcesoStepIcon";
 import { ProcesoStepList } from "../../components/ProcesoStepList";
 import { SiteBand } from "../../components/SiteBand";
 import { PROCESO_SEO, buildPageMetadata } from "../../lib/seo";
-import { HOME_PROCESO } from "../../lib/site";
+import { HERO_IMAGES, HOME_PROCESO } from "../../lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PROCESO_SEO.title,
@@ -16,17 +16,18 @@ export const metadata: Metadata = buildPageMetadata({
 export default function ProcesoPage() {
   return (
     <div className="s-clases-home">
-      <SiteBand labelledBy="titulo-proceso-page">
-        <PageIntro
-          items={[
-            { label: "Inicio", href: "/" },
-            { label: "Proceso" },
-          ]}
-          titleId="titulo-proceso-page"
-          title={HOME_PROCESO.title}
-          leads={[HOME_PROCESO.lead]}
-        />
-      </SiteBand>
+      <HeroDiagonal
+        labelledBy="titulo-proceso-page"
+        image={HERO_IMAGES.proceso}
+        variant="ficha"
+        items={[
+          { label: "Inicio", href: "/" },
+          { label: "Proceso" },
+        ]}
+        title={HOME_PROCESO.title}
+        leads={[HOME_PROCESO.lead]}
+        cta={<ContactCtaRow />}
+      />
 
       <SiteBand dark labelledBy="titulo-pasos-proceso">
         <h2
