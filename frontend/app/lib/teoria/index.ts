@@ -1,10 +1,14 @@
 import { temarioC } from "./temarios/c";
+import { temarioCpp } from "./temarios/cpp";
 import { temarioJava } from "./temarios/java";
+import { temarioPython } from "./temarios/python";
 import type { TeoriaTemario, TeoriaTema } from "./types";
 
 const TEMARIOS: Record<string, TeoriaTemario> = {
   c: temarioC,
+  cpp: temarioCpp,
   java: temarioJava,
+  python: temarioPython,
 };
 
 export function getTemario(slug: string): TeoriaTemario | undefined {

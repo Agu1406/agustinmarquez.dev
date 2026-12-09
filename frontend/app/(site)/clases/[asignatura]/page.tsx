@@ -106,6 +106,7 @@ export default async function ClasePage({ params }: Props) {
         ]
       : [];
   const practicaHeadingId = `titulo-practica-${slug}`;
+  /* Java tiene fotos propias; resto de fichas (cpp, python, …) usan el hero compartido. */
   const heroImage = slug === "java" ? JAVA_HERO_IMAGE : HERO_IMAGES.claseFicha;
   const paraQuienImage =
     slug === "java" ? JAVA_PARA_QUIEN_IMAGE : HERO_IMAGES.claseFicha;

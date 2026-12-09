@@ -13,6 +13,24 @@ ENV/
 material/java/build-stub-check/
 material/java/**/*.class
 
+# Material C++: builds VS / g++
+material/cpp/**/.vs/
+material/cpp/**/x64/
+material/cpp/**/Debug/
+material/cpp/**/Release/
+material/cpp/**/*.obj
+material/cpp/**/*.o
+material/cpp/**/*.exe
+material/cpp/**/*.dll
+material/cpp/**/*.lib
+material/cpp/**/*.pdb
+material/cpp/**/*.ilk
+material/cpp/**/*.idb
+material/cpp/**/*.tlog
+material/cpp/**/*.vsidx
+material/cpp/**/*.zip
+material/cpp/**/*.mp4
+
 # Editables and non finished materials (psd for example)
 *.krt
 *.psd

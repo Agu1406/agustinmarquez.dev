@@ -1,11 +1,15 @@
 import { c } from "./c";
+import { cpp } from "./cpp";
 import { java } from "./java";
 import { laboratorioInformatica } from "./laboratorio-informatica";
+import { python } from "./python";
 import type { Pregunta, PreguntaTipo, TestAlcance } from "./types";
 
 const BANCOS: Record<string, readonly Pregunta[]> = {
   c,
+  cpp,
   java,
+  python,
   "laboratorio-informatica": laboratorioInformatica,
 };
 

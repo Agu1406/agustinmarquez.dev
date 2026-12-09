@@ -116,9 +116,10 @@ Detalle: `design/ia/navigation.md`.
 |-----|--------|--------|
 | Trabajo docente Java (EV1–EV3) | `material/java/` | Misma jerarquía que ClasesParticulares; código + PDF de prácticas; sin zip/mp4 |
 | Trabajo docente Python (EV1–EV4) | `material/python/` | RD 566/2024; espejo de carpetas con Java; sin zip/mp4 ni `__pycache__` |
+| Trabajo docente C++ (EV1–EV4) | `material/cpp/` | Espejo Java/Python; STL / iostream; UAX en `madrid/`; sin zip/mp4 ni builds |
 | Trabajo docente Procesamiento Paralelo (UNED / MPI) | `material/procesamientoparalelo/` | UT1–UT6; código C + PDF UNED; sin zip/mp4 |
-| Teoría publicada | `frontend/app/lib/teoria/temarios/java.ts` | Destilado; regenerar con `node scripts/material-to-teoria-java.mjs` desde `frontend/` |
-| Tests Java | `frontend/app/lib/tests/java.ts` | `noindex` en `/clases/java/test` |
+| Teoría publicada | `frontend/app/lib/teoria/temarios/{java,cpp,python,c}.ts` | Java: destilado generado; cpp/python: mapa UT manual (flagship); regenerar Java con `material-to-teoria-java.mjs` |
+| Tests | `frontend/app/lib/tests/{java,cpp,python,c,…}.ts` | `noindex` en `/clases/<slug>/test`; bancos propios |
 | PDF de centros | Solo en `material/` | No se sirven en bloque en la web (copyright); uso aula |
 | Remoto histórico | github.com/Agu1406/ClasesParticulares | Archivo; trabajo diario aquí |
 

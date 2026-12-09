@@ -1,0 +1,41 @@
+---
+description: Estilo de código C++ de aula (iostream, nombres descriptivos, sin vars de 1 letra)
+globs: src/**/*.cpp
+alwaysApply: false
+---
+
+# Estilo de código de aula (C++)
+
+Canon: `material/cpp/README.md`.
+
+## Variables, parámetros y campos
+
+- Nombres **descriptivos** en camelCase o snake claro de aula (`edadAlumno`, `sumaTotal`, `indice`, `cantidad`, `puntero`).
+- **Prohibido** cualquier identificador de **una sola letra** (`i`, `j`, `k`, `n`, `p`, `a`, `b`, `x`, `y`, `e`, …), incluidos contadores de bucle, parámetros y campos de `struct`/`class`.
+- Contadores: `indice`, `posicion`, `fila`, `columna`, `paso`.
+- Punteros: `puntero`, `dirNotas`, `ptrAlumno` (nunca solo `p`).
+- Tamaños: `cantidad`, `tamano`, `longitud` (nunca solo `n`).
+- Coordenadas: `coordX` / `coordY` o `abscisa` / `ordenada` (nunca solo `x` / `y`).
+- Excepciones capturadas: `codigoError`, `ex` está prohibido si es una letra; usar nombre completo.
+- Declarar locales al **inicio** de la función/método cuando el ejercicio lo permita (mismo espíritu que Java).
+
+## Entrada / salida
+
+- `cin` / `cout` / `cerr`; menú con `do-while` + `switch` en demos U0N.
+- Sin banners `¡INICIO DEL PROGRAMA!` / `¡FIN DEL PROGRAMA!`.
+
+## Cabeceras de archivo
+
+- Pie con autor, contacto, GitHub y `https://agustinmarquez.dev` (**sin** `www`).
+
+## Compilación
+
+```text
+g++ -std=c++17 -Wall -Wextra archivo.cpp -o demo
+```
+
+## Anti-patrones
+
+- Contadores `i`/`j`/`k`.
+- `int* p` / `int n` / campos `x`/`y` de una letra.
+- Propagar el mismo rename a Java/Python en la misma oleada salvo que el titular lo pida.
