@@ -91,7 +91,7 @@ export default async function ClasePage({ params }: Props) {
           {
             icon: "test" as const,
             title: "Test de ayuda",
-            text: `${totalPreguntas} preguntas de ${clase.nombre} (${conteo.teoria} de teoría y ${conteo.practica} de práctica). Al responder ves si acertaste y una explicación. En el formulario puedes limitar a solo teoría, solo práctica o ambas, y elegir orden y cronómetro.`,
+            text: `${totalPreguntas} preguntas (${conteo.teoria} de teoría y ${conteo.practica} de práctica). Feedback y explicación al responder.`,
             href: `/clases/${slug}/test?entrada=ayuda`,
             label: "Hacer test",
             primary: true,
@@ -99,7 +99,7 @@ export default async function ClasePage({ params }: Props) {
           {
             icon: "examen" as const,
             title: "Modo examen",
-            text: `Misma batería (${totalPreguntas} preguntas), sin pistas hasta el final. Sirve para ensayar un control: eliges el alcance (teoría / práctica / ambas) al empezar y solo ves el resultado al cerrar.`,
+            text: `Misma batería (${totalPreguntas} preguntas), sin pistas hasta el final. Resultado al cerrar.`,
             href: `/clases/${slug}/test?entrada=examen`,
             label: "Abrir examen",
           },

@@ -27,21 +27,12 @@ export function ClasePractica({ nombre, headingId, acciones }: Props) {
   if (acciones.length === 0) return null;
 
   const comoId = `${headingId}-como`;
-  const accionesId = `${headingId}-acciones`;
 
   return (
     <div className="s-clase-practica">
       <h2 id={headingId} className="s-band-heading">
         Tests y modo examen de {nombre}
       </h2>
-      <p className="s-muted mx-auto mt-3 max-w-xl text-center text-base leading-relaxed">
-        En esta ficha encuentras exámenes y tests de respuesta múltiple de{" "}
-        {nombre} para practicar y afianzar el lenguaje. El acceso es gratuito. No
-        son convocatorias oficiales ni certificables: solo recursos pedagógicos.
-      </p>
-      <p className="s-muted s-mono mx-auto mt-2 max-w-xl text-center text-xs tracking-wider">
-        Banco propio · no es examen oficial ni de certificación
-      </p>
 
       <div className="s-clase-practica-split mt-6">
         <SiteAviso
@@ -51,20 +42,24 @@ export function ClasePractica({ nombre, headingId, acciones }: Props) {
           title="Cómo practicar"
         >
           <p>
-            Elige test de ayuda si quieres feedback al responder, o modo examen
-            si prefieres ensayar un control sin pistas hasta el final.
+            En esta ficha hay tests de respuesta múltiple de {nombre} (teoría y
+            código), de acceso gratuito. No son convocatorias oficiales ni
+            certificables: solo recursos pedagógicos.
+          </p>
+          <p className="s-clase-practica-mono s-mono">
+            Banco propio · no es examen oficial ni de certificación
           </p>
           <p>
-            En el formulario puedes limitar a solo teoría, solo práctica o
-            ambas, y elegir orden y cronómetro. El material es de este sitio: no
-            es una convocatoria oficial ni un examen de certificación.
+            A la derecha eliges el modo. Con ayuda ves si acertaste y una
+            explicación al responder; en modo examen no hay pistas hasta el
+            final. En ambos puedes limitar a teoría, práctica o ambas, y usar
+            orden y cronómetro.
           </p>
         </SiteAviso>
 
         <SiteAviso
           className="s-clase-practica-acciones"
-          titleId={accionesId}
-          title="Empezar"
+          labelledBy={headingId}
         >
           <ul className="s-clase-practica-accion-list">
             {acciones.map((accion, index) => {

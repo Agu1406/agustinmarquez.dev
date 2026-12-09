@@ -3351,6 +3351,18 @@
   padding: 0;
 }
 
+.site-theme .s-clase-practica-info .s-clase-practica-mono {
+  margin-top: 0.65rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--s-text);
+}
+
+.site-theme .s-aviso--ventana .s-aviso-cuerpo .s-clase-practica-mono {
+  color: var(--s-text);
+}
+
 .site-theme .s-clase-practica-accion-list {
   display: flex;
   flex-direction: column;
