@@ -7,6 +7,11 @@ type HomePanelProps = {
   dark?: boolean;
   /** Imagen a la izquierda, texto a la derecha (desktop). */
   reverse?: boolean;
+  /**
+   * Foto/shot a sangre: alto de franja + lateral exterior (como hero).
+   * Ignorado en logo/type.
+   */
+  bleed?: boolean;
   image: {
     src: string;
     alt: string;
@@ -26,26 +31,70 @@ export function HomePanel({
   labelledBy,
   dark = false,
   reverse = false,
+  bleed = false,
   image,
   className = "",
   children,
 }: HomePanelProps) {
   const isLogo = image.kind === "logo" || image.kind === "type";
   const isShot = image.kind === "shot";
+  const useBleed = bleed && !isLogo;
+
   const bandClass = [
     dark ? "s-band s-band-dark" : "s-band",
+    useBleed ? "s-panel-bleed" : null,
+    useBleed && reverse ? "s-panel-bleed--reverse" : null,
     className,
   ]
     .filter(Boolean)
     .join(" ");
+
+  const media = isLogo ? (
+    // SVG locales: <img> evita restricciones de next/image con SVG.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={image.src} alt={image.alt} width={480} height={360} />
+  ) : (
+    <Image
+      src={image.src}
+      alt={image.alt}
+      fill
+      sizes="(max-width: 768px) 100vw, 50vw"
+      className="object-cover object-top"
+    />
+  );
+
+  if (useBleed) {
+    const mediaClass = [
+      "s-panel-media",
+      "s-panel-media--diagonal",
+      isShot ? "s-panel-shot" : null,
+    ]
+      .filter(Boolean)
+      .join(" ");
+
+    return (
+      <section
+        id={id}
+        aria-labelledby={labelledBy}
+        data-home="panel"
+        className={bandClass}
+      >
+        <div className="s-panel-bleed-grid">
+          <div className="s-panel-copy">{children}</div>
+          <div className={mediaClass}>{media}</div>
+        </div>
+      </section>
+    );
+  }
+
   const splitClass = reverse
     ? "s-panel-split s-panel-split-reverse"
     : "s-panel-split";
   const mediaClass = isLogo
     ? "s-panel-media s-panel-logo"
     : isShot
-      ? "s-panel-media s-panel-shot"
-      : "s-panel-media";
+      ? "s-panel-media s-panel-shot s-panel-media--diagonal"
+      : "s-panel-media s-panel-media--diagonal";
 
   return (
     <section
@@ -56,21 +105,7 @@ export function HomePanel({
     >
       <div className={`s-band-inner ${splitClass}`}>
         <div className="s-panel-copy">{children}</div>
-        <div className={mediaClass}>
-          {isLogo ? (
-            // SVG locales: <img> evita restricciones de next/image con SVG.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={image.src} alt={image.alt} width={480} height={360} />
-          ) : (
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover object-top"
-            />
-          )}
-        </div>
+        <div className={mediaClass}>{media}</div>
       </div>
     </section>
   );

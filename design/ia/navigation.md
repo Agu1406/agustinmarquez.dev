@@ -80,4 +80,5 @@ Mantener jerarquía poca profunda (≤3 niveles bajo `/clases/...`). No mover `/
 Componente: `frontend/app/components/Breadcrumbs.tsx` (nav + lista, página actual con `aria-current`).
 
 - **Sí:** rutas con jerarquía ≥2 (fichas `/clases/<slug>`, reservar, teoría, práctica, test, `/proceso`, ramas de `/animacion/...`). Primer bloque útil dentro del contenido (junto al H1), no fijo en el layout para todas las URLs.
+- **Ficha `/clases/<slug>`:** migas `Clases` → nombre de la asignatura (página actual). No usar el grupo (`Lenguaje` / `Materia`) como crumb actual: no tiene URL propia y no identifica la página.
 - **No:** `/` (home), páginas de un solo nivel sin padre útil, hub `/clases` ni legales de un nivel. No inventar trail en el layout global.

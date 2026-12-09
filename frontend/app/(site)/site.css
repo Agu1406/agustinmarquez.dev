@@ -629,6 +629,10 @@
   min-width: 0;
 }
 
+.site-theme .s-panel-copy .s-band-heading {
+  text-align: start;
+}
+
 .site-theme .s-panel-media {
   position: relative;
   overflow: hidden;
@@ -657,6 +661,17 @@
   .site-theme .s-panel-split-reverse .s-panel-media {
     order: 1;
   }
+
+  /* Foto/shot: mismo corte diagonal que el hero (sin borde ni radio) */
+  .site-theme .s-panel-media--diagonal {
+    border: none;
+    border-radius: 0;
+    clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .site-theme .s-panel-split-reverse .s-panel-media--diagonal {
+    clip-path: polygon(0 0, 86% 0, 100% 100%, 0 100%);
+  }
 }
 
 .site-theme .s-panel-media img {
@@ -669,6 +684,84 @@
 /* Capturas de portada de proyectos (1280×800) */
 .site-theme .s-panel-shot {
   aspect-ratio: 16 / 10;
+}
+
+/* Bleed opcional (p. ej. Para quién): media a sangre tipo hero */
+.site-theme .s-panel-bleed {
+  padding: 0;
+}
+
+.site-theme .s-panel-bleed-grid {
+  display: grid;
+  gap: 0;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.site-theme .s-panel-bleed .s-panel-copy {
+  box-sizing: border-box;
+  padding: 2.5rem 1.5rem;
+  max-width: 36rem;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.site-theme .s-panel-bleed .s-panel-media {
+  order: -1;
+  min-height: 14rem;
+  aspect-ratio: auto;
+  border: none;
+  border-radius: 0;
+}
+
+@media (min-width: 768px) {
+  .site-theme .s-panel-bleed-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 22rem;
+  }
+
+  .site-theme .s-panel-bleed .s-panel-copy {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem clamp(1.5rem, 5vw, 4rem);
+    margin-inline: 0;
+    margin-left: auto;
+    width: min(100%, 36rem);
+  }
+
+  .site-theme .s-panel-bleed .s-panel-media {
+    order: 2;
+    min-height: 100%;
+    height: 100%;
+    align-self: stretch;
+  }
+
+  .site-theme .s-panel-bleed .s-panel-media--diagonal {
+    border: none;
+    border-radius: 0;
+    clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .site-theme .s-panel-bleed--reverse .s-panel-copy {
+    order: 2;
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .site-theme .s-panel-bleed--reverse .s-panel-media {
+    order: 1;
+  }
+
+  .site-theme .s-panel-bleed--reverse .s-panel-media--diagonal {
+    clip-path: polygon(0 0, 86% 0, 100% 100%, 0 100%);
+  }
+}
+
+.site-theme .s-band-dark .s-panel-bleed .s-panel-media--diagonal {
+  border: none;
+  background: var(--s-header-bg);
 }
 
 /* Logo / marca tipográfica: caja compacta (no 4/3 de foto) */
@@ -822,6 +915,11 @@
   margin-inline: auto;
 }
 
+.site-theme .s-panel-copy .s-consulta-form {
+  max-width: none;
+  margin-inline: 0;
+}
+
 .site-theme .s-consulta-lead {
   margin-top: 0.75rem;
   margin-inline: auto;
@@ -829,6 +927,12 @@
   text-align: center;
   font-size: 1rem;
   line-height: 1.6;
+}
+
+.site-theme .s-panel-copy .s-consulta-lead {
+  margin-inline: 0;
+  max-width: none;
+  text-align: start;
 }
 
 .site-theme .s-consulta-honeypot {
@@ -3223,83 +3327,86 @@
   flex: 1;
 }
 
-/* Ficha asignatura: test | examen en dos ventanas simétricas */
-.site-theme .s-clase-practica-list {
+/* Ficha asignatura: práctica split tipo reserva (ventana + callout) */
+.site-theme .s-clase-practica-split {
   display: grid;
-  gap: 1.25rem;
-  margin: 2rem 0 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
   align-items: stretch;
 }
 
-@media (min-width: 768px) {
-  .site-theme .s-clase-practica-list {
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-  }
+.site-theme .s-clase-practica-info,
+.site-theme .s-clase-practica-acciones {
+  margin: 0;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
 }
 
-.site-theme .s-clase-practica-item {
-  display: flex;
-  min-height: 0;
-  height: 100%;
-  margin: 0;
+.site-theme .s-clase-practica-info.s-aviso--ventana {
   padding: 0;
 }
 
-.site-theme .s-clase-practica-ventana.s-aviso--ventana {
+.site-theme .s-clase-practica-accion-list {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  height: 100%;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.site-theme .s-clase-practica-ventana .s-aviso-cuerpo {
+.site-theme .s-clase-practica-accion {
   display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-}
-
-.site-theme .s-clase-practica-cuerpo {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  gap: 1rem;
-  min-height: 0;
-}
-
-.site-theme .s-clase-practica-mensaje {
-  display: flex;
-  flex: 1 1 auto;
   gap: 0.85rem;
   align-items: flex-start;
-  min-height: 0;
-}
-
-.site-theme .s-clase-practica-mensaje > .s-proceso-icon {
-  flex-shrink: 0;
-  margin-top: 0.15rem;
-  color: var(--s-muted);
-}
-
-.site-theme .s-clase-practica-mensaje > p {
-  flex: 1 1 auto;
   margin: 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--s-line);
+}
+
+.site-theme .s-clase-practica-accion:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.site-theme .s-clase-practica-accion:last-child {
+  padding-bottom: 0;
+}
+
+.site-theme .s-clase-practica-accion-body {
   min-width: 0;
+  flex: 1;
 }
 
-.site-theme .s-clase-practica-cta {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: auto;
-  padding-top: 0.75rem;
+.site-theme .s-clase-practica-accion-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--s-text);
 }
 
-.site-theme .s-clase-practica-cta .s-btn,
-.site-theme .s-clase-practica-cta .s-btn-secondary {
+.site-theme .s-clase-practica-accion-cta {
+  margin-top: 0.75rem;
+}
+
+.site-theme .s-clase-practica-accion-cta .s-btn,
+.site-theme .s-clase-practica-accion-cta .s-btn-secondary {
   min-width: 10.5rem;
   justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .site-theme .s-clase-practica-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem 2rem;
+  }
 }
 
 /* Alcance Java: paneles EV estilo ventana (barra índice a la izquierda) */

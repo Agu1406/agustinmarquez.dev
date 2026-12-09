@@ -15,7 +15,7 @@ type Props = {
 export function ClaseParaQuien({ nombre, slug, image, lead, bullets }: Props) {
   const headingId = `titulo-para-quien-${slug}`;
   return (
-    <HomePanel dark labelledBy={headingId} image={image}>
+    <HomePanel dark bleed labelledBy={headingId} image={image}>
       <h2 id={headingId} className="s-band-heading">
         Para quién son las clases de {nombre}
       </h2>

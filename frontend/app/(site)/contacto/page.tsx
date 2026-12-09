@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { ConsultaForm } from "../../components/ConsultaForm";
+import { ConsultaBand } from "../../components/ConsultaBand";
 import { ContactCtaRow } from "../../components/ContactCtaRow";
 import { HeroDiagonal } from "../../components/HeroDiagonal";
-import { SiteBand } from "../../components/SiteBand";
 import { CONTACTO_SEO, buildPageMetadata } from "../../lib/seo";
 import { HERO_IMAGES, SITE, legalLocalidadProvincia } from "../../lib/site";
 
@@ -81,12 +80,12 @@ export default function ContactoPage() {
         }
       />
 
-      <SiteBand dark labelledBy="titulo-contacto-form">
-        <ConsultaForm
-          idPrefix="contacto-page"
-          headingId="titulo-contacto-form"
-        />
-      </SiteBand>
+      <ConsultaBand
+        id="contacto-form"
+        headingId="titulo-contacto-form"
+        idPrefix="contacto-page"
+        dark
+      />
     </div>
   );
 }

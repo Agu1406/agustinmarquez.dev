@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ConsultaForm } from "../../../components/ConsultaForm";
+import { ConsultaBand } from "../../../components/ConsultaBand";
 import { ContactCtaRow } from "../../../components/ContactCtaRow";
 import { HeroDiagonal } from "../../../components/HeroDiagonal";
 import { IndexedLinkList } from "../../../components/IndexedLinkList";
@@ -112,7 +112,7 @@ export default async function ClasePage({ params }: Props) {
 
   const crumbs = [
     { label: "Clases", href: "/clases" },
-    { label: clase.grupo },
+    { label: clase.nombre },
   ] as const;
   const heroLeads = [clase.descripcion];
 
@@ -260,17 +260,12 @@ export default async function ClasePage({ params }: Props) {
       ) : null}
 
       {flagship ? (
-        <SiteBand
+        <ConsultaBand
           id={`consulta-${slug}`}
-          labelledBy={`titulo-consulta-${slug}`}
-          className="scroll-mt-16"
-        >
-          <ConsultaForm
-            idPrefix={`${slug}-consulta`}
-            asignatura={slug}
-            headingId={`titulo-consulta-${slug}`}
-          />
-        </SiteBand>
+          headingId={`titulo-consulta-${slug}`}
+          idPrefix={`${slug}-consulta`}
+          asignatura={slug}
+        />
       ) : null}
     </div>
   );
