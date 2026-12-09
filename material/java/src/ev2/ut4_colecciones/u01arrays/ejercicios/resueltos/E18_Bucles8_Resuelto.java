@@ -3,7 +3,7 @@ package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
 /**
  * OBJETIVO: Bloque Bucles: practica 8 de arrays.
  *
- * SOLUCIÓN: Demo del bloque Bucles.
+ * SOLUCIÓN: Ejemplo del bloque Bucles.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026

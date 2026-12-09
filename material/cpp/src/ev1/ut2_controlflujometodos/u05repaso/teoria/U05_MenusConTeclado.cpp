@@ -17,7 +17,7 @@ using namespace std;
 
 void MostrarMenu()
 {
-    cout << "=== MENU PRINCIPAL ===" << endl;
+    cout << "MENU PRINCIPAL" << endl;
     cout << "  1. Ver horario" << endl;
     cout << "  2. Ver profesores" << endl;
     cout << "  3. Contacto" << endl;
@@ -47,13 +47,13 @@ void ProcesarOpcion(int opcion)
 }
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     /*
     PRIMERA PARTE - Menu con opciones simuladas (sin cin).
       Util para estudiar la logica antes de pedir datos al usuario.
     */
-    cout << "¡DEMO 1: MENU SIMULADO!\n" << endl;
+    cout << "MENU SIMULADO\n" << endl;
 
     int opcionSimulada1 = 1;
     int opcionSimulada2 = 3;
@@ -89,7 +89,7 @@ int main() {
     /*
     SEGUNDA PARTE - Menu con cin (1 vuelta de ejemplo).
     */
-    cout << "¡DEMO 2: MENU CON CIN (1 vuelta de ejemplo)!\n" << endl;
+    cout << "MENU CON CIN (1 vuelta de ejemplo)\n" << endl;
 
     MostrarMenu();
     cout << "Elige opcion (0-3): ";
@@ -103,6 +103,6 @@ int main() {
         cout << "Entrada no valida (no es un numero)." << endl;
     }
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

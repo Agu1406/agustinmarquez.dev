@@ -40,7 +40,7 @@ print("- FileNotFoundError: fichero inexistente (u03ficherosio)")
 """
 SEGUNDA PARTE — Caso integrado: convertir + validar + finally.
 """
-print("\n¡DEMO INTEGRADA!\n")
+print("\nEjemplo integrado:\n")
 
 for texto in ("7", "hola", "15"):
     try:

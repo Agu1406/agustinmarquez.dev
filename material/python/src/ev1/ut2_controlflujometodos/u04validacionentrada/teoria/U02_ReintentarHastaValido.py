@@ -23,7 +23,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 PRIMERA PARTE — Simulacion de reintentos (como demo C# do-while).
   Secuencia: invalida, invalida, valida.
 """
-print("¡DEMO 1: REINTENTOS SIMULADOS!\n")
+print("REINTENTOS SIMULADOS\n")
 entradas = ["abc", "", "25"]
 indice = 0
 valido = False
@@ -43,7 +43,7 @@ while not valido:
 """
 SEGUNDA PARTE — Misma idea empaquetada en una funcion (datos simulados).
 """
-print("\n¡DEMO 2: FUNCION pedir_entero_simulado!\n")
+print("\nFUNCION pedir_entero_simulado\n")
 
 
 def pedir_entero_simulado(lista_textos):

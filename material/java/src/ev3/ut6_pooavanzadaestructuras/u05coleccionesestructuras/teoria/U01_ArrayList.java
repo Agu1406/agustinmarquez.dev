@@ -7,7 +7,7 @@ import java.util.List;
  * Teoria: lista dinamica con ArrayList.
  *
  * Una lista guarda elementos en orden y permite repetidos. ArrayList crece sola, a diferencia
- * del array fijo. Demo: add, add por posicion, get, set, remove, contains, indexOf y size. Con
+ * del array fijo. Ejemplo: add, add por posicion, get, set, remove, contains, indexOf y size. Con
  * {@code List<Integer>} se usan las envolventes: remove(int) quita por posicion y
  * remove(Integer.valueOf(x)) quita por valor.
  *

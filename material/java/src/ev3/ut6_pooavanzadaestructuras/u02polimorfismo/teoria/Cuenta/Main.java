@@ -18,7 +18,7 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Cuenta;
 public class Main {
 
     public static void main(String[] args) {
-        System.out.println("=== POLIMORFISMO: array de Cuenta ===\n");
+        System.out.println("POLIMORFISMO: array de Cuenta \n");
 
         Cuenta[] cuentas = new Cuenta[3];
         cuentas[0] = new CuentaAhorro("Ana", 500, 200);
@@ -37,7 +37,7 @@ public class Main {
             System.out.println(c);
         }
 
-        System.out.println("\n=== instanceof + downcast ===");
+        System.out.println("\ninstanceof + downcast");
         for (Cuenta c : cuentas) {
             if (c instanceof CuentaAhorro) {
                 CuentaAhorro a = (CuentaAhorro) c;

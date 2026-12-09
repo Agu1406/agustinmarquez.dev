@@ -25,9 +25,10 @@ int Dividir(int valorA, int valorB)
 
 void ImprimirMenu()
 {
-    cout << "=== E07 Multi catch ===" << endl;
-    cout << "1. Ejercicio" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E07 Multi catch" << endl;
+    cout << endl;
+    cout << "[1] - Ejercicio" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void Probar(const string& entrada, int divisor)

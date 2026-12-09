@@ -1,4 +1,4 @@
-package ev2.ut4_colecciones.u01arrays.ejercicios.pendientes;
+﻿package ev2.ut4_colecciones.u01arrays.ejercicios.pendientes;
 
 /**
  * OBJETIVO: Bloque Intro: practica 8 de arrays.
@@ -14,3 +14,4 @@ public class E08_Intro8_Pendiente {
         // TODO
     }
 }
+

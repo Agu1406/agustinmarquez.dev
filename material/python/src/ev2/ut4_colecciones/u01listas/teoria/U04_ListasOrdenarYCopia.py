@@ -16,7 +16,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — sort() modifica la lista original.
 """
-print("¡DEMO 1: sort() IN-PLACE!\n")
+print("sort() IN-PLACE\n")
 
 nums = [5, 2, 8, 1]
 print(f"Antes: {nums}")
@@ -29,7 +29,7 @@ print(f"Tras sort(reverse=True): {nums}")
 """
 SEGUNDA PARTE — sorted() devuelve una lista nueva; la original no cambia.
 """
-print("\n¡DEMO 2: sorted() COPIA ORDENADA!\n")
+print("\nsorted() COPIA ORDENADA\n")
 
 original = [5, 2, 8, 1]
 ordenada = sorted(original)
@@ -39,7 +39,7 @@ print(f"Ordenada: {ordenada}")
 """
 TERCERA PARTE — reverse() invierte el orden actual (no ordena).
 """
-print("\n¡DEMO 3: reverse()!\n")
+print("\nreverse()\n")
 
 letras = ["c", "a", "b"]
 print(f"Antes: {letras}")
@@ -51,7 +51,7 @@ CUARTA PARTE — Copiar vs alias.
   otra = lista NO copia: las dos variables apuntan a la misma lista.
   lista.copy() o lista[:] si crean una copia independiente.
 """
-print("\n¡DEMO 4: COPIA VS ALIAS!\n")
+print("\nCOPIA VS ALIAS\n")
 
 a = [1, 2, 3]
 alias = a

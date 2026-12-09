@@ -40,11 +40,11 @@ package ev3.ut6_pooavanzadaestructuras.u03abstraccion.teoria.Cuenta;
 public class U01_Abstraccion {
 
     public static void main(String[] args) {
-        System.out.println("=== 1) Por que abstract? ===");
+        System.out.println("1) Por que abstract?");
         System.out.println("Cuenta = molde comun. Ahorro y Credito = productos reales.");
         System.out.println("No tiene sentido: new Cuenta(\"Ana\", 100);  // NO COMPILA\n");
 
-        System.out.println("=== 2) CuentaAhorro (limite diario, sin descubierto) ===");
+        System.out.println("2) CuentaAhorro (limite diario, sin descubierto)");
         CuentaAhorro ahorro = new CuentaAhorro("Lucia", "Pedro", 1000, 300);
         System.out.println(ahorro);
         ahorro.depositar(200);
@@ -52,14 +52,14 @@ public class U01_Abstraccion {
         ahorro.retirar(400);  // supera limite diario
         ahorro.retirar(2000); // saldo insuficiente
 
-        System.out.println("\n=== 3) CuentaCredito (permite numeros rojos hasta el limite) ===");
+        System.out.println("\n3) CuentaCredito (permite numeros rojos hasta el limite)");
         CuentaCredito credito = new CuentaCredito("Daniel", 100, 500);
         System.out.println(credito);
         credito.retirar(200);  // saldo -100, dentro del credito
         credito.retirar(500);  // intentaria -600; limite 500 -> rechazado
         System.out.println(credito);
 
-        System.out.println("=== 4) Misma referencia abstracta, distinto retirar() ===");
+        System.out.println("4) Misma referencia abstracta, distinto retirar()");
         Cuenta[] cuentas = {
                 new CuentaAhorro("Ana", 800, 200),
                 new CuentaCredito("Luis", 50, 300)

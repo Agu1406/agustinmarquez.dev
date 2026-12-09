@@ -27,7 +27,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — Nota valida: no se lanza excepcion.
 """
-print("¡DEMO 1: NOTA VALIDA!\n")
+print("NOTA VALIDA\n")
 
 try:
     print("Nota aceptada:", validar_nota(8))
@@ -37,7 +37,7 @@ except NotaInvalidaError as e:
 """
 SEGUNDA PARTE — Nota invalida: se captura NotaInvalidaError.
 """
-print("\n¡DEMO 2: NOTA INVALIDA!\n")
+print("\nNOTA INVALIDA\n")
 
 try:
     print("Nota aceptada:", validar_nota(12))
@@ -47,7 +47,7 @@ except NotaInvalidaError as e:
 """
 TERCERA PARTE — Varias pruebas en bucle.
 """
-print("\n¡DEMO 3: VARIAS NOTAS!\n")
+print("\nVARIAS NOTAS\n")
 
 for nota in (0, 5, 10, -1, 10.5):
     try:

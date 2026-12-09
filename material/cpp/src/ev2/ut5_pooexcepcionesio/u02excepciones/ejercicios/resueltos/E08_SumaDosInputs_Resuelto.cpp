@@ -19,9 +19,10 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== E08 Suma dos inputs ===" << endl;
-    cout << "1. Ejercicio" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E08 Suma dos inputs" << endl;
+    cout << endl;
+    cout << "[1] - Ejercicio" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void EjecutarEjercicio()

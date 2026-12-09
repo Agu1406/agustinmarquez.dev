@@ -53,7 +53,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE - Funcion con if/elif para clasificar.
 """
-print(f"\n¡DEMO 1: CLASIFICAR NOTA!\n")
+print(f"\nCLASIFICAR NOTA\n")
 
 imprimir_resultado(9)
 imprimir_resultado(6)
@@ -62,7 +62,7 @@ imprimir_resultado(3)
 """
 SEGUNDA PARTE - Funcion con bucle for que acumula.
 """
-print(f"\n¡DEMO 2: SUMA DEL 1 AL N!\n")
+print(f"\nSUMA DEL 1 AL N\n")
 
 print(f"Suma 1..10 = {sumar_hasta(10)}")
 print(f"Suma 1..100 = {sumar_hasta(100)}")
@@ -70,7 +70,7 @@ print(f"Suma 1..100 = {sumar_hasta(100)}")
 """
 TERCERA PARTE - Funcion con if + for: contar pares en un rango.
 """
-print(f"\n¡DEMO 3: CONTAR PARES!\n")
+print(f"\nCONTAR PARES\n")
 
 print(f"Pares entre 1 y 20: {contar_pares(1, 20)}")
 print(f"Pares entre 10 y 15: {contar_pares(10, 15)}")
@@ -78,7 +78,7 @@ print(f"Pares entre 10 y 15: {contar_pares(10, 15)}")
 """
 CUARTA PARTE - Funcion con while + return: buscar multiplo.
 """
-print(f"\n¡DEMO 4: PRIMER MULTIPLO!\n")
+print(f"\nPRIMER MULTIPLO\n")
 
 print(f"Primer multiplo de 7 >= 50: {primer_multiplo(7, 50)}")
 

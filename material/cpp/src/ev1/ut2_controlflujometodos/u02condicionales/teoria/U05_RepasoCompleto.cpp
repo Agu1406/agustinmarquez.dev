@@ -17,12 +17,12 @@ Sitio web: https://www.agustinmarquez.dev
 using namespace std;
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     /*
     PRIMERA PARTE - else if para menu numerico.
     */
-    cout << "¡DEMO 1: MENU CON ELSE IF!\n" << endl;
+    cout << "MENU CON ELSE IF\n" << endl;
 
     int opcion = 2;
     if (opcion == 1)
@@ -45,7 +45,7 @@ int main() {
     /*
     SEGUNDA PARTE - switch para codigo de estado HTTP simplificado.
     */
-    cout << "\n¡DEMO 2: CODIGO DE ESTADO!\n" << endl;
+    cout << "\nCODIGO DE ESTADO\n" << endl;
 
     int codigo = 404;
     switch (codigo)
@@ -71,7 +71,7 @@ int main() {
     TERCERA PARTE - Condicional anidado + ternario.
       Ternario: condicion ? valorSiTrue : valorSiFalse
     */
-    cout << "\n¡DEMO 3: ANIDADO Y TERNARIO!\n" << endl;
+    cout << "\nANIDADO Y TERNARIO\n" << endl;
 
     int temperatura = 28;
     string aviso;
@@ -93,6 +93,6 @@ int main() {
     int mayor = valorA > valorB ? valorA : valorB;
     cout << "El mayor entre " << valorA << " y " << valorB << " es " << mayor << endl;
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

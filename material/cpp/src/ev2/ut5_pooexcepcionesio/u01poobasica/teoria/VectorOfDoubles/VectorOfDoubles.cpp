@@ -74,16 +74,17 @@ public:
 
 void ImprimirMenu()
 {
-    cout << "=== VectorOfDoubles ===" << endl;
-    cout << "1. push_back y size" << endl;
-    cout << "2. Crecer mas alla de 5 (reallocate)" << endl;
-    cout << "3. pop_back y []" << endl;
-    cout << "0. Salir" << endl;
+    cout << "VectorOfDoubles" << endl;
+    cout << endl;
+    cout << "[1] - push_back y size" << endl;
+    cout << "[2] - Crecer mas alla de 5 (reallocate)" << endl;
+    cout << "[3] - pop_back y []" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoPush()
+void EjemploPush()
 {
-    cout << "¡DEMO — push_back!\n" << endl;
+    cout << "push_back!\n" << endl;
     VectorOfDoubles valorV;
     valorV.push_back(1.5);
     valorV.push_back(2.5);
@@ -91,9 +92,9 @@ void DemoPush()
     cout << "v[0] = " << valorV[0] << endl;
 }
 
-void DemoCrece()
+void EjemploCrece()
 {
-    cout << "¡DEMO — reallocate!\n" << endl;
+    cout << "reallocate!\n" << endl;
     VectorOfDoubles valorV;
     for (int indice = 0; indice < 6; indice++)
     {
@@ -103,9 +104,9 @@ void DemoCrece()
     cout << "v[5] = " << valorV[5] << endl;
 }
 
-void DemoPop()
+void EjemploPop()
 {
-    cout << "¡DEMO — pop_back!\n" << endl;
+    cout << "pop_back!\n" << endl;
     VectorOfDoubles valorV;
     valorV.push_back(10);
     valorV.push_back(20);
@@ -125,13 +126,13 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoPush();
+                EjemploPush();
                 break;
             case 2:
-                DemoCrece();
+                EjemploCrece();
                 break;
             case 3:
-                DemoPop();
+                EjemploPop();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

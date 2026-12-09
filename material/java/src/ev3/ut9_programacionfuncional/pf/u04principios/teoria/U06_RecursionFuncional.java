@@ -14,7 +14,7 @@ package ev3.ut9_programacionfuncional.pf.u04principios.teoria;
  * Una recursion muy profunda puede lanzar StackOverflowError. Para n grande usa un bucle
  * o un stream.
  *
- * Demo: factorial y suma de un array por recursion con indice.
+ * Ejemplo: factorial y suma de un array por recursion con indice.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026

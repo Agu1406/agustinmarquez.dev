@@ -16,7 +16,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — "w" crea o SOBRESCRIBE.
 """
-print("¡DEMO 1: MODO w!\n")
+print("MODO w\n")
 
 fichero = open("escritura_demo.txt", "w", encoding="utf-8")
 fichero.write("Linea 1: primera escritura\n")
@@ -29,7 +29,7 @@ fichero.close()
 """
 SEGUNDA PARTE — "a" anade al final.
 """
-print("¡DEMO 2: MODO a (append)!\n")
+print("MODO a (append)\n")
 
 fichero = open("escritura_demo.txt", "a", encoding="utf-8")
 fichero.write("Linea 2: anadida con append\n")
@@ -43,7 +43,7 @@ fichero.close()
 """
 TERCERA PARTE — Otro "w" borra lo anterior.
 """
-print("¡DEMO 3: w OTRA VEZ!\n")
+print("w OTRA VEZ\n")
 
 fichero = open("escritura_demo.txt", "w", encoding="utf-8")
 fichero.write("Solo queda esta linea (sobrescrito)\n")

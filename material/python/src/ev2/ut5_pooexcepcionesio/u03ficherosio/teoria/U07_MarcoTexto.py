@@ -17,7 +17,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — Crear linea.txt con una frase de ejemplo.
 """
-print("¡DEMO 1: CREAR linea.txt!\n")
+print("CREAR linea.txt\n")
 
 fichero = open("linea.txt", "w", encoding="utf-8")
 fichero.write("Hola Python\n")
@@ -27,7 +27,7 @@ fichero.close()
 SEGUNDA PARTE — Leer y limpiar con strip().
   Si no quitas el \\n, el marco se rompe en dos lineas.
 """
-print("¡DEMO 2: LEER Y strip()!\n")
+print("LEER Y strip()\n")
 
 fichero = open("linea.txt", "r", encoding="utf-8")
 frase = fichero.read().strip()
@@ -39,7 +39,7 @@ print(f"Longitud: {len(frase)}")
 TERCERA PARTE — Construir el marco y guardarlo en marco.txt.
   Borde = 2 espacios laterales + 2 asteriscos de esquina -> len + 4
 """
-print("\n¡DEMO 3: ESCRIBIR marco.txt!\n")
+print("\nESCRIBIR marco.txt\n")
 
 ancho = len(frase) + 4
 borde = "*" * ancho

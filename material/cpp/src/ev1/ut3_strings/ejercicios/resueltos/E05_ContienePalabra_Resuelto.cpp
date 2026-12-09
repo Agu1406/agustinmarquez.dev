@@ -16,12 +16,12 @@ int main() {
     string opcion;
 
     do {
-        cout << "=== E05 Contains / StartsWith / EndsWith (resuelto) ===" << endl;
-        cout << "1. Contains (contiene palabra)" << endl;
-        cout << "2. StartsWith (empieza por)" << endl;
-        cout << "3. EndsWith (termina en)" << endl;
-        cout << "4. Ejemplo Python: informatica empieza por \"info\"" << endl;
-        cout << "0. Salir" << endl;
+        cout << "E05 Contains / StartsWith / EndsWith (resuelto)" << endl;
+        cout << "[1] - Contains (contiene palabra)" << endl;
+        cout << "[2] - StartsWith (empieza por)" << endl;
+        cout << "[3] - EndsWith (termina en)" << endl;
+        cout << "[4] - Ejemplo Python: informatica empieza por \"info\"" << endl;
+        cout << "[0] - Salir" << endl;
         cout << "Elige una opcion: ";
         getline(cin, opcion);
         cout << endl;

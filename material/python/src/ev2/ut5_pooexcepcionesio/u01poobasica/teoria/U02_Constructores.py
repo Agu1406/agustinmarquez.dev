@@ -23,21 +23,21 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — Constructor con dos parametros.
 """
-print("¡DEMO 1: LIBRO INICIALIZADO!\n")
+print("LIBRO INICIALIZADO\n")
 libro1 = Libro("Clean Code", "Robert C. Martin")
 print(libro1.titulo, "-", libro1.autor)
 
 """
 SEGUNDA PARTE — Segunda instancia con otros datos.
 """
-print("\n¡DEMO 2: OTRO LIBRO!\n")
+print("\nOTRO LIBRO\n")
 libro2 = Libro("Python crash course", "Eric Matthes")
 print(libro2.titulo, "-", libro2.autor)
 
 """
 TERCERA PARTE — Cambiar atributos tras la construccion.
 """
-print("\n¡DEMO 3: CAMBIOS TRAS __init__!\n")
+print("\nCAMBIOS TRAS __init__\n")
 libro1.titulo = "Clean Code (2a ed.)"
 print(libro1.titulo, "-", libro1.autor)
 

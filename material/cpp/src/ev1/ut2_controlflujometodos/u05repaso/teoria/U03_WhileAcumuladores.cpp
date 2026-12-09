@@ -17,12 +17,12 @@ Sitio web: https://www.agustinmarquez.dev
 using namespace std;
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     /*
     PRIMERA PARTE - Acumulador de suma: sumar hasta superar 500.
     */
-    cout << "¡DEMO 1: SUMA ACUMULADA!\n" << endl;
+    cout << "SUMA ACUMULADA\n" << endl;
 
     int suma = 0;
     int termino = 1;
@@ -36,7 +36,7 @@ int main() {
     /*
     SEGUNDA PARTE - Contador: cuantos numeros impares hay antes de 50.
     */
-    cout << "¡DEMO 2: CONTAR IMPARES!\n" << endl;
+    cout << "CONTAR IMPARES\n" << endl;
 
     int cantidad = 1;
     int impares = 0;
@@ -53,7 +53,7 @@ int main() {
     /*
     TERCERA PARTE - Acumulador de producto: factorial de 6.
     */
-    cout << "¡DEMO 3: FACTORIAL CON WHILE!\n" << endl;
+    cout << "FACTORIAL CON WHILE\n" << endl;
 
     int numero = 6;
     int factorial = 1;
@@ -69,7 +69,7 @@ int main() {
     CUARTA PARTE - Media de valores simulados hasta centinela 0.
       Se usan variables separadas para mantener el ejemplo dentro de EV1.
     */
-    cout << "¡DEMO 4: MEDIA HASTA CENTINELA 0!\n" << endl;
+    cout << "MEDIA HASTA CENTINELA 0\n" << endl;
 
     int valor1 = 10;
     int valor2 = 20;
@@ -103,6 +103,6 @@ int main() {
     double media = (double)total / cantidad;
     cout << "Media de " << cantidad << " valores = " << fixed << setprecision(2) << media << endl;
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

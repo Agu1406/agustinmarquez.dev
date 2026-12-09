@@ -13,10 +13,10 @@ using namespace std;
 
 void ImprimirMenu() {
     cout << endl;
-    cout << "=== E02 Repaso Bucle Suma Resuelto ===" << endl;
-    cout << "1. Ejecutar ejemplo del enunciado" << endl;
-    cout << "2. Probar hasta otro limite" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E02 Repaso Bucle Suma Resuelto" << endl;
+    cout << "[1] - Ejecutar ejemplo del enunciado" << endl;
+    cout << "[2] - Probar hasta otro limite" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 int SumarHasta(int limite)

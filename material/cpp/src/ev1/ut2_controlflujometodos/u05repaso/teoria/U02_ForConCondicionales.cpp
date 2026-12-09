@@ -32,12 +32,12 @@ void MostrarClasificacion(int nota)
 }
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     /*
     PRIMERA PARTE - Imprimir solo pares del 1 al 20.
     */
-    cout << "¡DEMO 1: SOLO PARES!\n" << endl;
+    cout << "SOLO PARES\n" << endl;
 
     cout << "Pares 1-20: ";
     for (int indice = 1; indice <= 20; indice++)
@@ -52,7 +52,7 @@ int main() {
     /*
     SEGUNDA PARTE - Clasificar notas simuladas sin arrays.
     */
-    cout << "¡DEMO 2: CLASIFICAR NOTAS!\n" << endl;
+    cout << "CLASIFICAR NOTAS\n" << endl;
 
     int nota1 = 3;
     int nota2 = 5;
@@ -73,7 +73,7 @@ int main() {
     /*
     TERCERA PARTE - Contar multiplos de 3 entre 1 y 30.
     */
-    cout << "\n¡DEMO 3: CONTAR MULTIPLOS DE 3!\n" << endl;
+    cout << "\nCONTAR MULTIPLOS DE 3\n" << endl;
 
     int contador = 0;
     for (int cantidad = 1; cantidad <= 30; cantidad++)
@@ -88,7 +88,7 @@ int main() {
     /*
     CUARTA PARTE - Tabla del 7 solo para resultados mayores que 30.
     */
-    cout << "\n¡DEMO 4: TABLA DEL 7 FILTRADA!\n" << endl;
+    cout << "\nTABLA DEL 7 FILTRADA\n" << endl;
 
     for (int indice = 1; indice <= 10; indice++)
     {
@@ -99,6 +99,6 @@ int main() {
         }
     }
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

@@ -12,12 +12,12 @@ Equivalente a Java `ut9_programacionfuncional` / C# `ut9_linqfuncional` / Python
 | u04 | `u04principios/` | Esqueleto |
 | u05 | `u05repaso/` | Esqueleto |
 
-Empieza por `u01lambda/teoria/U01_LambdaIntro.cpp`.
+Empieza por `u01lambda/teoria/introduccion.cpp`.
 
 Estándar: **C++17**. Compilar, por ejemplo:
 
 ```bash
-g++ -std=c++17 -o demo U01_LambdaIntro.cpp
+g++ -std=c++17 -o demo introduccion.cpp
 ```
 
 ### u01lambda — contenido
@@ -26,7 +26,7 @@ g++ -std=c++17 -o demo U01_LambdaIntro.cpp
 
 | Archivo | Tema |
 |---------|------|
-| `U01_LambdaIntro.cpp` | Lambdas `[]( ){ }`, `auto` / `std::function`, `count_if`, `sort` |
+| `introduccion.cpp` | Lambdas `[]( ){ }`, `auto` / `std::function`, `count_if`, `sort` |
 | `U02_AlgorithmSortCount.cpp` | `sort`, `count_if`, `find_if` |
 | `U03_TransformAccumulate.cpp` | `transform`, `accumulate`, `copy_if` |
 

@@ -1,7 +1,7 @@
 package ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U13_RepasoMoto;
 
 /**
- * Demo del modelo Moto.
+ * Ejemplo del modelo Moto.
  * @author Agustin. A. Marquez. Pina
  * @since 02/06/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>

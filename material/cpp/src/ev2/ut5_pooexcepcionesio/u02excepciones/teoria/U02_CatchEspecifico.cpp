@@ -57,21 +57,22 @@ int MultiplicarSinDesborde(int valorA, int valorB)
 
 void ImprimirMenu()
 {
-    cout << "=== U02 catch especifico ===" << endl;
-    cout << "1. invalid_argument (stoi texto raro)" << endl;
-    cout << "2. out_of_range (stoi numero enorme)" << endl;
-    cout << "3. out_of_range (vector.at)" << endl;
-    cout << "4. runtime_error (division entre cero)" << endl;
-    cout << "5. domain_error (raiz negativa)" << endl;
-    cout << "6. overflow_error (producto enorme)" << endl;
-    cout << "7. Varios catch en cadena" << endl;
-    cout << "8. Sin errores" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U02 catch especifico" << endl;
+    cout << endl;
+    cout << "[1] - invalid_argument (stoi texto raro)" << endl;
+    cout << "[2] - out_of_range (stoi numero enorme)" << endl;
+    cout << "[3] - out_of_range (vector.at)" << endl;
+    cout << "[4] - runtime_error (division entre cero)" << endl;
+    cout << "[5] - domain_error (raiz negativa)" << endl;
+    cout << "[6] - overflow_error (producto enorme)" << endl;
+    cout << "[7] - Varios catch en cadena" << endl;
+    cout << "[8] - Sin errores" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoInvalidArgument()
+void EjemploInvalidArgument()
 {
-    cout << "¡DEMO — invalid_argument!\n" << endl;
+    cout << "invalid_argument!\n" << endl;
 
     try
     {
@@ -88,9 +89,9 @@ void DemoInvalidArgument()
     }
 }
 
-void DemoOutOfRangeStoi()
+void EjemploOutOfRangeStoi()
 {
-    cout << "¡DEMO — out_of_range con stoi!\n" << endl;
+    cout << "out_of_range con stoi!\n" << endl;
 
     try
     {
@@ -111,9 +112,9 @@ void DemoOutOfRangeStoi()
     }
 }
 
-void DemoOutOfRangeAt()
+void EjemploOutOfRangeAt()
 {
-    cout << "¡DEMO — out_of_range con vector.at!\n" << endl;
+    cout << "out_of_range con vector.at!\n" << endl;
 
     try
     {
@@ -130,9 +131,9 @@ void DemoOutOfRangeAt()
     }
 }
 
-void DemoRuntimeError()
+void EjemploRuntimeError()
 {
-    cout << "¡DEMO — runtime_error (division entre cero)!\n" << endl;
+    cout << "runtime_error (division entre cero)!\n" << endl;
 
     try
     {
@@ -148,9 +149,9 @@ void DemoRuntimeError()
     }
 }
 
-void DemoDomainError()
+void EjemploDomainError()
 {
-    cout << "¡DEMO — domain_error!\n" << endl;
+    cout << "domain_error!\n" << endl;
 
     try
     {
@@ -166,9 +167,9 @@ void DemoDomainError()
     }
 }
 
-void DemoOverflowError()
+void EjemploOverflowError()
 {
-    cout << "¡DEMO — overflow_error!\n" << endl;
+    cout << "overflow_error!\n" << endl;
 
     try
     {
@@ -184,9 +185,9 @@ void DemoOverflowError()
     }
 }
 
-void DemoVariosCatch()
+void EjemploVariosCatch()
 {
-    cout << "¡DEMO — varios catch: el primero que coincida gana!\n" << endl;
+    cout << "varios catch: el primero que coincida gana!\n" << endl;
     cout << "Orden: invalid_argument, out_of_range, domain_error," << endl;
     cout << "       overflow_error, runtime_error, exception.\n" << endl;
 
@@ -221,9 +222,9 @@ void DemoVariosCatch()
     }
 }
 
-void DemoSinErrores()
+void EjemploSinErrores()
 {
-    cout << "¡DEMO — Sin errores!\n" << endl;
+    cout << "Sin errores!\n" << endl;
 
     try
     {
@@ -252,28 +253,28 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoInvalidArgument();
+                EjemploInvalidArgument();
                 break;
             case 2:
-                DemoOutOfRangeStoi();
+                EjemploOutOfRangeStoi();
                 break;
             case 3:
-                DemoOutOfRangeAt();
+                EjemploOutOfRangeAt();
                 break;
             case 4:
-                DemoRuntimeError();
+                EjemploRuntimeError();
                 break;
             case 5:
-                DemoDomainError();
+                EjemploDomainError();
                 break;
             case 6:
-                DemoOverflowError();
+                EjemploOverflowError();
                 break;
             case 7:
-                DemoVariosCatch();
+                EjemploVariosCatch();
                 break;
             case 8:
-                DemoSinErrores();
+                EjemploSinErrores();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

@@ -17,10 +17,10 @@ int main() {
     string opcion;
 
     do {
-        cout << "=== E03 Trim y longitud (resuelto) ===" << endl;
-        cout << "1. Trim y size() de una cadena tuya" << endl;
-        cout << "2. Ejemplo fijo \"  hola  \" (como Python)" << endl;
-        cout << "0. Salir" << endl;
+        cout << "E03 Trim y longitud (resuelto)" << endl;
+        cout << "[1] - Trim y size() de una cadena tuya" << endl;
+        cout << "[2] - Ejemplo fijo \"  hola  \" (como Python)" << endl;
+        cout << "[0] - Salir" << endl;
         cout << "Elige una opcion: ";
         getline(cin, opcion);
         cout << endl;

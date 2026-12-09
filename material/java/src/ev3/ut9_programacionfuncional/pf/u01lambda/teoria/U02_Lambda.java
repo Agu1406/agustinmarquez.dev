@@ -16,7 +16,7 @@ import java.util.List;
  * haga X" una sola vez. Antes se escribia una clase anonima entera; la lambda dice lo
  * mismo en una linea cuando la logica es corta.
  *
- * Demo en este archivo, en orden:
+ * Ejemplo en este archivo, en orden:
  * 1. Contar pares: bucle for frente a {@code stream().filter().count()}.
  * 2. Sumar pares por diez: bucle frente a filter + map + reduce.
  * 3. Ordenar palabras: clase anonima frente a lambda en {@code Comparator}.

@@ -12,9 +12,9 @@ using namespace std;
 
 void ImprimirMenu() {
     cout << endl;
-    cout << "=== E06 Repaso Input Validar Pendiente ===" << endl;
-    cout << "1. Preparar la validacion" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E06 Repaso Input Validar Pendiente" << endl;
+    cout << "[1] - Preparar la validacion" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 int main() {

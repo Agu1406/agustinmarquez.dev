@@ -7,7 +7,7 @@ import java.util.concurrent.BlockingQueue;
  * Teoria: productor y consumidor con BlockingQueue.
  *
  * BlockingQueue es una cola segura entre hilos: put espera si esta llena y take espera si esta
- * vacia, asi no hace falta wait ni notify a mano. Demo: un productor envia numeros del 1 al 5 y
+ * vacia, asi no hace falta wait ni notify a mano. Ejemplo: un productor envia numeros del 1 al 5 y
  * un valor centinela -1 para avisar del final; el consumidor suma lo que recibe.
  *
  * @author Agustin. A. Marquez. Pina

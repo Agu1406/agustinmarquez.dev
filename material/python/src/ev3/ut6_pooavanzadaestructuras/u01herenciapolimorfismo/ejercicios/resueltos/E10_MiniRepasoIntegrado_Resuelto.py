@@ -12,7 +12,7 @@ from abc import ABC, abstractmethod
 import math
 
 
-print("DEMO 1 — Herencia")
+print("Herencia")
 class Animal:
     def __init__(self, n):
         self._n = n
@@ -28,7 +28,7 @@ class Perro(Animal):
 
 print(Perro("Rex").sonido())
 
-print("DEMO 2 — Figuras")
+print("Figuras")
 class Figura(ABC):
     @abstractmethod
     def area(self):
@@ -45,7 +45,7 @@ class Circulo(Figura):
 
 print(round(Circulo(2).area(), 2))
 
-print("DEMO 3 — Volable")
+print("Volable")
 class Volable(ABC):
     @abstractmethod
     def despegar(self):

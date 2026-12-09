@@ -19,15 +19,16 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U03 Eventos ===" << endl;
-    cout << "1. PollEvent (simulacion)" << endl;
-    cout << "2. Tipos del PDF" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U03 Eventos" << endl;
+    cout << endl;
+    cout << "[1] - PollEvent (simulacion)" << endl;
+    cout << "[2] - Tipos del PDF" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoPoll()
+void EjemploPoll()
 {
-    cout << "¡DEMO — Cola (consola)!\n" << endl;
+    cout << "Cola (consola)!\n" << endl;
     cout << "Escribe q para QUIT, w para KEY_UP, s para KEY_DOWN." << endl;
     bool exitLoop = false;
     while (!exitLoop)
@@ -55,9 +56,9 @@ void DemoPoll()
     }
 }
 
-void DemoTipos()
+void EjemploTipos()
 {
-    cout << "¡DEMO — API!\n" << endl;
+    cout << "API!\n" << endl;
     cout << "while (SDL_PollEvent(&event)) {" << endl;
     cout << "  switch (event.type) {" << endl;
     cout << "    case SDL_EVENT_QUIT: exit = true;" << endl;
@@ -80,10 +81,10 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoPoll();
+                EjemploPoll();
                 break;
             case 2:
-                DemoTipos();
+                EjemploTipos();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

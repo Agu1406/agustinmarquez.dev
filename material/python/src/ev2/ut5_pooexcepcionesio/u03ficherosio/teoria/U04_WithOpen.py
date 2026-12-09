@@ -16,7 +16,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — Escribir con with (modo "w").
 """
-print("¡DEMO 1: ESCRIBIR CON with!\n")
+print("ESCRIBIR CON with\n")
 
 with open("with_demo.txt", "w", encoding="utf-8") as fichero:
     fichero.write("Primera\n")
@@ -27,7 +27,7 @@ with open("with_demo.txt", "w", encoding="utf-8") as fichero:
 """
 SEGUNDA PARTE — Leer con with (modo "r").
 """
-print("¡DEMO 2: LEER CON with!\n")
+print("LEER CON with\n")
 
 with open("with_demo.txt", "r", encoding="utf-8") as fichero:
     contenido = fichero.read()
@@ -36,7 +36,7 @@ print(contenido)
 """
 TERCERA PARTE — Append con with (modo "a").
 """
-print("¡DEMO 3: APPEND CON with!\n")
+print("APPEND CON with\n")
 
 with open("with_demo.txt", "a", encoding="utf-8") as fichero:
     fichero.write("Cuarta (append)\n")

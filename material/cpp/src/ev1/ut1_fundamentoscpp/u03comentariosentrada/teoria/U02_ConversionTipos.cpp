@@ -18,7 +18,7 @@ Sitio web: https://www.agustinmarquez.dev
 */
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
     cout << boolalpha;
 
     /*
@@ -125,6 +125,6 @@ int main() {
         cout << "Temperatura " << temperatura << "°C -> parte entera: " << tempEntera << "°C" << endl;
     }
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

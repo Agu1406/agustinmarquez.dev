@@ -1,5 +1,5 @@
 /*
-U05 — Errores de memoria (demos seguras).
+U05 — Errores de memoria (ejemplos seguros).
 
 OBJETIVO:
   - Fuga: new sin delete (aqui se muestra y luego se corrige).
@@ -8,10 +8,16 @@ OBJETIVO:
   - No se provocan crashes a proposito: todo se explica con cout.
 
 TEORIA EN CLASE:
-  Fuga: pediste heap y perdiste la unica direccion (o no liberaste).
+  Fuga = olvidaste el delete del alquiler de U02 (un dato) o U03 (new[]).
   Dangling: el papel sigue con una direccion ya liberada; * es peligroso.
   Doble delete: liberar dos veces el mismo bloque = comportamiento indefinido.
-  Habito: delete -> nullptr; y solo UN dueno hace delete.
+  Habito: delete / delete[] -> nullptr; y solo UN dueno libera.
+
+No se ejecuta doble delete (comportamiento indefinido). Resumen de aula:
+  1. delete puntero; delete puntero;  -> comportamiento indefinido.
+  2. Tras el primer delete, pon puntero = nullptr.
+  3. Si dos punteros apuntan al mismo new, solo UNO hace delete.
+  4. new[] se libera con delete[], no con delete.
 
 Autor: Agustin. A. Marquez. Pina
 Contacto: agu1406@outlook.es
@@ -24,16 +30,17 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U05 errores de memoria ===" << endl;
-    cout << "1. Fuga y correccion" << endl;
-    cout << "2. nullptr tras delete" << endl;
-    cout << "3. Por que no doble delete (texto)" << endl;
-    cout << "0. Salir" << endl;
+    cout << "Opciones del menu" << endl;
+    cout << endl;
+    cout << "[1] - Fuga y correccion" << endl;
+    cout << "[2] - nullptr tras delete" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoFugaYCorreccion()
+void EjemploFugaYCorreccion()
 {
-    cout << "¡DEMO — fuga y correccion!\n" << endl;
+    cout << "Fuga y correccion" << endl;
+    cout << endl;
 
     // MAL (solo idea): new sin delete.
     // El bloque queda en el heap y tu ya no tienes forma limpia de liberarlo
@@ -50,9 +57,10 @@ void DemoFugaYCorreccion()
     cout << "Tras delete y nullptr, el bloque queda liberado." << endl;
 }
 
-void DemoNullptrTrasDelete()
+void EjemploNullptrTrasDelete()
 {
-    cout << "¡DEMO — nullptr tras delete!\n" << endl;
+    cout << "nullptr tras delete" << endl;
+    cout << endl;
 
     int* puntero = new int;
     *puntero = 10;
@@ -75,16 +83,6 @@ void DemoNullptrTrasDelete()
     delete puntero;
 }
 
-void DemoDobleDeleteTexto()
-{
-    cout << "¡DEMO — doble delete (solo texto)!\n" << endl;
-    // No ejecutamos los errores: solo los nombramos para el examen.
-    cout << "1. delete puntero; delete puntero;  -> comportamiento indefinido." << endl;
-    cout << "2. Tras el primer delete, pon puntero = nullptr." << endl;
-    cout << "3. Si dos punteros apuntan al mismo new, solo UNO hace delete." << endl;
-    cout << "4. new[] se libera con delete[], no con delete." << endl;
-}
-
 int main()
 {
     int opcion;
@@ -97,13 +95,10 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoFugaYCorreccion();
+                EjemploFugaYCorreccion();
                 break;
             case 2:
-                DemoNullptrTrasDelete();
-                break;
-            case 3:
-                DemoDobleDeleteTexto();
+                EjemploNullptrTrasDelete();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

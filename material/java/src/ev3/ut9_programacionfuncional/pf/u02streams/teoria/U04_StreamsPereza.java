@@ -21,7 +21,7 @@ import java.util.stream.Stream;
  * peek: operacion intermedia de depuracion. Observa los elementos cuando el stream se
  * ejecuta de verdad, es decir, al llegar la terminal.
  *
- * Demo: se construye filter mas peek y los mensajes de peek solo aparecen al llamar a count().
+ * Ejemplo: se construye filter mas peek y los mensajes de peek solo aparecen al llamar a count().
  *
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026

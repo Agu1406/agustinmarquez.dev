@@ -26,6 +26,6 @@ Se da **después de UT4 u01 arrays** y **antes de UT5 POO** (`VectorOfDoubles` n
 ## Cómo ejecutar
 
 ```powershell
-g++ -std=c++17 .\u01punteros\teoria\U05_ErroresMemoria.cpp -o demo
-.\demo
+g++ -std=c++17 .\u01punteros\teoria\introduccion.cpp -o ejemplo
+.\ejemplo
 ```

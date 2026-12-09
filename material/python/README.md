@@ -114,7 +114,7 @@ Origen Sevilla: `python/sevilla/documentos/` (copia de referencia). Origen Elche
 
 ```powershell
 cd python/src/ev1/ut1_fundamentospython/u02tiposvariables/teoria
-python U01_VariablesIntro.py
+python introduccion.py
 ```
 
 ## Contacto

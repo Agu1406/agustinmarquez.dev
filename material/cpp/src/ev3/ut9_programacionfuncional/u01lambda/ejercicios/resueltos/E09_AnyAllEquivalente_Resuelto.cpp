@@ -18,16 +18,17 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== E09 AnyAllEquivalente (resuelto) ===" << endl;
-    cout << "1. Ejecutar solucion" << endl;
-    cout << "2. Ver objetivo" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E09 AnyAllEquivalente (resuelto)" << endl;
+    cout << endl;
+    cout << "[1] - Ejecutar solucion" << endl;
+    cout << "[2] - Ver objetivo" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void MostrarObjetivo()
 {
     cout << "Usa any_of y all_of con lambdas." << endl;
-    cout << "any_of: ¿hay algun par?  all_of: ¿todos positivos?" << endl;
+    cout << "any_of: hay algun par?  all_of: todos positivos?" << endl;
 }
 
 void EjecutarEjercicio()

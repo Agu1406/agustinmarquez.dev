@@ -29,13 +29,13 @@ Sitio web: https://www.agustinmarquez.dev
 */
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
     cout << boolalpha;
 
     /*
     PRIMERA PARTE - Mostrar valores y sus tipos.
     */
-    cout << "¡IMPRIMIENDO DATOS DE EJEMPLO Y SUS TIPOS!\n" << endl;
+    cout << "IMPRIMIENDO DATOS DE EJEMPLO Y SUS TIPOS!\n" << endl;
 
     int edad = 26;
     double altura = 1.76;
@@ -45,7 +45,7 @@ int main() {
 
     cout << "Edad: " << edad << " - Tipo: int" << endl;
     cout << "Altura: " << altura << " - Tipo: double" << endl;
-    cout << "¿Soy humano?: " << soyHumano << " - Tipo: bool" << endl;
+    cout << "Soy humano?: " << soyHumano << " - Tipo: bool" << endl;
     cout << "Nombre: " << nombre << " - Tipo: string" << endl;
     cout << "Letra: " << letra << " - Tipo: char" << endl;
 
@@ -54,9 +54,9 @@ int main() {
       El compilador g++ comprueba el tipo al compilar.
       Si escribes edad = "texto"; el programa ni siquiera llega a ejecutarse.
     */
-    cout << "\n¡EL TIPO SE COMPRUEBA AL COMPILAR!\n" << endl;
+    cout << "\nEL TIPO SE COMPRUEBA AL COMPILAR!\n" << endl;
     cout << "edad esta declarada como int. El compilador lo sabe sin ejecutar." << endl;
-    cout << "¿edad es int? true (lo dice la declaracion: int edad = 26;)" << endl;
+    cout << "edad es int? true (lo dice la declaracion: int edad = 26;)" << endl;
 
     /*
     TERCERA PARTE - Inferencia con auto (el compilador deduce el tipo).
@@ -64,7 +64,7 @@ int main() {
       CUIDADO: auto ciudad = "Sevilla"; NO deduce string, deduce un literal de texto.
       Para string usa tipo explicito o auto ciudad = string("Sevilla");
     */
-    cout << "\n¡INFERENCIA CON auto!\n" << endl;
+    cout << "\nINFERENCIA CON auto!\n" << endl;
     auto ciudad = string("Sevilla"); // string
     auto habitantes = 700000;        // int
     auto temperatura = 28.5;         // double
@@ -79,13 +79,13 @@ int main() {
         dato = "Agustín";  // error: no se puede convertir string a int
       Si necesitas otro tipo, declara otra variable o convierte (static_cast / stoi).
     */
-    cout << "\n¡TIPO FIJO (a diferencia de Python)!\n" << endl;
+    cout << "\nTIPO FIJO (a diferencia de Python)!\n" << endl;
     int dato = 26;
     cout << "Valor: " << dato << ", tipo: int" << endl;
     // dato = "Agustín"; // <- descomentar para ver el error del compilador
     string mismoConceptoComoTexto = "Agustín";
     cout << "Otra variable string: " << mismoConceptoComoTexto << endl;
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

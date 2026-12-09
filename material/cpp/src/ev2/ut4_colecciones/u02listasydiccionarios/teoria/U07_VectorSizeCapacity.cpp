@@ -31,18 +31,19 @@ void ImprimirLista(vector<int> lista)
 
 void ImprimirMenu()
 {
-    cout << "=== U07 size, capacity, insertar y borrar ===" << endl;
-    cout << "1. vector(n), empty, at" << endl;
-    cout << "2. size vs capacity (crece al push_back)" << endl;
-    cout << "3. pop_back" << endl;
-    cout << "4. Insertar desplazando (shift derecha)" << endl;
-    cout << "5. Borrar desplazando (shift izquierda)" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U07 size, capacity, insertar y borrar" << endl;
+    cout << endl;
+    cout << "[1] - vector(n), empty, at" << endl;
+    cout << "[2] - size vs capacity (crece al push_back)" << endl;
+    cout << "[3] - pop_back" << endl;
+    cout << "[4] - Insertar desplazando (shift derecha)" << endl;
+    cout << "[5] - Borrar desplazando (shift izquierda)" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoCrearAt()
+void EjemploCrearAt()
 {
-    cout << "¡DEMO — vector(n) y at()!\n" << endl;
+    cout << "vector(n) y at()!\n" << endl;
 
     vector<int> valorV(5);
     cout << "vector<int> v(5) crea 5 ceros. empty()? ";
@@ -62,9 +63,9 @@ void DemoCrearAt()
     cout << "v.at(i) comprueba el indice. Si te sales, lanza excepcion." << endl;
 }
 
-void DemoCapacity()
+void EjemploCapacity()
 {
-    cout << "¡DEMO — size vs capacity!\n" << endl;
+    cout << "size vs capacity!\n" << endl;
 
     vector<int> nums;
     cout << "Al crear: size=" << nums.size() << " capacity=" << nums.capacity() << endl;
@@ -81,9 +82,9 @@ void DemoCapacity()
     cout << "Cuando size == capacity, el vector pide un bloque mas grande (reallocate del PDF)." << endl;
 }
 
-void DemoPopBack()
+void EjemploPopBack()
 {
-    cout << "¡DEMO — pop_back!\n" << endl;
+    cout << "pop_back!\n" << endl;
 
     vector<int> nums = {10, 20, 30};
     ImprimirLista(nums);
@@ -93,9 +94,9 @@ void DemoPopBack()
     ImprimirLista(nums);
 }
 
-void DemoInsertar()
+void EjemploInsertar()
 {
-    cout << "¡DEMO — insertar en la posicion 1 (desplaza a la derecha)!\n" << endl;
+    cout << "insertar en la posicion 1 (desplaza a la derecha)!\n" << endl;
 
     vector<int> nums = {10, 20, 30};
     ImprimirLista(nums);
@@ -113,9 +114,9 @@ void DemoInsertar()
     ImprimirLista(nums);
 }
 
-void DemoBorrar()
+void EjemploBorrar()
 {
-    cout << "¡DEMO — borrar la posicion 1 (desplaza a la izquierda)!\n" << endl;
+    cout << "borrar la posicion 1 (desplaza a la izquierda)!\n" << endl;
 
     vector<int> nums = {10, 99, 20, 30};
     ImprimirLista(nums);
@@ -144,19 +145,19 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoCrearAt();
+                EjemploCrearAt();
                 break;
             case 2:
-                DemoCapacity();
+                EjemploCapacity();
                 break;
             case 3:
-                DemoPopBack();
+                EjemploPopBack();
                 break;
             case 4:
-                DemoInsertar();
+                EjemploInsertar();
                 break;
             case 5:
-                DemoBorrar();
+                EjemploBorrar();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

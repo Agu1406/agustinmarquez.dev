@@ -31,15 +31,17 @@ struct Alumno
 
 void ImprimirMenu()
 {
-    cout << "=== U06 puntero y struct ===" << endl;
-    cout << "1. Stack: & y ->" << endl;
-    cout << "2. Heap: new Alumno" << endl;
-    cout << "0. Salir" << endl;
+    cout << "Opciones del menu" << endl;
+    cout << endl;
+    cout << "[1] - Stack: & y ->" << endl;
+    cout << "[2] - Heap: new Alumno" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoStack()
+void EjemploStack()
 {
-    cout << "¡DEMO — struct en pila!\n" << endl;
+    cout << "Stack: & y ->" << endl;
+    cout << endl;
 
     // alumno en la PILA: la caja completa (nombre + nota) vive aqui.
     Alumno alumno;
@@ -60,9 +62,10 @@ void DemoStack()
     // No hay delete: no hubo new. La pila se limpia al salir.
 }
 
-void DemoHeap()
+void EjemploHeap()
 {
-    cout << "¡DEMO — struct en heap!\n" << endl;
+    cout << "Heap: new Alumno" << endl;
+    cout << endl;
 
     // new Alumno: el struct vive en el HEAP hasta que hagas delete.
     // Util cuando el objeto debe sobrevivir a la funcion (idea de POO).
@@ -89,10 +92,10 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoStack();
+                EjemploStack();
                 break;
             case 2:
-                DemoHeap();
+                EjemploHeap();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

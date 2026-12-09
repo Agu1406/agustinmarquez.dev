@@ -1,7 +1,7 @@
 package ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U08_Jugador;
 
 /**
- * Demo de clase: jugador de un videojuego con atributos y constructor. Modela un
+ * Ejemplo de clase: jugador de un videojuego con atributos y constructor. Modela un
  * jugador con nombre, edad, estado online y saldo. Se usa desde
  * {@link U11_EjemploObjetosJuego} junto a {@link Partida} y {@link Inventario}.
  *

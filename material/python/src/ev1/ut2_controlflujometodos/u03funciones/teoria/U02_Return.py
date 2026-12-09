@@ -47,7 +47,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE - Metodo que devuelve un numero entero (int).
 """
-print(f"\n¡DEMO 1: SUMAR!\n")
+print(f"\nSUMAR\n")
 
 total = sumar(3, 4)
 print(f"3 + 4 = {total}")
@@ -56,7 +56,7 @@ print(f"10 + 2 = {sumar(10, 2)}")
 """
 SEGUNDA PARTE - Funcion que devuelve un float.
 """
-print(f"\n¡DEMO 2: AREA DE CIRCULO!\n")
+print(f"\nAREA DE CIRCULO\n")
 
 radio = 5.0
 area = area_circulo(radio)
@@ -65,7 +65,7 @@ print(f"Radio {radio} -> area = {area}")
 """
 TERCERA PARTE - Funciones que devuelven bool y str.
 """
-print(f"\n¡DEMO 3: ES PAR Y CALIFICACION!\n")
+print(f"\nES PAR Y CALIFICACION\n")
 
 numero = 14
 print(f"¿{numero} es par? {es_par(numero)}")
@@ -80,7 +80,7 @@ if es_par(20):
 """
 CUARTA PARTE - Usar el return directamente en una expresion.
 """
-print(f"\n¡DEMO 4: DOBLE Y TRIPLE!\n")
+print(f"\nDOBLE Y TRIPLE\n")
 
 x = 7
 print(f"Doble de {x} = {doble(x)}, triple = {triple(x)}")

@@ -40,7 +40,7 @@ conexion.commit()
 PRIMERA PARTE — SELECT * + fetchall (todas las filas).
 Cada fila es una tupla (id, nombre, nota).
 """
-print("¡DEMO 1: SELECT + fetchall!\n")
+print("SELECT + fetchall\n")
 cursor.execute("SELECT id, nombre, nota FROM alumnos")
 filas = cursor.fetchall()
 print(f"fetchall -> {len(filas)} filas:")
@@ -52,7 +52,7 @@ print()
 SEGUNDA PARTE — fetchone (una fila o None).
 Util para PRIMARY KEY o LIMIT 1.
 """
-print("¡DEMO 2: fetchone!\n")
+print("fetchone\n")
 cursor.execute("SELECT id, nombre, nota FROM alumnos WHERE nombre = 'Ana'")
 una = cursor.fetchone()
 print(f"fetchone Ana: {una}")
@@ -62,7 +62,7 @@ print(f"fetchone Nadie: {cursor.fetchone()}\n")
 """
 TERCERA PARTE — WHERE con condicion numerica.
 """
-print("¡DEMO 3: WHERE nota >= 7!\n")
+print("WHERE nota >= 7\n")
 cursor.execute("SELECT nombre, nota FROM alumnos WHERE nota >= 7 ORDER BY nota DESC")
 for nombre, nota in cursor.fetchall():
     print(f"  {nombre}: {nota}")

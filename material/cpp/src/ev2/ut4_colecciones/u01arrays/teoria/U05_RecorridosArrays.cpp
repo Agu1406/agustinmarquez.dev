@@ -19,17 +19,18 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U05 Recorridos utiles ===" << endl;
-    cout << "1. Suma de elementos" << endl;
-    cout << "2. Valor maximo" << endl;
-    cout << "3. Buscar un valor" << endl;
-    cout << "4. Recorrido combinado" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U05 Recorridos utiles" << endl;
+    cout << endl;
+    cout << "[1] - Suma de elementos" << endl;
+    cout << "[2] - Valor maximo" << endl;
+    cout << "[3] - Buscar un valor" << endl;
+    cout << "[4] - Recorrido combinado" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoSuma()
+void EjemploSuma()
 {
-    cout << "¡DEMO — Suma de elementos!\n" << endl;
+    cout << "Suma de elementos!\n" << endl;
     const int N = 5;
     int datos[N] = {4, 9, 2, 7, 5};
     int suma = 0;
@@ -44,9 +45,9 @@ void DemoSuma()
     cout << "Media: " << (suma / (double)N) << endl;
 }
 
-void DemoMaximo()
+void EjemploMaximo()
 {
-    cout << "¡DEMO — Valor maximo!\n" << endl;
+    cout << "Valor maximo!\n" << endl;
     const int N = 5;
     int datos[N] = {4, 9, 2, 7, 5};
     int maximo = datos[0];
@@ -62,9 +63,9 @@ void DemoMaximo()
     cout << "Maximo encontrado: " << maximo << endl;
 }
 
-void DemoBuscar()
+void EjemploBuscar()
 {
-    cout << "¡DEMO — Buscar valor!\n" << endl;
+    cout << "Buscar valor!\n" << endl;
     const int N = 5;
     int datos[N] = {4, 9, 2, 7, 5};
     int buscado = 7;
@@ -109,9 +110,9 @@ void DemoBuscar()
     }
 }
 
-void DemoCombinado()
+void EjemploCombinado()
 {
-    cout << "¡DEMO — Recorrido combinado!\n" << endl;
+    cout << "Recorrido combinado!\n" << endl;
     const int N = 5;
     int datos[N] = {4, 9, 2, 7, 5};
     int buscadoCombinado = 2;
@@ -158,16 +159,16 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoSuma();
+                EjemploSuma();
                 break;
             case 2:
-                DemoMaximo();
+                EjemploMaximo();
                 break;
             case 3:
-                DemoBuscar();
+                EjemploBuscar();
                 break;
             case 4:
-                DemoCombinado();
+                EjemploCombinado();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

@@ -17,7 +17,7 @@ pip install flask
 
 ## `u01flask`
 
-- **Teoria:** `teoria/U01_FlaskIntro.py`, `U02_RutasYParametros.py`, `U03_JsonYPost.py`
+- **Teoria:** `teoria/introduccion.py`, `U02_RutasYParametros.py`, `U03_JsonYPost.py`
 - **Ejercicios:** `ejercicios/pendientes/` y `ejercicios/resueltos/` (E01–E08)
   - E01 Ruta raiz · E02 About · E03 Saludo con path · E04 Query `edad`
   - E05 JSON lista · E06 JSON alumno · E07 POST eco · E08 Mini-API alumnos (GET lista + GET por id)

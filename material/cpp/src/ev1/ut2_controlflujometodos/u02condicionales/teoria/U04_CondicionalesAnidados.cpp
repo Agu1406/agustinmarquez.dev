@@ -16,12 +16,12 @@ Sitio web: https://www.agustinmarquez.dev
 using namespace std;
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     /*
     PRIMERA PARTE - Anidado simple: aprobado y luego sobresaliente.
     */
-    cout << "¡DEMO 1: NOTA CON DOS NIVELES!\n" << endl;
+    cout << "NOTA CON DOS NIVELES\n" << endl;
 
     int nota = 9;
     if (nota >= 5)
@@ -60,7 +60,7 @@ int main() {
     /*
     SEGUNDA PARTE - Edad y permiso de conducir con licencia.
     */
-    cout << "¡DEMO 2: EDAD Y LICENCIA!\n" << endl;
+    cout << "EDAD Y LICENCIA\n" << endl;
 
     int edad = 20;
     bool tieneLicencia = true;
@@ -102,7 +102,7 @@ int main() {
     /*
     TERCERA PARTE - Acceso a sistema: usuario valido y rol admin.
     */
-    cout << "¡DEMO 3: USUARIO Y ROL!\n" << endl;
+    cout << "USUARIO Y ROL\n" << endl;
 
     bool usuarioValido = true;
     bool esAdmin = false;
@@ -124,6 +124,6 @@ int main() {
         cout << "Error: credenciales incorrectas." << endl;
     }
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

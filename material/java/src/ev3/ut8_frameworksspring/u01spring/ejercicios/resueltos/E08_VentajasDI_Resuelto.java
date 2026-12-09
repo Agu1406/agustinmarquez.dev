@@ -46,8 +46,8 @@ public class E08_VentajasDI_Resuelto {
         servicio = new ServicioPedidos(canal);
         servicio.confirmarPedido("P-42");
 
-        System.out.println("1. Tests: puedes inyectar un Notificador falso sin enviar correos reales.");
-        System.out.println("2. Acoplamiento: ServicioPedidos no conoce EmailNotificador, solo Notificador.");
-        System.out.println("3. Configuracion: en Spring eliges la implementacion en un solo sitio.");
+        System.out.println("[1] - Tests: puedes inyectar un Notificador falso sin enviar correos reales.");
+        System.out.println("[2] - Acoplamiento: ServicioPedidos no conoce EmailNotificador, solo Notificador.");
+        System.out.println("[3] - Configuracion: en Spring eliges la implementacion en un solo sitio.");
     }
 }

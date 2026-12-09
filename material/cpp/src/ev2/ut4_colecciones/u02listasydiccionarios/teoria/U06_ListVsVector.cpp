@@ -21,17 +21,18 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U06 vector vs list ===" << endl;
-    cout << "1. vector: push_back y [i]" << endl;
-    cout << "2. list: push_back, sin [i]" << endl;
-    cout << "3. Recorrer las dos igual (range-for)" << endl;
-    cout << "4. Cual usar" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U06 vector vs list" << endl;
+    cout << endl;
+    cout << "[1] - vector: push_back y [i]" << endl;
+    cout << "[2] - list: push_back, sin [i]" << endl;
+    cout << "[3] - Recorrer las dos igual (range-for)" << endl;
+    cout << "[4] - Cual usar" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoVector()
+void EjemploVector()
 {
-    cout << "¡DEMO — vector!\n" << endl;
+    cout << "vector!\n" << endl;
 
     vector<int> numeros;
     numeros.push_back(10);
@@ -43,9 +44,9 @@ void DemoVector()
     cout << "size() = " << numeros.size() << endl;
 }
 
-void DemoList()
+void EjemploList()
 {
-    cout << "¡DEMO — list!\n" << endl;
+    cout << "list!\n" << endl;
 
     list<int> numeros;
     numeros.push_back(10);
@@ -61,9 +62,9 @@ void DemoList()
     }
 }
 
-void DemoRecorridoIgual()
+void EjemploRecorridoIgual()
 {
-    cout << "¡DEMO — Mismo range-for!\n" << endl;
+    cout << "Mismo range-for!\n" << endl;
 
     vector<string> conVector = { "Ana", "Luis" };
     list<string> conList;
@@ -83,9 +84,9 @@ void DemoRecorridoIgual()
     }
 }
 
-void DemoCualUsar()
+void EjemploCualUsar()
 {
-    cout << "¡DEMO — Cual usar!\n" << endl;
+    cout << "Cual usar!\n" << endl;
     cout << "vector  = List de C#/Java. Indices, crece, es lo habitual." << endl;
     cout << "list    = nodos enlazados. Bien para insertar/borrar en medio;" << endl;
     cout << "          mal si quieres notas[2]. En esta unidad casi no se usa." << endl;
@@ -106,16 +107,16 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoVector();
+                EjemploVector();
                 break;
             case 2:
-                DemoList();
+                EjemploList();
                 break;
             case 3:
-                DemoRecorridoIgual();
+                EjemploRecorridoIgual();
                 break;
             case 4:
-                DemoCualUsar();
+                EjemploCualUsar();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

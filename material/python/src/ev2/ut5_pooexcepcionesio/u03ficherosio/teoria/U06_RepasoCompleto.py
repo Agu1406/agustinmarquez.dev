@@ -17,17 +17,17 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 PRIMERA PARTE — Mapa mental.
 """
 print("¡MAPA MENTAL!\n")
-print("1. open(nombre, 'r'|'w'|'a', encoding='utf-8')")
-print("2. read()  -> contenido (str con \\n)")
-print("3. split('\\n') -> personas (lista de lineas)")
-print("4. split(',')  -> campos de cada persona")
-print("5. indices [fila][columna]  |  for  |  comprension con if")
-print("6. with open(...) as f: cierra solo")
+print("[1] - open(nombre, 'r'|'w'|'a', encoding='utf-8')")
+print("[2] - read()  -> contenido (str con \\n)")
+print("[3] - split('\\n') -> personas (lista de lineas)")
+print("[4] - split(',')  -> campos de cada persona")
+print("[5] - indices [fila][columna]  |  for  |  comprension con if")
+print("[6] - with open(...) as f: cierra solo")
 
 """
 SEGUNDA PARTE — Mini flujo completo sobre datos.txt.
 """
-print("\n¡DEMO INTEGRADA!\n")
+print("\nEjemplo integrado:\n")
 
 fichero = open("datos.txt", "w", encoding="utf-8")
 fichero.write(

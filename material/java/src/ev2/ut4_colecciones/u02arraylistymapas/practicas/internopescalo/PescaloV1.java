@@ -130,8 +130,8 @@ public class PescaloV1 {
     }
 
     public static void mostrarMenu() {
-        System.out.println("1. Jugar");
-        System.out.println("0. Salir");
+        System.out.println("[1] - Jugar");
+        System.out.println("[0] - Salir");
     }
 
     public static int jugadorInicial() {

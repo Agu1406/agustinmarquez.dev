@@ -16,10 +16,10 @@ int main() {
     string opcion;
 
     do {
-        cout << "=== E06 Reemplazar espacios (resuelto) ===" << endl;
-        cout << "1. Reemplazar por guiones bajos" << endl;
-        cout << "2. Reemplazar y mostrar original" << endl;
-        cout << "0. Salir" << endl;
+        cout << "E06 Reemplazar espacios (resuelto)" << endl;
+        cout << "[1] - Reemplazar por guiones bajos" << endl;
+        cout << "[2] - Reemplazar y mostrar original" << endl;
+        cout << "[0] - Salir" << endl;
         cout << "Elige una opcion: ";
         getline(cin, opcion);
         cout << endl;

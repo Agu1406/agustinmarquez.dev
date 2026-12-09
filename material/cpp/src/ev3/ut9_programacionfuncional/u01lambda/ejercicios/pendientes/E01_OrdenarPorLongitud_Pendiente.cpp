@@ -18,10 +18,11 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== E01 OrdenarPorLongitud ===" << endl;
-    cout << "1. Trabajar ejercicio" << endl;
-    cout << "2. Ver objetivo" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E01 OrdenarPorLongitud" << endl;
+    cout << endl;
+    cout << "[1] - Trabajar ejercicio" << endl;
+    cout << "[2] - Ver objetivo" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void MostrarObjetivo()

@@ -27,7 +27,7 @@ print("- Uso tipico: coordenadas, return multiple, claves de dict")
 """
 SEGUNDA PARTE — Mini caso: ciudades y coordenadas.
 """
-print("\n¡DEMO INTEGRADA: CIUDADES!\n")
+print("\nEjemplo integrado: CIUDADES\n")
 
 ciudades = (
     ("Sevilla", 37.39, -5.99),

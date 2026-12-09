@@ -13,9 +13,9 @@ using namespace std;
 
 void ImprimirMenu() {
     cout << endl;
-    cout << "=== E07 Repaso Do While Resuelto ===" << endl;
-    cout << "1. Ejecutar bucle hasta 0" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E07 Repaso Do While Resuelto" << endl;
+    cout << "[1] - Ejecutar bucle hasta 0" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 int main() {

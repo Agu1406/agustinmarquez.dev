@@ -16,7 +16,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — Matriz 2x3 y acceso [fila][columna].
 """
-print("¡DEMO 1: MATRIZ SIMPLE!\n")
+print("MATRIZ SIMPLE\n")
 
 matriz = [
     [1, 2, 3],
@@ -30,7 +30,7 @@ print(f"Elemento [1][2]: {matriz[1][2]}")
 """
 SEGUNDA PARTE — Recorrido con bucles anidados.
 """
-print("\n¡DEMO 2: RECORRIDO ANIDADO!\n")
+print("\nRECORRIDO ANIDADO\n")
 
 for i in range(len(matriz)):
     for j in range(len(matriz[i])):
@@ -39,7 +39,7 @@ for i in range(len(matriz)):
 """
 TERCERA PARTE — Lista de alumnos: [nombre, nota1, nota2, nota3].
 """
-print("\n¡DEMO 3: CALIFICACIONES!\n")
+print("\nCALIFICACIONES\n")
 
 calificaciones = [
     ["Ana", 8.5, 9.0, 7.5],
@@ -57,7 +57,7 @@ for estudiante in calificaciones:
 """
 CUARTA PARTE — Modificar un valor interno.
 """
-print("\n¡DEMO 4: MODIFICAR CELDA!\n")
+print("\nMODIFICAR CELDA\n")
 
 calificaciones[1][2] = 9.0
 print(f"Luis tras cambiar nota 2: {calificaciones[1]}")

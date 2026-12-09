@@ -22,7 +22,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — Pasar funciones por nombre (equivalente a ::).
 """
-print("¡DEMO 1: FUNCION POR NOMBRE!\n")
+print("FUNCION POR NOMBRE\n")
 
 numero_texto = "1406"
 # Java: Integer::parseInt  |  Python: int
@@ -49,7 +49,7 @@ print(list(map(str.upper, nombres)))
 """
 SEGUNDA PARTE — sorted/key con builtins y operator.itemgetter.
 """
-print("\n¡DEMO 2: KEY Y ITEMGETTER!\n")
+print("\nKEY Y ITEMGETTER\n")
 
 palabras = ["stream", "java", "lambda", "pf"]
 print(f"sorted key=len: {sorted(palabras, key=len)}")
@@ -67,7 +67,7 @@ print(f"itemgetter(1) desc: {por_nota}")
 """
 TERCERA PARTE — Cuando NO basta el nombre: hace falta lambda.
 """
-print("\n¡DEMO 3: CUANDO USAR LAMBDA!\n")
+print("\nCUANDO USAR LAMBDA\n")
 
 for nombre in ["Ana", "Luis", "Eva"]:
     print(f">> {nombre}")  # logica extra: prefijo -> no solo print

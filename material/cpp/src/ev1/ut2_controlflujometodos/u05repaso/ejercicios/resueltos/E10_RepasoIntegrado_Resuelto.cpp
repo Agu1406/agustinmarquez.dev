@@ -14,10 +14,10 @@ using namespace std;
 
 void ImprimirMenu() {
     cout << endl;
-    cout << "=== E10 Repaso Integrado Resuelto ===" << endl;
-    cout << "1. Tabla del 5" << endl;
-    cout << "2. Par o impar de 4" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E10 Repaso Integrado Resuelto" << endl;
+    cout << "[1] - Tabla del 5" << endl;
+    cout << "[2] - Par o impar de 4" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 int main() {

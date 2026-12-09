@@ -31,7 +31,7 @@ public class U03_FicherosObjeto {
 	private static final String FICHERO = CARPETA_DEMO + "/demo_alumno.obj";
 
 	public static void main(String[] args) {
-		System.out.println("=== FICHEROS DE OBJETO (SERIALIZACION) ===\n");
+		System.out.println("FICHEROS DE OBJETO (SERIALIZACION) \n");
 
 		crearCarpetaDemo();
 		AlumnoDemo original = new AlumnoDemo("Laura", 17, "1DAW");

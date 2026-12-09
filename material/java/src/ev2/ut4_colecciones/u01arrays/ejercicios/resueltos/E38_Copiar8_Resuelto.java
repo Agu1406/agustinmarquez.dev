@@ -3,7 +3,7 @@ package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
 /**
  * OBJETIVO: Bloque Copiar: practica 8 de arrays.
  *
- * SOLUCIÓN: Demo del bloque Copiar.
+ * SOLUCIÓN: Ejemplo del bloque Copiar.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026

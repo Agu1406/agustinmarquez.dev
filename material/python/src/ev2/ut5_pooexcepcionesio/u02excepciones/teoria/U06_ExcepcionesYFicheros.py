@@ -23,7 +23,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — Preparar un fichero real.
 """
-print("¡DEMO 1: PREPARAR!\n")
+print("PREPARAR\n")
 
 EXISTE.write_text("contenido de demo\n", encoding="utf-8")
 print(f"Creado: {EXISTE.name}")
@@ -31,7 +31,7 @@ print(f"Creado: {EXISTE.name}")
 """
 SEGUNDA PARTE — try/except FileNotFoundError.
 """
-print("\n¡DEMO 2: try/except FileNotFoundError!\n")
+print("\ntry/except FileNotFoundError\n")
 
 try:
     print(NO_EXISTE.read_text(encoding="utf-8"))
@@ -46,7 +46,7 @@ except FileNotFoundError:
 """
 TERCERA PARTE — exists() primero (sin excepcion).
 """
-print("\n¡DEMO 3: exists() PREVIO!\n")
+print("\nexists() PREVIO\n")
 
 if NO_EXISTE.exists():
     print(NO_EXISTE.read_text(encoding="utf-8"))

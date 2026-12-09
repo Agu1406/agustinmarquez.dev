@@ -17,7 +17,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — += en bucle (funciona, pero crea objetos de mas).
 """
-print("¡DEMO 1: += EN BUCLE!\n")
+print("+= EN BUCLE\n")
 con_mas = ""
 i = 1
 while i <= 5:
@@ -30,7 +30,7 @@ print("Con += :", con_mas)
 """
 SEGUNDA PARTE — Misma idea con lista + join (recomendado).
 """
-print("\n¡DEMO 2: join!\n")
+print("\njoin\n")
 partes = []
 n = 1
 while n <= 5:
@@ -42,7 +42,7 @@ print("Con join:", con_join)
 """
 TERCERA PARTE — Frase a partir de palabras.
 """
-print("\n¡DEMO 3: FRASE!\n")
+print("\nFRASE\n")
 palabras = ["Hola", "mundo", "Python"]
 print(" ".join(palabras))
 print("-".join(palabras))

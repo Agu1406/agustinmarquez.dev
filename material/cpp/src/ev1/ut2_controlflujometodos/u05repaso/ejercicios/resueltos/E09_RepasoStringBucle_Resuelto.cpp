@@ -14,10 +14,10 @@ using namespace std;
 
 void ImprimirMenu() {
     cout << endl;
-    cout << "=== E09 Repaso String Bucle Resuelto ===" << endl;
-    cout << "1. Ejecutar ejemplo con C++" << endl;
-    cout << "2. Probar con otro texto" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E09 Repaso String Bucle Resuelto" << endl;
+    cout << "[1] - Ejecutar ejemplo con C++" << endl;
+    cout << "[2] - Probar con otro texto" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void MostrarCaracteres(string texto)

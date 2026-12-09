@@ -18,7 +18,7 @@ Sitio web: https://www.agustinmarquez.dev
 */
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     /*
     PRIMERA PARTE - cout sin endl vs cout con endl.
@@ -85,8 +85,8 @@ int main() {
     cout << "\n--- CUARTA PARTE: Encadenar con << ---\n" << endl;
 
     cout << "Alumno: " << nombre << ", edad: " << edad << ", nota: " << nota << endl;
-    cout << "El proximo año tendra " << (edad + 1) << " años." << endl;
-    cout << "¿Aprobado? " << (nota >= 5 ? "Si" : "No") << endl;
+    cout << "El proximo ano tendra " << (edad + 1) << " años." << endl;
+    cout << "Aprobado? " << (nota >= 5 ? "Si" : "No") << endl;
 
     // Se puede mezclar texto fijo con variables de forma natural.
     string ciudad = "Sevilla";
@@ -109,6 +109,6 @@ int main() {
         cout << "Ambos mensajes son identicos." << endl;
     }
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

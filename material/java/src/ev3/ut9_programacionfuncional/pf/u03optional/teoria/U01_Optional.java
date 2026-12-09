@@ -22,7 +22,7 @@ import java.util.Optional;
  * Limitaciones: no uses Optional en campos de entidad JPA ni en parametros obligatorios;
  * esta pensado sobre todo para retornos. Evita {@code get()} sin comprobar.
  *
- * Demo: Optional con valor, vacio, map y una busqueda de email simulada.
+ * Ejemplo: Optional con valor, vacio, map y una busqueda de email simulada.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026

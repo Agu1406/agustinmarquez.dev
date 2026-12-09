@@ -32,14 +32,14 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — Metodo que devuelve un calculo.
 """
-print("¡DEMO 1: AREA!\n")
+print("AREA\n")
 r = Rectangulo(4, 5)
 print("Area:", r.calcular_area())
 
 """
 SEGUNDA PARTE — Otro metodo sobre el mismo objeto.
 """
-print("\n¡DEMO 2: PERIMETRO Y DESCRIPCION!\n")
+print("\nPERIMETRO Y DESCRIPCION\n")
 print("Perimetro:", r.calcular_perimetro())
 print(r.describir())
 

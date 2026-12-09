@@ -29,20 +29,21 @@ public:
 
 void ImprimirMenu()
 {
-    cout << "=== Producto: campos ===" << endl;
-    cout << "1. Nombre y precio" << endl;
-    cout << "2. Campo stock" << endl;
-    cout << "3. Segundo producto" << endl;
-    cout << "0. Salir" << endl;
+    cout << "Producto: campos" << endl;
+    cout << endl;
+    cout << "[1] - Nombre y precio" << endl;
+    cout << "[2] - Campo stock" << endl;
+    cout << "[3] - Segundo producto" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 /*
     PRIMERA PARTE — Campos nombre y precio.
       Se asignan uno a uno despues de crear el objeto.
     */
-void DemoNombrePrecio()
+void EjemploNombrePrecio()
 {
-    cout << "¡DEMO — Nombre y precio!\n" << endl;
+    cout << "Nombre y precio!\n" << endl;
 
     Producto teclado;
     teclado.nombre = "Teclado mecanico";
@@ -55,9 +56,9 @@ void DemoNombrePrecio()
     SEGUNDA PARTE — Campo stock.
       Se lee y se escribe igual que los demas campos publicos.
     */
-void DemoStock()
+void EjemploStock()
 {
-    cout << "¡DEMO — Campo stock!\n" << endl;
+    cout << "Campo stock!\n" << endl;
 
     Producto teclado;
     teclado.nombre = "Teclado mecanico";
@@ -72,9 +73,9 @@ void DemoStock()
     TERCERA PARTE — Otro objeto del mismo tipo con distintos valores.
       Cada campo pertenece a SU instancia.
     */
-void DemoSegundoProducto()
+void EjemploSegundoProducto()
 {
-    cout << "¡DEMO — Segundo producto!\n" << endl;
+    cout << "Segundo producto!\n" << endl;
 
     Producto teclado;
     teclado.nombre = "Teclado mecanico";
@@ -104,13 +105,13 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoNombrePrecio();
+                EjemploNombrePrecio();
                 break;
             case 2:
-                DemoStock();
+                EjemploStock();
                 break;
             case 3:
-                DemoSegundoProducto();
+                EjemploSegundoProducto();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

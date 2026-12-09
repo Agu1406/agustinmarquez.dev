@@ -28,7 +28,7 @@ public class U02_ExcepcionesConceptos {
         texto = null;
         numeros = new int[] {10, 20};
 
-        System.out.println("=== EXCEPCIONES: CONCEPTOS ===\n");
+        System.out.println("EXCEPCIONES: CONCEPTOS \n");
 
         /*
          * Sin try-catch el programa se detiene y muestra el stack trace.

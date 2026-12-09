@@ -12,9 +12,9 @@ using namespace std;
 
 void ImprimirMenu() {
     cout << endl;
-    cout << "=== E03 Area Triangulo Pendiente ===" << endl;
-    cout << "1. Preparar y revisar el ejercicio" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E03 Area Triangulo Pendiente" << endl;
+    cout << "[1] - Preparar y revisar el ejercicio" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 double AreaTriangulo(double baseT, double altura)

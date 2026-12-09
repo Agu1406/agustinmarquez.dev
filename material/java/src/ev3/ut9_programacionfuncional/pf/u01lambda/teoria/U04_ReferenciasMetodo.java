@@ -16,7 +16,7 @@ import java.util.function.Supplier;
  * Regla practica: si la lambda solo reenvia el parametro a un metodo existente, se puede
  * usar {@code ::}. Si anade logica (concatenar texto, condiciones, etc.), se queda como lambda.
  *
- * Demo en este archivo, en orden:
+ * Ejemplo en este archivo, en orden:
  * 1. Tipo 1, metodo estatico ({@code Integer::parseInt}).
  * 2. Tipo 2, objeto concreto y escalera for, for-each, forEach y {@code ::}.
  * 3. Tipo 3, instancia generica ({@code String::length}).

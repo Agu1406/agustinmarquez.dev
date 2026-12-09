@@ -49,14 +49,14 @@ public class U01_ProgramacionFuncional {
     }
 
     public static void main(String[] args) {
-        System.out.println("=== UT9 Programacion funcional en Java ===");
+        System.out.println("UT9 Programacion funcional en Java");
         System.out.println("Diapos del modulo: src/ev3/ut9_programacionfuncional/pf/teoria/madrid-iesarquitectoventurarodriguez-functional-prog-teoria.pdf");
         System.out.println();
-        System.out.println("1. u01lambda    -> ev3/ut9_programacionfuncional/pf/u01lambda/teoria/");
-        System.out.println("2. u02streams   -> ev3/ut9_programacionfuncional/pf/u02streams/teoria/");
-        System.out.println("3. u03optional  -> ev3/ut9_programacionfuncional/pf/u03optional/teoria/");
-        System.out.println("4. u04principios -> ev3/ut9_programacionfuncional/pf/u04principios/teoria/");
-        System.out.println("5. u05repaso    -> ev3/ut9_programacionfuncional/pf/u05repaso/ejercicios/");
+        System.out.println("[1] - u01lambda    -> ev3/ut9_programacionfuncional/pf/u01lambda/teoria/");
+        System.out.println("[2] - u02streams   -> ev3/ut9_programacionfuncional/pf/u02streams/teoria/");
+        System.out.println("[3] - u03optional  -> ev3/ut9_programacionfuncional/pf/u03optional/teoria/");
+        System.out.println("[4] - u04principios -> ev3/ut9_programacionfuncional/pf/u04principios/teoria/");
+        System.out.println("[5] - u05repaso    -> ev3/ut9_programacionfuncional/pf/u05repaso/ejercicios/");
         System.out.println();
         System.out.println("Practicas TPP (paquete = ruta bajo src/):");
         System.out.println("  Sesion 1   -> pf/u01lambda/practicas/valencianaepigtppsesion1/");

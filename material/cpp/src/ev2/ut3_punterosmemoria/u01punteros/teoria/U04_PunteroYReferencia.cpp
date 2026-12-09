@@ -38,15 +38,17 @@ void CuadradoCpp(int& num)
 
 void ImprimirMenu()
 {
-    cout << "=== U04 C vs C++ ===" << endl;
-    cout << "1. Estilo C (int*)" << endl;
-    cout << "2. Estilo C++ (int&)" << endl;
-    cout << "0. Salir" << endl;
+    cout << "Opciones del menu" << endl;
+    cout << endl;
+    cout << "[1] - Estilo C (int*)" << endl;
+    cout << "[2] - Estilo C++ (int&)" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoC()
+void EjemploC()
 {
-    cout << "¡DEMO — C!\n" << endl;
+    cout << "Estilo C (int*)" << endl;
+    cout << endl;
 
     int numero = 13;
     // Al llamar pasas la DIRECCION: &numero.
@@ -56,9 +58,10 @@ void DemoC()
     cout << numero << endl;
 }
 
-void DemoCpp()
+void EjemploCpp()
 {
-    cout << "¡DEMO — C++!\n" << endl;
+    cout << "Estilo C++ (int&)" << endl;
+    cout << endl;
 
     int numero = 13;
     // Con int& NO pones & al llamar: la referencia se enlaza sola.
@@ -80,10 +83,10 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoC();
+                EjemploC();
                 break;
             case 2:
-                DemoCpp();
+                EjemploCpp();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

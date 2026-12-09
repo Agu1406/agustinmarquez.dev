@@ -19,15 +19,16 @@ enum Color { Rojo, Verde, Azul };
 
 void ImprimirMenu()
 {
-    cout << "=== U01 Enum ===" << endl;
-    cout << "1. Crear y comparar" << endl;
-    cout << "2. switch con enum" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U01 Enum" << endl;
+    cout << endl;
+    cout << "[1] - Crear y comparar" << endl;
+    cout << "[2] - switch con enum" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoCrear()
+void EjemploCrear()
 {
-    cout << "¡DEMO — Crear y comparar!\n" << endl;
+    cout << "Crear y comparar!\n" << endl;
     Color valorC = Verde;
     if (valorC == Verde)
     {
@@ -35,9 +36,9 @@ void DemoCrear()
     }
 }
 
-void DemoSwitch()
+void EjemploSwitch()
 {
-    cout << "¡DEMO — switch!\n" << endl;
+    cout << "switch!\n" << endl;
     Color valorC = Azul;
     switch (valorC)
     {
@@ -65,10 +66,10 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoCrear();
+                EjemploCrear();
                 break;
             case 2:
-                DemoSwitch();
+                EjemploSwitch();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

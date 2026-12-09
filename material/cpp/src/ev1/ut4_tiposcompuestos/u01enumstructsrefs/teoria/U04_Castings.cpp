@@ -17,16 +17,17 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U04 Castings ===" << endl;
-    cout << "1. Ascendente (automatico)" << endl;
-    cout << "2. Descendente (explicito)" << endl;
-    cout << "3. Fahrenheit a Celsius" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U04 Castings" << endl;
+    cout << endl;
+    cout << "[1] - Ascendente (automatico)" << endl;
+    cout << "[2] - Descendente (explicito)" << endl;
+    cout << "[3] - Fahrenheit a Celsius" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoAscendente()
+void EjemploAscendente()
 {
-    cout << "¡DEMO — Ascendente!\n" << endl;
+    cout << "Ascendente!\n" << endl;
     short indice = 3;
     int indiceCol = 2;
     double valorA = 1.5;
@@ -34,18 +35,18 @@ void DemoAscendente()
     cout << "1.5 + 3 * 2 = " << valorB << endl;
 }
 
-void DemoDescendente()
+void EjemploDescendente()
 {
-    cout << "¡DEMO — Descendente!\n" << endl;
+    cout << "Descendente!\n" << endl;
     int valorA = 3;
     int valorB = 2;
     cout << "3 / 2 (int) = " << (valorA / valorB) << endl;
     cout << "double(3) / 2 = " << (double(valorA) / valorB) << endl;
 }
 
-void DemoFahrenheit()
+void EjemploFahrenheit()
 {
-    cout << "¡DEMO — Formula!\n" << endl;
+    cout << "Formula!\n" << endl;
     double valorF = 212;
     cout << "(5/9)*(f-32)   = " << ((5 / 9) * (valorF - 32)) << "  (siempre 0)" << endl;
     cout << "(5.0/9)*(f-32) = " << ((5.0 / 9) * (valorF - 32)) << endl;
@@ -63,13 +64,13 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoAscendente();
+                EjemploAscendente();
                 break;
             case 2:
-                DemoDescendente();
+                EjemploDescendente();
                 break;
             case 3:
-                DemoFahrenheit();
+                EjemploFahrenheit();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

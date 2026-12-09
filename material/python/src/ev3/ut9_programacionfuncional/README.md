@@ -12,12 +12,12 @@ Espejo Java `ut9_programacionfuncional/pf` y C# `ut9_linqfuncional`.
 
 ## `u01lambda`
 
-- **Teoría:** `teoria/U01_LambdaIntro.py`, `U02_FuncionesOrdenSuperior.py`, `U03_ReferenciasEquivalente.py`
+- **Teoría:** `teoria/introduccion.py`, `U02_FuncionesOrdenSuperior.py`, `U03_ReferenciasEquivalente.py`
 - **Ejercicios:** `ejercicios/pendientes/` y `ejercicios/resueltos/` (E01–E12)
 
 ## `u02streams`
 
-- **Teoría:** `teoria/U01_ComprehensionsIntro.py`, `U02_GeneradoresIntro.py`, `U03_ItertoolsBasico.py`
+- **Teoría:** `teoria/introduccion.py`, `U02_Generadores.py`, `U03_ItertoolsBasico.py`
 - **Ejercicios:** `ejercicios/pendientes/` y `ejercicios/resueltos/` (E01–E10)
 
 Ejecutar demos: `python ruta/al/archivo.py`

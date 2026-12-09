@@ -17,10 +17,10 @@ int main() {
     string opcion;
 
     do {
-        cout << "=== E01 Contar vocales (resuelto) ===" << endl;
-        cout << "1. Contar vocales" << endl;
-        cout << "2. Contar vocales ignorando espacios" << endl;
-        cout << "0. Salir" << endl;
+        cout << "E01 Contar vocales (resuelto)" << endl;
+        cout << "[1] - Contar vocales" << endl;
+        cout << "[2] - Contar vocales ignorando espacios" << endl;
+        cout << "[0] - Salir" << endl;
         cout << "Elige una opcion: ";
         getline(cin, opcion);
         cout << endl;

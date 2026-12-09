@@ -28,7 +28,7 @@ app = Flask(__name__)
 PRIMERA PARTE — jsonify: respuesta JSON tipica de API.
 Content-Type application/json automatico.
 """
-print("¡DEMO 1: jsonify!\n")
+print("jsonify\n")
 
 
 @app.route("/api/frutas", methods=["GET"])
@@ -45,7 +45,7 @@ with app.test_request_context("/api/frutas"):
 SEGUNDA PARTE — POST conceptual con request.get_json().
 test_request_context puede inyectar json=... sin abrir puerto.
 """
-print("¡DEMO 2: POST + request.get_json()!\n")
+print("POST + request.get_json()\n")
 
 
 @app.route("/api/eco", methods=["POST"])
@@ -66,7 +66,7 @@ with app.test_request_context(
 TERCERA PARTE — request.form (formulario HTML clasico).
 Equivalente pedagogico a parametros de formulario, no JSON.
 """
-print("¡DEMO 3: request.form (conceptual)!\n")
+print("request.form (conceptual)\n")
 
 
 @app.route("/form/saludo", methods=["POST"])

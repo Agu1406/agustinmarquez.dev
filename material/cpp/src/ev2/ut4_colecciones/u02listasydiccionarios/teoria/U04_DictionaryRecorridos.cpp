@@ -19,13 +19,14 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U04 Recorridos map ===" << endl;
-    cout << "1. Recorrer pares clave-valor" << endl;
-    cout << "2. Solo claves" << endl;
-    cout << "3. Solo valores" << endl;
-    cout << "4. Logica en el recorrido" << endl;
-    cout << "5. Resumen" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U04 Recorridos map" << endl;
+    cout << endl;
+    cout << "[1] - Recorrer pares clave-valor" << endl;
+    cout << "[2] - Solo claves" << endl;
+    cout << "[3] - Solo valores" << endl;
+    cout << "[4] - Logica en el recorrido" << endl;
+    cout << "[5] - Resumen" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 map<string, int> CrearNotas()
@@ -37,9 +38,9 @@ map<string, int> CrearNotas()
     return notas;
 }
 
-void DemoPares()
+void EjemploPares()
 {
-    cout << "¡DEMO — Pares first / second!\n" << endl;
+    cout << "Pares first / second!\n" << endl;
 
     map<string, int> notas = CrearNotas();
     for (pair<string, int> par : notas)
@@ -48,9 +49,9 @@ void DemoPares()
     }
 }
 
-void DemoSoloClaves()
+void EjemploSoloClaves()
 {
-    cout << "¡DEMO — Solo claves!\n" << endl;
+    cout << "Solo claves!\n" << endl;
 
     map<string, int> notas = CrearNotas();
     for (pair<string, int> par : notas)
@@ -59,9 +60,9 @@ void DemoSoloClaves()
     }
 }
 
-void DemoSoloValores()
+void EjemploSoloValores()
 {
-    cout << "¡DEMO — Solo valores!\n" << endl;
+    cout << "Solo valores!\n" << endl;
 
     map<string, int> notas = CrearNotas();
     for (pair<string, int> par : notas)
@@ -70,9 +71,9 @@ void DemoSoloValores()
     }
 }
 
-void DemoLogicaRecorrido()
+void EjemploLogicaRecorrido()
 {
-    cout << "¡DEMO — Logica en el recorrido!\n" << endl;
+    cout << "Logica en el recorrido!\n" << endl;
 
     map<string, int> notas = CrearNotas();
     int aprobados = 0;
@@ -93,9 +94,9 @@ void DemoLogicaRecorrido()
     cout << "Total aprobados: " << aprobados << endl;
 }
 
-void DemoResumen()
+void EjemploResumen()
 {
-    cout << "¡DEMO — Resumen!\n" << endl;
+    cout << "Resumen!\n" << endl;
 
     map<string, int> notas = CrearNotas();
     for (pair<string, int> par : notas)
@@ -117,19 +118,19 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoPares();
+                EjemploPares();
                 break;
             case 2:
-                DemoSoloClaves();
+                EjemploSoloClaves();
                 break;
             case 3:
-                DemoSoloValores();
+                EjemploSoloValores();
                 break;
             case 4:
-                DemoLogicaRecorrido();
+                EjemploLogicaRecorrido();
                 break;
             case 5:
-                DemoResumen();
+                EjemploResumen();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

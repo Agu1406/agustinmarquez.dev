@@ -3,7 +3,7 @@ package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
 /**
  * OBJETIVO: Bloque Insertar: practica 6 de arrays.
  *
- * SOLUCIÓN: Demo del bloque Insertar.
+ * SOLUCIÓN: Ejemplo del bloque Insertar.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026

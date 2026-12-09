@@ -19,17 +19,18 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U08 Arrays dinamicos ===" << endl;
-    cout << "1. new int[n] y delete[]" << endl;
-    cout << "2. El tamano se pide al usuario" << endl;
-    cout << "3. Hay que llevar n a mano" << endl;
-    cout << "4. Por que existe vector" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U08 Arrays dinamicos" << endl;
+    cout << endl;
+    cout << "[1] - new int[n] y delete[]" << endl;
+    cout << "[2] - El tamano se pide al usuario" << endl;
+    cout << "[3] - Hay que llevar n a mano" << endl;
+    cout << "[4] - Por que existe vector" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoNewDelete()
+void EjemploNewDelete()
 {
-    cout << "¡DEMO — new[] y delete[]!\n" << endl;
+    cout << "new[] y delete[]!\n" << endl;
 
     int cantidad = 5;
     int* arr = new int[cantidad];
@@ -49,9 +50,9 @@ void DemoNewDelete()
     cout << "Memoria liberada. arr = nullptr." << endl;
 }
 
-void DemoTamanoUsuario()
+void EjemploTamanoUsuario()
 {
-    cout << "¡DEMO — Tamano en ejecucion!\n" << endl;
+    cout << "Tamano en ejecucion!\n" << endl;
     cout << "Cuantos enteros (1-10) => ";
     int cantidad;
     cin >> cantidad;
@@ -75,17 +76,17 @@ void DemoTamanoUsuario()
     arr = nullptr;
 }
 
-void DemoSinLongitud()
+void EjemploSinLongitud()
 {
-    cout << "¡DEMO — El array no guarda n!\n" << endl;
+    cout << "El array no guarda n!\n" << endl;
     cout << "int* arr = new int[n];" << endl;
     cout << "arr no sabe si n era 5 o 50. Tu variable n es la longitud." << endl;
     cout << "Si pierdes n, no puedes recorrer ni hacer delete[] con seguridad de uso." << endl;
 }
 
-void DemoPorQueVector()
+void EjemploPorQueVector()
 {
-    cout << "¡DEMO — Por que existe vector!\n" << endl;
+    cout << "Por que existe vector!\n" << endl;
     cout << "new[] obliga a: pedir n, recorrer, delete[], nullptr." << endl;
     cout << "Si se te olvida delete[], hay fuga de memoria (el PDF lo marca)." << endl;
     cout << "vector hace eso por dentro y ademas CRECE (push_back)." << endl;
@@ -105,16 +106,16 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoNewDelete();
+                EjemploNewDelete();
                 break;
             case 2:
-                DemoTamanoUsuario();
+                EjemploTamanoUsuario();
                 break;
             case 3:
-                DemoSinLongitud();
+                EjemploSinLongitud();
                 break;
             case 4:
-                DemoPorQueVector();
+                EjemploPorQueVector();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

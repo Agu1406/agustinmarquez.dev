@@ -18,7 +18,7 @@ Sitio web: https://www.agustinmarquez.dev
 */
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     int valorA = 10;
     int valorB = 3;
@@ -31,7 +31,7 @@ int main() {
     double resultadoDc = static_cast<double>(valorA) / valorB; // division con decimales
     double resultadoPo = pow(valorA, valorB);                  // potencia
 
-    cout << "¡IMPRIMIENDO OPERACIONES ARITMETICAS!\n" << endl;
+    cout << "IMPRIMIENDO OPERACIONES ARITMETICAS!\n" << endl;
     cout << "Suma: " << valorA << " + " << valorB << " = " << resultadoS << endl;
     cout << "Resta: " << valorA << " - " << valorB << " = " << resultadoR << endl;
     cout << "Multiplicacion: " << valorA << " x " << valorB << " = " << resultadoM << endl;
@@ -45,7 +45,7 @@ int main() {
       1) Guardar el resultado para usarlo despues.
       2) Calcular solo al mostrar (sin variable intermedia).
     */
-    cout << "\n¡GUARDAR vs IMPRIMIR DIRECTO!\n" << endl;
+    cout << "\nGUARDAR vs IMPRIMIR DIRECTO!\n" << endl;
     int resultado = valorA + valorB;
     cout << "La suma de " << valorA << " y " << valorB << " da " << resultado << endl;
     cout << "La resta de " << valorA << " y " << valorB << " da " << (valorA - valorB) << endl;
@@ -53,11 +53,11 @@ int main() {
     /*
     CUIDADO: int / int trunca. Si quieres decimales, convierte al menos un operando.
     */
-    cout << "\n¡CUIDADO CON LA DIVISION ENTERA!\n" << endl;
+    cout << "\nCUIDADO CON LA DIVISION ENTERA!\n" << endl;
     cout << "Sin cast: 10 / 3 = " << (10 / 3) << endl;
     cout << "Con 3.0: 10 / 3.0 = " << (10 / 3.0) << endl;
     cout << "Con static_cast<double>: " << (static_cast<double>(10) / 3) << endl;
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

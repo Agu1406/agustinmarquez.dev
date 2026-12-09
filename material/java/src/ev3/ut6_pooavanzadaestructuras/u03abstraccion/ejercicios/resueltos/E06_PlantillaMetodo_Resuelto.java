@@ -27,7 +27,7 @@ public class E06_PlantillaMetodo_Resuelto {
     static class VentasInforme extends Informe {
         @Override
         void encabezado() {
-            System.out.println("=== Ventas ===");
+            System.out.println("Ventas");
         }
 
         @Override
@@ -38,7 +38,7 @@ public class E06_PlantillaMetodo_Resuelto {
 
         @Override
         void pie() {
-            System.out.println("=== Fin ===");
+            System.out.println("Fin");
         }
     }
 

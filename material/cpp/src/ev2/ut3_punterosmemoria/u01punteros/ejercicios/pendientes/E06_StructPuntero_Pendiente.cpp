@@ -18,10 +18,11 @@ struct Punto
 
 void ImprimirMenu()
 {
-    cout << "=== EJERCICIO ===" << endl;
-    cout << "1. Trabajar ejercicio" << endl;
-    cout << "2. Ver objetivo" << endl;
-    cout << "0. Salir" << endl;
+    cout << "Opciones del menu" << endl;
+    cout << endl;
+    cout << "[1] - Trabajar ejercicio" << endl;
+    cout << "[2] - Ver objetivo" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void EjecutarEjercicio()

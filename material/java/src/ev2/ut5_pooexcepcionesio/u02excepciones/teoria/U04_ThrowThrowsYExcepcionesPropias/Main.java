@@ -25,7 +25,7 @@ package ev2.ut5_pooexcepcionesio.u02excepciones.teoria.U04_ThrowThrowsYExcepcion
  */
 public class Main {
     public static void main(String[] args) {
-        System.out.println("=== THROW, THROWS Y EXCEPCIONES PROPIAS ===\n");
+        System.out.println("THROW, THROWS Y EXCEPCIONES PROPIAS \n");
 
         ejemploThrowUnchecked(150);
         ejemploThrowUnchecked(-5);

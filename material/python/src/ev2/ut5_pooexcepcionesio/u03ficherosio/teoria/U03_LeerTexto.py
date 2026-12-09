@@ -27,7 +27,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — read() guarda TODO en una sola cadena.
 """
-print("¡DEMO 1: contenido = fichero.read()!\n")
+print("contenido = fichero.read()\n")
 
 fichero = open("datos.txt", "r", encoding="utf-8")
 contenido = fichero.read()

@@ -15,7 +15,7 @@ while True:
     print("[1] Consultar saldo")
     print("[2] Ingresar")
     print("[3] Retirar")
-    print("[0] Salir")
+    print("[0] - Salir")
     opcion = int(input("Opcion => "))
 
     if opcion == 1:

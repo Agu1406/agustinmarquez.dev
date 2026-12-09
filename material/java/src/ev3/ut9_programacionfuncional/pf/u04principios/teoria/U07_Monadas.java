@@ -21,7 +21,7 @@ import java.util.concurrent.CompletableFuture;
  * encadenar sin perder el manejo de ausencia o error. Optional.map y Future.thenApply son
  * la misma idea con distinto contexto.
  *
- * Demo: Optional.map y CompletableFuture.supplyAsync mas thenApply.
+ * Ejemplo: Optional.map y CompletableFuture.supplyAsync mas thenApply.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026

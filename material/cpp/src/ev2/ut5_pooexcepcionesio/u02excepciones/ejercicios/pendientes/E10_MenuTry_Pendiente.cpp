@@ -25,9 +25,10 @@ int Dividir(int valorA, int valorB)
 
 void ImprimirMenu()
 {
-    cout << "=== E10 Menu dividir ===" << endl;
-    cout << "1. Dividir" << endl;
-    cout << "2. Salir" << endl;
+    cout << "E10 Menu dividir" << endl;
+    cout << endl;
+    cout << "[1] - Dividir" << endl;
+    cout << "[2] - Salir" << endl;
 }
 
 void EjecutarDivision()

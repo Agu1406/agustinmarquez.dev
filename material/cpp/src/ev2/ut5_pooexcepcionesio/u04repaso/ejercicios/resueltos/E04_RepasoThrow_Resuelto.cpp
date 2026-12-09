@@ -23,10 +23,11 @@ void ValidarNota(double nota)
 
 void ImprimirMenu()
 {
-    cout << "=== EJERCICIO ===" << endl;
-    cout << "1. Ejecutar solucion" << endl;
-    cout << "2. Ver objetivo" << endl;
-    cout << "0. Salir" << endl;
+    cout << "EJERCICIO" << endl;
+    cout << endl;
+    cout << "[1] - Ejecutar solucion" << endl;
+    cout << "[2] - Ver objetivo" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void EjecutarEjercicio()

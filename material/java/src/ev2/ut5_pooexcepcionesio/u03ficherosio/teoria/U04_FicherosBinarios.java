@@ -39,7 +39,7 @@ public class U04_FicherosBinarios {
 	private static final String FICHERO_COPIA = CARPETA_DEMO + "/demo_copia.bin";
 
 	public static void main(String[] args) {
-		System.out.println("=== FICHEROS BINARIOS ===\n");
+		System.out.println("FICHEROS BINARIOS \n");
 
 		crearCarpetaDemo();
 		escribirDatosPrimitivos();

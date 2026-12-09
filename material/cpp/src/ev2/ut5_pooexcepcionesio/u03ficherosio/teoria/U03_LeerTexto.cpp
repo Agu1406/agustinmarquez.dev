@@ -23,20 +23,21 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U03 Leer texto de ficheros ===" << endl;
-    cout << "1. Preparar fichero" << endl;
-    cout << "2. Leer todo el texto" << endl;
-    cout << "3. Leer linea a linea" << endl;
-    cout << "4. Lectura segura" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U03 Leer texto de ficheros" << endl;
+    cout << endl;
+    cout << "[1] - Preparar fichero" << endl;
+    cout << "[2] - Leer todo el texto" << endl;
+    cout << "[3] - Leer linea a linea" << endl;
+    cout << "[4] - Lectura segura" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 /*
     PRIMERA PARTE — Crear contenido de prueba con varias lineas.
     */
-void DemoPrepararFichero()
+void EjemploPrepararFichero()
 {
-    cout << "¡DEMO — Preparar fichero de lectura!\n" << endl;
+    cout << "Preparar fichero de lectura!\n" << endl;
 
     string fichero = "demo_ut5.txt";
     ofstream valorF(fichero);
@@ -49,9 +50,9 @@ void DemoPrepararFichero()
 /*
     SEGUNDA PARTE — Leer todo: se van juntando las lineas en un string.
     */
-void DemoLeerTodo()
+void EjemploLeerTodo()
 {
-    cout << "¡DEMO — Leer todo el texto!\n" << endl;
+    cout << "Leer todo el texto!\n" << endl;
 
     string fichero = "demo_ut5.txt";
     ifstream valorF(fichero);
@@ -76,9 +77,9 @@ void DemoLeerTodo()
 /*
     TERCERA PARTE — getline en un bucle: procesar linea por linea.
     */
-void DemoLeerLineas()
+void EjemploLeerLineas()
 {
-    cout << "¡DEMO — Leer linea a linea!\n" << endl;
+    cout << "Leer linea a linea!\n" << endl;
 
     string fichero = "demo_ut5.txt";
     ifstream valorF(fichero);
@@ -102,9 +103,9 @@ void DemoLeerLineas()
 /*
     CUARTA PARTE — Comprobar apertura antes de leer (buena practica).
     */
-void DemoLecturaSegura()
+void EjemploLecturaSegura()
 {
-    cout << "¡DEMO — Lectura segura!\n" << endl;
+    cout << "Lectura segura!\n" << endl;
 
     string otroFichero = "demo_ut5_inexistente.txt";
     ifstream valorF(otroFichero);
@@ -135,16 +136,16 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoPrepararFichero();
+                EjemploPrepararFichero();
                 break;
             case 2:
-                DemoLeerTodo();
+                EjemploLeerTodo();
                 break;
             case 3:
-                DemoLeerLineas();
+                EjemploLeerLineas();
                 break;
             case 4:
-                DemoLecturaSegura();
+                EjemploLecturaSegura();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

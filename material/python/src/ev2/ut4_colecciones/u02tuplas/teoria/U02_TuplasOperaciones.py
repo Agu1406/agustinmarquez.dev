@@ -16,7 +16,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — in, index y count.
 """
-print("¡DEMO 1: BUSCAR!\n")
+print("BUSCAR\n")
 
 colores = ("rojo", "verde", "azul", "verde")
 print(f"Tupla: {colores}")
@@ -27,7 +27,7 @@ print(f"count('verde') -> {colores.count('verde')}")
 """
 SEGUNDA PARTE — Concatenar y repetir (crean tuplas NUEVAS).
 """
-print("\n¡DEMO 2: + Y *!\n")
+print("\n+ Y *\n")
 
 a = (1, 2)
 b = (3, 4)
@@ -37,7 +37,7 @@ print(f"a * 3 = {a * 3}")
 """
 TERCERA PARTE — Slicing.
 """
-print("\n¡DEMO 3: REBANADAS!\n")
+print("\nREBANADAS\n")
 
 nums = (10, 20, 30, 40, 50)
 print(f"nums[1:4] = {nums[1:4]}")

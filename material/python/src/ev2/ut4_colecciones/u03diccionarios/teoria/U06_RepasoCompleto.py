@@ -28,7 +28,7 @@ print("- Contar: d[k] = d.get(k, 0) + 1")
 """
 SEGUNDA PARTE — Mini agenda.
 """
-print("\n¡DEMO INTEGRADA: AGENDA!\n")
+print("\nEjemplo integrado: AGENDA\n")
 
 agenda = {"Ana": "600111222", "Luis": "600333444"}
 agenda["Eva"] = "600555666"

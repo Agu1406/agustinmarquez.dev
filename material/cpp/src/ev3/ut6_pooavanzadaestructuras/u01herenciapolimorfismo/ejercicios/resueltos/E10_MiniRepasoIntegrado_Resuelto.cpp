@@ -164,12 +164,13 @@ public:
 
 void ImprimirMenu()
 {
-    cout << "=== E10 Mini-repaso integrado (resuelto) ===" << endl;
-    cout << "1. Demo animales (herencia)" << endl;
-    cout << "2. Demo figuras (polimorfismo)" << endl;
-    cout << "3. Demo volables (interfaces)" << endl;
-    cout << "4. Ver objetivo" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E10 Mini-repaso integrado (resuelto)" << endl;
+    cout << endl;
+    cout << "[1] - Demo animales (herencia)" << endl;
+    cout << "[2] - Demo figuras (polimorfismo)" << endl;
+    cout << "[3] - Demo volables (interfaces)" << endl;
+    cout << "[4] - Ver objetivo" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void MostrarObjetivo()
@@ -180,7 +181,7 @@ void MostrarObjetivo()
     cout << "  C) vector<IVolable*> + Despegar/Aterrizar" << endl;
 }
 
-void DemoAnimales()
+void EjemploAnimales()
 {
     cout << "--- Animales ---\n" << endl;
     Perro perro("Rex");
@@ -192,7 +193,7 @@ void DemoAnimales()
     }
 }
 
-void DemoFiguras()
+void EjemploFiguras()
 {
     cout << "--- Figuras ---\n" << endl;
     Circulo valorC(2);
@@ -205,7 +206,7 @@ void DemoFiguras()
     }
 }
 
-void DemoVolables()
+void EjemploVolables()
 {
     cout << "--- Volables ---\n" << endl;
     Pajaro pajaro("halcon");
@@ -231,13 +232,13 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoAnimales();
+                EjemploAnimales();
                 break;
             case 2:
-                DemoFiguras();
+                EjemploFiguras();
                 break;
             case 3:
-                DemoVolables();
+                EjemploVolables();
                 break;
             case 4:
                 MostrarObjetivo();

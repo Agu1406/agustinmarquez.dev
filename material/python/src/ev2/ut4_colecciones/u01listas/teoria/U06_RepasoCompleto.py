@@ -29,7 +29,7 @@ print("- Copiar: lista.copy() o lista[:]")
 """
 SEGUNDA PARTE — Mini gestion de notas (integrado).
 """
-print("\n¡DEMO INTEGRADA: NOTAS!\n")
+print("\nEjemplo integrado: NOTAS\n")
 
 notas = [7.5, 4.0, 9.0, 5.5, 8.0]
 print(f"Notas iniciales: {notas}")

@@ -17,7 +17,7 @@ def mostrar_menu():
     print("\n" + "=" * 40)
     print("        CALCULADORA SIMPLE")
     print("=" * 40)
-    print("1. Sumar  2. Restar  3. Multiplicar  4. Dividir  0. Salir")
+    print("[1] - Sumar  2. Restar  3. Multiplicar  4. Dividir  0. Salir")
 
 
 def sumar(a, b):

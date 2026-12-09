@@ -15,13 +15,13 @@ package ev1.ut2_controlflujometodos.u04metodos.ejercicios.resueltos;
  */
 public class E07_MetodoLlamaAMetodo_Resuelto {
     public static void mostrarTitulo() {
-        System.out.println("=== MENU PRINCIPAL ===");
+        System.out.println("MENU PRINCIPAL");
     }
 
     public static void mostrarOpciones() {
-        System.out.println("1. Sumar");
-        System.out.println("2. Restar");
-        System.out.println("0. Salir");
+        System.out.println("[1] - Sumar");
+        System.out.println("[2] - Restar");
+        System.out.println("[0] - Salir");
     }
 
     public static void mostrarMenu() {

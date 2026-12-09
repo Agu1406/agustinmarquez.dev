@@ -17,7 +17,7 @@ Sitio web: https://www.agustinmarquez.dev
 */
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     /*
     PRIMERA PARTE - El clasico "Hola Mundo".
@@ -53,7 +53,7 @@ int main() {
 
     cout << "El lenguaje se llama \"C++\" (con dos signos mas)." << endl;
     cout << "FP = Formacion Profesional" << endl;
-    cout << "¡Este mensaje lleva signos de exclamacion!" << endl;
+    cout << "Este mensaje lleva signos de exclamacion!" << endl;
 
     /*
     CUARTA PARTE - Comentarios: el compilador los ignora.
@@ -90,6 +90,6 @@ int main() {
     cout << "  - Punto y coma al final de cada instruccion." << endl;
     cout << "  - Comentarios opcionales para explicar el codigo." << endl;
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

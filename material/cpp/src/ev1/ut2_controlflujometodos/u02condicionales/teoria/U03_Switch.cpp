@@ -17,13 +17,13 @@ Sitio web: https://www.agustinmarquez.dev
 using namespace std;
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     /*
     PRIMERA PARTE - switch clasico con numeros (dia de la semana).
       break obligatorio en cada case (salvo fall-through controlado).
     */
-    cout << "¡DEMO 1: DIA DE LA SEMANA!\n" << endl;
+    cout << "DIA DE LA SEMANA\n" << endl;
 
     int dia = 3;
     switch (dia)
@@ -55,7 +55,7 @@ int main() {
     /*
     SEGUNDA PARTE - switch con char (calificacion).
     */
-    cout << "\n¡DEMO 2: CALIFICACION CON CHAR!\n" << endl;
+    cout << "\nCALIFICACION CON CHAR\n" << endl;
 
     char letra = 'B';
     switch (letra)
@@ -78,7 +78,7 @@ int main() {
     TERCERA PARTE - comando de menu con string.
       En C++ el switch no admite string: se usa if / else if con ==.
     */
-    cout << "\n¡DEMO 3: COMANDO DE MENU!\n" << endl;
+    cout << "\nCOMANDO DE MENU\n" << endl;
 
     string comando = "ayuda";
     if (comando == "inicio")
@@ -102,7 +102,7 @@ int main() {
     CUARTA PARTE - Equivalente a la switch expression de C#.
       C++ no tiene switch expression; usamos switch clasico que asigna un valor.
     */
-    cout << "\n¡EQUIVALENTE A SWITCH EXPRESSION!\n" << endl;
+    cout << "\nEQUIVALENTE A SWITCH EXPRESSION!\n" << endl;
 
     int mes = 12;
     string estacion;
@@ -129,6 +129,6 @@ int main() {
     }
     cout << "Mes " << mes << " -> estacion: " << estacion << endl;
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

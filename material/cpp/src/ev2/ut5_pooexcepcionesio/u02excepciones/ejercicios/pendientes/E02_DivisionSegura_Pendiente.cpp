@@ -25,9 +25,10 @@ int Dividir(int valorA, int valorB)
 
 void ImprimirMenu()
 {
-    cout << "=== E02 Division segura ===" << endl;
-    cout << "1. Ejercicio" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E02 Division segura" << endl;
+    cout << endl;
+    cout << "[1] - Ejercicio" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void EjecutarEjercicio()

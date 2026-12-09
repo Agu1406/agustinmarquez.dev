@@ -45,7 +45,7 @@ bool ContieneString(vector<string> lista, string valor)
 
 void ImprimirListaStrings(vector<string> lista)
 {
-    cout << "¡Imprimiendo lista!" << endl;
+    cout << "Imprimiendo lista!" << endl;
     for (int indice = 0; indice < (int)lista.size(); indice++)
     {
         cout << "N.[" << (indice + 1) << "] - " << lista[indice] << endl;
@@ -54,7 +54,7 @@ void ImprimirListaStrings(vector<string> lista)
 
 void ImprimirListaInts(vector<int> lista)
 {
-    cout << "¡Imprimiendo lista!" << endl;
+    cout << "Imprimiendo lista!" << endl;
     for (int indice = 0; indice < (int)lista.size(); indice++)
     {
         cout << "N.[" << (indice + 1) << "] - " << lista[indice] << endl;
@@ -63,12 +63,13 @@ void ImprimirListaInts(vector<int> lista)
 
 void ImprimirMenu()
 {
-    cout << "=== U02 Operaciones con vector ===" << endl;
-    cout << "1. Buscar (Contains)" << endl;
-    cout << "2. Eliminar" << endl;
-    cout << "3. Ordenar" << endl;
-    cout << "4. Buscar el primero (Find)" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U02 Operaciones con vector" << endl;
+    cout << endl;
+    cout << "[1] - Buscar (Contains)" << endl;
+    cout << "[2] - Eliminar" << endl;
+    cout << "[3] - Ordenar" << endl;
+    cout << "[4] - Buscar el primero (Find)" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void BuscarConFuncion(vector<int> listaNumeros)
@@ -114,7 +115,7 @@ void BuscarConBucle(vector<int> listaNumeros)
     }
 }
 
-void DemoContains()
+void EjemploContains()
 {
     vector<int> listaNumeros = { 1, 3, 5, 2, 4 };
     bool continuar = true;
@@ -123,7 +124,7 @@ void DemoContains()
     while (continuar)
     {
         cout << endl;
-        cout << "¿Como quieres buscar?" << endl;
+        cout << "Como quieres buscar?" << endl;
         cout << "[1] - Bucle for (a mano)" << endl;
         cout << "[2] - Funcion ContieneInt" << endl;
         cout << "[3] - Volver al menu principal" << endl;
@@ -177,9 +178,9 @@ void EliminarCopiando(vector<string> listaNombres)
     ImprimirListaStrings(nueva);
 }
 
-void DemoRemove()
+void EjemploRemove()
 {
-    cout << "¡DEMO — Eliminar copiando los que se quedan!\n" << endl;
+    cout << "Eliminar copiando los que se quedan!\n" << endl;
     vector<string> listaNombres = { "Javier", "Agustin", "Kim", "Pedro" };
     EliminarCopiando(listaNombres);
 }
@@ -246,7 +247,7 @@ void OrdenarConSort()
     ImprimirListaInts(numeros);
 }
 
-void DemoSort()
+void EjemploSort()
 {
     bool continuar = true;
     int opcion;
@@ -254,7 +255,7 @@ void DemoSort()
     while (continuar)
     {
         cout << endl;
-        cout << "¿Como quieres ordenar?" << endl;
+        cout << "Como quieres ordenar?" << endl;
         cout << "[1] - Burbuja (a mano)" << endl;
         cout << "[2] - sort() de <algorithm>" << endl;
         cout << "[3] - Volver al menu principal" << endl;
@@ -280,9 +281,9 @@ void DemoSort()
     }
 }
 
-void DemoFind()
+void EjemploFind()
 {
-    cout << "¡DEMO — Primer valor que cumple una condicion!\n" << endl;
+    cout << "Primer valor que cumple una condicion!\n" << endl;
 
     vector<int> nums = { 1, 2, 5, 8 };
     int encontrado = -1;
@@ -322,16 +323,16 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoContains();
+                EjemploContains();
                 break;
             case 2:
-                DemoRemove();
+                EjemploRemove();
                 break;
             case 3:
-                DemoSort();
+                EjemploSort();
                 break;
             case 4:
-                DemoFind();
+                EjemploFind();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

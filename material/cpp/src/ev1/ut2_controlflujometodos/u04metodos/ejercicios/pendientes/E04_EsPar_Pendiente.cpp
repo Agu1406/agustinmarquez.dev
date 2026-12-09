@@ -12,9 +12,9 @@ using namespace std;
 
 void ImprimirMenu() {
     cout << endl;
-    cout << "=== E04 Es Par Pendiente ===" << endl;
-    cout << "1. Preparar y revisar el ejercicio" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E04 Es Par Pendiente" << endl;
+    cout << "[1] - Preparar y revisar el ejercicio" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 bool EsPar(int cantidad)

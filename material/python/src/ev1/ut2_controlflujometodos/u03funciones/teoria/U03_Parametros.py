@@ -53,7 +53,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE - Parametros en una funcion que solo imprime.
 """
-print(f"\n¡DEMO 1: REPETIR MENSAJE!\n")
+print(f"\nREPETIR MENSAJE\n")
 
 # "Python es genial" y 3 son ARGUMENTOS: valores concretos al llamar.
 mostrar_mensaje("Python es genial", 3)
@@ -62,7 +62,7 @@ mostrar_mensaje("Fin de demo", 1)
 """
 SEGUNDA PARTE - Parametros en una funcion con return.
 """
-print(f"\n¡DEMO 2: AREA Y PERIMETRO!\n")
+print(f"\nAREA Y PERIMETRO\n")
 
 print(f"Rectangulo 5x3 -> area = {area_rectangulo(5, 3)}")
 print(f"Cuadrado lado 4 -> perimetro = {perimetro_cuadrado(4)}")
@@ -70,7 +70,7 @@ print(f"Cuadrado lado 4 -> perimetro = {perimetro_cuadrado(4)}")
 """
 TERCERA PARTE - Varios parametros de distinto tipo.
 """
-print(f"\n¡DEMO 3: PRESENTAR PERSONA!\n")
+print(f"\nPRESENTAR PERSONA\n")
 
 presentar_persona("Agustin", 26, 1.76)
 presentar_persona("Eduardo", 29, 1.74)
@@ -78,7 +78,7 @@ presentar_persona("Eduardo", 29, 1.74)
 """
 CUARTA PARTE - Parametros usados en calculos compuestos.
 """
-print(f"\n¡DEMO 4: PRECIO CON IVA!\n")
+print(f"\nPRECIO CON IVA\n")
 
 precio1 = calcular_precio_con_iva(100, 21)
 precio2 = calcular_precio_con_iva(49.99, 10)
@@ -88,7 +88,7 @@ print(f"49.99 + 10% IVA = {precio2} euros")
 """
 QUINTA PARTE - Valores por defecto y argumentos nombrados.
 """
-print(f"\n¡DEMO 5: DEFAULTS Y ARGUMENTOS NOMBRADOS!\n")
+print(f"\nDEFAULTS Y ARGUMENTOS NOMBRADOS\n")
 
 # Sin el segundo argumento: veces toma el valor por defecto (1).
 repetir_mensaje("Una sola vez")

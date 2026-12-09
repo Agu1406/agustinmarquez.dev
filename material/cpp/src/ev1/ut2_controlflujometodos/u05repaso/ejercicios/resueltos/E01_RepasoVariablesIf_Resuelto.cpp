@@ -13,10 +13,10 @@ using namespace std;
 
 void ImprimirMenu() {
     cout << endl;
-    cout << "=== E01 Repaso Variables If Resuelto ===" << endl;
-    cout << "1. Ejecutar ejemplo del enunciado" << endl;
-    cout << "2. Probar con otra nota" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E01 Repaso Variables If Resuelto" << endl;
+    cout << "[1] - Ejecutar ejemplo del enunciado" << endl;
+    cout << "[2] - Probar con otra nota" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void MostrarResultadoNota(int nota)

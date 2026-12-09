@@ -30,7 +30,7 @@ public class U02_FicherosTexto {
 	private static final String FICHERO = CARPETA_DEMO + "/demo_texto.txt";
 
 	public static void main(String[] args) {
-		System.out.println("=== FICHEROS DE TEXTO ===\n");
+		System.out.println("FICHEROS DE TEXTO \n");
 
 		crearCarpetaDemo();
 		crearYEscribir();

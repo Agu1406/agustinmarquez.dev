@@ -18,7 +18,7 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Empleado;
 public class Main {
 
     public static void main(String[] args) {
-        System.out.println("=== POLIMORFISMO: array de Empleado ===\n");
+        System.out.println("POLIMORFISMO: array de Empleado \n");
 
         Empleado[] plantilla = new Empleado[4];
         // Con edad (AllArgs del padre)
@@ -42,7 +42,7 @@ public class Main {
             System.out.println(e);
         }
 
-        System.out.println("\n=== instanceof + downcast ===");
+        System.out.println("\ninstanceof + downcast");
         for (Empleado e : plantilla) {
             if (e instanceof EmpleadoAsalariado) {
                 EmpleadoAsalariado a = (EmpleadoAsalariado) e;

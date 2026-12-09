@@ -29,19 +29,20 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U02 Algorithm: sort / count_if / find_if ===" << endl;
-    cout << "1. sort con lambda" << endl;
-    cout << "2. count_if (pares y largas)" << endl;
-    cout << "3. find_if (primer elemento)" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U02 Algorithm: sort / count_if / find_if" << endl;
+    cout << endl;
+    cout << "[1] - sort con lambda" << endl;
+    cout << "[2] - count_if (pares y largas)" << endl;
+    cout << "[3] - find_if (primer elemento)" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 /*
 PRIMERA PARTE — sort: ordenar por longitud y por valor descendente.
 */
-void DemoSort()
+void EjemploSort()
 {
-    cout << "¡DEMO — sort!\n" << endl;
+    cout << "sort!\n" << endl;
     vector<string> palabras = {"stream", "java", "lambda", "pf"};
 
     sort(palabras.begin(), palabras.end(),
@@ -74,9 +75,9 @@ void DemoSort()
 /*
 SEGUNDA PARTE — count_if: cuantos cumplen el predicado.
 */
-void DemoCountIf()
+void EjemploCountIf()
 {
-    cout << "¡DEMO — count_if!\n" << endl;
+    cout << "count_if!\n" << endl;
     vector<int> numeros = {1, 2, 3, 4, 5, 6, 7, 8};
     int pares = count_if(numeros.begin(), numeros.end(),
                          [](int cantidad) { return cantidad % 2 == 0; });
@@ -91,9 +92,9 @@ void DemoCountIf()
 /*
 TERCERA PARTE — find_if: primer elemento que cumple (o end() si no hay).
 */
-void DemoFindIf()
+void EjemploFindIf()
 {
-    cout << "¡DEMO — find_if!\n" << endl;
+    cout << "find_if!\n" << endl;
     vector<string> palabras = {"pf", "java", "lambda", "stream"};
 
     auto it = find_if(palabras.begin(), palabras.end(),
@@ -128,13 +129,13 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoSort();
+                EjemploSort();
                 break;
             case 2:
-                DemoCountIf();
+                EjemploCountIf();
                 break;
             case 3:
-                DemoFindIf();
+                EjemploFindIf();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

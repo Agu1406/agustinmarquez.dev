@@ -3,7 +3,7 @@ package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
 /**
  * OBJETIVO: Bloque Bi: practica 2 de arrays.
  *
- * SOLUCIÓN: Demo del bloque Bi.
+ * SOLUCIÓN: Ejemplo del bloque Bi.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026

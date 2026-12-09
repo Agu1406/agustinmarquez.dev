@@ -17,10 +17,10 @@ int main() {
     string opcion;
 
     do {
-        cout << "=== E10 Palindromo simple (pendiente) ===" << endl;
-        cout << "1. Intentar ejercicio" << endl;
-        cout << "2. Ver objetivo" << endl;
-        cout << "0. Salir" << endl;
+        cout << "E10 Palindromo simple (pendiente)" << endl;
+        cout << "[1] - Intentar ejercicio" << endl;
+        cout << "[2] - Ver objetivo" << endl;
+        cout << "[0] - Salir" << endl;
         cout << "Elige una opcion: ";
         getline(cin, opcion);
         cout << endl;

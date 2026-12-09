@@ -35,24 +35,25 @@ ostream& operator<<(ostream& os, const Vector2D& valorV)
 
 void ImprimirMenu()
 {
-    cout << "=== Cabecera .h y .cpp ===" << endl;
-    cout << "1. Que va en cada fichero" << endl;
-    cout << "2. Include guards" << endl;
-    cout << "3. Usar la clase (implementacion en el .cpp)" << endl;
-    cout << "0. Salir" << endl;
+    cout << "Cabecera .h y .cpp" << endl;
+    cout << endl;
+    cout << "[1] - Que va en cada fichero" << endl;
+    cout << "[2] - Include guards" << endl;
+    cout << "[3] - Usar la clase (implementacion en el .cpp)" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoFicheros()
+void EjemploFicheros()
 {
-    cout << "¡DEMO — Separacion!\n" << endl;
+    cout << "Separacion!\n" << endl;
     cout << "Vector2D.h  : class Vector2D { declaraciones };" << endl;
     cout << "Vector2D.cpp: #include \"Vector2D.h\" y el codigo de los metodos." << endl;
     cout << "Compila este Vector2D.cpp (un solo fichero, regla junior)." << endl;
 }
 
-void DemoGuards()
+void EjemploGuards()
 {
-    cout << "¡DEMO — #ifndef!\n" << endl;
+    cout << "#ifndef!\n" << endl;
     cout << "#ifndef VECTOR2D_H_" << endl;
     cout << "#define VECTOR2D_H_" << endl;
     cout << "  ... class ..." << endl;
@@ -60,9 +61,9 @@ void DemoGuards()
     cout << "Si dos .cpp incluyen el mismo .h, el compilador no duplica la clase." << endl;
 }
 
-void DemoUsarClase()
+void EjemploUsarClase()
 {
-    cout << "¡DEMO — Objeto creado con el .h + .cpp!\n" << endl;
+    cout << "Objeto creado con el .h + .cpp!\n" << endl;
     Vector2D valorA;
     Vector2D valorB(3, 4);
     cout << "a (ctor vacio) = " << valorA << endl;
@@ -81,13 +82,13 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoFicheros();
+                EjemploFicheros();
                 break;
             case 2:
-                DemoGuards();
+                EjemploGuards();
                 break;
             case 3:
-                DemoUsarClase();
+                EjemploUsarClase();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

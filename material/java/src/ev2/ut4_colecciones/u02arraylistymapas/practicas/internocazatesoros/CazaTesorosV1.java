@@ -139,13 +139,14 @@ public class CazaTesorosV1 {
                     break;
 
             }
-        } while (opcion != 2);    }
+        } while (opcion != 2);
+    }
 
     public static void MostrarMenu() {
         System.out.println("Elije una opcion:");
 
-        System.out.println("1. Empezar juego.");
-        System.out.println("2. Salir del programa.");
+        System.out.println("[1] - Empezar juego.");
+        System.out.println("[2] - Salir del programa.");
         System.out.print("Elige una opción -> ");
 
     }

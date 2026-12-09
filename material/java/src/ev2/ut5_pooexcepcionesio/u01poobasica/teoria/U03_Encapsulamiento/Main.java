@@ -20,7 +20,7 @@ public class Main {
     public static void main(String[] args) {
         Cuenta cuenta1 = new Cuenta("Daniel", 123456.99);
         Cuenta cuenta2 = new Cuenta("Agustin", 2000.56);
-        Cuenta cuenta3 = new Cuenta("Demo", 0);
+        Cuenta cuenta3 = new Cuenta("Ejemplo", 0);
 
         /*
          * No se puede: cuenta1.titular = "...";  (private)

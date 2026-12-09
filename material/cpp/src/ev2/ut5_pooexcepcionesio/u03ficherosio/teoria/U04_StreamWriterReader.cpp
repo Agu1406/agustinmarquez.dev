@@ -24,11 +24,12 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U04 ofstream e ifstream ===" << endl;
-    cout << "1. Escribir con ofstream" << endl;
-    cout << "2. Leer con ifstream" << endl;
-    cout << "3. Append con ofstream" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U04 ofstream e ifstream" << endl;
+    cout << endl;
+    cout << "[1] - Escribir con ofstream" << endl;
+    cout << "[2] - Leer con ifstream" << endl;
+    cout << "[3] - Append con ofstream" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 /*
@@ -36,9 +37,9 @@ void ImprimirMenu()
       Al salir de la funcion, f se destruye y cierra el fichero.
       close() es opcional: aqui se usa para ver el momento de cierre.
     */
-void DemoEscribir()
+void EjemploEscribir()
 {
-    cout << "¡DEMO — Escribir con ofstream!\n" << endl;
+    cout << "Escribir con ofstream!\n" << endl;
 
     string fichero = "demo_ut5.txt";
     ofstream valorF(fichero);
@@ -53,9 +54,9 @@ void DemoEscribir()
     SEGUNDA PARTE — Leer con ifstream linea a linea.
       getline deja de entrar en el while cuando no quedan lineas.
     */
-void DemoLeer()
+void EjemploLeer()
 {
-    cout << "¡DEMO — Leer con ifstream!\n" << endl;
+    cout << "Leer con ifstream!\n" << endl;
 
     string fichero = "demo_ut5.txt";
     ifstream valorF(fichero);
@@ -78,9 +79,9 @@ void DemoLeer()
     TERCERA PARTE — Anadir una linea reabriendo en modo append.
       ofstream(path, ios::app) no borra el contenido previo.
     */
-void DemoAppend()
+void EjemploAppend()
 {
-    cout << "¡DEMO — Append con ofstream!\n" << endl;
+    cout << "Append con ofstream!\n" << endl;
 
     string fichero = "demo_ut5.txt";
     ofstream salida(fichero, ios::app);
@@ -109,13 +110,13 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoEscribir();
+                EjemploEscribir();
                 break;
             case 2:
-                DemoLeer();
+                EjemploLeer();
                 break;
             case 3:
-                DemoAppend();
+                EjemploAppend();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

@@ -1,4 +1,3 @@
-import { JAVA_EVALUACIONES } from "../javaEvaluaciones";
 import type { TeoriaTemario } from "../types";
 
 /**
@@ -10,9 +9,6 @@ export const temarioJava: TeoriaTemario = {
   titulo: "Java",
   descripcion:
     "Módulo Programación (código LOE 0485). EV1–EV3 y RA1–RA9: fundamentos, control de flujo, colecciones, POO, persistencia y programación funcional. Alineado con material/java.",
-  evaluaciones: JAVA_EVALUACIONES,
-  alcanceLead:
-    "Módulo Programación (LOE 0485), en tres evaluaciones (EV1–EV3) y resultados de aprendizaje RA1–RA9. Abajo, un resumen de cada bloque y cuánto material hay publicado.",
   temas: [
     {
       evaluacion: "EV1",
@@ -1501,8 +1497,8 @@ public class E09_ScannerTeclado_Resuelto {
 
         System.out.println("2 + 3 * 4     = " + (2 + 3 * 4));
         System.out.println("(2 + 3) * 4   = " + ((2 + 3) * 4));
-        System.out.println("10 - 6 / 2    = " + (10 - 6 / 2));
-        System.out.println("10 - 4 - 3    = " + (10 - 4 - 3) + "  (izquierda a derecha)");
+        System.out.println("[10] - 6 / 2    = " + (10 - 6 / 2));
+        System.out.println("[10] - 4 - 3    = " + (10 - 4 - 3) + "  (izquierda a derecha)");
         System.out.println("100 / 5 / 2   = " + (100 / 5 / 2));
         System.out.println("-3 * 2        = " + (-3 * 2));
         System.out.println("7 % 4 * 2     = " + (7 % 4 * 2) + "  (% y * empatan)");
@@ -1569,7 +1565,7 @@ public class E09_ScannerTeclado_Resuelto {
         celsius = (fahrenheit - 32) * 5 / 9;
         malCelsius = fahrenheit - 32 * 5 / 9;
         System.out.println("(98 - 32) * 5 / 9 = " + celsius);
-        System.out.println("98 - 32 * 5 / 9   = " + malCelsius);
+        System.out.println("[98] - 32 * 5 / 9   = " + malCelsius);
 
         horasTotales = 47;
         dias = horasTotales / 24;
@@ -3606,13 +3602,13 @@ public class E06_CuadradoGuardado_Resuelto {
           enunciado: "OBJETIVO: Crea los metodos void mostrarTitulo y mostrarOpciones, y un tercero mostrarMenu que\nllame a los dos anteriores. Desde main llama solo a mostrarMenu.",
           solucion: `public class E07_MetodoLlamaAMetodo_Resuelto {
     public static void mostrarTitulo() {
-        System.out.println("=== MENU PRINCIPAL ===");
+        System.out.println("MENU PRINCIPAL");
     }
 
     public static void mostrarOpciones() {
-        System.out.println("1. Sumar");
-        System.out.println("2. Restar");
-        System.out.println("0. Salir");
+        System.out.println("[1] - Sumar");
+        System.out.println("[2] - Restar");
+        System.out.println("[0] - Salir");
     }
 
     public static void mostrarMenu() {
@@ -4130,9 +4126,11 @@ public class U07_MenusConTeclado {
         int opcion;
 
         do {
-            System.out.println("\\n1. Ver saludo");
-            System.out.println("2. Ver fecha ficticia");
-            System.out.println("0. Salir");
+            System.out.println("\\n¡Opciones del menú!");
+            System.out.println();
+            System.out.println("[1] - Ver saludo");
+            System.out.println("[2] - Ver fecha ficticia");
+            System.out.println("[0] - Salir");
             System.out.print("Opcion: ");
             opcion = teclado.nextInt();
 
@@ -4214,9 +4212,9 @@ public class U07_MenusConTeclado {
 
     public static void main(String[] args) {
         System.out.println("Estrategia de repaso UT2");
-        System.out.println("1. Clasifica el enunciado: bucle + condicional + contador.");
-        System.out.println("2. Escribe el esqueleto: variables, bucle, condicional.");
-        System.out.println("3. Prueba con valores pequenos y casos borde.");
+        System.out.println("[1] - Clasifica el enunciado: bucle + condicional + contador.");
+        System.out.println("[2] - Escribe el esqueleto: variables, bucle, condicional.");
+        System.out.println("[3] - Prueba con valores pequenos y casos borde.");
     }
 }`,
         },
@@ -6533,7 +6531,9 @@ public class U10_ArrayBurbuja {
           titulo: "E01 Intro 1",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 1 de arrays.",
-          solucion: `public class E01_Intro1_Resuelto {
+          solucion: `package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
+
+public class E01_Intro1_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 1, 2, 3 };
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
@@ -6545,7 +6545,9 @@ public class U10_ArrayBurbuja {
           titulo: "E02 Intro 2",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 2 de arrays.",
-          solucion: `public class E02_Intro2_Resuelto {
+          solucion: `package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
+
+public class E02_Intro2_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 2, 3, 4 };
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
@@ -6557,7 +6559,9 @@ public class U10_ArrayBurbuja {
           titulo: "E03 Intro 3",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 3 de arrays.",
-          solucion: `public class E03_Intro3_Resuelto {
+          solucion: `package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
+
+public class E03_Intro3_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 3, 4, 5 };
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
@@ -6569,7 +6573,9 @@ public class U10_ArrayBurbuja {
           titulo: "E04 Intro 4",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 4 de arrays.",
-          solucion: `public class E04_Intro4_Resuelto {
+          solucion: `package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
+
+public class E04_Intro4_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 4, 5, 6 };
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
@@ -6581,7 +6587,9 @@ public class U10_ArrayBurbuja {
           titulo: "E05 Intro 5",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 5 de arrays.",
-          solucion: `public class E05_Intro5_Resuelto {
+          solucion: `package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
+
+public class E05_Intro5_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 5, 6, 7 };
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
@@ -6593,7 +6601,9 @@ public class U10_ArrayBurbuja {
           titulo: "E06 Intro 6",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 6 de arrays.",
-          solucion: `public class E06_Intro6_Resuelto {
+          solucion: `package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
+
+public class E06_Intro6_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 6, 7, 8 };
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
@@ -6605,7 +6615,9 @@ public class U10_ArrayBurbuja {
           titulo: "E07 Intro 7",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 7 de arrays.",
-          solucion: `public class E07_Intro7_Resuelto {
+          solucion: `package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
+
+public class E07_Intro7_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 7, 8, 9 };
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
@@ -6617,7 +6629,9 @@ public class U10_ArrayBurbuja {
           titulo: "E08 Intro 8",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 8 de arrays.",
-          solucion: `public class E08_Intro8_Resuelto {
+          solucion: `package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
+
+public class E08_Intro8_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 8, 9, 10 };
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
@@ -6629,7 +6643,9 @@ public class U10_ArrayBurbuja {
           titulo: "E09 Intro 9",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 9 de arrays.",
-          solucion: `public class E09_Intro9_Resuelto {
+          solucion: `package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
+
+public class E09_Intro9_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 9, 10, 11 };
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
@@ -9095,7 +9111,7 @@ public class E10_EmailsValidosLista_Resuelto {
     public static void main(String[] args) {
         Cuenta cuenta1 = new Cuenta("Daniel", 123456.99);
         Cuenta cuenta2 = new Cuenta("Agustin", 2000.56);
-        Cuenta cuenta3 = new Cuenta("Demo", 0);
+        Cuenta cuenta3 = new Cuenta("Ejemplo", 0);
 
         /*
          * No se puede: cuenta1.titular = "...";  (private)
@@ -9337,7 +9353,7 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "p",
-          texto: "Demo de clase: jugador de un videojuego con atributos y constructor. Modela un jugador con nombre, edad, estado online y saldo. Se usa desde junto a y .",
+          texto: "Ejemplo de clase: jugador de un videojuego con atributos y constructor. Modela un jugador con nombre, edad, estado online y saldo. Se usa desde junto a y .",
         },
         {
           kind: "code",
@@ -9364,7 +9380,7 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "p",
-          texto: "Demo de clase: partida o mapa de un videojuego. Es otra clase del mismo dominio que , para mostrar varios tipos de objetos relacionados.",
+          texto: "Ejemplo de clase: partida o mapa de un videojuego. Es otra clase del mismo dominio que , para mostrar varios tipos de objetos relacionados.",
         },
         {
           kind: "code",
@@ -9388,7 +9404,7 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "p",
-          texto: "Demo de clase: objeto de inventario de un videojuego. Es el tercer tipo de objeto del ejemplo de juego, junto a y .",
+          texto: "Ejemplo de clase: objeto de inventario de un videojuego. Es el tercer tipo de objeto del ejemplo de juego, junto a y .",
         },
         {
           kind: "code",
@@ -9456,7 +9472,7 @@ public class Main {
         },
         {
           kind: "p",
-          texto: "1. 2. 3. 4. 5. 6. 7. 8. Demo de juego: , , y 9. Repaso final: y su Main",
+          texto: "1. 2. 3. 4. 5. 6. 7. 8. Ejemplo de juego: , , y 9. Repaso final: y su Main",
         },
         {
           kind: "p",
@@ -9481,7 +9497,7 @@ public class Main {
         },
         {
           kind: "p",
-          texto: "Demo del modelo Moto.",
+          texto: "Ejemplo del modelo Moto.",
         },
         {
           kind: "code",
@@ -9924,7 +9940,7 @@ public class E06_ObjetoAlumnoTeclado_Resuelto {
         texto = null;
         numeros = new int[] {10, 20};
 
-        System.out.println("=== EXCEPCIONES: CONCEPTOS ===\\n");
+        System.out.println("EXCEPCIONES: CONCEPTOS \\n");
 
         /*
          * Sin try-catch el programa se detiene y muestra el stack trace.
@@ -10000,7 +10016,7 @@ public class E06_ObjetoAlumnoTeclado_Resuelto {
 public class U03_TryCatchFinally {
 
     public static void main(String[] args) {
-        System.out.println("=== TRY - CATCH - FINALLY ===\\n");
+        System.out.println("TRY - CATCH - FINALLY \\n");
 
         ejemploBasico();
         System.out.println();
@@ -10127,7 +10143,7 @@ public class U03_TryCatchFinally {
           archivo: "U04_ThrowThrowsYExcepcionesPropias/Main.java",
           codigo: `public class Main {
     public static void main(String[] args) {
-        System.out.println("=== THROW, THROWS Y EXCEPCIONES PROPIAS ===\\n");
+        System.out.println("THROW, THROWS Y EXCEPCIONES PROPIAS \\n");
 
         ejemploThrowUnchecked(150);
         ejemploThrowUnchecked(-5);
@@ -10867,7 +10883,7 @@ public class U01_Ficheros {
 	private static final String FICHERO_PRUEBA = CARPETA_DEMO + "/conceptos_prueba.txt";
 
 	public static void main(String[] args) {
-		System.out.println("=== FICHEROS: CONCEPTOS BASE ===\\n");
+		System.out.println("FICHEROS: CONCEPTOS BASE \\n");
 
 		explicarPersistencia();
 		consultarRutaConFile();
@@ -11012,7 +11028,7 @@ public class U02_FicherosTexto {
 	private static final String FICHERO = CARPETA_DEMO + "/demo_texto.txt";
 
 	public static void main(String[] args) {
-		System.out.println("=== FICHEROS DE TEXTO ===\\n");
+		System.out.println("FICHEROS DE TEXTO \\n");
 
 		crearCarpetaDemo();
 		crearYEscribir();
@@ -11125,7 +11141,7 @@ public class U03_FicherosObjeto {
 	private static final String FICHERO = CARPETA_DEMO + "/demo_alumno.obj";
 
 	public static void main(String[] args) {
-		System.out.println("=== FICHEROS DE OBJETO (SERIALIZACION) ===\\n");
+		System.out.println("FICHEROS DE OBJETO (SERIALIZACION) \\n");
 
 		crearCarpetaDemo();
 		AlumnoDemo original = new AlumnoDemo("Laura", 17, "1DAW");
@@ -11291,7 +11307,7 @@ public class U04_FicherosBinarios {
 	private static final String FICHERO_COPIA = CARPETA_DEMO + "/demo_copia.bin";
 
 	public static void main(String[] args) {
-		System.out.println("=== FICHEROS BINARIOS ===\\n");
+		System.out.println("FICHEROS BINARIOS \\n");
 
 		crearCarpetaDemo();
 		escribirDatosPrimitivos();
@@ -14003,7 +14019,7 @@ public class E01_ListaBase_Resuelto {
     static class VentasInforme extends Informe {
         @Override
         void encabezado() {
-            System.out.println("=== Ventas ===");
+            System.out.println("Ventas");
         }
 
         @Override
@@ -14014,7 +14030,7 @@ public class E01_ListaBase_Resuelto {
 
         @Override
         void pie() {
-            System.out.println("=== Fin ===");
+            System.out.println("Fin");
         }
     }
 
@@ -14568,7 +14584,7 @@ public class E07_ComparableIdea_Resuelto {
         },
         {
           kind: "p",
-          texto: "Una lista guarda elementos en orden y permite repetidos. ArrayList crece sola, a diferencia del array fijo. Demo: add, add por posicion, get, set, remove, contains, indexOf y size. Con List se usan las envolventes: remove(int) quita por posicion y remove(Integer.valueOf(x)) quita por valor.",
+          texto: "Una lista guarda elementos en orden y permite repetidos. ArrayList crece sola, a diferencia del array fijo. Ejemplo: add, add por posicion, get, set, remove, contains, indexOf y size. Con List se usan las envolventes: remove(int) quita por posicion y remove(Integer.valueOf(x)) quita por valor.",
         },
         {
           kind: "code",
@@ -14751,7 +14767,7 @@ public class U03_Conjuntos {
         },
         {
           kind: "p",
-          texto: "Un mapa asocia una clave unica a un valor. HashMap no ordena, LinkedHashMap respeta la insercion y TreeMap ordena por clave. Metodos clave: put, get, getOrDefault, containsKey, remove, merge y entrySet para recorrer pares. Demo: contar letras de una palabra y recorrer el resultado ordenado.",
+          texto: "Un mapa asocia una clave unica a un valor. HashMap no ordena, LinkedHashMap respeta la insercion y TreeMap ordena por clave. Metodos clave: put, get, getOrDefault, containsKey, remove, merge y entrySet para recorrer pares. Ejemplo: contar letras de una palabra y recorrer el resultado ordenado.",
         },
         {
           kind: "code",
@@ -15246,7 +15262,7 @@ public class E05_UnionInterseccion_Resuelto {
         },
         {
           kind: "p",
-          texto: "Runnable separa la tarea (que hacer) del hilo (quien lo ejecuta). Es la opcion preferida porque la clase puede heredar de otra. Como Runnable tiene un solo metodo, tambien se puede escribir como lambda. Demo: una clase Runnable con parametros y una tarea lambda.",
+          texto: "Runnable separa la tarea (que hacer) del hilo (quien lo ejecuta). Es la opcion preferida porque la clase puede heredar de otra. Como Runnable tiene un solo metodo, tambien se puede escribir como lambda. Ejemplo: una clase Runnable con parametros y una tarea lambda.",
         },
         {
           kind: "code",
@@ -15296,7 +15312,7 @@ public class E05_UnionInterseccion_Resuelto {
         },
         {
           kind: "p",
-          texto: "Thread.sleep pausa el hilo actual unos milisegundos y obliga a tratar InterruptedException. join hace que un hilo espere a que otro termine. Demo: un hilo hace una cuenta atras con pausas mientras el principal espera antes de continuar.",
+          texto: "Thread.sleep pausa el hilo actual unos milisegundos y obliga a tratar InterruptedException. join hace que un hilo espere a que otro termine. Ejemplo: un hilo hace una cuenta atras con pausas mientras el principal espera antes de continuar.",
         },
         {
           kind: "code",
@@ -15336,7 +15352,7 @@ public class E05_UnionInterseccion_Resuelto {
         },
         {
           kind: "p",
-          texto: "Cuando varios hilos modifican la misma variable sin coordinacion se produce una condicion de carrera: contador++ son tres pasos (leer, sumar, escribir) y se pueden pisar. La palabra clave synchronized garantiza que solo un hilo a la vez ejecuta el bloque. Demo: con 4 hilos y 100000 pasos cada uno, el contador inseguro puede quedar por debajo de 400000 (depende de la maquina) y el seguro siempre llega a 400000.",
+          texto: "Cuando varios hilos modifican la misma variable sin coordinacion se produce una condicion de carrera: contador++ son tres pasos (leer, sumar, escribir) y se pueden pisar. La palabra clave synchronized garantiza que solo un hilo a la vez ejecuta el bloque. Ejemplo: con 4 hilos y 100000 pasos cada uno, el contador inseguro puede quedar por debajo de 400000 (depende de la maquina) y el seguro siempre llega a 400000.",
         },
         {
           kind: "code",
@@ -15440,7 +15456,7 @@ public class U05_AtomicYExecutor {
         },
         {
           kind: "p",
-          texto: "BlockingQueue es una cola segura entre hilos: put espera si esta llena y take espera si esta vacia, asi no hace falta wait ni notify a mano. Demo: un productor envia numeros del 1 al 5 y un valor centinela -1 para avisar del final; el consumidor suma lo que recibe.",
+          texto: "BlockingQueue es una cola segura entre hilos: put espera si esta llena y take espera si esta vacia, asi no hace falta wait ni notify a mano. Ejemplo: un productor envia numeros del 1 al 5 y un valor centinela -1 para avisar del final; el consumidor suma lo que recibe.",
         },
         {
           kind: "code",
@@ -15938,7 +15954,7 @@ public class U02_RepasoColecciones {
         },
         {
           kind: "p",
-          texto: "Receta minima para un programa con hilos: definir la tarea (Runnable), crear los Thread, lanzar con start, esperar con join y proteger todo dato compartido con synchronized o con una clase atomica. Demo: dos hilos acumulan en una cuenta compartida y el principal comprueba el total.",
+          texto: "Receta minima para un programa con hilos: definir la tarea (Runnable), crear los Thread, lanzar con start, esperar con join y proteger todo dato compartido con synchronized o con una clase atomica. Ejemplo: dos hilos acumulan en una cuenta compartida y el principal comprueba el total.",
         },
         {
           kind: "code",
@@ -20490,14 +20506,14 @@ public class E04_LeerAnotacion_Resuelto {
     }
 
     public static void main(String[] args) {
-        System.out.println("=== UT9 Programacion funcional en Java ===");
+        System.out.println("UT9 Programacion funcional en Java");
         System.out.println("Diapos del modulo: src/ev3/ut9_programacionfuncional/pf/teoria/madrid-iesarquitectoventurarodriguez-functional-prog-teoria.pdf");
         System.out.println();
-        System.out.println("1. u01lambda    -> ev3/ut9_programacionfuncional/pf/u01lambda/teoria/");
-        System.out.println("2. u02streams   -> ev3/ut9_programacionfuncional/pf/u02streams/teoria/");
-        System.out.println("3. u03optional  -> ev3/ut9_programacionfuncional/pf/u03optional/teoria/");
-        System.out.println("4. u04principios -> ev3/ut9_programacionfuncional/pf/u04principios/teoria/");
-        System.out.println("5. u05repaso    -> ev3/ut9_programacionfuncional/pf/u05repaso/ejercicios/");
+        System.out.println("[1] - u01lambda    -> ev3/ut9_programacionfuncional/pf/u01lambda/teoria/");
+        System.out.println("[2] - u02streams   -> ev3/ut9_programacionfuncional/pf/u02streams/teoria/");
+        System.out.println("[3] - u03optional  -> ev3/ut9_programacionfuncional/pf/u03optional/teoria/");
+        System.out.println("[4] - u04principios -> ev3/ut9_programacionfuncional/pf/u04principios/teoria/");
+        System.out.println("[5] - u05repaso    -> ev3/ut9_programacionfuncional/pf/u05repaso/ejercicios/");
         System.out.println();
         System.out.println("Practicas TPP (paquete = ruta bajo src/):");
         System.out.println("  Sesion 1   -> pf/u01lambda/practicas/valencianaepigtppsesion1/");
@@ -20527,7 +20543,7 @@ public class E04_LeerAnotacion_Resuelto {
         },
         {
           kind: "p",
-          texto: "Demo en este archivo, en orden: 1. Contar pares: bucle for frente a stream().filter().count(). 2. Sumar pares por diez: bucle frente a filter + map + reduce. 3. Ordenar palabras: clase anonima frente a lambda en Comparator.",
+          texto: "Ejemplo en este archivo, en orden: 1. Contar pares: bucle for frente a stream().filter().count(). 2. Sumar pares por diez: bucle frente a filter + map + reduce. 3. Ordenar palabras: clase anonima frente a lambda en Comparator.",
         },
         {
           kind: "code",
@@ -20667,7 +20683,7 @@ interface CalculadoraDivide {
  * Que es SAM: Single Abstract Method, una interfaz con exactamente un metodo abstracto.
  * La lambda es la implementacion de ese metodo sin escribir {@code new ... { }}.
  *
- * Demo en este archivo, en orden:
+ * Ejemplo en este archivo, en orden:
  * 1. Calculadoras propias (suma, resta, divide) como en la primera clase.
  * 2. Tipos estandar del JDK: Predicate, Function, Consumer y Supplier.
  *
@@ -20715,7 +20731,7 @@ public class U03_InterfacesFuncionales {
         numero1 = 2;
         numero2 = 4;
 
-        System.out.println("=== Interfaces propias (SAM) ===");
+        System.out.println("Interfaces propias (SAM)");
 
         resultadoSuma = calculadoraSuma.sumar(2, 6);
         System.out.println("Resultado suma (guardado en variable): " + resultadoSuma);
@@ -20745,7 +20761,7 @@ public class U03_InterfacesFuncionales {
         imprimir = texto -> System.out.println(">> " + texto);
         aleatorio = Math::random;
 
-        System.out.println("=== Tipos del JDK (java.util.function) ===");
+        System.out.println("Tipos del JDK (java.util.function)");
         System.out.println("esLarga('lambda'): " + esLarga.test("lambda"));
         System.out.println("longitud('stream'): " + longitud.apply("stream"));
         imprimir.accept("Consumer de ejemplo");
@@ -20771,7 +20787,7 @@ public class U03_InterfacesFuncionales {
         },
         {
           kind: "p",
-          texto: "Demo en este archivo, en orden: 1. Tipo 1, metodo estatico (Integer::parseInt). 2. Tipo 2, objeto concreto y escalera for, for-each, forEach y ::. 3. Tipo 3, instancia generica (String::length). 4. Tipo 4, constructor (ArrayList::new). 5. Usos habituales en sort y stream. 6. Cuando NO usar referencia.",
+          texto: "Ejemplo en este archivo, en orden: 1. Tipo 1, metodo estatico (Integer::parseInt). 2. Tipo 2, objeto concreto y escalera for, for-each, forEach y ::. 3. Tipo 3, instancia generica (String::length). 4. Tipo 4, constructor (ArrayList::new). 5. Usos habituales en sort y stream. 6. Cuando NO usar referencia.",
         },
         {
           kind: "code",
@@ -22486,7 +22502,7 @@ public class E10_IfPresentOrElse_Resuelto {
     }
 
     public static void main(String[] args) {
-        System.out.println("=== Principios del paradigma funcional ===");
+        System.out.println("Principios del paradigma funcional");
         System.out.println("Funciones puras e inmutabilidad -> U02_FuncionesPurasyInmutabilidad.java");
         System.out.println("Transparencia referencial        -> U03_TransparenciaReferencial.java");
         System.out.println("Funciones de orden superior      -> U04_FuncionesOrdenSuperior.java");
@@ -23126,7 +23142,7 @@ public class E10_PredicateCompuesto_Resuelto {
     }
 
     public static void main(String[] args) {
-        System.out.println("=== Repaso UT9 Programacion funcional ===");
+        System.out.println("Repaso UT9 Programacion funcional");
         System.out.println("[ ] u01lambda/teoria/U02_Lambda.java                       - que es lambda y por que");
         System.out.println("[ ] u02streams/teoria/U01_StreamsFundamentos.java          - stream frente a bucles");
         System.out.println("[ ] u03optional/teoria/U01_Optional.java                   - Optional frente a null");

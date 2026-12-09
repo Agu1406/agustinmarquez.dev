@@ -9,7 +9,7 @@ import java.util.TreeMap;
  *
  * Un mapa asocia una clave unica a un valor. HashMap no ordena, LinkedHashMap respeta la
  * insercion y TreeMap ordena por clave. Metodos clave: put, get, getOrDefault, containsKey,
- * remove, merge y entrySet para recorrer pares. Demo: contar letras de una palabra y recorrer
+ * remove, merge y entrySet para recorrer pares. Ejemplo: contar letras de una palabra y recorrer
  * el resultado ordenado.
  *
  * @author Agustin. A. Marquez. Pina

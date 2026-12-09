@@ -29,20 +29,21 @@ public:
 
 void ImprimirMenu()
 {
-    cout << "=== Persona: clase vs objeto ===" << endl;
-    cout << "1. Clase vs objeto" << endl;
-    cout << "2. Varios objetos independientes" << endl;
-    cout << "3. Crear en la pila (sin new)" << endl;
-    cout << "0. Salir" << endl;
+    cout << "Persona: clase vs objeto" << endl;
+    cout << endl;
+    cout << "[1] - Clase vs objeto" << endl;
+    cout << "[2] - Varios objetos independientes" << endl;
+    cout << "[3] - Crear en la pila (sin new)" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 /*
     PRIMERA PARTE — Clase vs objeto: Persona es el molde;
       cada Persona alumno; crea un objeto distinto.
     */
-void DemoClaseVsObjeto()
+void EjemploClaseVsObjeto()
 {
-    cout << "¡DEMO — Clase vs objeto!\n" << endl;
+    cout << "Clase vs objeto!\n" << endl;
 
     Persona alumno;
     alumno.nombre = "Ana";
@@ -56,9 +57,9 @@ void DemoClaseVsObjeto()
     SEGUNDA PARTE — Varios objetos de la misma clase.
       Cambiar uno NO cambia al otro: cada instancia tiene su propio estado.
     */
-void DemoVariosObjetos()
+void EjemploVariosObjetos()
 {
-    cout << "¡DEMO — Varios objetos independientes!\n" << endl;
+    cout << "Varios objetos independientes!\n" << endl;
 
     Persona alumno;
     alumno.nombre = "Ana";
@@ -79,9 +80,9 @@ void DemoVariosObjetos()
     TERCERA PARTE — En C++ junior se crea en la pila.
       Persona invitado; ya es un objeto usable. new se vera con punteros.
     */
-void DemoCrearEnPila()
+void EjemploCrearEnPila()
 {
-    cout << "¡DEMO — Crear en la pila!\n" << endl;
+    cout << "Crear en la pila!\n" << endl;
 
     Persona invitado;
     invitado.nombre = "Luis";
@@ -102,13 +103,13 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoClaseVsObjeto();
+                EjemploClaseVsObjeto();
                 break;
             case 2:
-                DemoVariosObjetos();
+                EjemploVariosObjetos();
                 break;
             case 3:
-                DemoCrearEnPila();
+                EjemploCrearEnPila();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

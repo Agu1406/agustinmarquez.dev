@@ -52,20 +52,21 @@ public:
 
 void ImprimirMenu()
 {
-    cout << "=== Rectangulo: metodos de instancia ===" << endl;
-    cout << "1. Metodos de instancia" << endl;
-    cout << "2. Segundo rectangulo" << endl;
-    cout << "3. Metodo void MostrarResumen" << endl;
-    cout << "0. Salir" << endl;
+    cout << "Rectangulo: metodos de instancia" << endl;
+    cout << endl;
+    cout << "[1] - Metodos de instancia" << endl;
+    cout << "[2] - Segundo rectangulo" << endl;
+    cout << "[3] - Metodo void MostrarResumen" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 /*
     PRIMERA PARTE — Metodos que leen campos del objeto.
       rect.CalcularArea() usa rect.ancho y rect.alto internamente.
     */
-void DemoMetodosInstancia()
+void EjemploMetodosInstancia()
 {
-    cout << "¡DEMO — Metodos de instancia!\n" << endl;
+    cout << "Metodos de instancia!\n" << endl;
 
     Rectangulo rect(4, 3);
     cout << "Rectangulo " << rect.ancho << " x " << rect.alto << endl;
@@ -77,9 +78,9 @@ void DemoMetodosInstancia()
     SEGUNDA PARTE — Otro objeto, otros resultados con los mismos metodos.
       El codigo del metodo es uno; los datos cambian por instancia.
     */
-void DemoSegundoRectangulo()
+void EjemploSegundoRectangulo()
 {
-    cout << "¡DEMO — Segundo rectangulo!\n" << endl;
+    cout << "Segundo rectangulo!\n" << endl;
 
     Rectangulo pantalla(16, 9);
     cout << "Pantalla " << pantalla.ancho << " x " << pantalla.alto << endl;
@@ -90,9 +91,9 @@ void DemoSegundoRectangulo()
 /*
     TERCERA PARTE — Metodo void que imprime un resumen.
     */
-void DemoMostrarResumen()
+void EjemploMostrarResumen()
 {
-    cout << "¡DEMO — Metodo void MostrarResumen!\n" << endl;
+    cout << "Metodo void MostrarResumen!\n" << endl;
 
     Rectangulo rect(4, 3);
     Rectangulo pantalla(16, 9);
@@ -114,13 +115,13 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoMetodosInstancia();
+                EjemploMetodosInstancia();
                 break;
             case 2:
-                DemoSegundoRectangulo();
+                EjemploSegundoRectangulo();
                 break;
             case 3:
-                DemoMostrarResumen();
+                EjemploMostrarResumen();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

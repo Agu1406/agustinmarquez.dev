@@ -12,9 +12,9 @@ using namespace std;
 
 void ImprimirMenu() {
     cout << endl;
-    cout << "=== E02 Repaso Bucle Suma Pendiente ===" << endl;
-    cout << "1. Revisar el ejercicio guiado" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E02 Repaso Bucle Suma Pendiente" << endl;
+    cout << "[1] - Revisar el ejercicio guiado" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 int main() {

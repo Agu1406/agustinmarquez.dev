@@ -12,8 +12,6 @@ Sitio web: https://www.agustinmarquez.dev
 */
 
 int main() {
-    cout << "================" << endl;
     cout << "|  Hola C++  |" << endl;
-    cout << "================" << endl;
     return 0;
 }

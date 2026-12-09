@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
  * pipeline se complica, puede ser peor que un bucle claro. La fuente inmutable no se
  * modifica: el resultado suele ser otra coleccion.
  *
- * Demo: el mismo ejercicio del PDF (nombres con J) en version imperativa y con
+ * Ejemplo: el mismo ejercicio del PDF (nombres con J) en version imperativa y con
  * {@code filter, sorted, map, collect}.
  *
  * @author Agustin. A. Marquez. Pina

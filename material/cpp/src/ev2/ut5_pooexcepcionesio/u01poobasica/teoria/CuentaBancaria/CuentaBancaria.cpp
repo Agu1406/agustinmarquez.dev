@@ -76,20 +76,21 @@ public:
 
 void ImprimirMenu()
 {
-    cout << "=== CuentaBancaria: encapsulacion ===" << endl;
-    cout << "1. Cuenta con encapsulacion" << endl;
-    cout << "2. Depositar" << endl;
-    cout << "3. Retirar" << endl;
-    cout << "0. Salir" << endl;
+    cout << "CuentaBancaria: encapsulacion" << endl;
+    cout << endl;
+    cout << "[1] - Cuenta con encapsulacion" << endl;
+    cout << "[2] - Depositar" << endl;
+    cout << "[3] - Retirar" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 /*
     PRIMERA PARTE — Crear cuenta con saldo inicial via constructor.
       GetSaldo es solo lectura: desde fuera no se puede hacer cuenta.saldo = -10.
     */
-void DemoCuenta()
+void EjemploCuenta()
 {
-    cout << "¡DEMO — Cuenta con encapsulacion!\n" << endl;
+    cout << "Cuenta con encapsulacion!\n" << endl;
 
     CuentaBancaria cuenta("ES001", 100);
     cout << "IBAN: " << cuenta.GetIban() << endl;
@@ -100,9 +101,9 @@ void DemoCuenta()
     SEGUNDA PARTE — Depositar cantidades validas.
       Cantidades <= 0 se ignoran dentro del metodo (no modifican saldo).
     */
-void DemoDepositar()
+void EjemploDepositar()
 {
-    cout << "¡DEMO — Depositar!\n" << endl;
+    cout << "Depositar!\n" << endl;
 
     CuentaBancaria cuenta("ES001", 100);
     cout << "Saldo inicial: " << cuenta.GetSaldo() << " EUR" << endl;
@@ -118,9 +119,9 @@ void DemoDepositar()
     TERCERA PARTE — Retirar con validacion: devuelve true/false.
       No permite retirar mas del saldo ni cantidades negativas.
     */
-void DemoRetirar()
+void EjemploRetirar()
 {
-    cout << "¡DEMO — Retirar!\n" << endl;
+    cout << "Retirar!\n" << endl;
 
     CuentaBancaria cuenta("ES001", 150);
 
@@ -152,13 +153,13 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoCuenta();
+                EjemploCuenta();
                 break;
             case 2:
-                DemoDepositar();
+                EjemploDepositar();
                 break;
             case 3:
-                DemoRetirar();
+                EjemploRetirar();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

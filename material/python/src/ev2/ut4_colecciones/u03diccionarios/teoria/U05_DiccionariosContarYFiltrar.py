@@ -16,7 +16,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — Contar repeticiones.
 """
-print("¡DEMO 1: CONTAR!\n")
+print("CONTAR\n")
 
 palabras = ["gato", "perro", "gato", "pajaro", "perro", "gato"]
 conteo = {}
@@ -27,7 +27,7 @@ print(f"Conteo: {conteo}")
 """
 SEGUNDA PARTE — Filtrar mayores de edad.
 """
-print("\n¡DEMO 2: FILTRAR!\n")
+print("\nFILTRAR\n")
 
 edades = {"Ana": 15, "Luis": 18, "Maria": 16, "Pedro": 20}
 mayores = {}
@@ -39,7 +39,7 @@ print(f"Mayores de edad: {mayores}")
 """
 TERCERA PARTE — Clave con mayor valor.
 """
-print("\n¡DEMO 3: MAX POR VALOR!\n")
+print("\nMAX POR VALOR\n")
 
 ventas = {"Lunes": 120, "Martes": 150, "Miercoles": 80, "Jueves": 200}
 dia_max = max(ventas, key=ventas.get)
@@ -50,7 +50,7 @@ print(f"Peor dia: {dia_min} con {ventas[dia_min]}")
 """
 CUARTA PARTE — Agrupar por categoria.
 """
-print("\n¡DEMO 4: AGRUPAR!\n")
+print("\nAGRUPAR\n")
 
 productos = [
     {"nombre": "manzana", "categoria": "fruta"},

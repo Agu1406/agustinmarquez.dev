@@ -17,10 +17,10 @@ int main() {
     string opcion;
 
     do {
-        cout << "=== E08 Formato y nota (resuelto) ===" << endl;
-        cout << "1. Mostrar nota" << endl;
-        cout << "2. Mostrar nota y valoracion" << endl;
-        cout << "0. Salir" << endl;
+        cout << "E08 Formato y nota (resuelto)" << endl;
+        cout << "[1] - Mostrar nota" << endl;
+        cout << "[2] - Mostrar nota y valoracion" << endl;
+        cout << "[0] - Salir" << endl;
         cout << "Elige una opcion: ";
         getline(cin, opcion);
         cout << endl;

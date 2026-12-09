@@ -7,7 +7,7 @@ package ev1.ut2_controlflujometodos.u03bucles.teoria;
  * - do-while: al menos una ejecución.
  * - for: repeticiones con índice o rango conocido.
  *
- * También {@code break} y {@code continue}. Demos: {@link U01_While}, {@link U02_DoWhile}, {@link U03_For}.
+ * También {@code break} y {@code continue}. Ejemplos: {@link U01_While}, {@link U02_DoWhile}, {@link U03_For}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 02/06/2026

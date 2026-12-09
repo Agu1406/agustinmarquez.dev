@@ -16,7 +16,7 @@ Equivalencia pedagogica basica: JDBC `Connection` / `Statement` / `ResultSet` 鈫
 
 Solo biblioteca estandar `sqlite3` (sin SQLAlchemy).
 
-- **Teoria:** `teoria/U01_SqliteIntro.py`, `U02_ConsultasSelect.py`, `U03_ParametrosYContext.py`
+- **Teoria:** `teoria/introduccion.py`, `U02_ConsultasSelect.py`, `U03_ParametrosYContext.py`
 - **Ejercicios:** `ejercicios/pendientes/` y `ejercicios/resueltos/` (E01鈥揈08)
   - E01 Crear tabla 路 E02 Insertar 路 E03 Select todos 路 E04 Select WHERE
   - E05 Update 路 E06 Delete 路 E07 Contar 路 E08 Mini-CRUD (`alumnos.db`)

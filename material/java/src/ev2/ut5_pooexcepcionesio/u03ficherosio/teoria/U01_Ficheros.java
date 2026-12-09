@@ -27,7 +27,7 @@ public class U01_Ficheros {
 	private static final String FICHERO_PRUEBA = CARPETA_DEMO + "/conceptos_prueba.txt";
 
 	public static void main(String[] args) {
-		System.out.println("=== FICHEROS: CONCEPTOS BASE ===\n");
+		System.out.println("FICHEROS: CONCEPTOS BASE \n");
 
 		explicarPersistencia();
 		consultarRutaConFile();

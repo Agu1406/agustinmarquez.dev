@@ -21,7 +21,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — islice: primeros N / saltar y tomar.
 """
-print("¡DEMO 1: ISLICE!\n")
+print("ISLICE\n")
 numeros = [10, 20, 30, 40, 50, 60]
 
 primeros_tres = list(islice(numeros, 3))
@@ -34,7 +34,7 @@ print(f"islice(xs, 2, 5)   -> {ventana}\n")
 """
 SEGUNDA PARTE — chain: unir listas / iterables.
 """
-print("¡DEMO 2: CHAIN!\n")
+print("CHAIN\n")
 a = [1, 2]
 b = [3, 4]
 c = [5]
@@ -45,7 +45,7 @@ print(f"chain.from_iterable([[1,2],[3]]) -> {list(chain.from_iterable([[1, 2], [
 """
 TERCERA PARTE — count: secuencia infinita (siempre acotar).
 """
-print("¡DEMO 3: COUNT!\n")
+print("COUNT\n")
 # count(10) -> 10, 11, 12, ... sin fin; islice lo corta
 desde_diez = list(islice(count(10), 5))
 print(f"islice(count(10), 5) -> {desde_diez}")

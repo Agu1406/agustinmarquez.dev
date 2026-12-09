@@ -17,25 +17,25 @@ Sitio web: https://www.agustinmarquez.dev
 using namespace std;
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     /*
     PRIMERA PARTE - Precedencia basica.
       Orden tipico: parentesis > * / % > + -
       Ejemplo: 2 + 3 * 4  ->  2 + 12  ->  14  (no 20)
     */
-    cout << "¡PRECEDENCIA SIN PARENTESIS!\n" << endl;
+    cout << "PRECEDENCIA SIN PARENTESIS!\n" << endl;
 
     int r1 = 2 + 3 * 4;
     cout << "2 + 3 * 4 = " << r1 << "  (primero 3*4, luego +2)" << endl;
 
     int r2 = 10 - 6 / 2;
-    cout << "10 - 6 / 2 = " << r2 << "  (primero 6/2=3, luego 10-3)\n" << endl;
+    cout << "[10] - 6 / 2 = " << r2 << "  (primero 6/2=3, luego 10-3)\n" << endl;
 
     /*
     SEGUNDA PARTE - Parentesis cambian el resultado.
     */
-    cout << "¡PARENTESIS CAMBIAN EL RESULTADO!\n" << endl;
+    cout << "PARENTESIS CAMBIAN EL RESULTADO!\n" << endl;
 
     int sinParentesis = 2 + 3 * 4;
     int conParentesis = (2 + 3) * 4;
@@ -48,7 +48,7 @@ int main() {
     /*
     TERCERA PARTE - Expresion mixta con modulo y asignacion.
     */
-    cout << "¡EXPRESION MIXTA!\n" << endl;
+    cout << "EXPRESION MIXTA!\n" << endl;
 
     int coordX = 5;
     int coordY = 2;
@@ -65,7 +65,7 @@ int main() {
     CUARTA PARTE - Division entera dentro de expresiones.
       7 / 2 con int da 3; con double da 3.5
     */
-    cout << "¡INT VS DOUBLE EN EXPRESIONES!\n" << endl;
+    cout << "INT VS DOUBLE EN EXPRESIONES!\n" << endl;
 
     cout << "7 / 2 (int)           = " << (7 / 2) << endl;
     cout << "7 / 2.0 (double)      = " << (7 / 2.0) << endl;
@@ -73,6 +73,6 @@ int main() {
     cout << "(double)(7 / 2)       = " << (double)(7 / 2) << "  (cast despues: sigue 3.0)" << endl;
     cout << "round(7 / 2.0)        = " << round(7 / 2.0) << endl;
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

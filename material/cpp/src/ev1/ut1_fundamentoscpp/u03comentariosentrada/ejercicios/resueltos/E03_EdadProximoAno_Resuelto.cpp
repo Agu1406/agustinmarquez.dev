@@ -15,6 +15,6 @@ int main() {
     cout << "Edad: ";
     int edad;
     cin >> edad;
-    cout << "El próximo año tendrás " << (edad + 1) << " años" << endl;
+    cout << "El proximo ano tendras " << (edad + 1) << " años" << endl;
     return 0;
 }

@@ -20,7 +20,7 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Vehiculo;
 public class Main {
 
     public static void main(String[] args) {
-        System.out.println("=== POLIMORFISMO: array de Vehiculo ===\n");
+        System.out.println("POLIMORFISMO: array de Vehiculo \n");
 
         Vehiculo[] flota = new Vehiculo[4];
         // AnyArgsConstructor del padre (motorEncendido = false por defecto)
@@ -48,7 +48,7 @@ public class Main {
             System.out.println(v);
         }
 
-        System.out.println("\n=== instanceof + downcast ===");
+        System.out.println("\ninstanceof + downcast");
         for (Vehiculo v : flota) {
             if (v instanceof Coche) {
                 Coche c = (Coche) v;

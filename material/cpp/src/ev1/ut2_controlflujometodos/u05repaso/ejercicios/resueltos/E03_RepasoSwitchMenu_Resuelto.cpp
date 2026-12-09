@@ -13,10 +13,10 @@ using namespace std;
 
 void ImprimirMenu() {
     cout << endl;
-    cout << "=== E03 Repaso Switch Menu Resuelto ===" << endl;
-    cout << "1. Ejecutar ejemplo con opcion 2" << endl;
-    cout << "2. Elegir una opcion del switch" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E03 Repaso Switch Menu Resuelto" << endl;
+    cout << "[1] - Ejecutar ejemplo con opcion 2" << endl;
+    cout << "[2] - Elegir una opcion del switch" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void EjecutarSwitch(int op)

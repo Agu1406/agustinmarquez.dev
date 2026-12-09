@@ -5,7 +5,7 @@ package ev3.ut6_pooavanzadaestructuras.u07repaso.teoria;
  *
  * Receta minima para un programa con hilos: definir la tarea (Runnable), crear los Thread,
  * lanzar con start, esperar con join y proteger todo dato compartido con synchronized o con una
- * clase atomica. Demo: dos hilos acumulan en una cuenta compartida y el principal comprueba el
+ * clase atomica. Ejemplo: dos hilos acumulan en una cuenta compartida y el principal comprueba el
  * total.
  *
  * @author Agustin. A. Marquez. Pina

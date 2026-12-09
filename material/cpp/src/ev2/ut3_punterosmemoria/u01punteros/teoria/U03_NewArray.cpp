@@ -1,16 +1,21 @@
 /*
-U03 — Array dinamico new[] / delete[] (PDF + UT4 U08).
+U03 — Array dinamico new[] / delete[].
 
 OBJETIVO:
-  - int* arr = new int[n]; n se sabe en ejecucion.
-  - delete[] arr; (con corchetes). arr = nullptr.
-  - El array NO guarda n: llevas n a mano.
+  - En pila, int tabla[N] exige N CONSTANTE (conocido al compilar).
+  - int cantidad; cin >> cantidad; int tabla[cantidad]; NO compila en este curso.
+  - Solucion: int* tabla = new int[cantidad]; luego delete[] tabla;
 
-TEORIA EN CLASE:
-  int tabla[10] fija el tamano en COMPILACION.
-  new int[cantidad] fija el tamano en EJECUCION (examen tipico).
-  El puntero apunta a la PRIMERA celda; tu guardas cuantas hay.
-  Liberar: delete[] (con []). delete sin [] es incorrecto aqui.
+TEORIA EN CLASE (el "aja" junior):
+  Aqui el heap SI se nota: el usuario elige cuantos huecos AL EJECUTAR.
+  La pila no te deja ese tamano variable con la sintaxis de array clasica.
+  (El otro motivo del heap —dato que vive fuera de la funcion— esta en U02.)
+
+Errores tipicos (comentario de aula, no se ejecutan):
+  1. Olvidar delete[]: fuga.
+  2. Usar delete (sin []) tras new[]: incorrecto.
+  3. delete[] dos veces el mismo bloque: comportamiento indefinido.
+  4. Usar tabla[i] despues de delete[]: peligro (dangling).
 
 Autor: Agustin. A. Marquez. Pina
 Contacto: agu1406@outlook.es
@@ -23,45 +28,39 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U03 new[] ===" << endl;
-    cout << "1. Crear, rellenar, borrar (fijo)" << endl;
-    cout << "2. Tamano desde teclado" << endl;
-    cout << "3. Errores del PDF (solo texto)" << endl;
-    cout << "0. Salir" << endl;
+    cout << "Opciones del menu" << endl;
+    cout << endl;
+    cout << "[1] - Por que hace falta (tamano no constante)" << endl;
+    cout << "[2] - new int[cantidad] que SI funciona" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoArrayFijo()
+void EjemploPorQueHaceFalta()
 {
-    cout << "¡DEMO — new int[n] fijo!\n" << endl;
+    cout << "Por que hace falta (tamano no constante)" << endl;
+    cout << endl;
 
-    // cantidad es el tamano; lo decides tu (aqui fijo a 4).
-    // El bloque del heap NO guarda este numero por ti.
-    int cantidad = 4;
+    int cantidad = 0;
+    cout << "Cuantos enteros quieres? -> ";
+    cin >> cantidad;
 
-    // new int[cantidad]: pide cantidad celdas seguidas en el heap.
-    // arr apunta a la primera; arr[0], arr[1], ... usan aritmetica de indices.
-    int* arr = new int[cantidad];
-
-    int posicion = 0;
-    while (posicion < cantidad)
-    {
-        // Escribir y leer como un array normal; detras hay heap + puntero.
-        arr[posicion] = posicion;
-        cout << arr[posicion] << endl;
-        posicion = posicion + 1;
-    }
-
-    // delete[] libera TODAS las celdas pedidas con new[].
-    // Si usaras delete sin [], comportamiento indefinido.
-    delete[] arr;
-    arr = nullptr; // el papel ya no apunta al bloque liberado
+    // ESTO es lo que el alumno intenta primero:
+    //   int tabla[cantidad];
+    // En C++ estandar de aula el tamano del array en pila debe ser CONSTANTE
+    // (un numero literal o const conocido en compilacion). "cantidad" viene
+    // del teclado: el compilador no sabe cuanto vale → ERROR.
+    //
+    // No descomentamos esa linea: el fichero no compilarian.
+    cout << "Quisiste: int tabla[" << cantidad << "];" << endl;
+    cout << "Eso NO compila aqui: el tamano debe ser constante." << endl;
+    cout << "Solucion (opcion 2 del menu): int* tabla = new int[cantidad];" << endl;
 }
 
-void DemoArrayTeclado()
+void EjemploNewArrayQueFunciona()
 {
-    cout << "¡DEMO — new int[n] con cin!\n" << endl;
+    cout << "new int[cantidad] que SI funciona" << endl;
+    cout << endl;
 
-    // Caso de examen: el alumno elige N al ejecutar, no al compilar.
     int cantidad = 0;
     cout << "Cuantos enteros? -> ";
     cin >> cantidad;
@@ -71,31 +70,22 @@ void DemoArrayTeclado()
         return;
     }
 
-    // Reservamos exactamente lo pedido. Si cantidad es enorme, puede fallar
-    // (en aula asumimos valores razonables).
-    int* arr = new int[cantidad];
+    // Pedimos "cantidad" celdas en el HEAP. El tamano se decide AL EJECUTAR.
+    // tabla apunta a la primera celda; tu guardas "cantidad" aparte
+    // (el array no recuerda solo cuantas hay).
+    int* tabla = new int[cantidad];
+
     int posicion = 0;
     while (posicion < cantidad)
     {
-        arr[posicion] = posicion * 10;
-        cout << "arr[" << posicion << "] = " << arr[posicion] << endl;
+        tabla[posicion] = (posicion + 1) * 10;
+        cout << "tabla[" << posicion << "] = " << tabla[posicion] << endl;
         posicion = posicion + 1;
     }
 
-    // Misma regla: new[] <-> delete[] <-> nullptr.
-    delete[] arr;
-    arr = nullptr;
-}
-
-void DemoErrores()
-{
-    cout << "¡DEMO — Errores (no se ejecutan)!\n" << endl;
-    // Lista del PDF / pizarra: no provocamos crash a proposito.
-    cout << "1. Olvidar delete[]: fuga (el bloque sigue ocupado)." << endl;
-    cout << "2. delete dos veces el mismo bloque: comportamiento indefinido." << endl;
-    cout << "3. f1 = f2 sin delete del primero: pierdes la unica direccion (fuga)." << endl;
-    cout << "4. Usar *p despues de delete p: dangling (papel a basura)." << endl;
-    cout << "5. new[] con delete (sin corchetes): error; usa delete[]." << endl;
+    // new[] se libera con delete[] (con corchetes). Luego anula el puntero.
+    delete[] tabla;
+    tabla = nullptr;
 }
 
 int main()
@@ -110,13 +100,10 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoArrayFijo();
+                EjemploPorQueHaceFalta();
                 break;
             case 2:
-                DemoArrayTeclado();
-                break;
-            case 3:
-                DemoErrores();
+                EjemploNewArrayQueFunciona();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

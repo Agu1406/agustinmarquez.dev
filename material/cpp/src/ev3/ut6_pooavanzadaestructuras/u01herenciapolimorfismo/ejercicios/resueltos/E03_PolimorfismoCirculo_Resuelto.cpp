@@ -44,10 +44,11 @@ public:
 
 void ImprimirMenu()
 {
-    cout << "=== E03 Polimorfismo Circulo (resuelto) ===" << endl;
-    cout << "1. Ejecutar solucion" << endl;
-    cout << "2. Ver objetivo" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E03 Polimorfismo Circulo (resuelto)" << endl;
+    cout << endl;
+    cout << "[1] - Ejecutar solucion" << endl;
+    cout << "[2] - Ver objetivo" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void MostrarObjetivo()

@@ -14,7 +14,7 @@ Sitio web: https://www.agustinmarquez.dev
 
 
 def demo_division_cero():
-    print("¡DEMO — Division entre cero!\n")
+    print("Division entre cero!\n")
     try:
         a = int("12")
         b = 0
@@ -28,7 +28,7 @@ def demo_division_cero():
 
 
 def demo_formato_invalido():
-    print("¡DEMO — Formato invalido!\n")
+    print("Formato invalido!\n")
     try:
         valor = int("doce")
         print(f"Valor: {valor}")
@@ -41,7 +41,7 @@ def demo_formato_invalido():
 
 
 def demo_sin_errores():
-    print("¡DEMO — Sin errores!\n")
+    print("Sin errores!\n")
     try:
         x = int("8")
         y = 2

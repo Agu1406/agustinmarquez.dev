@@ -21,17 +21,18 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U06 Array vs vector ===" << endl;
-    cout << "1. Array fijo (no crece)" << endl;
-    cout << "2. vector que crece con push_back" << endl;
-    cout << "3. Mismo acceso por indice" << endl;
-    cout << "4. Cuando usar cada uno" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U06 Array vs vector" << endl;
+    cout << endl;
+    cout << "[1] - Array fijo (no crece)" << endl;
+    cout << "[2] - vector que crece con push_back" << endl;
+    cout << "[3] - Mismo acceso por indice" << endl;
+    cout << "[4] - Cuando usar cada uno" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoArrayFijo()
+void EjemploArrayFijo()
 {
-    cout << "¡DEMO — Array fijo!\n" << endl;
+    cout << "Array fijo!\n" << endl;
 
     int notas[3] = {7, 8, 9};
     const int N = 3;
@@ -45,9 +46,9 @@ void DemoArrayFijo()
     cout << "No hay notas[3]. El tamano 3 se escribio en el codigo." << endl;
 }
 
-void DemoVectorCrece()
+void EjemploVectorCrece()
 {
-    cout << "¡DEMO — vector que crece!\n" << endl;
+    cout << "vector que crece!\n" << endl;
 
     vector<int> notas;
     cout << "Al crear: size() = " << notas.size() << endl;
@@ -62,9 +63,9 @@ void DemoVectorCrece()
     cout << "El cuarto valor cabe porque el vector crece solo." << endl;
 }
 
-void DemoMismoIndice()
+void EjemploMismoIndice()
 {
-    cout << "¡DEMO — Mismo acceso por indice!\n" << endl;
+    cout << "Mismo acceso por indice!\n" << endl;
 
     int fijo[3] = {7, 8, 9};
     vector<int> dinamico;
@@ -77,13 +78,13 @@ void DemoMismoIndice()
     cout << "Los indices empiezan en 0 en los dos." << endl;
 }
 
-void DemoCuandoUsar()
+void EjemploCuandoUsar()
 {
-    cout << "¡DEMO — Lo que ve el alumno en el PDF de Intro C++!\n" << endl;
-    cout << "1. Array estatico:   int datos[5];     tamano fijo, pila, SIN size()." << endl;
-    cout << "2. array de la STL:  array<int,5>      tamano fijo, SI tiene size() (U07)." << endl;
-    cout << "3. Array dinamico:   new int[n];       tamano en ejecucion, delete[] (U08)." << endl;
-    cout << "4. vector:           vector<int>       crece solo (u02). Es la List de C#." << endl;
+    cout << "Lo que ve el alumno en el PDF de Intro C++!\n" << endl;
+    cout << "[1] - Array estatico:   int datos[5];     tamano fijo, pila, SIN size()." << endl;
+    cout << "[2] - array de la STL:  array<int,5>      tamano fijo, SI tiene size() (U07)." << endl;
+    cout << "[3] - Array dinamico:   new int[n];       tamano en ejecucion, delete[] (U08)." << endl;
+    cout << "[4] - vector:           vector<int>       crece solo (u02). Es la List de C#." << endl;
     cout << endl;
     cout << "Ojo: Vector2D del PDF de POO es una CLASE (x, y), no una coleccion." << endl;
 }
@@ -101,16 +102,16 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoArrayFijo();
+                EjemploArrayFijo();
                 break;
             case 2:
-                DemoVectorCrece();
+                EjemploVectorCrece();
                 break;
             case 3:
-                DemoMismoIndice();
+                EjemploMismoIndice();
                 break;
             case 4:
-                DemoCuandoUsar();
+                EjemploCuandoUsar();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

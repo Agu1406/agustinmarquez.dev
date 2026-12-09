@@ -14,10 +14,10 @@ using namespace std;
 
 void ImprimirMenu() {
     cout << endl;
-    cout << "=== E04 Es Par Resuelto ===" << endl;
-    cout << "1. Ejecutar ejemplo del enunciado" << endl;
-    cout << "2. Probar con tus datos" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E04 Es Par Resuelto" << endl;
+    cout << "[1] - Ejecutar ejemplo del enunciado" << endl;
+    cout << "[2] - Probar con tus datos" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 int LeerEntero(string mensaje)

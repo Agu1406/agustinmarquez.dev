@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Teoria: SQL basico (UT7). Familias de sentencias y su equivalente en Java. Demo en memoria.
+ * Teoria: SQL basico (UT7). Familias de sentencias y su equivalente en Java. Ejemplo en memoria.
  *
  * Objetivo: reconocer las sentencias que despues se enviaran con JDBC.
  *

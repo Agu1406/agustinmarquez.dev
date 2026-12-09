@@ -17,13 +17,13 @@ Sitio web: https://www.agustinmarquez.dev
 using namespace std;
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     /*
     PRIMERA PARTE - Tabla de multiplicar 3x3 (filas x columnas).
       Bucle externo = filas; bucle interno = columnas.
     */
-    cout << "¡DEMO 1: TABLA 3x3!\n" << endl;
+    cout << "TABLA 3x3\n" << endl;
 
     for (int fila = 1; fila <= 3; fila++)
     {
@@ -38,7 +38,7 @@ int main() {
     SEGUNDA PARTE - Triangulo de asteriscos.
       Fila 1 imprime 1 *, fila 2 imprime 2 *, etc.
     */
-    cout << "\n¡DEMO 2: TRIANGULO DE ASTERISCOS!\n" << endl;
+    cout << "\nTRIANGULO DE ASTERISCOS\n" << endl;
 
     int altura = 5;
     for (int fila = 1; fila <= altura; fila++)
@@ -53,7 +53,7 @@ int main() {
     /*
     TERCERA PARTE - Tabla de multiplicar del 1 al 5 (formato compacto).
     */
-    cout << "\n¡DEMO 3: TABLA COMPLETA 1-5!\n" << endl;
+    cout << "\nTABLA COMPLETA 1-5\n" << endl;
 
     cout << "    |";
     for (int cab = 1; cab <= 5; cab++)
@@ -76,7 +76,7 @@ int main() {
     /*
     CUARTA PARTE - Patron de numeros: cada fila repite su numero.
     */
-    cout << "\n¡DEMO 4: PATRON NUMERICO!\n" << endl;
+    cout << "\nPATRON NUMERICO\n" << endl;
 
     for (int valorF = 1; valorF <= 4; valorF++)
     {
@@ -87,6 +87,6 @@ int main() {
         cout << endl;
     }
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

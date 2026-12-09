@@ -35,20 +35,21 @@ public:
 
 void ImprimirMenu()
 {
-    cout << "=== Libro: constructores ===" << endl;
-    cout << "1. Constructor con parametros" << endl;
-    cout << "2. Segundo libro" << endl;
-    cout << "3. Cambios tras la construccion" << endl;
-    cout << "0. Salir" << endl;
+    cout << "Libro: constructores" << endl;
+    cout << endl;
+    cout << "[1] - Constructor con parametros" << endl;
+    cout << "[2] - Segundo libro" << endl;
+    cout << "[3] - Cambios tras la construccion" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 /*
     PRIMERA PARTE — Constructor con dos parametros.
       El objeto nace ya con titulo y autor asignados.
     */
-void DemoConstructor()
+void EjemploConstructor()
 {
-    cout << "¡DEMO — Constructor con parametros!\n" << endl;
+    cout << "Constructor con parametros!\n" << endl;
 
     Libro libro1("C++ basico", "Agustin Marquez");
     cout << "Titulo: " << libro1.titulo << endl;
@@ -59,9 +60,9 @@ void DemoConstructor()
     SEGUNDA PARTE — Otra instancia con otros argumentos.
       Cada creacion ejecuta el constructor otra vez con valores nuevos.
     */
-void DemoSegundoLibro()
+void EjemploSegundoLibro()
 {
-    cout << "¡DEMO — Segundo libro!\n" << endl;
+    cout << "Segundo libro!\n" << endl;
 
     Libro libro2("POO en C++", "Equipo editorial");
     cout << libro2.titulo << " de " << libro2.autor << endl;
@@ -71,9 +72,9 @@ void DemoSegundoLibro()
     TERCERA PARTE — Modificar campos despues de construir.
       El constructor da el estado inicial; luego puedes cambiar lo publico.
     */
-void DemoCambiosTrasConstruccion()
+void EjemploCambiosTrasConstruccion()
 {
-    cout << "¡DEMO — Cambios tras la construccion!\n" << endl;
+    cout << "Cambios tras la construccion!\n" << endl;
 
     Libro libro1("C++ basico", "Agustin Marquez");
     libro1.titulo = "C++ basico (2a edicion)";
@@ -94,13 +95,13 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoConstructor();
+                EjemploConstructor();
                 break;
             case 2:
-                DemoSegundoLibro();
+                EjemploSegundoLibro();
                 break;
             case 3:
-                DemoCambiosTrasConstruccion();
+                EjemploCambiosTrasConstruccion();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

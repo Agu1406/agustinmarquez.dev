@@ -19,7 +19,7 @@ import java.util.function.Predicate;
  * Ventaja frente a copiar y pegar ifs: menos duplicacion, reglas reutilizables y codigo
  * alineado con los streams (filter recibe un Predicate).
  *
- * Demo: HOF con Predicate y funciones que devuelven funciones (curry manual).
+ * Ejemplo: HOF con Predicate y funciones que devuelven funciones (curry manual).
  *
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026

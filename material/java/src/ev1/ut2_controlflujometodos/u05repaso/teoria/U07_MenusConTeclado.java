@@ -28,9 +28,11 @@ public class U07_MenusConTeclado {
         int opcion;
 
         do {
-            System.out.println("\n1. Ver saludo");
-            System.out.println("2. Ver fecha ficticia");
-            System.out.println("0. Salir");
+            System.out.println("\n¡Opciones del menú!");
+            System.out.println();
+            System.out.println("[1] - Ver saludo");
+            System.out.println("[2] - Ver fecha ficticia");
+            System.out.println("[0] - Salir");
             System.out.print("Opcion: ");
             opcion = teclado.nextInt();
 

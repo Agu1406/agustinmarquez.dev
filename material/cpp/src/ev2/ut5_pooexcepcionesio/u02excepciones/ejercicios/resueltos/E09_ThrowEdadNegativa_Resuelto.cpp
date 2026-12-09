@@ -27,9 +27,10 @@ void ValidarEdad(int edad)
 
 void ImprimirMenu()
 {
-    cout << "=== E09 Throw edad negativa ===" << endl;
-    cout << "1. Ejercicio" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E09 Throw edad negativa" << endl;
+    cout << endl;
+    cout << "[1] - Ejercicio" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void EjecutarEjercicio()

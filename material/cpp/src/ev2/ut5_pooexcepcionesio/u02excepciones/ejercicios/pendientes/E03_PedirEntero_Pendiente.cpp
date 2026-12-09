@@ -18,9 +18,10 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== E03 Pedir entero ===" << endl;
-    cout << "1. Ejercicio" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E03 Pedir entero" << endl;
+    cout << endl;
+    cout << "[1] - Ejercicio" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void EjecutarEjercicio()

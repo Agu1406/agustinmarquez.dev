@@ -12,9 +12,9 @@ using namespace std;
 
 void ImprimirMenu() {
     cout << endl;
-    cout << "=== E04 Repaso Funcion Media Pendiente ===" << endl;
-    cout << "1. Revisar el ejercicio guiado" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E04 Repaso Funcion Media Pendiente" << endl;
+    cout << "[1] - Revisar el ejercicio guiado" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 double Media(int valorA, int valorB, int valorC)

@@ -41,10 +41,11 @@ void EjecutarEjercicio();
 
 void ImprimirMenu()
     {
-        cout << "=== E13 Serpiente ===" << endl;
-        cout << "1. Jugar" << endl;
-        cout << "2. Ver objetivo" << endl;
-        cout << "0. Salir" << endl;
+        cout << "E13 Serpiente" << endl;
+    cout << endl;
+        cout << "[1] - Jugar" << endl;
+        cout << "[2] - Ver objetivo" << endl;
+        cout << "[0] - Salir" << endl;
     }
 
 void MostrarObjetivo()

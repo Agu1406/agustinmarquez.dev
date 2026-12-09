@@ -13,10 +13,10 @@ using namespace std;
 
 void ImprimirMenu() {
     cout << endl;
-    cout << "=== E08 Repaso Anidados Resuelto ===" << endl;
-    cout << "1. Ejecutar ejemplo con nota 8" << endl;
-    cout << "2. Probar con otra nota" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E08 Repaso Anidados Resuelto" << endl;
+    cout << "[1] - Ejecutar ejemplo con nota 8" << endl;
+    cout << "[2] - Probar con otra nota" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void MostrarCalificacion(int nota)

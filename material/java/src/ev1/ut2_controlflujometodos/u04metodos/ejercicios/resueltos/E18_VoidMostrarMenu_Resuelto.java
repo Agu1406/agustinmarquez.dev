@@ -18,9 +18,9 @@ import java.util.Scanner;
  */
 public class E18_VoidMostrarMenu_Resuelto {
     public static void mostrarMenu() {
-        System.out.println("1. Saludar");
-        System.out.println("2. Despedirse");
-        System.out.println("3. Ayuda");
+        System.out.println("[1] - Saludar");
+        System.out.println("[2] - Despedirse");
+        System.out.println("[3] - Ayuda");
     }
 
     public static void mostrarOpcion(int opcion) {

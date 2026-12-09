@@ -33,10 +33,11 @@ void EjecutarEjercicio();
 
 void ImprimirMenu()
     {
-        cout << "=== EJERCICIO ===" << endl;
-        cout << "1. Trabajar ejercicio" << endl;
-        cout << "2. Ver objetivo" << endl;
-        cout << "0. Salir" << endl;
+        cout << "EJERCICIO" << endl;
+    cout << endl;
+        cout << "[1] - Trabajar ejercicio" << endl;
+        cout << "[2] - Ver objetivo" << endl;
+        cout << "[0] - Salir" << endl;
         
     }
 

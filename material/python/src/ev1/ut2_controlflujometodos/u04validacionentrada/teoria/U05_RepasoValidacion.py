@@ -21,7 +21,7 @@ def es_entero(texto):
 
 
 print("\n¡INICIO DEL PROGRAMA!\n")
-print("¡DEMO INTEGRADA: NOMBRE + EDAD (0-120)!\n")
+print("Ejemplo integrado: NOMBRE + EDAD (0-120)\n")
 
 # --- nombre ---
 nombres = ["", "  Luis  "]

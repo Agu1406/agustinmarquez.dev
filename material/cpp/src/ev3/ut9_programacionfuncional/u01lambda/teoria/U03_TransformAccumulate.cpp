@@ -31,19 +31,20 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U03 Transform / Accumulate ===" << endl;
-    cout << "1. transform (map)" << endl;
-    cout << "2. accumulate (reduce)" << endl;
-    cout << "3. copy_if + transform + accumulate" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U03 Transform / Accumulate" << endl;
+    cout << endl;
+    cout << "[1] - transform (map)" << endl;
+    cout << "[2] - accumulate (reduce)" << endl;
+    cout << "[3] - copy_if + transform + accumulate" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 /*
 PRIMERA PARTE — transform: proyectar a otro tipo / forma.
 */
-void DemoTransform()
+void EjemploTransform()
 {
-    cout << "¡DEMO — transform!\n" << endl;
+    cout << "transform!\n" << endl;
     vector<string> palabras = {"sol", "programacion", "pf"};
 
     vector<int> longitudes(palabras.size());
@@ -81,9 +82,9 @@ void DemoTransform()
 /*
 SEGUNDA PARTE — accumulate: reducir a un valor.
 */
-void DemoAccumulate()
+void EjemploAccumulate()
 {
-    cout << "¡DEMO — accumulate!\n" << endl;
+    cout << "accumulate!\n" << endl;
     vector<int> numeros = {1, 2, 3, 4, 5};
 
     int suma = accumulate(numeros.begin(), numeros.end(), 0);
@@ -102,9 +103,9 @@ void DemoAccumulate()
 /*
 TERCERA PARTE — copy_if (filtrar) + transform + accumulate.
 */
-void DemoEncadenar()
+void EjemploEncadenar()
 {
-    cout << "¡DEMO — copy_if + transform + accumulate!\n" << endl;
+    cout << "copy_if + transform + accumulate!\n" << endl;
     vector<int> fuente = {1, 2, 3, 4, 5, 6, 7, 8};
 
     vector<int> pares;
@@ -144,13 +145,13 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoTransform();
+                EjemploTransform();
                 break;
             case 2:
-                DemoAccumulate();
+                EjemploAccumulate();
                 break;
             case 3:
-                DemoEncadenar();
+                EjemploEncadenar();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

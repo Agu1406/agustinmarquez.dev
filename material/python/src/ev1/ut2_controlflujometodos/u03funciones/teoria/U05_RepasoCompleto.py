@@ -16,7 +16,7 @@ Sitio web: https://www.agustinmarquez.dev
 
 def mostrar_titulo(texto):
     # Sin return: solo una accion (imprimir).
-    print(f"\n=== {texto} ===")
+    print(f"\n{texto}")
 
 
 def media(a, b, c):
@@ -73,7 +73,7 @@ print("- Dentro puedes usar if, for y while igual que en el programa principal."
 """
 SEGUNDA PARTE - Demo integrada con main().
 """
-print(f"\n¡DEMO INTEGRADA!\n")
+print(f"\nEjemplo integrado:\n")
 
 # Solo arranca main si ejecutas este archivo directamente.
 if __name__ == "__main__":

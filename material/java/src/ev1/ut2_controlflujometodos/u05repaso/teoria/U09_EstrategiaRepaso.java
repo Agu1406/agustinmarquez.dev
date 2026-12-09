@@ -34,8 +34,8 @@ public class U09_EstrategiaRepaso {
 
     public static void main(String[] args) {
         System.out.println("Estrategia de repaso UT2");
-        System.out.println("1. Clasifica el enunciado: bucle + condicional + contador.");
-        System.out.println("2. Escribe el esqueleto: variables, bucle, condicional.");
-        System.out.println("3. Prueba con valores pequenos y casos borde.");
+        System.out.println("[1] - Clasifica el enunciado: bucle + condicional + contador.");
+        System.out.println("[2] - Escribe el esqueleto: variables, bucle, condicional.");
+        System.out.println("[3] - Prueba con valores pequenos y casos borde.");
     }
 }

@@ -1,7 +1,7 @@
 package ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U10_Inventario;
 
 /**
- * Demo de clase: objeto de inventario de un videojuego. Es el tercer tipo de objeto del
+ * Ejemplo de clase: objeto de inventario de un videojuego. Es el tercer tipo de objeto del
  * ejemplo de juego, junto a {@link Jugador} y {@link Partida}.
  *
  * @author Agustin. A. Marquez. Pina

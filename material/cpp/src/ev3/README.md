@@ -19,6 +19,6 @@ Equivalente a **Java / Python / C# EV3** (UT6–UT9).
 4. Prácticas CES en `practicas/madridcesjuanpablosegundo*`
 
 ```powershell
-g++ -std=c++17 .\teoria\U01_HerenciaIntro.cpp -o demo
+g++ -std=c++17 .\teoria\introduccion.cpp -o demo
 .\demo
 ```

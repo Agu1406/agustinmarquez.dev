@@ -5,7 +5,7 @@ package ev3.ut6_pooavanzadaestructuras.u06concurrenciamultihilo.teoria;
  *
  * Runnable separa la tarea (que hacer) del hilo (quien lo ejecuta). Es la opcion preferida
  * porque la clase puede heredar de otra. Como Runnable tiene un solo metodo, tambien se puede
- * escribir como lambda. Demo: una clase Runnable con parametros y una tarea lambda.
+ * escribir como lambda. Ejemplo: una clase Runnable con parametros y una tarea lambda.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026

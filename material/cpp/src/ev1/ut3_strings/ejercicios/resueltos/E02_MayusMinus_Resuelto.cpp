@@ -17,10 +17,10 @@ int main() {
     string opcion;
 
     do {
-        cout << "=== E02 Mayusculas y minusculas (resuelto) ===" << endl;
-        cout << "1. Convertir texto" << endl;
-        cout << "2. Convertir y mostrar longitud" << endl;
-        cout << "0. Salir" << endl;
+        cout << "E02 Mayusculas y minusculas (resuelto)" << endl;
+        cout << "[1] - Convertir texto" << endl;
+        cout << "[2] - Convertir y mostrar longitud" << endl;
+        cout << "[0] - Salir" << endl;
         cout << "Elige una opcion: ";
         getline(cin, opcion);
         cout << endl;

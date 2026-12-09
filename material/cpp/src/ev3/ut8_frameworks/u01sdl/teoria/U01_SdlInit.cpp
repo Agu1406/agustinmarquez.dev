@@ -20,25 +20,26 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U01 SDL init ===" << endl;
-    cout << "1. Secuencia de arranque" << endl;
-    cout << "2. Llamadas reales (para pegar con SDL3)" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U01 SDL init" << endl;
+    cout << endl;
+    cout << "[1] - Secuencia de arranque" << endl;
+    cout << "[2] - Llamadas reales (para pegar con SDL3)" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoSecuencia()
+void EjemploSecuencia()
 {
-    cout << "¡DEMO — Arranque (simulacion)!\n" << endl;
-    cout << "1. SDL_Init(VIDEO)" << endl;
-    cout << "2. Crear ventana 800x600" << endl;
-    cout << "3. Crear renderer" << endl;
-    cout << "4. Si algo es nullptr -> error" << endl;
-    cout << "5. Al terminar: Destroy + SDL_Quit" << endl;
+    cout << "Arranque (simulacion)!\n" << endl;
+    cout << "[1] - SDL_Init(VIDEO)" << endl;
+    cout << "[2] - Crear ventana 800x600" << endl;
+    cout << "[3] - Crear renderer" << endl;
+    cout << "[4] - Si algo es nullptr -> error" << endl;
+    cout << "[5] - Al terminar: Destroy + SDL_Quit" << endl;
 }
 
-void DemoCodigo()
+void EjemploCodigo()
 {
-    cout << "¡DEMO — Codigo del PDF!\n" << endl;
+    cout << "Codigo del PDF!\n" << endl;
     cout << "#include <SDL3/SDL.h>" << endl;
     cout << "SDL_Init(SDL_INIT_VIDEO);" << endl;
     cout << "window = SDL_CreateWindow(\"First test\", 800, 600, 0);" << endl;
@@ -60,10 +61,10 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoSecuencia();
+                EjemploSecuencia();
                 break;
             case 2:
-                DemoCodigo();
+                EjemploCodigo();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

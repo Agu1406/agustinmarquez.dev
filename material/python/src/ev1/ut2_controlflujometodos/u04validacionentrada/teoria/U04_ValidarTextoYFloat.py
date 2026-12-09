@@ -39,7 +39,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — Texto no vacio.
 """
-print("¡DEMO 1: NOMBRE!\n")
+print("NOMBRE\n")
 nombres = ["   ", "Ana"]
 k = 0
 nombre_ok = False
@@ -59,7 +59,7 @@ while not nombre_ok:
 """
 SEGUNDA PARTE — Precio float positivo.
 """
-print("\n¡DEMO 2: PRECIO!\n")
+print("\nPRECIO\n")
 precios = ["hola", "-5", "12.50"]
 p = 0
 precio_ok = False

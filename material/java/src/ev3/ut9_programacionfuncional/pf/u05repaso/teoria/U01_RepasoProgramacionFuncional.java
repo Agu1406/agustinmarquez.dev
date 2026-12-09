@@ -31,7 +31,7 @@ public class U01_RepasoProgramacionFuncional {
     }
 
     public static void main(String[] args) {
-        System.out.println("=== Repaso UT9 Programacion funcional ===");
+        System.out.println("Repaso UT9 Programacion funcional");
         System.out.println("[ ] u01lambda/teoria/U02_Lambda.java                       - que es lambda y por que");
         System.out.println("[ ] u02streams/teoria/U01_StreamsFundamentos.java          - stream frente a bucles");
         System.out.println("[ ] u03optional/teoria/U01_Optional.java                   - Optional frente a null");

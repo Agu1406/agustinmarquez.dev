@@ -12,10 +12,10 @@ using namespace std;
 
 void ImprimirMenu() {
     cout << endl;
-    cout << "=== E10 Repaso Integrado Pendiente ===" << endl;
-    cout << "1. Ver lo que debe hacer la opcion Tabla 5" << endl;
-    cout << "2. Ver lo que debe hacer la opcion Par/Impar 4" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E10 Repaso Integrado Pendiente" << endl;
+    cout << "[1] - Ver lo que debe hacer la opcion Tabla 5" << endl;
+    cout << "[2] - Ver lo que debe hacer la opcion Par/Impar 4" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 int main() {

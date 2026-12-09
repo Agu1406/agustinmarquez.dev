@@ -23,7 +23,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 PRIMERA PARTE — with + CREATE / INSERT con ?.
 Al salir del with sin excepcion, sqlite3 hace commit automatico.
 """
-print("¡DEMO 1: with connection + placeholders ?!\n")
+print("with connection + placeholders ?\n")
 with sqlite3.connect(":memory:") as conexion:
     cursor = conexion.cursor()
     cursor.execute(
@@ -48,7 +48,7 @@ with sqlite3.connect(":memory:") as conexion:
     """
     SEGUNDA PARTE — SELECT parametrizado (WHERE).
     """
-    print("¡DEMO 2: SELECT con ?!\n")
+    print("SELECT con ?\n")
     umbral = 7.0
     cursor.execute(
         "SELECT nombre, nota FROM alumnos WHERE nota >= ? ORDER BY nota DESC",
@@ -62,7 +62,7 @@ with sqlite3.connect(":memory:") as conexion:
     TERCERA PARTE — Por que NO concatenar (idea de SQL injection).
     Demostracion didactica: el input malicioso cambia el significado del SQL.
     """
-    print("¡DEMO 3: peligro de concatenar (NO HACER)!\n")
+    print("peligro de concatenar (NO HACER)\n")
     # Simulamos un "nombre" malicioso que cierra la comilla y anade OR 1=1
     entrada_maliciosa = "x' OR '1'='1"
     sql_inseguro = f"SELECT * FROM alumnos WHERE nombre = '{entrada_maliciosa}'"

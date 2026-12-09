@@ -1,9 +1,9 @@
-package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
+﻿package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
 
 /**
  * OBJETIVO: Bloque Intro: practica 8 de arrays.
  *
- * SOLUCIÓN: Demo del bloque Intro.
+ * SOLUCIÓN: Ejemplo del bloque Intro.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
@@ -17,3 +17,4 @@ public class E08_Intro8_Resuelto {
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
     }
 }
+

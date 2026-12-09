@@ -40,20 +40,21 @@ int Contador::valor = 0;
 
 void ImprimirMenu()
 {
-    cout << "=== Contador: miembros estaticos ===" << endl;
-    cout << "1. Campo estatico valor" << endl;
-    cout << "2. Metodo estatico Incrementar" << endl;
-    cout << "3. Reiniciar contador" << endl;
-    cout << "0. Salir" << endl;
+    cout << "Contador: miembros estaticos" << endl;
+    cout << endl;
+    cout << "[1] - Campo estatico valor" << endl;
+    cout << "[2] - Metodo estatico Incrementar" << endl;
+    cout << "[3] - Reiniciar contador" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 /*
     PRIMERA PARTE — Valor inicial del contador estatico.
       No hace falta Contador c;: el estado vive en la clase.
     */
-void DemoCampoEstatico()
+void EjemploCampoEstatico()
 {
-    cout << "¡DEMO — Campo estatico valor!\n" << endl;
+    cout << "Campo estatico valor!\n" << endl;
 
     Contador::Reiniciar();
     cout << "Valor inicial: " << Contador::valor << endl;
@@ -63,9 +64,9 @@ void DemoCampoEstatico()
     SEGUNDA PARTE — Incrementar varias veces con metodo estatico.
       Cada llamada modifica el MISMO valor compartido.
     */
-void DemoIncrementar()
+void EjemploIncrementar()
 {
-    cout << "¡DEMO — Metodo estatico Incrementar!\n" << endl;
+    cout << "Metodo estatico Incrementar!\n" << endl;
 
     Contador::Reiniciar();
     Contador::Incrementar();
@@ -80,9 +81,9 @@ void DemoIncrementar()
     TERCERA PARTE — Reiniciar y comprobar de nuevo.
       El estado estatico persiste durante todo el programa.
     */
-void DemoReiniciar()
+void EjemploReiniciar()
 {
-    cout << "¡DEMO — Reiniciar contador!\n" << endl;
+    cout << "Reiniciar contador!\n" << endl;
 
     Contador::Reiniciar();
     Contador::Incrementar();
@@ -109,13 +110,13 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoCampoEstatico();
+                EjemploCampoEstatico();
                 break;
             case 2:
-                DemoIncrementar();
+                EjemploIncrementar();
                 break;
             case 3:
-                DemoReiniciar();
+                EjemploReiniciar();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

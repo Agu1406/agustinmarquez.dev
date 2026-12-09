@@ -18,9 +18,10 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== E04 Catch invalid_argument ===" << endl;
-    cout << "1. Ejercicio" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E04 Catch invalid_argument" << endl;
+    cout << endl;
+    cout << "[1] - Ejercicio" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void EjecutarEjercicio()

@@ -19,9 +19,10 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== E01 Parse seguro ===" << endl;
-    cout << "1. Ejercicio" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E01 Parse seguro" << endl;
+    cout << endl;
+    cout << "[1] - Ejercicio" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void EjecutarEjercicio()

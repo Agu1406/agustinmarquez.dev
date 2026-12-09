@@ -24,21 +24,22 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U02 Escribir texto en ficheros ===" << endl;
-    cout << "1. ofstream (sobrescribir)" << endl;
-    cout << "2. ofstream con ios::app (anadir)" << endl;
-    cout << "3. Segundo ofstream (borra lo anterior)" << endl;
-    cout << "4. Verificacion" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U02 Escribir texto en ficheros" << endl;
+    cout << endl;
+    cout << "[1] - ofstream (sobrescribir)" << endl;
+    cout << "[2] - ofstream con ios::app (anadir)" << endl;
+    cout << "[3] - Segundo ofstream (borra lo anterior)" << endl;
+    cout << "[4] - Verificacion" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 /*
     PRIMERA PARTE — ofstream: crea o reemplaza todo el contenido.
       Si el fichero existia, lo borra y escribe de cero.
     */
-void DemoEscribir()
+void EjemploEscribir()
 {
-    cout << "¡DEMO — ofstream (sobrescribir)!\n" << endl;
+    cout << "ofstream (sobrescribir)!\n" << endl;
 
     string fichero = "demo_ut5.txt";
     ofstream valorF(fichero);
@@ -50,9 +51,9 @@ void DemoEscribir()
     SEGUNDA PARTE — ios::app: concatena al final del archivo.
       No elimina la primera linea; agrega debajo.
     */
-void DemoAnadir()
+void EjemploAnadir()
 {
-    cout << "¡DEMO — ofstream con ios::app (anadir)!\n" << endl;
+    cout << "ofstream con ios::app (anadir)!\n" << endl;
 
     string fichero = "demo_ut5.txt";
     ofstream valorF(fichero, ios::app);
@@ -64,9 +65,9 @@ void DemoAnadir()
 /*
     TERCERA PARTE — Otro ofstream (sin app) demuestra que SOBRESCRIBE otra vez.
     */
-void DemoSegundoEscribir()
+void EjemploSegundoEscribir()
 {
-    cout << "¡DEMO — Segundo ofstream (borra lo anterior)!\n" << endl;
+    cout << "Segundo ofstream (borra lo anterior)!\n" << endl;
 
     string fichero = "demo_ut5.txt";
     ofstream valorF(fichero);
@@ -81,9 +82,9 @@ void DemoSegundoEscribir()
 /*
     CUARTA PARTE — Leer el contenido final linea a linea.
     */
-void DemoVerificacion()
+void EjemploVerificacion()
 {
-    cout << "¡DEMO — Verificacion!\n" << endl;
+    cout << "Verificacion!\n" << endl;
 
     string fichero = "demo_ut5.txt";
     ifstream valorF(fichero);
@@ -117,16 +118,16 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoEscribir();
+                EjemploEscribir();
                 break;
             case 2:
-                DemoAnadir();
+                EjemploAnadir();
                 break;
             case 3:
-                DemoSegundoEscribir();
+                EjemploSegundoEscribir();
                 break;
             case 4:
-                DemoVerificacion();
+                EjemploVerificacion();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

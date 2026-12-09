@@ -39,10 +39,11 @@ void EjecutarEjercicio();
 
 void ImprimirMenu()
     {
-        cout << "=== E12 Buscaminas ===" << endl;
-        cout << "1. Jugar" << endl;
-        cout << "2. Ver objetivo" << endl;
-        cout << "0. Salir" << endl;
+        cout << "E12 Buscaminas" << endl;
+    cout << endl;
+        cout << "[1] - Jugar" << endl;
+        cout << "[2] - Ver objetivo" << endl;
+        cout << "[0] - Salir" << endl;
     }
 
 void MostrarObjetivo()

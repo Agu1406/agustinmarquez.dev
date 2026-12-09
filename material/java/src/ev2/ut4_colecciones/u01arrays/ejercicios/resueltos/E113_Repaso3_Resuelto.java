@@ -3,7 +3,7 @@ package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
 /**
  * OBJETIVO: Bloque Repaso: practica 3 de arrays.
  *
- * SOLUCIÓN: Demo del bloque Repaso.
+ * SOLUCIÓN: Ejemplo del bloque Repaso.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026

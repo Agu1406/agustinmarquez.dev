@@ -4,7 +4,7 @@ package ev3.ut6_pooavanzadaestructuras.u06concurrenciamultihilo.teoria;
  * Teoria: esperar con sleep y join.
  *
  * Thread.sleep pausa el hilo actual unos milisegundos y obliga a tratar InterruptedException.
- * join hace que un hilo espere a que otro termine. Demo: un hilo hace una cuenta atras con
+ * join hace que un hilo espere a que otro termine. Ejemplo: un hilo hace una cuenta atras con
  * pausas mientras el principal espera antes de continuar.
  *
  * @author Agustin. A. Marquez. Pina

@@ -16,13 +16,13 @@ Sitio web: https://www.agustinmarquez.dev
 using namespace std;
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     /*
     PRIMERA PARTE - Asignacion compuesta.
       x += n  es atajo de  x = x + n  (igual con -= *= /= %=)
     */
-    cout << "¡ASIGNACION COMPUESTA!\n" << endl;
+    cout << "ASIGNACION COMPUESTA!\n" << endl;
 
     int saldo = 100;
     cout << "Saldo inicial: " << saldo << endl;
@@ -47,7 +47,7 @@ int main() {
     SEGUNDA PARTE - Incremento postfix (x++).
       Usa el valor actual y DESPUES suma 1.
     */
-    cout << "¡INCREMENTO POSTFIX (x++)!\n" << endl;
+    cout << "INCREMENTO POSTFIX (x++)!\n" << endl;
 
     int contador = 5;
     cout << "contador vale " << contador << endl;
@@ -58,7 +58,7 @@ int main() {
     TERCERA PARTE - Incremento prefix (++x).
       Suma 1 PRIMERO y luego usa el valor nuevo.
     */
-    cout << "¡INCREMENTO PREFIX (++x)!\n" << endl;
+    cout << "INCREMENTO PREFIX (++x)!\n" << endl;
 
     int cantidad = 5;
     cout << "n vale " << cantidad << endl;
@@ -69,7 +69,7 @@ int main() {
     CUARTA PARTE - Decremento y bucle tipico.
       En un for, i++ es el patron mas comun para avanzar de uno en uno.
     */
-    cout << "¡DECREMENTO Y BUCLE TIPICO!\n" << endl;
+    cout << "DECREMENTO Y BUCLE TIPICO!\n" << endl;
 
     int vidas = 3;
     cout << "Vidas restantes: ";
@@ -87,6 +87,6 @@ int main() {
     }
     cout << "Suma del 1 al 5 con for e i++: " << suma << endl;
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

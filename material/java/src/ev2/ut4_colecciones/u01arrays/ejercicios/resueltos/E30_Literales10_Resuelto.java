@@ -3,7 +3,7 @@ package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
 /**
  * OBJETIVO: Bloque Literales: practica 10 de arrays.
  *
- * SOLUCIÓN: Demo del bloque Literales.
+ * SOLUCIÓN: Ejemplo del bloque Literales.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026

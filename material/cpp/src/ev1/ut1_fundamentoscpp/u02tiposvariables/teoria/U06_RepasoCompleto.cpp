@@ -19,7 +19,7 @@ Sitio web: https://www.agustinmarquez.dev
 */
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
     cout << boolalpha;
 
     /*
@@ -43,26 +43,26 @@ int main() {
     /*
     SEGUNDA PARTE - Imprimir datos.
     */
-    cout << "¡DATOS DEL PROFESOR!\n" << endl;
+    cout << "DATOS DEL PROFESOR!\n" << endl;
     cout << "- Nombre: " << nombreP << endl;
     cout << "- Inicial: " << inicialP << endl;
     cout << "- Altura: " << alturaP << endl;
     cout << "- Edad: " << edadP << endl;
     cout << "- Tipo de edadP: int\n" << endl;
 
-    cout << "¡DATOS DEL ALUMNO!\n" << endl;
+    cout << "DATOS DEL ALUMNO!\n" << endl;
     cout << "- Nombre: " << nombreA << endl;
     cout << "- Altura: " << alturaA << endl;
     cout << "- Edad: " << edadA << "\n" << endl;
 
-    cout << "¡DATOS EN UNA SOLA LINEA!\n" << endl;
+    cout << "DATOS EN UNA SOLA LINEA!\n" << endl;
     cout << "Tu profesor se llama " << nombreP << ", tiene " << edadP << " años y mide " << alturaP << "." << endl;
     cout << "Tu te llamas " << nombreA << ", tienes " << edadA << " años y mides " << alturaA << "." << endl;
 
     /*
     TERCERA PARTE - Operadores aritmeticos.
     */
-    cout << "\n¡OPERADORES ARITMETICOS!\n" << endl;
+    cout << "\nOPERADORES ARITMETICOS!\n" << endl;
     int num1 = 10;
     int num2 = 3;
     cout << num1 << " + " << num2 << " = " << (num1 + num2) << endl;
@@ -76,13 +76,13 @@ int main() {
     /*
     CUARTA PARTE - Comparacion y logica.
     */
-    cout << "\n¡COMPARACION Y LOGICA!\n" << endl;
-    cout << "¿Alumno mayor que profesor? " << (edadA > edadP) << endl;
-    cout << "¿Alturas distintas? " << (alturaA != alturaP) << endl;
+    cout << "\nCOMPARACION Y LOGICA!\n" << endl;
+    cout << "Alumno mayor que profesor? " << (edadA > edadP) << endl;
+    cout << "Alturas distintas? " << (alturaA != alturaP) << endl;
     bool puedeMontana = alturaP >= 1.75 && edadP >= 18;
-    cout << "¿Profesor puede montaña rusa? " << puedeMontana << endl;
-    cout << "¿Es humano y NO es martes? " << (soyHumano && !hoyMartes) << endl;
+    cout << "Profesor puede montana rusa? " << puedeMontana << endl;
+    cout << "Es humano y NO es martes? " << (soyHumano && !hoyMartes) << endl;
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

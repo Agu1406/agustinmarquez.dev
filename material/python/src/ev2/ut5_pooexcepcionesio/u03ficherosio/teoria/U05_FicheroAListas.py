@@ -26,7 +26,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — Leer y trocear por lineas (repaso U03).
 """
-print("¡DEMO 1: read + split lineas!\n")
+print("read + split lineas\n")
 
 fichero = open("datos.txt", "r", encoding="utf-8")
 contenido = fichero.read()
@@ -42,7 +42,7 @@ SEGUNDA PARTE — Cada linea -> lista de campos con split(",").
   Nombre, Edad, Ciudad, Estudios, Hobby
   indices:  0      1       2         3       4
 """
-print("\n¡DEMO 2: lista_personas!\n")
+print("\nlista_personas\n")
 
 lista_personas = [persona.split(",") for persona in personas]
 print(lista_personas)
@@ -50,7 +50,7 @@ print(lista_personas)
 """
 TERCERA PARTE — Acceder a elementos concretos.
 """
-print("\n¡DEMO 3: ACCESOS!\n")
+print("\nACCESOS\n")
 
 print(f"Nombre de la primera persona: {lista_personas[0][0]}")
 print(f"Ciudad de la ultima persona: {lista_personas[-1][2]}")
@@ -59,7 +59,7 @@ print(f"Hobby de la tercera persona: {lista_personas[2][-1]}")
 """
 CUARTA PARTE — Listas de nombres y estudios (bucle clasico).
 """
-print("\n¡DEMO 4: NOMBRES Y ESTUDIOS!\n")
+print("\nNOMBRES Y ESTUDIOS\n")
 
 nombres = []
 estudios = []
@@ -72,7 +72,7 @@ print("estudios =", estudios)
 """
 QUINTA PARTE — Comprension con if: edad > 20.
 """
-print("\n¡DEMO 5: MAYORES DE 20!\n")
+print("\nMAYORES DE 20\n")
 
 mayores = [persona[0] for persona in lista_personas if int(persona[1]) > 20]
 print("mayores =", mayores)

@@ -16,7 +16,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — Conversion lista <-> tupla.
 """
-print("¡DEMO 1: CONVERSION!\n")
+print("CONVERSION\n")
 
 lista_colores = ["rojo", "verde", "azul"]
 tupla_colores = tuple(lista_colores)
@@ -30,7 +30,7 @@ print(f"De vuelta a lista (mutable): {nueva_lista}")
 """
 SEGUNDA PARTE — Tuplas anidadas.
 """
-print("\n¡DEMO 2: ANIDADAS!\n")
+print("\nANIDADAS\n")
 
 puntos = ((0, 0), (3, 4), (5, 12))
 for i, (x, y) in enumerate(puntos, 1):
@@ -40,7 +40,7 @@ for i, (x, y) in enumerate(puntos, 1):
 """
 TERCERA PARTE — Tuplas como valores de un diccionario.
 """
-print("\n¡DEMO 3: TUPLAS EN DICCIONARIO!\n")
+print("\nTUPLAS EN DICCIONARIO\n")
 
 estudiantes = {
     "Ana": (8.5, 9.0, 8.0),

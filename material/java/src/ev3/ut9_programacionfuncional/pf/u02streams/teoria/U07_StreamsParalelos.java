@@ -18,7 +18,7 @@ import java.util.List;
  * - Si map o reduce mutan estado compartido, hay condiciones de carrera.
  * - El orden puede no ser determinista si dependes de efectos secundarios.
  *
- * Demo: la misma suma de cuadrados en secuencial y en paralelo; el resultado debe coincidir.
+ * Ejemplo: la misma suma de cuadrados en secuencial y en paralelo; el resultado debe coincidir.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026

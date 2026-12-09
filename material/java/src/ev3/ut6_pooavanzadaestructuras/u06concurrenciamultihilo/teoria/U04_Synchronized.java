@@ -5,7 +5,7 @@ package ev3.ut6_pooavanzadaestructuras.u06concurrenciamultihilo.teoria;
  *
  * Cuando varios hilos modifican la misma variable sin coordinacion se produce una condicion de
  * carrera: contador++ son tres pasos (leer, sumar, escribir) y se pueden pisar. La palabra
- * clave synchronized garantiza que solo un hilo a la vez ejecuta el bloque. Demo: con 4 hilos y
+ * clave synchronized garantiza que solo un hilo a la vez ejecuta el bloque. Ejemplo: con 4 hilos y
  * 100000 pasos cada uno, el contador inseguro puede quedar por debajo de 400000 (depende de la
  * maquina) y el seguro siempre llega a 400000.
  *

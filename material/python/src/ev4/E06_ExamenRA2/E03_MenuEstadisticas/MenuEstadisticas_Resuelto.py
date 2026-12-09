@@ -12,7 +12,7 @@ while True:
     print("[1] Maximo de N enteros")
     print("[2] Contar vocales de una palabra")
     print("[3] Tabla del n (1 al 12)")
-    print("[0] Salir")
+    print("[0] - Salir")
     opcion = int(input("Opcion => "))
 
     if opcion == 1:

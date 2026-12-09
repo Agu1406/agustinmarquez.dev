@@ -25,7 +25,7 @@ package ev3.ut6_pooavanzadaestructuras.u01herencia.teoria.Animal;
 public class U01_Herencia {
 
     public static void main(String[] args) {
-        System.out.println("=== HERENCIA: Animal / Perro / Gato ===\n");
+        System.out.println("HERENCIA: Animal / Perro / Gato \n");
 
         Animal generico = new Animal("Criatura");
         Perro perro = new Perro("Rex", "Pastor aleman");

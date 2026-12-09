@@ -28,15 +28,16 @@ public:
 
 void ImprimirMenu()
 {
-    cout << "=== U05 Excepcion objeto ===" << endl;
-    cout << "1. throw Error" << endl;
-    cout << "2. vector.at fuera de rango" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U05 Excepcion objeto" << endl;
+    cout << endl;
+    cout << "[1] - throw Error" << endl;
+    cout << "[2] - vector.at fuera de rango" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoError()
+void EjemploError()
 {
-    cout << "¡DEMO — Error!\n" << endl;
+    cout << "Error!\n" << endl;
     try
     {
         throw Error("Empty vector exception");
@@ -47,9 +48,9 @@ void DemoError()
     }
 }
 
-void DemoAt()
+void EjemploAt()
 {
-    cout << "¡DEMO — at()!\n" << endl;
+    cout << "at()!\n" << endl;
     try
     {
         vector<int> valorV(5);
@@ -73,10 +74,10 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoError();
+                EjemploError();
                 break;
             case 2:
-                DemoAt();
+                EjemploAt();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

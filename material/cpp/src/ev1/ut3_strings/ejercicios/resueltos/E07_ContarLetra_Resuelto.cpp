@@ -17,10 +17,10 @@ int main() {
     string opcion;
 
     do {
-        cout << "=== E07 Contar letra (resuelto) ===" << endl;
-        cout << "1. Contar coincidencias exactas" << endl;
-        cout << "2. Contar ignorando mayusculas" << endl;
-        cout << "0. Salir" << endl;
+        cout << "E07 Contar letra (resuelto)" << endl;
+        cout << "[1] - Contar coincidencias exactas" << endl;
+        cout << "[2] - Contar ignorando mayusculas" << endl;
+        cout << "[0] - Salir" << endl;
         cout << "Elige una opcion: ";
         getline(cin, opcion);
         cout << endl;

@@ -3,7 +3,7 @@ package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
 /**
  * OBJETIVO: Bloque Extremos: practica 4 de arrays.
  *
- * SOLUCIÓN: Demo del bloque Extremos.
+ * SOLUCIÓN: Ejemplo del bloque Extremos.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026

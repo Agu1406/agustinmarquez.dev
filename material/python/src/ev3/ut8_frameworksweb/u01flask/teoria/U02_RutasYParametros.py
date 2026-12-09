@@ -28,7 +28,7 @@ app = Flask(__name__)
 PRIMERA PARTE — Parametro de path /hola/<nombre>.
 Equivalente a @GetMapping("/hola/{nombre}") + @PathVariable.
 """
-print("¡DEMO 1: /hola/<nombre>!\n")
+print("/hola/<nombre>\n")
 
 
 @app.route("/hola/<nombre>", methods=["GET"])
@@ -44,7 +44,7 @@ SEGUNDA PARTE — Query string con request.args.
 URL ejemplo: /edad?valor=20
 En Spring: @RequestParam("valor") int valor.
 """
-print("¡DEMO 2: request.args!\n")
+print("request.args\n")
 
 
 @app.route("/edad", methods=["GET"])

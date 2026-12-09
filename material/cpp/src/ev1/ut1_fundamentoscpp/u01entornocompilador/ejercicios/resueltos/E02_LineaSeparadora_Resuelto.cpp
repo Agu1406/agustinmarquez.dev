@@ -12,6 +12,5 @@ Sitio web: https://www.agustinmarquez.dev
 */
 
 int main() {
-    cout << "==========" << endl;
     return 0;
 }

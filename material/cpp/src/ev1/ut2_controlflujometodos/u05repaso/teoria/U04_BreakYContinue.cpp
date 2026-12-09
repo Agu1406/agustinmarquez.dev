@@ -16,12 +16,12 @@ Sitio web: https://www.agustinmarquez.dev
 using namespace std;
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     /*
     PRIMERA PARTE - break: buscar el primer multiplo de 13 mayor que 100.
     */
-    cout << "¡DEMO 1: BREAK EN BUSQUEDA!\n" << endl;
+    cout << "BREAK EN BUSQUEDA\n" << endl;
 
     int candidato = 101;
     while (true)  // bucle infinito controlado con break
@@ -37,7 +37,7 @@ int main() {
     /*
     SEGUNDA PARTE - continue: imprimir impares del 1 al 15 (saltar pares).
     */
-    cout << "\n¡DEMO 2: CONTINUE SALTANDO PARES!\n" << endl;
+    cout << "\nCONTINUE SALTANDO PARES\n" << endl;
 
     cout << "Impares 1-15: ";
     for (int indice = 1; indice <= 15; indice++)
@@ -54,7 +54,7 @@ int main() {
     TERCERA PARTE - break en una secuencia simulada sin arrays.
       Vamos generando cada dato con if/else para no introducir colecciones todavia.
     */
-    cout << "\n¡DEMO 3: BREAK AL ENCONTRAR!\n" << endl;
+    cout << "\nBREAK AL ENCONTRAR\n" << endl;
 
     int buscado = 16;
     int posicion = -1;
@@ -101,7 +101,7 @@ int main() {
     /*
     CUARTA PARTE - continue + contador: procesar solo positivos.
     */
-    cout << "\n¡DEMO 4: SOLO POSITIVOS!\n" << endl;
+    cout << "\nSOLO POSITIVOS\n" << endl;
 
     int sumaPositivos = 0;
     for (int indiceCapa = 1; indiceCapa <= 6; indiceCapa++)
@@ -140,6 +140,6 @@ int main() {
     }
     cout << "Suma de positivos: " << sumaPositivos << endl;
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

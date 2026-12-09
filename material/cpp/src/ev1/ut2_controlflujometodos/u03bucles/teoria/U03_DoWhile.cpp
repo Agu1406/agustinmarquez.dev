@@ -16,13 +16,13 @@ Sitio web: https://www.agustinmarquez.dev
 using namespace std;
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     /*
     PRIMERA PARTE - do-while vs while: condicion falsa desde el inicio.
       while(0<0) no entra nunca; do-while si ejecuta una vez.
     */
-    cout << "¡DEMO 1: AL MENOS UNA VUELTA!\n" << endl;
+    cout << "AL MENOS UNA VUELTA\n" << endl;
 
     int intentos = 0;
     do
@@ -37,7 +37,7 @@ int main() {
     SEGUNDA PARTE - Menu simplificado con opciones simuladas.
       Simulamos tres elecciones con variables sueltas, sin arrays ni cin interactivo.
     */
-    cout << "¡DEMO 2: MENU SIMULADO!\n" << endl;
+    cout << "MENU SIMULADO\n" << endl;
 
     int opcionSimulada1 = 1;
     int opcionSimulada2 = 2;
@@ -88,7 +88,7 @@ int main() {
     TERCERA PARTE - Validacion: repetir hasta que el valor sea valido.
       Tambien aqui usamos variables separadas en vez de una secuencia guardada en array.
     */
-    cout << "¡DEMO 3: VALIDAR RANGO 1-5!\n" << endl;
+    cout << "VALIDAR RANGO 1-5\n" << endl;
 
     int entradaSimulada1 = 0;  // invalida
     int entradaSimulada2 = 8;  // invalida
@@ -122,6 +122,6 @@ int main() {
         }
     } while (numero < 1 || numero > 5);
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

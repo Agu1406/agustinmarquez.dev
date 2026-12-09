@@ -16,10 +16,10 @@ int main() {
     string opcion;
 
     do {
-        cout << "=== E09 Invertir cadena (resuelto) ===" << endl;
-        cout << "1. Invertir cadena" << endl;
-        cout << "2. Invertir y comparar con original" << endl;
-        cout << "0. Salir" << endl;
+        cout << "E09 Invertir cadena (resuelto)" << endl;
+        cout << "[1] - Invertir cadena" << endl;
+        cout << "[2] - Invertir y comparar con original" << endl;
+        cout << "[0] - Salir" << endl;
         cout << "Elige una opcion: ";
         getline(cin, opcion);
         cout << endl;

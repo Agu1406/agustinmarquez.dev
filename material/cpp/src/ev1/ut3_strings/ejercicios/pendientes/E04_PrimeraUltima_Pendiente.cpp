@@ -16,10 +16,10 @@ int main() {
     string opcion;
 
     do {
-        cout << "=== E04 Primera y ultima letra (pendiente) ===" << endl;
-        cout << "1. Intentar ejercicio" << endl;
-        cout << "2. Ver objetivo" << endl;
-        cout << "0. Salir" << endl;
+        cout << "E04 Primera y ultima letra (pendiente)" << endl;
+        cout << "[1] - Intentar ejercicio" << endl;
+        cout << "[2] - Ver objetivo" << endl;
+        cout << "[0] - Salir" << endl;
         cout << "Elige una opcion: ";
         getline(cin, opcion);
         cout << endl;

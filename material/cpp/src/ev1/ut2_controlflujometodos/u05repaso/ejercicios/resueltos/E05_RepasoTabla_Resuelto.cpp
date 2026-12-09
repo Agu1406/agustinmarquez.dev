@@ -13,10 +13,10 @@ using namespace std;
 
 void ImprimirMenu() {
     cout << endl;
-    cout << "=== E05 Repaso Tabla Resuelto ===" << endl;
-    cout << "1. Ejecutar tabla del 7" << endl;
-    cout << "2. Probar otra tabla" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E05 Repaso Tabla Resuelto" << endl;
+    cout << "[1] - Ejecutar tabla del 7" << endl;
+    cout << "[2] - Probar otra tabla" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void MostrarTabla(int cantidad)

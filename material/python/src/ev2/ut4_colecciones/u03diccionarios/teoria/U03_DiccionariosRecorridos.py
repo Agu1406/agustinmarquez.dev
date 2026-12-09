@@ -16,7 +16,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — items().
 """
-print("¡DEMO 1: items()!\n")
+print("items()\n")
 
 notas = {"Matematicas": 7, "Lengua": 8, "Historia": 6}
 for asignatura, nota in notas.items():
@@ -25,7 +25,7 @@ for asignatura, nota in notas.items():
 """
 SEGUNDA PARTE — keys() y values().
 """
-print("\n¡DEMO 2: keys() Y values()!\n")
+print("\nkeys() Y values()\n")
 
 print("Claves:")
 for clave in notas.keys():
@@ -38,7 +38,7 @@ for valor in notas.values():
 """
 TERCERA PARTE — Logica en el recorrido.
 """
-print("\n¡DEMO 3: FILTRAR Y SUMAR!\n")
+print("\nFILTRAR Y SUMAR\n")
 
 print("Aprobados (>= 5):")
 for asignatura, nota in notas.items():

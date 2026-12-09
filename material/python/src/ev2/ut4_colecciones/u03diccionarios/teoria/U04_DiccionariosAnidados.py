@@ -16,7 +16,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — Acceso anidado.
 """
-print("¡DEMO 1: ACCESO ANIDADO!\n")
+print("ACCESO ANIDADO\n")
 
 libros = {
     "1984": {"autor": "George Orwell", "anio": 1949, "paginas": 328},
@@ -29,7 +29,7 @@ print(f"Anio El Quijote: {libros['El Quijote']['anio']}")
 """
 SEGUNDA PARTE — Recorrido anidado.
 """
-print("\n¡DEMO 2: RECORRIDO!\n")
+print("\nRECORRIDO\n")
 
 for titulo, info in libros.items():
     print(f"{titulo}:")
@@ -40,7 +40,7 @@ for titulo, info in libros.items():
 """
 TERCERA PARTE — Modificar un campo interno.
 """
-print("\n¡DEMO 3: MODIFICAR!\n")
+print("\nMODIFICAR\n")
 
 libros["1984"]["paginas"] = 330
 print(f"1984 actualizado: {libros['1984']}")

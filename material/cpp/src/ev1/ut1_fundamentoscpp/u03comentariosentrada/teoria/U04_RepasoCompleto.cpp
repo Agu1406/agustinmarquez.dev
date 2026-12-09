@@ -18,7 +18,7 @@ Sitio web: https://www.agustinmarquez.dev
 */
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     /*
     PRIMERA PARTE - Suma de dos numeros enteros.
@@ -79,7 +79,7 @@ int main() {
 
     // Encadenar con <<: forma clara de combinar texto y variables.
     cout << "Hola " << nombre << ", tienes " << edad << " años." << endl;
-    cout << "El año que viene tendras " << (edad + 1) << " años." << endl;
+    cout << "El ano que viene tendras " << (edad + 1) << " años." << endl;
 
     /*
     CUARTA PARTE - Conversion de temperatura Celsius -> Fahrenheit.
@@ -129,6 +129,6 @@ int main() {
     cout << "5) cout << endl -> mostrar el resultado." << endl;
     cout << "6) Comentarios  -> explicar cada paso al lector." << endl;
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

@@ -24,7 +24,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — Desempaquetado basico.
 """
-print("¡DEMO 1: DESEMPAQUETAR!\n")
+print("DESEMPAQUETAR\n")
 
 persona = ("Juan", 25, "Ingeniero")
 nombre, edad, profesion = persona
@@ -35,7 +35,7 @@ print(f"Profesion: {profesion}")
 """
 SEGUNDA PARTE — *resto.
 """
-print("\n¡DEMO 2: *RESTO!\n")
+print("\n*RESTO\n")
 
 valores = (1, 2, 3, 4, 5)
 primero, *medio, ultimo = valores
@@ -44,7 +44,7 @@ print(f"primero={primero}, medio={medio}, ultimo={ultimo}")
 """
 TERCERA PARTE — Varios valores de retorno.
 """
-print("\n¡DEMO 3: RETURN MULTIPLE!\n")
+print("\nRETURN MULTIPLE\n")
 
 datos = [5, 3, 9, 2, 7]
 prom, maxi, mini = obtener_estadisticas(datos)

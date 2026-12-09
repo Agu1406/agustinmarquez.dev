@@ -25,7 +25,7 @@ public class E46_MenuConEquals_Resuelto {
         if (comando.equalsIgnoreCase("sumar")) {
             System.out.println("3 + 4 = " + (3 + 4));
         } else if (comando.equalsIgnoreCase("restar")) {
-            System.out.println("3 - 4 = " + (3 - 4));
+            System.out.println("[3] - 4 = " + (3 - 4));
         } else if (comando.equalsIgnoreCase("salir")) {
             System.out.println("Adios");
         } else {

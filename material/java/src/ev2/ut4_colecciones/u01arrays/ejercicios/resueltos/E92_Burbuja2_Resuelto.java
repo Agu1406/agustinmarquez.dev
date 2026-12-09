@@ -3,7 +3,7 @@ package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
 /**
  * OBJETIVO: Bloque Burbuja: practica 2 de arrays.
  *
- * SOLUCIÓN: Demo del bloque Burbuja.
+ * SOLUCIÓN: Ejemplo del bloque Burbuja.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026

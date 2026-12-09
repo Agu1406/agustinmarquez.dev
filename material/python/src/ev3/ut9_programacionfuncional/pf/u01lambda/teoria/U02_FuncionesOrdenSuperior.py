@@ -38,7 +38,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — Funciones que reciben funciones.
 """
-print("¡DEMO 1: RECIBIR FUNCIONES!\n")
+print("RECIBIR FUNCIONES\n")
 
 suma = lambda x, y: x + y
 resta = lambda x, y: x - y
@@ -53,7 +53,7 @@ print(f"filtrar largas: {largas}\n")
 """
 SEGUNDA PARTE — Funciones que devuelven funciones.
 """
-print("¡DEMO 2: DEVOLVER FUNCIONES!\n")
+print("DEVOLVER FUNCIONES\n")
 
 por_diez = fabricar_multiplicador(10)
 por_dos = fabricar_multiplicador(2)

@@ -26,7 +26,7 @@ package ev3.ut6_pooavanzadaestructuras.u04interfaces.teoria.Volable;
 public class U01_Interfaces {
 
     public static void main(String[] args) {
-        System.out.println("=== INTERFACES: Volable ===\n");
+        System.out.println("INTERFACES: Volable \n");
 
         Volable[] flota = {
                 new Pajaro("aguila"),

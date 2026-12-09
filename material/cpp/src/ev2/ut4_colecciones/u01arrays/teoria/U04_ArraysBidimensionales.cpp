@@ -20,17 +20,18 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U04 Arrays bidimensionales ===" << endl;
-    cout << "1. Crear y acceder a int[2][2]" << endl;
-    cout << "2. Recorrido con for anidados" << endl;
-    cout << "3. Tabla de notas 3x2" << endl;
-    cout << "4. Matriz rectangular (no escalonada)" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U04 Arrays bidimensionales" << endl;
+    cout << endl;
+    cout << "[1] - Crear y acceder a int[2][2]" << endl;
+    cout << "[2] - Recorrido con for anidados" << endl;
+    cout << "[3] - Tabla de notas 3x2" << endl;
+    cout << "[4] - Matriz rectangular (no escalonada)" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoCrearMatriz()
+void EjemploCrearMatriz()
 {
-    cout << "¡DEMO — Crear y acceder a int[2][2]!\n" << endl;
+    cout << "Crear y acceder a int[2][2]!\n" << endl;
     const int FILAS = 2;
     const int COLS = 2;
     int matriz[FILAS][COLS] = {
@@ -46,9 +47,9 @@ void DemoCrearMatriz()
     cout << "Columnas: " << COLS << endl;
 }
 
-void DemoForAnidados()
+void EjemploForAnidados()
 {
-    cout << "¡DEMO — Recorrido con for anidados!\n" << endl;
+    cout << "Recorrido con for anidados!\n" << endl;
     const int FILAS = 2;
     const int COLS = 2;
     int matriz[FILAS][COLS] = {
@@ -65,9 +66,9 @@ void DemoForAnidados()
     }
 }
 
-void DemoTablaNotas()
+void EjemploTablaNotas()
 {
-    cout << "¡DEMO — Tabla de notas 3x2!\n" << endl;
+    cout << "Tabla de notas 3x2!\n" << endl;
     const int FILAS = 3;
     const int COLS = 2;
     int notas[FILAS][COLS] = {};
@@ -98,9 +99,9 @@ C# tiene int[][] (cada fila un array de largo distinto).
 En C++ junior int m[FILAS][COLS] es SIEMPRE rectangular: mismas columnas en cada fila.
 vector (listas) se ve en u02; aqui no.
 */
-void DemoRectangular()
+void EjemploRectangular()
 {
-    cout << "¡DEMO — Matriz rectangular (no escalonada)!\n" << endl;
+    cout << "Matriz rectangular (no escalonada)!\n" << endl;
     const int FILAS = 2;
     const int COLS = 3;
     int rectangular[FILAS][COLS] = {
@@ -151,16 +152,16 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoCrearMatriz();
+                EjemploCrearMatriz();
                 break;
             case 2:
-                DemoForAnidados();
+                EjemploForAnidados();
                 break;
             case 3:
-                DemoTablaNotas();
+                EjemploTablaNotas();
                 break;
             case 4:
-                DemoRectangular();
+                EjemploRectangular();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

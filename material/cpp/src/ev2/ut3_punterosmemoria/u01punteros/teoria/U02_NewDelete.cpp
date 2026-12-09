@@ -1,16 +1,16 @@
 /*
-U02 — new y delete (un dato en el heap).
+U02 — new y delete (un dato).
 
 OBJETIVO:
-  - tipo* puntero = new tipo; pide memoria al heap.
-  - delete puntero; la marca libre. Luego puntero = nullptr.
-  - Olvidar delete = fuga. delete dos veces = error (PDF).
+  - Sintaxis: tipo* p = new tipo; delete p; p = nullptr;
+  - Uso real: devolver el puntero para usar el dato FUERA de la funcion creadora.
+  - Si new/delete son en la MISMA funcion, un double normal basta (solo enseña sintaxis).
 
-TEORIA EN CLASE:
-  PILA: variables locales; el compilador las borra al salir del {}.
-  HEAP: memoria que TU pides con new y TU liberas con delete.
-  Si no haces delete, el bloque queda ocupado (fuga) hasta que
-  el programa termina. Por eso new y delete van emparejados.
+TEORIA EN CLASE (junior):
+  1) Array de tamano no constante → eso se ve claro en U03 (ahi "duele").
+  2) Dato que debe seguir vivo cuando la funcion que lo creo YA SALIO → este U02.
+  Variable local: se borra al salir del { }.
+  Bloque de new: sigue hasta que haces delete (si guardaste el puntero).
 
 Autor: Agustin. A. Marquez. Pina
 Contacto: agu1406@outlook.es
@@ -23,53 +23,56 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U02 new / delete ===" << endl;
-    cout << "1. new double y delete" << endl;
-    cout << "2. Pila vs heap (idea)" << endl;
-    cout << "0. Salir" << endl;
+    cout << "Opciones del menu" << endl;
+    cout << endl;
+    cout << "[1] - Sintaxis (solo mecanica)" << endl;
+    cout << "[2] - Uso real (vive fuera de la funcion)" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoNew()
+void EjemploSintaxis()
 {
-    cout << "¡DEMO — new / delete!\n" << endl;
+    cout << "Sintaxis (solo mecanica)" << endl;
+    cout << endl;
 
-    // enPila: caja en la PILA. Al acabar DemoNew, desaparece sola.
-    double enPila = 1.5;
-    // punteroPila solo apunta a esa caja de pila (no hay new aqui).
-    double* punteroPila = &enPila;
-
-    // new double: pide UNA celda de tipo double en el HEAP.
-    // Devuelve la direccion de esa celda. TU eres responsable de liberarla.
-    double* punteroHeap = new double;
-    // Copiamos el valor de la pila al heap (dos cajas distintas).
-    *punteroHeap = *punteroPila;
-
-    // Segundo bloque en el heap, independiente del anterior.
-    double* punteroOtro = new double;
-    *punteroOtro = 123.45;
-
-    cout << *punteroPila << endl;
-    cout << *punteroHeap << endl;
-    cout << *punteroOtro << endl;
-
-    // delete: "esta celda del heap ya no la uso; el sistema puede reutilizarla".
-    // Empareja con new (sin corchetes). No borra la variable puntero: solo el bloque.
-    delete punteroHeap;
-    delete punteroOtro;
-
-    // Buena practica: tras delete, anula el papel para no usarlo por error.
-    punteroHeap = nullptr;
-    punteroOtro = nullptr;
-    // enPila no necesita delete: no salio de new.
+    // HONESTIDAD: aqui new no aporta nada frente a "double numero = 1.5;".
+    // Solo aprendes las tres palabras: new, delete, nullptr.
+    double* puntero = new double;
+    *puntero = 1.5;
+    cout << "*puntero = " << *puntero << endl;
+    delete puntero;
+    puntero = nullptr;
+    cout << "Si creas, usas y borras en la MISMA funcion, un double normal basta." << endl;
 }
 
-void DemoIdea()
+// Crea el dato con new y ENTREGA la llave (el puntero) a quien llama.
+int* CrearNota(int valor)
 {
-    cout << "¡DEMO — Pila vs heap!\n" << endl;
-    // Solo texto: la idea para el examen / la pizarra.
-    cout << "Pila:  double enPila = 1.5; se borra sola al salir de la funcion." << endl;
-    cout << "Heap:  new double; TU haces delete. Si no, la memoria se pierde." << endl;
-    cout << "Regla: cada new (escalar) -> un delete. Luego puntero = nullptr." << endl;
+    int* puntero = new int;
+    *puntero = valor;
+    // Al salir, las variables LOCALES de CrearNota se borran.
+    // El bloque del new NO: devolvemos la direccion para que otro la use.
+    //
+    // Si hicieras "int local = valor; return &local;" → MAL:
+    // local ya no existe al salir (direccion invalida).
+    return puntero;
+}
+
+void EjemploUsoReal()
+{
+    cout << "Uso real (vive fuera de la funcion)" << endl;
+    cout << endl;
+
+    // CrearNota termina; nosotros en EjemploUsoReal seguimos con el dato.
+    int* nota = CrearNota(14);
+    cout << "Tras CrearNota, *nota = " << *nota << endl;
+
+    *nota = 20;
+    cout << "Cambio desde fuera: *nota = " << *nota << endl;
+
+    // Quien se quedo la llave es quien debe hacer delete.
+    delete nota;
+    nota = nullptr;
 }
 
 int main()
@@ -84,10 +87,10 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoNew();
+                EjemploSintaxis();
                 break;
             case 2:
-                DemoIdea();
+                EjemploUsoReal();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

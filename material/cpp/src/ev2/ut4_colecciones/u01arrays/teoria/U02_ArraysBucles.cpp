@@ -20,12 +20,13 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U02 Arrays y bucles ===" << endl;
-    cout << "1. Recorrido con for" << endl;
-    cout << "2. Recorrido con range-for" << endl;
-    cout << "3. Contar aprobados con for" << endl;
-    cout << "4. range-for con string[]" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U02 Arrays y bucles" << endl;
+    cout << endl;
+    cout << "[1] - Recorrido con for" << endl;
+    cout << "[2] - Recorrido con range-for" << endl;
+    cout << "[3] - Contar aprobados con for" << endl;
+    cout << "[4] - range-for con string[]" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 /*
@@ -34,9 +35,9 @@ PRIMERA PARTE — Recorrido con for.
   for (int i = 0; i < N; i++) recorre de 0 hasta N - 1.
   Util cuando necesitas la posicion (indice) de cada elemento.
 */
-void DemoFor()
+void EjemploFor()
 {
-    cout << "¡DEMO — Recorrido con for!\n" << endl;
+    cout << "Recorrido con for!\n" << endl;
     const int N = 5;
     int notas[N] = {7, 8, 6, 9, 5};
 
@@ -51,9 +52,9 @@ SEGUNDA PARTE — Recorrido con range-for (el "foreach" de C++).
   for (int nota : notas) lee cada valor directamente.
   Mas legible cuando solo necesitas el contenido, no el indice.
 */
-void DemoForeach()
+void EjemploForeach()
 {
-    cout << "¡DEMO — Recorrido con range-for!\n" << endl;
+    cout << "Recorrido con range-for!\n" << endl;
     int notas[] = {7, 8, 6, 9, 5};
 
     for (int nota : notas)
@@ -66,9 +67,9 @@ void DemoForeach()
 TERCERA PARTE — for con logica extra (contar aprobados).
   El for permite usar el indice para condiciones adicionales.
 */
-void DemoContarAprobados()
+void EjemploContarAprobados()
 {
-    cout << "¡DEMO — Contar aprobados con for!\n" << endl;
+    cout << "Contar aprobados con for!\n" << endl;
     const int N = 5;
     int notas[N] = {7, 8, 6, 9, 5};
 
@@ -88,9 +89,9 @@ void DemoContarAprobados()
 /*
 CUARTA PARTE — range-for sobre array de string.
 */
-void DemoForeachString()
+void EjemploForeachString()
 {
-    cout << "¡DEMO — range-for con string[]!\n" << endl;
+    cout << "range-for con string[]!\n" << endl;
     string alumnos[] = {"Ana", "Luis", "Eva"};
 
     for (string nombre : alumnos)
@@ -112,16 +113,16 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoFor();
+                EjemploFor();
                 break;
             case 2:
-                DemoForeach();
+                EjemploForeach();
                 break;
             case 3:
-                DemoContarAprobados();
+                EjemploContarAprobados();
                 break;
             case 4:
-                DemoForeachString();
+                EjemploForeachString();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

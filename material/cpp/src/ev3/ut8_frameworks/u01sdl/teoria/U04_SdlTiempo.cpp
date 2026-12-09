@@ -19,15 +19,16 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U04 Tiempo ===" << endl;
-    cout << "1. Bucle handle / update / render" << endl;
-    cout << "2. Las tres alternativas del PDF" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U04 Tiempo" << endl;
+    cout << endl;
+    cout << "[1] - Bucle handle / update / render" << endl;
+    cout << "[2] - Las tres alternativas del PDF" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoBucle()
+void EjemploBucle()
 {
-    cout << "¡DEMO — Un frame (simulacion)!\n" << endl;
+    cout << "Un frame (simulacion)!\n" << endl;
     cout << "handleEvents()" << endl;
     cout << "update()" << endl;
     cout << "render()" << endl;
@@ -35,9 +36,9 @@ void DemoBucle()
     cout << "si frameTime < FRAME_PERIOD -> Delay(resto)" << endl;
 }
 
-void DemoAlts()
+void EjemploAlts()
 {
-    cout << "¡DEMO — Alternativas!\n" << endl;
+    cout << "Alternativas!\n" << endl;
     cout << "1: Delay. Ahorra CPU. Puede ir a tirones." << endl;
     cout << "2: Render siempre, update a veces. Mas preciso, mas CPU." << endl;
     cout << "1bis: update(FRAME_PERIOD) = delta time. Cambias el periodo" << endl;
@@ -56,10 +57,10 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoBucle();
+                EjemploBucle();
                 break;
             case 2:
-                DemoAlts();
+                EjemploAlts();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

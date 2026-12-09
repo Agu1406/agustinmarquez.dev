@@ -20,17 +20,18 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U03 Literales y tamano ===" << endl;
-    cout << "1. int letras[] = { ... }" << endl;
-    cout << "2. Inicializacion abreviada" << endl;
-    cout << "3. N y validacion de indice" << endl;
-    cout << "4. Formas equivalentes" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U03 Literales y tamano" << endl;
+    cout << endl;
+    cout << "[1] - int letras[] = { ... }" << endl;
+    cout << "[2] - Inicializacion abreviada" << endl;
+    cout << "[3] - N y validacion de indice" << endl;
+    cout << "[4] - Formas equivalentes" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoLiteral()
+void EjemploLiteral()
 {
-    cout << "¡DEMO — int letras[] = { ... }!\n" << endl;
+    cout << "int letras[] = { ... }!\n" << endl;
     int letras[] = {1, 2, 3, 4, 5};
     const int N = sizeof(letras) / sizeof(letras[0]);
 
@@ -43,9 +44,9 @@ void DemoLiteral()
     }
 }
 
-void DemoAbreviada()
+void EjemploAbreviada()
 {
-    cout << "¡DEMO — Inicializacion abreviada!\n" << endl;
+    cout << "Inicializacion abreviada!\n" << endl;
     string nombres[] = {"Ana", "Luis", "Eva"};
     const int N = sizeof(nombres) / sizeof(nombres[0]);
 
@@ -57,9 +58,9 @@ void DemoAbreviada()
     }
 }
 
-void DemoValidacionIndice()
+void EjemploValidacionIndice()
 {
-    cout << "¡DEMO — N y validacion de indice!\n" << endl;
+    cout << "N y validacion de indice!\n" << endl;
     const int N = 5;
     int letras[N] = {1, 2, 3, 4, 5};
     int indicePedido = 2;
@@ -84,9 +85,9 @@ void DemoValidacionIndice()
     }
 }
 
-void DemoFormasEquivalentes()
+void EjemploFormasEquivalentes()
 {
-    cout << "¡DEMO — Formas equivalentes!\n" << endl;
+    cout << "Formas equivalentes!\n" << endl;
     int cincoCeros[5] = {};
     int letras[5] = {1, 2, 3, 4, 5};
     double precios[] = {9.99, 14.50, 3.25};
@@ -115,16 +116,16 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoLiteral();
+                EjemploLiteral();
                 break;
             case 2:
-                DemoAbreviada();
+                EjemploAbreviada();
                 break;
             case 3:
-                DemoValidacionIndice();
+                EjemploValidacionIndice();
                 break;
             case 4:
-                DemoFormasEquivalentes();
+                EjemploFormasEquivalentes();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

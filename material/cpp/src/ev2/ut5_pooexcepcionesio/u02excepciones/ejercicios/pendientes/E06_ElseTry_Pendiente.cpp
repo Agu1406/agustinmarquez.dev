@@ -19,9 +19,10 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== E06 try ok vs error ===" << endl;
-    cout << "1. Ejercicio" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E06 try ok vs error" << endl;
+    cout << endl;
+    cout << "[1] - Ejercicio" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void ConvertirYMostrar(const string& entrada)

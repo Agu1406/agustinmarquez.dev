@@ -11,7 +11,7 @@ package ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U12_PooBasica;
  * 5. {@link U05_Instancias}
  * 6. {@link U06_Metodos}
  * 7. {@link U07_Objetos}
- * 8. Demo de juego: {@link U08_Jugador}, {@link U09_Partida}, {@link U10_Inventario}
+ * 8. Ejemplo de juego: {@link U08_Jugador}, {@link U09_Partida}, {@link U10_Inventario}
  *    y {@link U11_EjemploObjetosJuego}
  * 9. Repaso final: {@link ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U13_RepasoMoto.Moto} y su {@code Main}
  *

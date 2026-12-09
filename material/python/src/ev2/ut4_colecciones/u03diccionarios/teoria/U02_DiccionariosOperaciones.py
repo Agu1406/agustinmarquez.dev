@@ -16,7 +16,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — Agregar y actualizar.
 """
-print("¡DEMO 1: AGREGAR / ACTUALIZAR!\n")
+print("AGREGAR / ACTUALIZAR\n")
 
 notas = {"Ana": 7.5, "Luis": 4.0, "Marta": 8.5}
 print(f"Inicial: {notas}")
@@ -30,7 +30,7 @@ print(f"Tras agregar Eva: {notas}")
 """
 SEGUNDA PARTE — pop, del y clear.
 """
-print("\n¡DEMO 2: ELIMINAR!\n")
+print("\nELIMINAR\n")
 
 sacado = notas.pop("Luis")
 print(f"pop('Luis') devolvio: {sacado}")
@@ -47,7 +47,7 @@ print(f"Original intacto: {notas}")
 """
 TERCERA PARTE — update.
 """
-print("\n¡DEMO 3: update()!\n")
+print("\nupdate()\n")
 
 extra = {"Pedro": 5.5, "Ana": 8.0}
 notas.update(extra)

@@ -24,7 +24,7 @@ import java.util.Scanner;
 public class U03_TryCatchFinally {
 
     public static void main(String[] args) {
-        System.out.println("=== TRY - CATCH - FINALLY ===\n");
+        System.out.println("TRY - CATCH - FINALLY \n");
 
         ejemploBasico();
         System.out.println();

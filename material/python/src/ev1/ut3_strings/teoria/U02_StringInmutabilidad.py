@@ -17,7 +17,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — + y metodos no cambian el original si no reasignas.
 """
-print("¡DEMO 1: ORIGINAL INTACTO!\n")
+print("ORIGINAL INTACTO\n")
 original = "Hola"
 mas = original + " mundo"
 mayus = original.upper()
@@ -29,7 +29,7 @@ print("original sigue igual:", original)
 """
 SEGUNDA PARTE — Error tipico: olvidar asignar (como concat sin guardar en Java).
 """
-print("\n¡DEMO 2: OLVIDAR ASIGNAR!\n")
+print("\nOLVIDAR ASIGNAR\n")
 nombre = "Agustin"
 nombre.upper()  # se crea otra cadena... y se pierde
 print("Tras upper() sin asignar:", nombre)
@@ -39,7 +39,7 @@ print("Tras nombre = nombre.upper():", nombre)
 """
 TERCERA PARTE — += tambien crea una cadena nueva (reasigna la variable).
 """
-print("\n¡DEMO 3: += REASIGNA!\n")
+print("\n+= REASIGNA\n")
 texto = "Daniel"
 print("id antes:", id(texto))
 texto += " Masso"

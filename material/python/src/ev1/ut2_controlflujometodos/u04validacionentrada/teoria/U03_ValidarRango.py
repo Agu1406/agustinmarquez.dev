@@ -25,7 +25,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — Opcion de menu 1..5 (demo C#).
 """
-print("¡DEMO 1: RANGO 1-5!\n")
+print("RANGO 1-5\n")
 secuencia = [0, 8, 3]
 i = 0
 valido = False
@@ -48,7 +48,7 @@ while not valido:
 """
 SEGUNDA PARTE — Nota 0..10.
 """
-print("\n¡DEMO 2: NOTA 0-10!\n")
+print("\nNOTA 0-10\n")
 notas_texto = ["15", "hola", "7"]
 j = 0
 ok = False

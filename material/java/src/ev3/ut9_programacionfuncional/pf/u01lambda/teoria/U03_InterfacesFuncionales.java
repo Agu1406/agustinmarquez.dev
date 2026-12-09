@@ -19,7 +19,7 @@ interface CalculadoraDivide {
  * Que es SAM: Single Abstract Method, una interfaz con exactamente un metodo abstracto.
  * La lambda es la implementacion de ese metodo sin escribir {@code new ... { }}.
  *
- * Demo en este archivo, en orden:
+ * Ejemplo en este archivo, en orden:
  * 1. Calculadoras propias (suma, resta, divide) como en la primera clase.
  * 2. Tipos estandar del JDK: Predicate, Function, Consumer y Supplier.
  *
@@ -67,7 +67,7 @@ public class U03_InterfacesFuncionales {
         numero1 = 2;
         numero2 = 4;
 
-        System.out.println("=== Interfaces propias (SAM) ===");
+        System.out.println("Interfaces propias (SAM)");
 
         resultadoSuma = calculadoraSuma.sumar(2, 6);
         System.out.println("Resultado suma (guardado en variable): " + resultadoSuma);
@@ -97,7 +97,7 @@ public class U03_InterfacesFuncionales {
         imprimir = texto -> System.out.println(">> " + texto);
         aleatorio = Math::random;
 
-        System.out.println("=== Tipos del JDK (java.util.function) ===");
+        System.out.println("Tipos del JDK (java.util.function)");
         System.out.println("esLarga('lambda'): " + esLarga.test("lambda"));
         System.out.println("longitud('stream'): " + longitud.apply("stream"));
         imprimir.accept("Consumer de ejemplo");

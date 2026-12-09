@@ -19,17 +19,18 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== U07 array de la STL ===" << endl;
-    cout << "1. Array clasico vs array<int,3>" << endl;
-    cout << "2. size() y recorrido" << endl;
-    cout << "3. Modificar por indice" << endl;
-    cout << "4. El clasico no se puede asignar" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U07 array de la STL" << endl;
+    cout << endl;
+    cout << "[1] - Array clasico vs array<int,3>" << endl;
+    cout << "[2] - size() y recorrido" << endl;
+    cout << "[3] - Modificar por indice" << endl;
+    cout << "[4] - El clasico no se puede asignar" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoComparacion()
+void EjemploComparacion()
 {
-    cout << "¡DEMO — Clasico vs STL!\n" << endl;
+    cout << "Clasico vs STL!\n" << endl;
 
     int clasico[3] = {10, 20, 30};
     array<int, 3> stl = {10, 20, 30};
@@ -39,9 +40,9 @@ void DemoComparacion()
     cout << "stl.size() = " << stl.size() << " (el clasico no tiene .size())." << endl;
 }
 
-void DemoSizeYRecorrido()
+void EjemploSizeYRecorrido()
 {
-    cout << "¡DEMO — size() y range-for!\n" << endl;
+    cout << "size() y range-for!\n" << endl;
 
     array<int, 3> datos = {10, 20, 30};
 
@@ -57,9 +58,9 @@ void DemoSizeYRecorrido()
     }
 }
 
-void DemoModificar()
+void EjemploModificar()
 {
-    cout << "¡DEMO — Modificar!\n" << endl;
+    cout << "Modificar!\n" << endl;
 
     array<int, 3> datos = {10, 20, 30};
     for (int indice = 0; indice < (int)datos.size(); indice++)
@@ -73,9 +74,9 @@ void DemoModificar()
     }
 }
 
-void DemoNoAsignarClasico()
+void EjemploNoAsignarClasico()
 {
-    cout << "¡DEMO — El array clasico no se asigna!\n" << endl;
+    cout << "El array clasico no se asigna!\n" << endl;
     cout << "int unos[] = {1, 1, 1};" << endl;
     cout << "int dos[3];" << endl;
     cout << "dos = unos;  // ERROR de compilacion (el nombre es un puntero constante)." << endl;
@@ -95,16 +96,16 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoComparacion();
+                EjemploComparacion();
                 break;
             case 2:
-                DemoSizeYRecorrido();
+                EjemploSizeYRecorrido();
                 break;
             case 3:
-                DemoModificar();
+                EjemploModificar();
                 break;
             case 4:
-                DemoNoAsignarClasico();
+                EjemploNoAsignarClasico();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

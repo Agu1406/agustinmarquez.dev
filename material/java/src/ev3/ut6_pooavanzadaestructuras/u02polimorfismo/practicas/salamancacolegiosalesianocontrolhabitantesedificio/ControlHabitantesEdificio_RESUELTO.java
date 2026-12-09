@@ -114,11 +114,11 @@ public class ControlHabitantesEdificio_RESUELTO {
      */
     private static void mostrarMenu() {
         System.out.println("\nMenu de opciones:");
-        System.out.println("1. Obtener el numero maximo y minimo de habitantes");
-        System.out.println("2. Calcular la media de habitantes por letra");
-        System.out.println("3. Calcular la media de habitantes por piso");
-        System.out.println("4. Mostrar los datos en forma de tabla");
-        System.out.println("5. Salir del programa");
+        System.out.println("[1] - Obtener el numero maximo y minimo de habitantes");
+        System.out.println("[2] - Calcular la media de habitantes por letra");
+        System.out.println("[3] - Calcular la media de habitantes por piso");
+        System.out.println("[4] - Mostrar los datos en forma de tabla");
+        System.out.println("[5] - Salir del programa");
         System.out.print("\nSeleccione una opcion (1-5): ");
     }
     

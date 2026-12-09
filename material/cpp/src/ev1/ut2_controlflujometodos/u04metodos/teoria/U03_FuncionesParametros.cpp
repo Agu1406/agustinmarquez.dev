@@ -46,39 +46,39 @@ double CalcularPrecioConIva(double baseImponible, double porcentajeIva)
 }
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     /*
     PRIMERA PARTE - Parametros en funcion void.
     */
-    cout << "¡DEMO 1: REPETIR MENSAJE!\n" << endl;
+    cout << "REPETIR MENSAJE\n" << endl;
     MostrarMensaje("C++ es genial", 3);
     MostrarMensaje("Fin de demo", 1);
 
     /*
     SEGUNDA PARTE - Parametros en funcion con return.
     */
-    cout << "\n¡DEMO 2: AREA Y PERIMETRO!\n" << endl;
+    cout << "\nAREA Y PERIMETRO\n" << endl;
     cout << "Rectangulo 5x3 -> area = " << AreaRectangulo(5, 3) << endl;
     cout << "Cuadrado lado 4 -> perimetro = " << PerimetroCuadrado(4) << endl;
 
     /*
     TERCERA PARTE - Varios parametros de distinto tipo.
     */
-    cout << "\n¡DEMO 3: PRESENTAR PERSONA!\n" << endl;
+    cout << "\nPRESENTAR PERSONA\n" << endl;
     PresentarPersona("Agustin", 26, 1.76);
     PresentarPersona("Eduardo", 29, 1.74);
 
     /*
     CUARTA PARTE - Parametros usados en calculos compuestos.
     */
-    cout << "\n¡DEMO 4: PRECIO CON IVA!\n" << endl;
+    cout << "\nPRECIO CON IVA\n" << endl;
     double precio1 = CalcularPrecioConIva(100, 21);
     double precio2 = CalcularPrecioConIva(49.99, 10);
     cout << fixed << setprecision(2);
     cout << "100 + 21% IVA = " << precio1 << " euros" << endl;
     cout << "49,99 + 10% IVA = " << precio2 << " euros" << endl;
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

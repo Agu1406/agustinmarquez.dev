@@ -16,7 +16,7 @@ print("\n¡INICIO DEL PROGRAMA!\n")
 """
 PRIMERA PARTE — for por valor (sin indice).
 """
-print("¡DEMO 1: RECORRIDO POR VALOR!\n")
+print("RECORRIDO POR VALOR\n")
 
 numeros = [14, 7, 23, 5]
 print(f"Lista: {numeros}")
@@ -28,7 +28,7 @@ for n in numeros:
 """
 SEGUNDA PARTE — Recorrido con indice (range + len / enumerate).
 """
-print("\n¡DEMO 2: RECORRIDO CON INDICE!\n")
+print("\nRECORRIDO CON INDICE\n")
 
 print("Con range(len(...)):")
 for i in range(len(numeros)):
@@ -42,7 +42,7 @@ for i, valor in enumerate(numeros):
 TERCERA PARTE — Mayor, menor y suma.
   Primero a mano (entender el bucle); luego con funciones built-in.
 """
-print("\n¡DEMO 3: MAYOR, MENOR Y SUMA!\n")
+print("\nMAYOR, MENOR Y SUMA\n")
 
 mayor = numeros[0]
 for i in range(1, len(numeros)):
@@ -56,7 +56,7 @@ print(f"Suma (sum): {sum(numeros)}")
 """
 CUARTA PARTE — Filtrar: nueva lista solo con los que cumplen una condicion.
 """
-print("\n¡DEMO 4: FILTRAR!\n")
+print("\nFILTRAR\n")
 
 mayores_que_diez = []
 for n in numeros:

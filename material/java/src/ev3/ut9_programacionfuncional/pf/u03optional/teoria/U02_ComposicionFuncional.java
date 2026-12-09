@@ -25,7 +25,7 @@ import java.util.function.Predicate;
  * Por que mejor que un if gigante: cada pieza tiene nombre, se testea por separado y el
  * codigo declara la regla de negocio de forma legible.
  *
- * Demo: funciones encadenadas, ordenacion de coches y predicado compuesto.
+ * Ejemplo: funciones encadenadas, ordenacion de coches y predicado compuesto.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026

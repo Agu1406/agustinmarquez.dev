@@ -61,12 +61,12 @@ int Triple(int cantidad)
 }
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     /*
     PRIMERA PARTE - Funcion que devuelve int.
     */
-    cout << "¡DEMO 1: SUMAR!\n" << endl;
+    cout << "SUMAR\n" << endl;
     int total = Sumar(3, 4);
     cout << "3 + 4 = " << total << endl;
     cout << "10 + 2 = " << Sumar(10, 2) << endl;
@@ -74,7 +74,7 @@ int main() {
     /*
     SEGUNDA PARTE - Funcion que devuelve double.
     */
-    cout << "\n¡DEMO 2: AREA DE CIRCULO!\n" << endl;
+    cout << "\nAREA DE CIRCULO\n" << endl;
     double radio = 5.0;
     double area = AreaCirculo(radio);
     cout << "Radio " << radio << " -> area = " << fixed << setprecision(2) << area << endl;
@@ -82,10 +82,10 @@ int main() {
     /*
     TERCERA PARTE - Funcion que devuelve bool y string.
     */
-    cout << "\n¡DEMO 3: ES PAR Y CALIFICACION!\n" << endl;
+    cout << "\nES PAR Y CALIFICACION\n" << endl;
     int numero = 14;
     cout << boolalpha;
-    cout << "¿" << numero << " es par? " << EsPar(numero) << endl;
+    cout << "" << numero << " es par? " << EsPar(numero) << endl;
 
     int nota = 8;
     cout << "Nota " << nota << " -> " << ObtenerCalificacion(nota) << endl;
@@ -93,10 +93,10 @@ int main() {
     /*
     CUARTA PARTE - Usar el return directamente en una expresion.
     */
-    cout << "\n¡DEMO 4: DOBLE Y TRIPLE!\n" << endl;
+    cout << "\nDOBLE Y TRIPLE\n" << endl;
     int coordX = 7;
     cout << "Doble de " << coordX << " = " << Doble(coordX) << ", triple = " << Triple(coordX) << endl;
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

@@ -13,9 +13,9 @@ using namespace std;
 
 void ImprimirMenu() {
     cout << endl;
-    cout << "=== E06 Repaso Input Validar Resuelto ===" << endl;
-    cout << "1. Ejecutar validacion" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E06 Repaso Input Validar Resuelto" << endl;
+    cout << "[1] - Ejecutar validacion" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 int main() {

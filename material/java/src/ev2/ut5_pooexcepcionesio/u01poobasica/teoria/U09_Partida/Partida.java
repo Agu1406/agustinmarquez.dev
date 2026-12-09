@@ -1,7 +1,7 @@
 package ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U09_Partida;
 
 /**
- * Demo de clase: partida o mapa de un videojuego. Es otra clase del mismo dominio que
+ * Ejemplo de clase: partida o mapa de un videojuego. Es otra clase del mismo dominio que
  * {@link Jugador}, para mostrar varios tipos de objetos relacionados.
  *
  * @author Agustin. A. Marquez. Pina

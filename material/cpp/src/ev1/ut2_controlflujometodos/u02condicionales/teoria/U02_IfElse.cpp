@@ -16,12 +16,12 @@ Sitio web: https://www.agustinmarquez.dev
 using namespace std;
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     /*
     PRIMERA PARTE - if / else basico: par o impar.
     */
-    cout << "¡DEMO 1: PAR O IMPAR!\n" << endl;
+    cout << "PAR O IMPAR\n" << endl;
 
     int numero = 14;
     if (numero % 2 == 0)
@@ -47,7 +47,7 @@ int main() {
     SEGUNDA PARTE - else if: clasificacion de nota.
       Se evalua de arriba abajo; solo entra en UN bloque.
     */
-    cout << "¡DEMO 2: CALIFICACION POR NOTA!\n" << endl;
+    cout << "CALIFICACION POR NOTA\n" << endl;
 
     int nota = 8;
     if (nota >= 9)
@@ -88,7 +88,7 @@ int main() {
     /*
     TERCERA PARTE - else if con temperatura y descuento.
     */
-    cout << "¡DEMO 3: TEMPERATURA Y DESCUENTO!\n" << endl;
+    cout << "TEMPERATURA Y DESCUENTO\n" << endl;
 
     double temp = 32.5;
     if (temp >= 35)
@@ -121,6 +121,6 @@ int main() {
 
     cout << "Edad " << edad << ": precio final = " << precio << " euros" << endl;
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

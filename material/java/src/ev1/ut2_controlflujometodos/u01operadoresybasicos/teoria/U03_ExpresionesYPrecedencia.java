@@ -66,8 +66,8 @@ public class U03_ExpresionesYPrecedencia {
 
         System.out.println("2 + 3 * 4     = " + (2 + 3 * 4));
         System.out.println("(2 + 3) * 4   = " + ((2 + 3) * 4));
-        System.out.println("10 - 6 / 2    = " + (10 - 6 / 2));
-        System.out.println("10 - 4 - 3    = " + (10 - 4 - 3) + "  (izquierda a derecha)");
+        System.out.println("[10] - 6 / 2    = " + (10 - 6 / 2));
+        System.out.println("[10] - 4 - 3    = " + (10 - 4 - 3) + "  (izquierda a derecha)");
         System.out.println("100 / 5 / 2   = " + (100 / 5 / 2));
         System.out.println("-3 * 2        = " + (-3 * 2));
         System.out.println("7 % 4 * 2     = " + (7 % 4 * 2) + "  (% y * empatan)");
@@ -134,7 +134,7 @@ public class U03_ExpresionesYPrecedencia {
         celsius = (fahrenheit - 32) * 5 / 9;
         malCelsius = fahrenheit - 32 * 5 / 9;
         System.out.println("(98 - 32) * 5 / 9 = " + celsius);
-        System.out.println("98 - 32 * 5 / 9   = " + malCelsius);
+        System.out.println("[98] - 32 * 5 / 9   = " + malCelsius);
 
         horasTotales = 47;
         dias = horasTotales / 24;

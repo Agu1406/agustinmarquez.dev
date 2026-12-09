@@ -15,10 +15,11 @@ using namespace std;
 
 void ImprimirMenu()
 {
-    cout << "=== E04 Polimorfismo array de Figura ===" << endl;
-    cout << "1. Trabajar ejercicio" << endl;
-    cout << "2. Ver objetivo" << endl;
-    cout << "0. Salir" << endl;
+    cout << "E04 Polimorfismo array de Figura" << endl;
+    cout << endl;
+    cout << "[1] - Trabajar ejercicio" << endl;
+    cout << "[2] - Ver objetivo" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
 void MostrarObjetivo()

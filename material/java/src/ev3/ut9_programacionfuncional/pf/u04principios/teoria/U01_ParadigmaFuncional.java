@@ -35,7 +35,7 @@ public class U01_ParadigmaFuncional {
     }
 
     public static void main(String[] args) {
-        System.out.println("=== Principios del paradigma funcional ===");
+        System.out.println("Principios del paradigma funcional");
         System.out.println("Funciones puras e inmutabilidad -> U02_FuncionesPurasyInmutabilidad.java");
         System.out.println("Transparencia referencial        -> U03_TransparenciaReferencial.java");
         System.out.println("Funciones de orden superior      -> U04_FuncionesOrdenSuperior.java");

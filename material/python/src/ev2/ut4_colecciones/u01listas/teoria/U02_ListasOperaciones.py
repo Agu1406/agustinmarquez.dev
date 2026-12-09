@@ -18,7 +18,7 @@ PRIMERA PARTE — append e insert.
   append(x) anade al final.
   insert(i, x) inserta en la posicion i (el resto se desplaza).
 """
-print("¡DEMO 1: AGREGAR!\n")
+print("AGREGAR\n")
 
 nombres = ["Ana", "Luis", "Marta"]
 print(f"Inicial: {nombres}")
@@ -35,7 +35,7 @@ SEGUNDA PARTE — remove, pop y clear.
   pop() elimina el ultimo; pop(i) elimina en la posicion i.
   clear() vacia toda la lista.
 """
-print("\n¡DEMO 2: ELIMINAR!\n")
+print("\nELIMINAR\n")
 
 nombres.remove("Luis")
 print(f"Tras remove('Luis'): {nombres}")
@@ -57,7 +57,7 @@ TERCERA PARTE — in, index y count.
   index(valor) -> primera posicion.
   count(valor) -> cuantas veces aparece.
 """
-print("\n¡DEMO 3: BUSCAR!\n")
+print("\nBUSCAR\n")
 
 nums = [5, 2, 8, 2, 1]
 print(f"Lista: {nums}")

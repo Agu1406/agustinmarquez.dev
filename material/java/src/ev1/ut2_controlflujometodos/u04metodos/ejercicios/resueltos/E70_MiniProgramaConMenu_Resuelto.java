@@ -19,9 +19,9 @@ import java.util.Scanner;
 public class E70_MiniProgramaConMenu_Resuelto {
     public static void mostrarMenu() {
         System.out.println("\n1. Sumar");
-        System.out.println("2. Area de circulo");
-        System.out.println("3. Par o impar");
-        System.out.println("0. Salir");
+        System.out.println("[2] - Area de circulo");
+        System.out.println("[3] - Par o impar");
+        System.out.println("[0] - Salir");
     }
 
     public static int leerEntero(Scanner teclado, String mensaje) {

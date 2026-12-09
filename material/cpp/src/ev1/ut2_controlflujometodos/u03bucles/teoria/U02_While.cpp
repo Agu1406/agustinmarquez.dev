@@ -16,13 +16,13 @@ Sitio web: https://www.agustinmarquez.dev
 using namespace std;
 
 int main() {
-    cout << "\n¡INICIO DEL PROGRAMA!\n" << endl;
+    cout << "\nINICIO DEL PROGRAMA!\n" << endl;
 
     /*
     PRIMERA PARTE - while con contador (equivalente a un for simple).
       Importante: modificar la variable de control dentro del bucle (n++).
     */
-    cout << "¡DEMO 1: CONTADOR CON WHILE!\n" << endl;
+    cout << "CONTADOR CON WHILE\n" << endl;
 
     int cantidad = 1;
     while (cantidad <= 5)
@@ -35,7 +35,7 @@ int main() {
     SEGUNDA PARTE - Acumular hasta llegar a un objetivo.
       Se repite mientras la suma no supere 100.
     */
-    cout << "\n¡DEMO 2: SUMAR HASTA SUPERAR 100!\n" << endl;
+    cout << "\nSUMAR HASTA SUPERAR 100\n" << endl;
 
     int suma = 0;
     int termino = 1;
@@ -52,7 +52,7 @@ int main() {
       Un centinela es un valor especial (-1) que marca el final de datos.
       (En ejercicios reales vendria de cin).
     */
-    cout << "¡DEMO 3: CENTINELA -1!\n" << endl;
+    cout << "CENTINELA -1\n" << endl;
 
     int dato1 = 12;
     int dato2 = 45;
@@ -90,7 +90,7 @@ int main() {
     /*
     CUARTA PARTE - Buscar el primer multiplo de 7 mayor que 50.
     */
-    cout << "\n¡DEMO 4: BUSQUEDA CON WHILE!\n" << endl;
+    cout << "\nBUSQUEDA CON WHILE\n" << endl;
 
     int candidato = 1;
     while (candidato <= 50 || candidato % 7 != 0)
@@ -99,6 +99,6 @@ int main() {
     }
     cout << "Primer multiplo de 7 despues de 50: " << candidato << endl;
 
-    cout << "\n¡FIN DEL PROGRAMA!\n" << endl;
+    cout << "\nFIN DEL PROGRAMA!\n" << endl;
     return 0;
 }

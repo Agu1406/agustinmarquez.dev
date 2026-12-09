@@ -66,15 +66,16 @@ ostream& operator<<(ostream& os, const Vector2D& valorV)
 
 void ImprimirMenu()
 {
-    cout << "=== Vector2D ===" << endl;
-    cout << "1. Suma y escalar" << endl;
-    cout << "2. Producto escalar y normalize" << endl;
-    cout << "0. Salir" << endl;
+    cout << "Vector2D" << endl;
+    cout << endl;
+    cout << "[1] - Suma y escalar" << endl;
+    cout << "[2] - Producto escalar y normalize" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoSuma()
+void EjemploSuma()
 {
-    cout << "¡DEMO — Suma!\n" << endl;
+    cout << "Suma!\n" << endl;
     Vector2D valorA(1, 1);
     Vector2D valorB(2, 2);
     valorA = valorA * 2;
@@ -83,9 +84,9 @@ void DemoSuma()
     cout << "c = a + b = " << valorC << endl;
 }
 
-void DemoProducto()
+void EjemploProducto()
 {
-    cout << "¡DEMO — Producto y normalize!\n" << endl;
+    cout << "Producto y normalize!\n" << endl;
     Vector2D valorA(2, 2);
     Vector2D valorB(2, 2);
     cout << "a * b = " << (valorA * valorB) << endl;
@@ -106,10 +107,10 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoSuma();
+                EjemploSuma();
                 break;
             case 2:
-                DemoProducto();
+                EjemploProducto();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;

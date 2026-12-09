@@ -30,15 +30,16 @@ void EscribirFecha(Fecha fecha)
 
 void ImprimirMenu()
 {
-    cout << "=== U02 Struct ===" << endl;
-    cout << "1. Crear e imprimir" << endl;
-    cout << "2. Cambiar un campo" << endl;
-    cout << "0. Salir" << endl;
+    cout << "U02 Struct" << endl;
+    cout << endl;
+    cout << "[1] - Crear e imprimir" << endl;
+    cout << "[2] - Cambiar un campo" << endl;
+    cout << "[0] - Salir" << endl;
 }
 
-void DemoCrear()
+void EjemploCrear()
 {
-    cout << "¡DEMO — Crear!\n" << endl;
+    cout << "Crear!\n" << endl;
     Fecha f1 = {11, 9, 2025};
     Fecha f2;
     f2.dia = 1;
@@ -48,9 +49,9 @@ void DemoCrear()
     EscribirFecha(f2);
 }
 
-void DemoCambiar()
+void EjemploCambiar()
 {
-    cout << "¡DEMO — Cambiar campo!\n" << endl;
+    cout << "Cambiar campo!\n" << endl;
     Fecha valorF = {4, 1, 2019};
     valorF.dia = 5;
     EscribirFecha(valorF);
@@ -68,10 +69,10 @@ int main()
         switch (opcion)
         {
             case 1:
-                DemoCrear();
+                EjemploCrear();
                 break;
             case 2:
-                DemoCambiar();
+                EjemploCambiar();
                 break;
             case 0:
                 cout << "Saliendo..." << endl;
