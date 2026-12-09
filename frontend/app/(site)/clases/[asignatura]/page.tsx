@@ -103,6 +103,17 @@ export default async function ClasePage({ params }: Props) {
             href: `/clases/${slug}/test?entrada=examen`,
             label: "Abrir examen",
           },
+          ...(slug === "java" || slug === "cpp" || slug === "python"
+            ? [
+                {
+                  icon: "test" as const,
+                  title: "Editor en el navegador",
+                  text: "Resaltado de sintaxis para escribir, copiar o descargar un esqueleto. No compila ni ejecuta aquí.",
+                  href: `/clases/${slug}/practica`,
+                  label: "Abrir editor",
+                },
+              ]
+            : []),
         ]
       : [];
   const practicaHeadingId = `titulo-practica-${slug}`;

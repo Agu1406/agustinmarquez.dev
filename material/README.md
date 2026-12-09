@@ -19,14 +19,16 @@ Vídeos (`.mp4`), `.zip`, `.vs`, binarios de build. El remoto viejo `ClasesParti
 
 ## Ficha web flagship
 
-En la web, **java**, **cpp** y **python** usan layout flagship (temario EV + tests + para quién + consulta). El destilado denso generado desde disco y los ZIP/Monaco de aula siguen siendo **Java-only** hasta una oleada posterior; cpp/python publican mapas UT manuales + bancos MCQ.
+En la web, **java**, **cpp** y **python** usan layout flagship (temario EV + tests + para quién + consulta), hub Monaco + ZIP desde `material/` y `/clases/<slug>/practica`.
 
-## Regenerar teoría web (Java)
+## Regenerar teoría web
 
 Desde `frontend/`:
 
 ```bash
 node scripts/material-to-teoria-java.mjs
+node scripts/material-to-teoria-cpp.mjs
+node scripts/material-to-teoria-python.mjs
 ```
 
-Eso regenera `app/lib/teoria/temarios/java.ts` a partir de `material/java/**/teoria/*.java`.
+Regeneran `app/lib/teoria/temarios/{java,cpp,python}.ts` desde `material/<lang>/**/teoria`.

@@ -1,11 +1,8 @@
 import Link from "next/link";
 import { SiteBand } from "../../../components/SiteBand";
-import type {
-  MaterialArchivo,
-  MaterialPaquete,
-} from "../../../lib/teoria/materialJava";
+import type { MaterialArchivo, MaterialPaquete } from "../../../lib/teoria/material";
+import { contarPacks } from "../../../lib/teoria/material";
 import {
-  contarPacks,
   etiquetaTeoriaLegible,
   partesNombreMaterial,
 } from "../../../lib/teoria/materialJava";
@@ -14,6 +11,7 @@ import { MaterialDescargaPacks } from "./MaterialDescargaPacks";
 
 type Props = {
   paquete: MaterialPaquete;
+  asignaturaSlug: string;
   temaTitulo: string;
   contextoUnidad?: string;
   /** Índice de la primera franja de este bloque (p. ej. 1 si la intro del apunte es 0). */
@@ -21,7 +19,7 @@ type Props = {
 };
 
 function idTeoria(archivo: MaterialArchivo): string {
-  const base = archivo.rel.replace(/\.java$/i, "").toLowerCase();
+  const base = archivo.rel.replace(/\.[^.]+$/i, "").toLowerCase();
   return `material-teoria-${base.replace(/[^a-z0-9]+/g, "-")}`;
 }
 
@@ -48,6 +46,7 @@ function esOscura(indice: number, total: number): boolean {
  */
 export function TemaMaterial({
   paquete,
+  asignaturaSlug,
   temaTitulo,
   contextoUnidad,
   bandOffset = 0,
@@ -136,6 +135,7 @@ export function TemaMaterial({
         Descarga
       </h2>
       <MaterialDescargaPacks
+        asignaturaSlug={asignaturaSlug}
         temaSlug={paquete.temaSlug}
         temaTitulo={temaTitulo}
         contextoUnidad={contextoUnidad}

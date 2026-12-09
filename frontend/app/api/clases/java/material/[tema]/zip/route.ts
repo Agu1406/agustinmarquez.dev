@@ -3,22 +3,23 @@ import {
   getMaterialPaquete,
   listarArchivosPorPacks,
   parsePacksQuery,
-  tieneMaterialJava,
-} from "../../../../../../lib/teoria/materialJava";
+  tieneMaterial,
+} from "../../../../../../lib/teoria/material";
 import { buildZipStore } from "../../../../../../lib/zipStore";
 
 type Ctx = { params: Promise<{ tema: string }> };
 
+/** Ruta legacy Java; misma lógica que `/api/clases/[asignatura]/material/...`. */
 export async function GET(req: Request, ctx: Ctx) {
   const { tema } = await ctx.params;
-  if (!tieneMaterialJava(tema)) {
+  if (!tieneMaterial("java", tema)) {
     return NextResponse.json(
       { error: "Tema sin material de aula" },
       { status: 404 },
     );
   }
 
-  const paquete = getMaterialPaquete(tema);
+  const paquete = getMaterialPaquete("java", tema);
   if (!paquete) {
     return NextResponse.json(
       { error: "Material no encontrado" },
@@ -29,7 +30,10 @@ export async function GET(req: Request, ctx: Ctx) {
   const packs = parsePacksQuery(new URL(req.url).searchParams.get("packs"));
   if (packs.length === 0) {
     return NextResponse.json(
-      { error: "Indica packs en la query (teoria,pendientes,resueltos,practicas)" },
+      {
+        error:
+          "Indica packs en la query (teoria,pendientes,resueltos,practicas)",
+      },
       { status: 400 },
     );
   }

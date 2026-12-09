@@ -1,6 +1,7 @@
-import type { MaterialPackId } from "../../../lib/teoria/materialJava";
+import type { MaterialPackId } from "../../../lib/teoria/material";
 
 type Props = {
+  asignaturaSlug: string;
   temaSlug: string;
   temaTitulo: string;
   /** P. ej. «UT1 · Elementos de un programa». */
@@ -20,6 +21,7 @@ type BotonPack = {
  * Sin wrapper extra: hijos directos del panel (como el índice del hub).
  */
 export function MaterialDescargaPacks({
+  asignaturaSlug,
   temaSlug,
   temaTitulo,
   conteos,
@@ -71,7 +73,7 @@ export function MaterialDescargaPacks({
           <li key={boton.id}>
             <a
               className="s-btn"
-              href={`/api/clases/java/material/${temaSlug}/zip?packs=${boton.packs}`}
+              href={`/api/clases/${asignaturaSlug}/material/${temaSlug}/zip?packs=${boton.packs}`}
               download
             >
               {boton.etiqueta} ({boton.cantidad})

@@ -12,6 +12,11 @@ import {
   MONACO_FONT_MIN,
   MONACO_FONT_STEP,
 } from "./monacoFontSize";
+import {
+  mimeFromLang,
+  monacoLangFromNombre,
+  type MonacoLang,
+} from "./monacoLang";
 
 type MonacoStandalone = Parameters<OnMount>[0];
 
@@ -29,6 +34,8 @@ type Props = {
   readOnly?: boolean;
   /** Segunda fuente (resuelto); toggle en la barra. */
   alternativa?: Alternativa;
+  /** Si no se pasa, se deduce del nombre del fichero. */
+  language?: MonacoLang;
 };
 
 const PAD_Y = 24;
@@ -134,7 +141,7 @@ function IconoRestaurar() {
 }
 
 /**
- * Monaco Java incrustado. Barra inferior tipo VS Code; fold; restaurar; zoom.
+ * Monaco incrustado (Java / C++ / Python). Barra inferior; fold; restaurar; zoom.
  * Con `alternativa`, un botón cicla pendiente ↔ solución con borradores separados.
  */
 export function JavaMonacoVista({
@@ -142,7 +149,9 @@ export function JavaMonacoVista({
   codigo,
   readOnly = true,
   alternativa,
+  language: languageProp,
 }: Props) {
+  const language = languageProp ?? monacoLangFromNombre(nombre);
   const [vista, setVista] = useState<"base" | "alternativa">("base");
   const [borradorBase, setBorradorBase] = useState(codigo);
   const [borradorAlt, setBorradorAlt] = useState(alternativa?.codigo ?? "");
@@ -285,7 +294,10 @@ export function JavaMonacoVista({
   }, [texto]);
 
   const descargar = useCallback(() => {
-    const blob = new Blob([texto], { type: "text/x-java;charset=utf-8" });
+    const langActivo = monacoLangFromNombre(nombreActivo);
+    const blob = new Blob([texto], {
+      type: mimeFromLang(langActivo),
+    });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -335,8 +347,8 @@ export function JavaMonacoVista({
         >
           <Editor
             height={alturaCss}
-            defaultLanguage="java"
-            language="java"
+            defaultLanguage={language}
+            language={language}
             theme="vs-dark"
             value={texto}
             onMount={onMount}

@@ -4,26 +4,33 @@ import { PageIntro } from "../../../../components/PageIntro";
 import { SiteAviso } from "../../../../components/SiteAviso";
 import { getClase } from "../../../../lib/clases";
 import { buildPageMetadata } from "../../../../lib/seo";
-import { JavaMonacoEditor } from "../../components/JavaMonacoEditor";
+import { PracticaMonacoEditor } from "../../components/PracticaMonacoEditor";
+import { extensionLabel, monacoLangFromAsignatura } from "../../components/monacoLang";
 
 type Props = { params: Promise<{ asignatura: string }> };
 
-/** MVP: solo Java. */
-const SLUG_PRACTICA = "java";
+const SLUGS_PRACTICA = ["java", "cpp", "python"] as const;
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [{ asignatura: SLUG_PRACTICA }];
+  return SLUGS_PRACTICA.map((asignatura) => ({ asignatura }));
+}
+
+function esSlugPractica(
+  slug: string,
+): slug is (typeof SLUGS_PRACTICA)[number] {
+  return (SLUGS_PRACTICA as readonly string[]).includes(slug);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { asignatura } = await params;
   const clase = getClase(asignatura);
-  if (!clase || asignatura !== SLUG_PRACTICA) return {};
+  if (!clase || !esSlugPractica(asignatura)) return {};
+  const ext = extensionLabel(monacoLangFromAsignatura(asignatura));
   return buildPageMetadata({
     title: `Practicar ${clase.nombre} en el editor`,
-    description: `Escribe Java en el navegador (resaltado de sintaxis). Copia o descarga el archivo para probarlo en tu entorno.`,
+    description: `Escribe ${clase.nombre} en el navegador (resaltado de sintaxis). Copia o descarga el archivo ${ext} para probarlo en tu entorno.`,
     path: `/clases/${asignatura}/practica`,
   });
 }
@@ -31,7 +38,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PracticaPage({ params }: Props) {
   const { asignatura: slug } = await params;
   const clase = getClase(slug);
-  if (!clase || slug !== SLUG_PRACTICA) notFound();
+  if (!clase || !esSlugPractica(slug)) notFound();
+
+  const lang = monacoLangFromAsignatura(slug);
+  const ext = extensionLabel(lang);
+  const langLabel =
+    lang === "cpp" ? "C++" : lang === "python" ? "Python" : "Java";
 
   return (
     <div className="flex flex-col gap-10">
@@ -45,7 +57,7 @@ export default async function PracticaPage({ params }: Props) {
         leads={[
           <>
             Escribe en el navegador, copia o descarga el{" "}
-            <span className="s-mono text-base">.java</span> y pruébalo en tu IDE
+            <span className="s-mono text-base">{ext}</span> y pruébalo en tu IDE
             o en clase. Aquí no se compila ni se ejecuta el código.
           </>,
         ]}
@@ -57,9 +69,9 @@ export default async function PracticaPage({ params }: Props) {
         title="Qué hace este editor"
       >
         <p>
-          Tiene resaltado de sintaxis Java (colores, números de línea). No marca
-          errores de compilación, no formatea ni refactoriza: no es el Java
-          completo de VS Code. Para ejecutar, usa tu entorno local.
+          Tiene resaltado de sintaxis {langLabel} (colores, números de línea). No
+          marca errores de compilación, no formatea ni refactoriza. Para
+          ejecutar, usa tu entorno local.
         </p>
       </SiteAviso>
 
@@ -71,7 +83,7 @@ export default async function PracticaPage({ params }: Props) {
           Editor
         </h2>
         <div className="mt-4">
-          <JavaMonacoEditor />
+          <PracticaMonacoEditor asignaturaSlug={slug} />
         </div>
       </section>
     </div>

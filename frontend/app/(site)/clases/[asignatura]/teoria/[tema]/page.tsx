@@ -162,6 +162,7 @@ export default async function TeoriaTemaPage({ params }: Props) {
         {material ? (
           <TemaMaterial
             paquete={material}
+            asignaturaSlug={slug}
             temaTitulo={tema.titulo}
             contextoUnidad={tema.unidad}
             bandOffset={1}

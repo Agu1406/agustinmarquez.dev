@@ -1,6 +1,7 @@
 "use client";
 
 import { JavaMonacoVista } from "./JavaMonacoVista";
+import { monacoLangFromNombre } from "./monacoLang";
 
 type Props = {
   nombre: string;
@@ -9,7 +10,7 @@ type Props = {
   resuelto?: { nombre: string; codigo: string };
 };
 
-/** Código .java del material con Monaco (editable + restaurar / copiar / descargar). */
+/** Código del material con Monaco (editable + restaurar / copiar / descargar). */
 export function MaterialCodigo({ nombre, codigo, resuelto }: Props) {
   return (
     <figure
@@ -19,6 +20,7 @@ export function MaterialCodigo({ nombre, codigo, resuelto }: Props) {
       <JavaMonacoVista
         nombre={nombre}
         codigo={codigo}
+        language={monacoLangFromNombre(nombre)}
         readOnly={false}
         alternativa={
           resuelto
