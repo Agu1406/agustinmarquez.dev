@@ -38,9 +38,27 @@ export type TeoriaTema = {
   bloques: readonly TeoriaBloque[];
 };
 
+/** Resultado de aprendizaje (o ítem de alcance) por evaluación. */
+export type TeoriaRaItem = {
+  codigo: string;
+  titulo: string;
+  cubre: string;
+};
+
+/** Copy de una evaluación (EV1–EV3) cuando el temario va partido así. */
+export type TeoriaEvaluacionMeta = {
+  titulo: string;
+  resumen: string;
+  ras: readonly TeoriaRaItem[];
+};
+
 export type TeoriaTemario = {
   slug: string;
   titulo: string;
   descripcion: string;
+  /** Si existe, la ficha usa mapa EV + Para quién + consulta (layout flagship). */
+  evaluaciones?: Partial<Record<TeoriaEvaluacion, TeoriaEvaluacionMeta>>;
+  /** Lead corto bajo «Qué cubre el temario» (opcional). */
+  alcanceLead?: string;
   temas: readonly TeoriaTema[];
 };

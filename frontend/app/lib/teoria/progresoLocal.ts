@@ -1,6 +1,11 @@
-/** Progreso del temario Java solo en el dispositivo (localStorage). */
+/** Progreso del temario por asignatura solo en el dispositivo (localStorage). */
 
-export const PROGRESO_JAVA_KEY = "agustinmarquez.dev:java-progreso:v1";
+export function progresoStorageKey(asignaturaSlug: string): string {
+  return `agustinmarquez.dev:${asignaturaSlug}-progreso:v1`;
+}
+
+/** @deprecated Usa progresoStorageKey("java"); se mantiene por copy en /cookies. */
+export const PROGRESO_JAVA_KEY = progresoStorageKey("java");
 
 export type ProgresoEstado = "unset" | "learning" | "done";
 
@@ -9,13 +14,15 @@ export type ProgresoMapa = Record<string, Exclude<ProgresoEstado, "unset">>;
 const ESTADOS_GUARDABLES = new Set<string>(["learning", "done"]);
 
 function puedeUsarStorage(): boolean {
-  return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
+  return (
+    typeof window !== "undefined" && typeof window.localStorage !== "undefined"
+  );
 }
 
-export function leerProgreso(): ProgresoMapa {
+export function leerProgreso(asignaturaSlug: string): ProgresoMapa {
   if (!puedeUsarStorage()) return {};
   try {
-    const raw = window.localStorage.getItem(PROGRESO_JAVA_KEY);
+    const raw = window.localStorage.getItem(progresoStorageKey(asignaturaSlug));
     if (!raw) return {};
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
@@ -33,14 +40,18 @@ export function leerProgreso(): ProgresoMapa {
   }
 }
 
-export function escribirProgreso(mapa: ProgresoMapa): void {
+export function escribirProgreso(
+  asignaturaSlug: string,
+  mapa: ProgresoMapa,
+): void {
   if (!puedeUsarStorage()) return;
+  const key = progresoStorageKey(asignaturaSlug);
   try {
     if (Object.keys(mapa).length === 0) {
-      window.localStorage.removeItem(PROGRESO_JAVA_KEY);
+      window.localStorage.removeItem(key);
       return;
     }
-    window.localStorage.setItem(PROGRESO_JAVA_KEY, JSON.stringify(mapa));
+    window.localStorage.setItem(key, JSON.stringify(mapa));
   } catch {
     /* cuota / modo privado */
   }

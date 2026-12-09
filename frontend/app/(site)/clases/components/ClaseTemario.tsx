@@ -3,10 +3,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SiteBand } from "../../../components/SiteBand";
-import { JAVA_EVALUACIONES } from "../../../lib/teoria/javaEvaluaciones";
 import { contarProgreso } from "../../../lib/teoria/progresoLocal";
-import type { TeoriaEvaluacion, TeoriaTema } from "../../../lib/teoria/types";
-import { JavaTemarioFiltro } from "./JavaTemarioFiltro";
+import type {
+  TeoriaEvaluacion,
+  TeoriaEvaluacionMeta,
+  TeoriaTema,
+} from "../../../lib/teoria/types";
+import { ClaseTemarioFiltro } from "./ClaseTemarioFiltro";
 import { ProgresoMarcaIcono } from "./ProgresoMarca";
 import { TemarioMapaNodos } from "./TemarioMapaNodos";
 import { useProgresoTemario } from "./useProgresoTemario";
@@ -25,8 +28,11 @@ type Grupo = {
 
 type Props = {
   slug: string;
+  nombre: string;
   mapaEv: readonly MapaBloque[];
   grupos: readonly Grupo[];
+  evaluaciones: Partial<Record<TeoriaEvaluacion, TeoriaEvaluacionMeta>>;
+  alcanceLead?: string;
 };
 
 function parseEv(raw: string | null): TeoriaEvaluacion | null {
@@ -45,9 +51,17 @@ function etiquetaUt(grupo: Grupo): string {
 /**
  * Alcance (franja clara) + Temas diagrama de nodos (franja oscura).
  */
-export function JavaTemario({ slug, mapaEv, grupos }: Props) {
+export function ClaseTemario({
+  slug,
+  nombre,
+  mapaEv,
+  grupos,
+  evaluaciones,
+  alcanceLead,
+}: Props) {
   const [ev, setEv] = useState<TeoriaEvaluacion>("EV1");
-  const { mapa, estadoDe, ciclar, borrarTodo, listo } = useProgresoTemario();
+  const { mapa, estadoDe, ciclar, borrarTodo, listo } =
+    useProgresoTemario(slug);
 
   useEffect(() => {
     const fromQuery = parseEv(
@@ -73,39 +87,44 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
   function verTemas(next: TeoriaEvaluacion) {
     seleccionar(next);
     document
-      .getElementById("temas-java")
+      .getElementById(`temas-${slug}`)
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   const gruposEv = grupos.filter((g) => g.temas[0]?.evaluacion === ev);
   const slugsEv = gruposEv.flatMap((g) => g.temas.map((t) => t.slug));
   const resumen = contarProgreso(slugsEv, mapa);
+  const lead =
+    alcanceLead ??
+    `Temario de ${nombre} en evaluaciones. Abajo, un resumen de cada bloque y cuánto material hay publicado.`;
 
   return (
     <>
       <SiteBand
-        id="temario-java"
-        labelledBy="titulo-alcance-java"
+        id={`temario-${slug}`}
+        labelledBy={`titulo-alcance-${slug}`}
         className="scroll-mt-16"
       >
-        <div id="alcance-java">
-          <h2 id="titulo-alcance-java" className="s-band-heading">
+        <div id={`alcance-${slug}`}>
+          <h2 id={`titulo-alcance-${slug}`} className="s-band-heading">
             Qué cubre el temario
           </h2>
           <p className="s-muted mx-auto mt-3 max-w-xl text-center text-base leading-relaxed">
-            Módulo Programación (LOE 0485), en tres evaluaciones (EV1–EV3) y
-            resultados de aprendizaje RA1–RA9. Abajo, un resumen de cada bloque
-            y cuánto material hay publicado.
+            {lead}
           </p>
-          <ol className="s-proceso-list s-java-alcance-list mt-6">
+          <ol className="s-proceso-list s-clase-temario-alcance-list mt-6">
             {mapaEv.map((bloque) => {
-              const meta = JAVA_EVALUACIONES[bloque.ev];
+              const meta = evaluaciones[bloque.ev];
+              if (!meta) return null;
               return (
                 <li
                   key={bloque.ev}
-                  className="s-proceso-step s-java-alcance-ev"
+                  className="s-proceso-step s-clase-temario-alcance-ev"
                 >
-                  <span className="s-java-alcance-ev-index" aria-hidden="true">
+                  <span
+                    className="s-clase-temario-alcance-ev-index"
+                    aria-hidden="true"
+                  >
                     {bloque.ev}
                   </span>
                   <div className="s-proceso-step-body">
@@ -151,15 +170,12 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
 
       <SiteBand
         dark
-        id="temas-java"
-        labelledBy="titulo-temas-java"
+        id={`temas-${slug}`}
+        labelledBy={`titulo-temas-${slug}`}
         className="scroll-mt-16"
       >
-        <h2
-          id="titulo-temas-java"
-          className="s-band-heading"
-        >
-          Temario Java: unidades y apuntes
+        <h2 id={`titulo-temas-${slug}`} className="s-band-heading">
+          Temario {nombre}: unidades y apuntes
         </h2>
         <p className="s-muted mx-auto mt-3 max-w-xl text-center text-base leading-relaxed">
           Elige la evaluación. Cada caja es un tema: el título abre el apunte y
@@ -175,7 +191,7 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
             onClick={() => {
               if (
                 window.confirm(
-                  "¿Borrar todo el progreso del temario Java en este dispositivo?",
+                  `¿Borrar todo el progreso del temario ${nombre} en este dispositivo?`,
                 )
               ) {
                 borrarTodo();
@@ -188,32 +204,36 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
         </p>
 
         <div
-          className="s-java-progreso-leyenda mt-5"
+          className="s-clase-temario-progreso-leyenda mt-5"
           aria-label="Leyenda del progreso"
         >
-          <ul className="s-java-progreso-leyenda-list">
-            <li className="s-java-diagrama-nodo s-java-diagrama-nodo--unset s-java-leyenda-muestra">
-              <div className="s-java-diagrama-nodo-head">
-                <span className="s-java-diagrama-nodo-head-meta">
-                  <span className="s-java-diagrama-nodo-estado">Pendiente</span>
+          <ul className="s-clase-temario-progreso-leyenda-list">
+            <li className="s-clase-temario-diagrama-nodo s-clase-temario-diagrama-nodo--unset s-clase-temario-leyenda-muestra">
+              <div className="s-clase-temario-diagrama-nodo-head">
+                <span className="s-clase-temario-diagrama-nodo-head-meta">
+                  <span className="s-clase-temario-diagrama-nodo-estado">
+                    Pendiente
+                  </span>
                 </span>
                 <ProgresoMarcaIcono estado="unset" />
               </div>
             </li>
-            <li className="s-java-diagrama-nodo s-java-diagrama-nodo--learning s-java-leyenda-muestra">
-              <div className="s-java-diagrama-nodo-head">
-                <span className="s-java-diagrama-nodo-head-meta">
-                  <span className="s-java-diagrama-nodo-estado">
+            <li className="s-clase-temario-diagrama-nodo s-clase-temario-diagrama-nodo--learning s-clase-temario-leyenda-muestra">
+              <div className="s-clase-temario-diagrama-nodo-head">
+                <span className="s-clase-temario-diagrama-nodo-head-meta">
+                  <span className="s-clase-temario-diagrama-nodo-estado">
                     En progreso
                   </span>
                 </span>
                 <ProgresoMarcaIcono estado="learning" />
               </div>
             </li>
-            <li className="s-java-diagrama-nodo s-java-diagrama-nodo--done s-java-leyenda-muestra">
-              <div className="s-java-diagrama-nodo-head">
-                <span className="s-java-diagrama-nodo-head-meta">
-                  <span className="s-java-diagrama-nodo-estado">Completado</span>
+            <li className="s-clase-temario-diagrama-nodo s-clase-temario-diagrama-nodo--done s-clase-temario-leyenda-muestra">
+              <div className="s-clase-temario-diagrama-nodo-head">
+                <span className="s-clase-temario-diagrama-nodo-head-meta">
+                  <span className="s-clase-temario-diagrama-nodo-estado">
+                    Completado
+                  </span>
                 </span>
                 <ProgresoMarcaIcono estado="done" />
               </div>
@@ -224,9 +244,9 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
           </p>
         </div>
 
-        <div className="s-java-progreso-resumen mt-6">
+        <div className="s-clase-temario-progreso-resumen mt-6">
           <p
-            className="s-java-progreso-resumen-conteo s-muted s-mono text-sm tracking-wider"
+            className="s-clase-temario-progreso-resumen-conteo s-muted s-mono text-sm tracking-wider"
             aria-live="polite"
           >
             {listo
@@ -236,15 +256,15 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
         </div>
 
         <div className="mt-4">
-          <JavaTemarioFiltro value={ev} onChange={seleccionar}>
+          <ClaseTemarioFiltro value={ev} onChange={seleccionar}>
             {gruposEv.length === 0 ? (
               <p className="s-muted text-base">Sin temas en esta evaluación.</p>
             ) : (
-              <div className="s-java-diagrama flex flex-col gap-10">
+              <div className="s-clase-temario-diagrama flex flex-col gap-10">
                 {gruposEv.map((grupo) => (
                   <section
                     key={grupo.titulo}
-                    className="s-java-diagrama-grupo"
+                    className="s-clase-temario-diagrama-grupo"
                     aria-label={grupo.titulo}
                   >
                     <h3 className="s-muted s-mono text-sm uppercase tracking-wider">
@@ -260,7 +280,7 @@ export function JavaTemario({ slug, mapaEv, grupos }: Props) {
                 ))}
               </div>
             )}
-          </JavaTemarioFiltro>
+          </ClaseTemarioFiltro>
         </div>
       </SiteBand>
     </>

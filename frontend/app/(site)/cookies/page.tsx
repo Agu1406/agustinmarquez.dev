@@ -82,10 +82,10 @@ export default function Cookies() {
         </Link>{" "}
         puedes marcar cada tema como pendiente, en progreso o completado. Ese
         progreso se guarda solo en tu navegador con{" "}
-        <code>localStorage</code> (clave <code>{PROGRESO_JAVA_KEY}</code>). No
-        es una cookie HTTP, no se envía al servidor y no se usa para analítica
-        ni publicidad. Sirve para que el camino del temario recuerde lo que ya
-        marcaste en este dispositivo.
+        <code>localStorage</code> (clave por asignatura, p. ej.{" "}
+        <code>{PROGRESO_JAVA_KEY}</code>). No es una cookie HTTP, no se envía al
+        servidor y no se usa para analítica ni publicidad. Sirve para que el
+        camino del temario recuerde lo que ya marcaste en este dispositivo.
       </p>
       <p>
         Puedes borrarlo con el enlace «Borrar progreso de este dispositivo» en

@@ -30,7 +30,7 @@ export function TemarioMapaNodos({
   onCiclar,
 }: Props) {
   return (
-    <ol className="s-java-diagrama-fila">
+    <ol className="s-clase-temario-diagrama-fila">
       {temas.map((tema) => {
         const estado = estadoDe(tema.slug);
         const href = `/clases/${slugAsignatura}/teoria/${tema.slug}`;
@@ -39,14 +39,14 @@ export function TemarioMapaNodos({
         return (
           <li
             key={tema.slug}
-            className={`s-java-diagrama-nodo s-java-diagrama-nodo--${estado}`}
+            className={`s-clase-temario-diagrama-nodo s-clase-temario-diagrama-nodo--${estado}`}
           >
-            <div className="s-java-diagrama-nodo-head">
-              <span className="s-java-diagrama-nodo-head-meta">
-                <span className="s-mono s-java-diagrama-nodo-orden">
+            <div className="s-clase-temario-diagrama-nodo-head">
+              <span className="s-clase-temario-diagrama-nodo-head-meta">
+                <span className="s-mono s-clase-temario-diagrama-nodo-orden">
                   {orden}
                 </span>
-                <span className="s-java-diagrama-nodo-estado" aria-hidden>
+                <span className="s-clase-temario-diagrama-nodo-estado" aria-hidden>
                   {labelEstado(estado)}
                 </span>
               </span>
@@ -58,10 +58,10 @@ export function TemarioMapaNodos({
             </div>
             <Link
               href={href}
-              className="s-java-diagrama-nodo-link"
+              className="s-clase-temario-diagrama-nodo-link"
               title={tema.titulo}
             >
-              <span className="s-java-diagrama-nodo-title">{etiqueta}</span>
+              <span className="s-clase-temario-diagrama-nodo-title">{etiqueta}</span>
             </Link>
           </li>
         );

@@ -17,7 +17,7 @@ import {
 } from "../../../../../lib/seo";
 import { getBanco } from "../../../../../lib/tests/bancos";
 import { allTemaParams, getTemario, getTema } from "../../../../../lib/teoria";
-import { getMaterialPaquete } from "../../../../../lib/teoria/materialJava";
+import { getMaterialPaquete } from "../../../../../lib/teoria/material";
 import type { TeoriaEvaluacion, TeoriaTema } from "../../../../../lib/teoria/types";
 
 type Props = { params: Promise<{ asignatura: string; tema: string }> };
@@ -32,14 +32,14 @@ function resumenUnaLinea(resumen: string): string {
   return resumen.replace(/\s+/g, " ").trim();
 }
 
-/** Lead visible: objetivo + entidad materia (sin duplicar el H2 Material). */
+/** Lead visible: objetivo + entidad materia. */
 function leadTema(
   tema: TeoriaTema,
   claseNombre: string,
-  esJava: boolean,
+  flagship: boolean,
 ): string {
   const objetivo = resumenUnaLinea(tema.resumen).replace(/\.$/, "");
-  if (!esJava) return `${objetivo}.`;
+  if (!flagship) return `${objetivo}.`;
   const curso =
     tema.evaluacion && tema.unidad
       ? `${tema.evaluacion}, ${tema.unidad}`
@@ -72,11 +72,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-/** Roadmap Java con EV del tema (EV1 sin query). */
-function hrefTemarioJava(evaluacion?: TeoriaEvaluacion): string {
+/** Roadmap con EV del tema (EV1 sin query). */
+function hrefTemarioMapa(
+  slug: string,
+  evaluacion?: TeoriaEvaluacion,
+): string {
   const query =
     evaluacion && evaluacion !== "EV1" ? `?ev=${evaluacion}` : "";
-  return `/clases/java${query}#temas-java`;
+  return `/clases/${slug}${query}#temas-${slug}`;
 }
 
 export default async function TeoriaTemaPage({ params }: Props) {
@@ -93,10 +96,12 @@ export default async function TeoriaTemaPage({ params }: Props) {
     indice >= 0 && indice < ordenados.length - 1 ? ordenados[indice + 1] : null;
 
   const hayTest = getBanco(slug).length > 0;
-  const esJava = slug === "java";
-  const hrefTemario = esJava ? hrefTemarioJava(tema.evaluacion) : null;
-  const hrefApuntes = hrefTemario ?? `/clases/${slug}/teoria`;
-  const material = esJava ? getMaterialPaquete(tema.slug) : null;
+  const flagship = Boolean(temario.evaluaciones);
+  const hrefTemario = flagship
+    ? hrefTemarioMapa(slug, tema.evaluacion)
+    : null;
+  const hrefApuntes = hrefTemario ?? `/clases/${slug}`;
+  const material = getMaterialPaquete(slug, tema.slug);
   const pathTema = `/clases/${slug}/teoria/${temaSlug}`;
   const descriptionSeo = teoriaTemaSeoDescription(tema.resumen, clase.nombre);
 
@@ -130,9 +135,9 @@ export default async function TeoriaTemaPage({ params }: Props) {
               titleId="titulo-tema-apunte"
               eyebrow={eyebrowTema(tema)}
               title={tema.titulo}
-              leads={[leadTema(tema, clase.nombre, esJava)]}
+              leads={[leadTema(tema, clase.nombre, flagship)]}
             />
-            {esJava ? (
+            {flagship ? (
               <div className="s-tema-acciones mt-4">
                 {material ? (
                   <a href="#material" className="s-btn">
@@ -145,6 +150,7 @@ export default async function TeoriaTemaPage({ params }: Props) {
                   </Link>
                 ) : null}
                 <ProgresoTemaEfecto
+                  asignaturaSlug={slug}
                   temaSlug={tema.slug}
                   temaTitulo={tema.titulo}
                 />

@@ -14,7 +14,7 @@ export type ProcesoPaso = {
 type Props = {
   items: readonly ProcesoPaso[];
   olClassName?: string;
-  /** Título del paso: `p` (proceso/home) o `h3` (servicios / JavaAcciones). */
+  /** Título del paso: `p` (proceso/home) o `h3` (servicios). */
   titleAs?: "p" | "h3";
   /** Si el párrafo `text` lleva `s-muted` (default true; /proceso lo desactiva). */
   mutedText?: boolean;

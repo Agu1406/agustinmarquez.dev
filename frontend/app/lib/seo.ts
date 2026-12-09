@@ -44,8 +44,13 @@ export const SEO_INTENTIONS = {
   java: {
     path: "/clases/java",
     primary: "Clases particulares de Java online en Madrid",
-    secondary: ["clases de Java Madrid", "Java DAM DAW universitario"] as const,
-    notPrimary: ["multi-ciudad stuffing"] as const,
+    secondary: [
+      "profesor de java",
+      "profesor de programación particular online",
+      "tests y modo examen Java",
+      "Java DAM DAW universitario",
+    ] as const,
+    notPrimary: ["multi-ciudad stuffing", "certificación Oracle como oferta"] as const,
   },
   reservar: {
     path: "/clases/reservar",

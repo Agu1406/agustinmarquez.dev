@@ -14,11 +14,11 @@ type Props = {
 /**
  * Chips EV1 | EV2 | EV3 (una evaluación visible). Sin JS se ve EV1 por CSS.
  */
-export function JavaTemarioFiltro({ value, onChange, children }: Props) {
+export function ClaseTemarioFiltro({ value, onChange, children }: Props) {
   return (
-    <div className="s-java-temario" data-filtro={value.toLowerCase()}>
+    <div className="s-clase-temario" data-filtro={value.toLowerCase()}>
       <div
-        className="s-java-filtro"
+        className="s-clase-temario-filtro"
         role="group"
         aria-label="Elegir evaluación del temario"
       >
@@ -28,7 +28,7 @@ export function JavaTemarioFiltro({ value, onChange, children }: Props) {
             <button
               key={opcion}
               type="button"
-              className="s-java-filtro-chip"
+              className="s-clase-temario-filtro-chip"
               aria-pressed={pressed}
               onClick={() => {
                 startTransition(() => onChange(opcion));
@@ -39,7 +39,7 @@ export function JavaTemarioFiltro({ value, onChange, children }: Props) {
           );
         })}
       </div>
-      <div className="s-java-temario-grupos mt-8">{children}</div>
+      <div className="s-clase-temario-grupos mt-8">{children}</div>
     </div>
   );
 }

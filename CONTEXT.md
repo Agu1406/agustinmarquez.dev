@@ -68,7 +68,7 @@ Código espejo: `SEO_INTENTIONS` en `frontend/app/lib/seo.ts`. Herramientas: sol
 |-----|-------------------|----------------|-------------|
 | `/` | Desarrollo web para negocios en Madrid | Sitios locales Madrid/Las Rozas; enlace a clases | «Desarrollo de software en Madrid» |
 | `/clases` | Clases de programación online en Madrid | Particulares GS/uni/TFG; online España | Doorways por barrio |
-| `/clases/java` | Clases particulares de Java online en Madrid | Java DAM/DAW/uni; apuntes/tests | Stuffing multi-ciudad |
+| `/clases/java` | Clases particulares de Java online en Madrid | Profesor Java/programación; tests y modo examen; DAM/DAW/uni | Stuffing multi-ciudad; cert. Oracle como oferta |
 | `/clases/c` | (secundaria con teoría) misma plantilla `claseSeoTitle` | Cuando el temario aporte SERP | Priorizar antes que Java |
 | `/clases/{otra}` | Catálogo + ficha corta | Reserva | Apuesta SEO sin temario/test |
 | `/clases/reservar` | Reservar clase de programación online en Madrid | Conversión Cal | Keywords de materia (van en ficha) |

@@ -41,7 +41,7 @@ export function TemarioLateral({
   temas: TeoriaTema[];
   actual: string;
   hayTest: boolean;
-  /** Enlace al roadmap (Java `#temas-java`). */
+  /** Enlace al roadmap (`#temas-{slug}`). */
   hrefMapa?: string;
 }) {
   const grupos = gruposPorUnidad(temas);

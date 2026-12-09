@@ -19,7 +19,7 @@ function IconoMarca({ estado }: { estado: ProgresoEstado }) {
   if (estado === "done") {
     return (
       <svg
-        className="s-java-marca-icon"
+        className="s-clase-temario-marca-icon"
         width={18}
         height={18}
         viewBox="0 0 18 18"
@@ -36,9 +36,9 @@ function IconoMarca({ estado }: { estado: ProgresoEstado }) {
     );
   }
   if (estado === "learning") {
-    return <span className="s-java-marca-dot" aria-hidden />;
+    return <span className="s-clase-temario-marca-dot" aria-hidden />;
   }
-  return <span className="s-java-marca-ring" aria-hidden />;
+  return <span className="s-clase-temario-marca-ring" aria-hidden />;
 }
 
 /**
@@ -54,9 +54,9 @@ export function ProgresoMarca({
     <button
       type="button"
       className={[
-        "s-java-marca",
-        `s-java-marca--${estado}`,
-        conEtiqueta ? "s-java-marca--etiqueta" : null,
+        "s-clase-temario-marca",
+        `s-clase-temario-marca--${estado}`,
+        conEtiqueta ? "s-clase-temario-marca--etiqueta" : null,
       ]
         .filter(Boolean)
         .join(" ")}
@@ -70,7 +70,7 @@ export function ProgresoMarca({
     >
       <IconoMarca estado={estado} />
       {conEtiqueta ? (
-        <span className="s-java-marca-texto">{labelEstado(estado)}</span>
+        <span className="s-clase-temario-marca-texto">{labelEstado(estado)}</span>
       ) : (
         <span className="sr-only">{labelEstado(estado)}</span>
       )}
@@ -82,7 +82,7 @@ export function ProgresoMarca({
 export function ProgresoMarcaIcono({ estado }: { estado: ProgresoEstado }) {
   return (
     <span
-      className={`s-java-marca s-java-marca--leyenda s-java-marca--${estado}`}
+      className={`s-clase-temario-marca s-clase-temario-marca--leyenda s-clase-temario-marca--${estado}`}
       aria-hidden
     >
       <IconoMarca estado={estado} />
