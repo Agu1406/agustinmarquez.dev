@@ -18,6 +18,10 @@ type Props = {
 
 /**
  * Bloque de reserva compartido: ventana «Cómo reservar» + días + calendario.
+ *
+ * @author Agu1406
+ * @since 04/12/2026
+ * @version 1.0.0
  */
 export function FichaReserva({
   clase,

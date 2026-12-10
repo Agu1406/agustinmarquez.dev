@@ -19,6 +19,10 @@ type BotonPack = {
 /**
  * Lead + botones de packs (teoría / ejercicios / prácticas).
  * Sin wrapper extra: hijos directos del panel (como el índice del hub).
+ *
+ * @author Agu1406
+ * @since 06/12/2026
+ * @version 1.0.0
  */
 export function MaterialDescargaPacks({
   asignaturaSlug,

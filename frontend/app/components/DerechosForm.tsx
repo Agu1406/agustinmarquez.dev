@@ -10,6 +10,13 @@ const RIGHTS = [
   ["portabilidad", "Portabilidad"],
 ] as const;
 
+/**
+ * Formulario mailto de solicitud de derechos (RGPD / LOPDGDD).
+ *
+ * @author Agu1406
+ * @since 31/10/2026
+ * @version 1.0.0
+ */
 export default function DerechosForm() {
   const action = `mailto:${SITE.email}?subject=${encodeURIComponent("Solicitud de derechos")}`;
 

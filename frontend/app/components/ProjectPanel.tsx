@@ -11,6 +11,10 @@ type ProjectPanelProps = {
 
 /**
  * Franja de un proyecto del portfolio: copy + captura vía HomePanel.
+ *
+ * @author Agu1406
+ * @since 29/11/2026
+ * @version 1.0.0
  */
 export function ProjectPanel({ project, index }: ProjectPanelProps) {
   /* Home C–O–C…: tras proceso clara, el 1.º proyecto es oscuro. */
@@ -28,7 +32,7 @@ export function ProjectPanel({ project, index }: ProjectPanelProps) {
       dark={dark}
       reverse={reverse}
       image={project.image}
-      className="scroll-mt-16"
+      className="scroll-mt-16 s-band--flush"
     >
       <p className="s-muted s-mono text-sm tracking-wider">
         {String(index + 1).padStart(2, "0")} · {host}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ConsultaForm } from "../components/ConsultaForm";
 import { ContactCtaRow } from "../components/ContactCtaRow";
 import { HeroDiagonal } from "../components/HeroDiagonal";
 import { HomePanel } from "../components/HomePanel";
@@ -171,6 +172,7 @@ export default function Home() {
           labelledBy="titulo-sobre"
           dark
           reverse
+          bleed
           image={HOME_SOBRE.image}
           className="scroll-mt-16"
         >
@@ -186,20 +188,87 @@ export default function Home() {
           id="contacto"
           labelledBy="titulo-contacto"
           className="scroll-mt-16"
+          maxWidth="5xl"
           data-home="panel"
         >
           <h2 id="titulo-contacto" className="s-band-heading">
             Contacto
           </h2>
-          <p className="s-muted mx-auto mt-4 max-w-xl text-center text-base leading-relaxed">
-            {LEGAL.titular}. {legalLocalidadProvincia()}. Correo, WhatsApp,
-            redes y formulario en una sola página.
+          <p className="s-muted mx-auto mt-3 max-w-xl text-center text-base leading-relaxed">
+            {LEGAL.titular}. {legalLocalidadProvincia()}.
           </p>
-          <p className="mt-6 text-center">
-            <Link href="/contacto" className="s-btn">
-              Ir a contacto
-            </Link>
-          </p>
+          <div className="s-home-contacto-split mt-8">
+            <div>
+              <ConsultaForm
+                idPrefix="home-contacto"
+                title="Escribe un mensaje"
+              />
+            </div>
+            <div className="s-home-contacto-canales">
+              <h3 className="s-muted s-mono text-sm uppercase tracking-wider">
+                Canales
+              </h3>
+              <p className="mt-3 text-base leading-relaxed">
+                {LEGAL.titular}
+                <br />
+                {legalLocalidadProvincia()}
+              </p>
+              <ul className="mt-6 flex flex-col gap-3 text-lg">
+                <li>
+                  <a href={`mailto:${SITE.email}`} className="s-link">
+                    {SITE.email}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={SITE.whatsappUrl}
+                    className="s-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WhatsApp {SITE.phoneDisplay}
+                    <span className="sr-only">
+                      {" "}
+                      (se abre en una pestaña nueva)
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={SITE.linkedin}
+                    className="s-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    LinkedIn
+                    <span className="sr-only">
+                      {" "}
+                      (se abre en una pestaña nueva)
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={SITE.github}
+                    className="s-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                    <span className="sr-only">
+                      {" "}
+                      (se abre en una pestaña nueva)
+                    </span>
+                  </a>
+                </li>
+              </ul>
+              <p className="mt-6">
+                <Link href="/contacto" className="s-link">
+                  Página de contacto completa
+                </Link>
+              </p>
+            </div>
+          </div>
         </SiteBand>
       </div>
     </HomeMotion>

@@ -13,6 +13,10 @@ type Props = {
 
 /**
  * Franja estándar de formulario: SiteBand + ConsultaForm (sin imagen).
+ *
+ * @author Agu1406
+ * @since 09/12/2026
+ * @version 1.0.0
  */
 export function ConsultaBand({
   id,

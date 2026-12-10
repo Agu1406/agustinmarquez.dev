@@ -68,6 +68,10 @@ function Chevron({ abierto }: { abierto: boolean }) {
 /**
  * Shell del temario: panel izquierdo abrible/cerrable (preferencia en localStorage).
  * Rail fixed bajo el header y recortado encima del footer.
+ *
+ * @author Agu1406
+ * @since 06/12/2026
+ * @version 1.0.0
  */
 export function TemarioRail({
   slug,

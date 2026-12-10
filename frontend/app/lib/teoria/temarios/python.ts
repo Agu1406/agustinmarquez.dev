@@ -10,6 +10,7 @@ export const temarioPython: TeoriaTemario = {
   titulo: "Python",
   descripcion: "Python 3 con paridad pedagógica al módulo de programación: fundamentos, colecciones, POO, persistencia, Flask intro y funcional. Alineado con material/python.",
   evaluaciones: PYTHON_EVALUACIONES,
+  alcanceTitulo: "Temario de Python",
   alcanceLead: "Tres evaluaciones (EV1–EV3) espejo del material de aula (RD 566/2024 como referencia). Abajo, el temario generado desde disco.",
   temas: [
     {

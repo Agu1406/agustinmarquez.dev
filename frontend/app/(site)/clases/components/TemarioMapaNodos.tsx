@@ -22,6 +22,10 @@ function tituloTarjeta(titulo: string): string {
 
 /**
  * Rejilla de nodos-tema: franja (orden + estado + marca) y título enlace.
+ *
+ * @author Agu1406
+ * @since 06/12/2026
+ * @version 1.0.0
  */
 export function TemarioMapaNodos({
   slugAsignatura,

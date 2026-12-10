@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-import { listarEsqueletoJava } from "../../../../../lib/teoria/esqueletoJava";
+import { listarEsqueleto } from "../../../../../lib/teoria/esqueletoMaterial";
 import { buildZipStore } from "../../../../../lib/zipStore";
 
 export async function GET() {
-  const entries = listarEsqueletoJava();
+  const entries = listarEsqueleto("java");
   if (!entries) {
     return NextResponse.json(
       { error: "Esqueleto Java no encontrado" },

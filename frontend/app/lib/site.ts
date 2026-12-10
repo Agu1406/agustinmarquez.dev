@@ -49,18 +49,18 @@ export const LEGAL = {
   lastUpdate: "30 de noviembre de 2026",
 } as const;
 
-/** Primer segmento de `LEGAL.domicilio` (NAP, pie, schema). */
+/**
+ * Localidad pública (NAP, pie, schema, marketing): provincia del domicilio.
+ * El municipio completo solo sale en páginas legales vía `LEGAL.domicilio`.
+ */
 export function legalLocalidad(): string {
-  return LEGAL.domicilio.split(",")[0]!.trim();
+  const parts = LEGAL.domicilio.split(",").map((part) => part.trim());
+  return parts[1] || parts[0]!;
 }
 
-/** Localidad + provincia (sin país) para pie y contacto. */
+/** Misma localidad pública (sin repetir «Madrid, Madrid»). */
 export function legalLocalidadProvincia(): string {
-  return LEGAL.domicilio
-    .split(",")
-    .map((part) => part.trim())
-    .slice(0, 2)
-    .join(", ");
+  return legalLocalidad();
 }
 
 /**
@@ -136,12 +136,12 @@ export const JAVA_PARA_QUIEN_IMAGE = {
 /** Franja Servicios (home). Dos ofertas; solo hechos CONTEXT / LEGAL. Ancla: #servicios. */
 export const HOME_SERVICIOS = {
   title: "Webs y clases",
-  lead: `Trabajo desde Madrid y Las Rozas en dos líneas: sitios para negocios locales y clases particulares de programación online.`,
+  lead: `Trabajo desde Madrid en dos líneas: sitios para negocios locales y clases particulares de programación online.`,
   items: [
     {
       icon: "webs" as const,
       name: "Sitios para negocios locales en Madrid",
-      text: "Diseño y desarrollo de webs claras en Madrid y Las Rozas, con datos legales y contacto usable. Proyectos publicados en la portada; el precio se concreta al encargar.",
+      text: "Diseño y desarrollo de webs claras en Madrid, con datos legales y contacto usable. Proyectos publicados en la portada; el precio se concreta al encargar.",
       primaryHref: `mailto:${SITE.email}`,
       primaryLabel: "¡Enviar un correo!",
       secondaryHref: SITE.whatsappUrl,

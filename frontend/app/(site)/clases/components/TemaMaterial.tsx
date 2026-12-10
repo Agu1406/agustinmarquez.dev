@@ -43,6 +43,10 @@ function esOscura(indice: number, total: number): boolean {
 
 /**
  * Hub (índice + descarga) + teoría + ejercicios + prácticas.
+ *
+ * @author Agu1406
+ * @since 06/12/2026
+ * @version 1.0.0
  */
 export function TemaMaterial({
   paquete,

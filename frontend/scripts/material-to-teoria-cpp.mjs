@@ -156,6 +156,7 @@ writeTemario({
   titulo: "C++",
   descripcion:
     "C++17 con iostream y STL: fundamentos, memoria, colecciones, POO y un cierre con herencia, persistencia, SDL y lambdas. Alineado con material/cpp.",
+  alcanceTitulo: "Temario de C++",
   alcanceLead:
     "Tres evaluaciones (EV1–EV3) espejo del material de aula. Abajo, el temario generado desde disco.",
   evaluacionesImport: "CPP_EVALUACIONES",

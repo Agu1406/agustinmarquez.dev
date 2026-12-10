@@ -1,12 +1,23 @@
 import { getClase } from "./clases";
 
+export type ClaseEntornoBrand =
+  | "corretto"
+  | "folders"
+  | "site"
+  | "python"
+  | "mingw"
+  | "msvc"
+  | "intellij"
+  | "vs"
+  | "pycharm";
+
 export type ClaseEntornoEnlace = {
   label: string;
   href: string;
   /** Texto breve bajo el enlace. */
   text: string;
-  /** Variante visual del botón (JDK Corretto, descarga de carpetas, resto). */
-  brand?: "corretto" | "folders" | "site";
+  /** Variante visual del botón. */
+  brand?: ClaseEntornoBrand;
 };
 
 export type ClaseEntorno = {
@@ -15,12 +26,12 @@ export type ClaseEntorno = {
   titulo: string;
   /** Párrafo introductorio. */
   lead: string;
-  /** Runtime / toolchain del lenguaje. */
+  /** Runtime / toolchain del lenguaje (2 entradas en Java/C++/Python). */
   descargas: readonly ClaseEntornoEnlace[];
-  /** IntelliJ IDEA (Java / JavaFX). */
-  intellij: boolean;
-  /** ZIP del árbol de carpetas de clase (solo Java). */
+  /** ZIP del árbol de carpetas de clase. */
   esqueleto: ClaseEntornoEnlace | null;
+  /** IDE alternativo (IntelliJ / VS Community / PyCharm). */
+  ideAlt: ClaseEntornoEnlace | null;
 };
 
 /** Enlaces comunes a todas las fichas de lenguaje. */
@@ -35,26 +46,7 @@ export const ENTORNO_COMUN = {
     href: "https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare",
     text: "Extensión de Visual Studio Code para conectar al profesor y al alumno en una sesión grupal de programación.",
   },
-  intellij: {
-    label: "IntelliJ IDEA",
-    href: "https://www.jetbrains.com/idea/download/",
-    text: "IDE freemium de JetBrains. Incluye Code With Me para sesiones compartidas entre profesor y alumno.",
-  },
 } as const satisfies Record<string, ClaseEntornoEnlace>;
-
-const MINGW: ClaseEntornoEnlace = {
-  label: "MinGW-w64 (WinLibs)",
-  href: "https://winlibs.com/",
-  text: "Compilador g++ / gcc para Windows. Descomprime y añade bin al PATH.",
-  brand: "site",
-};
-
-const NODE: ClaseEntornoEnlace = {
-  label: "Node.js LTS",
-  href: "https://nodejs.org/",
-  text: "Runtime de JavaScript. Instala la versión LTS marcada en la web.",
-  brand: "site",
-};
 
 const CORRETTO_21: ClaseEntornoEnlace = {
   label: "Amazon Corretto 21",
@@ -70,11 +62,69 @@ const CORRETTO_25: ClaseEntornoEnlace = {
   brand: "corretto",
 };
 
-const ESQUELETO_JAVA: ClaseEntornoEnlace = {
-  label: "Estructura de carpetas",
-  href: "/api/clases/java/esqueleto/zip",
-  text: "El corazón de las carpetas de clase: teoría, ejercicios y prácticas ordenados por evaluaciones y unidades. Descárgalo y úsalo como base del proyecto.",
-  brand: "folders",
+const MINGW: ClaseEntornoEnlace = {
+  label: "MinGW-w64 (WinLibs)",
+  href: "https://winlibs.com/",
+  text: "Compilador g++ / gcc para Windows. Descomprime y añade bin al PATH.",
+  brand: "mingw",
+};
+
+const MSVC_BUILD_TOOLS: ClaseEntornoEnlace = {
+  label: "MSVC Build Tools",
+  href: "https://visualstudio.microsoft.com/visual-cpp-build-tools/",
+  text: "Herramientas de compilación C++ de Microsoft (cl). Alternativa oficial a MinGW en Windows.",
+  brand: "msvc",
+};
+
+const PYTHON_312: ClaseEntornoEnlace = {
+  label: "Python 3.12",
+  href: "https://www.python.org/downloads/release/python-31210/",
+  text: "Python 3.12 LTS de mantenimiento. En Windows marca la casilla de añadir al PATH.",
+  brand: "python",
+};
+
+const PYTHON_313: ClaseEntornoEnlace = {
+  label: "Python 3.13",
+  href: "https://www.python.org/downloads/release/python-3133/",
+  text: "Python 3.13 estable actual. En Windows marca la casilla de añadir al PATH.",
+  brand: "python",
+};
+
+const NODE: ClaseEntornoEnlace = {
+  label: "Node.js LTS",
+  href: "https://nodejs.org/",
+  text: "Runtime de JavaScript. Instala la versión LTS marcada en la web.",
+  brand: "site",
+};
+
+function esqueletoEnlace(slug: "java" | "cpp" | "python"): ClaseEntornoEnlace {
+  return {
+    label: "Estructura de carpetas",
+    href: `/api/clases/${slug}/esqueleto/zip`,
+    text: "El corazón de las carpetas de clase: teoría, ejercicios y prácticas ordenados por evaluaciones. Descárgalo y úsalo como base del proyecto.",
+    brand: "folders",
+  };
+}
+
+const IDE_INTELLIJ: ClaseEntornoEnlace = {
+  label: "IntelliJ IDEA",
+  href: "https://www.jetbrains.com/idea/download/",
+  text: "IDE freemium de JetBrains. Incluye Code With Me para sesiones compartidas entre profesor y alumno.",
+  brand: "intellij",
+};
+
+const IDE_VS_COMMUNITY: ClaseEntornoEnlace = {
+  label: "Visual Studio Community",
+  href: "https://visualstudio.microsoft.com/vs/community/",
+  text: "IDE gratuito de Microsoft para C++ en Windows. Alternativa a VS Code si prefieres el ecosistema Visual Studio.",
+  brand: "vs",
+};
+
+const IDE_PYCHARM: ClaseEntornoEnlace = {
+  label: "PyCharm",
+  href: "https://www.jetbrains.com/pycharm/download/",
+  text: "IDE de JetBrains para Python. Núcleo gratuito tras la prueba; alternativa a VS Code.",
+  brand: "pycharm",
 };
 
 /** Descargas por slug de lenguaje. */
@@ -83,16 +133,9 @@ const DESCARGAS_POR_SLUG: Readonly<
 > = {
   java: [CORRETTO_21, CORRETTO_25],
   javafx: [CORRETTO_21, CORRETTO_25],
-  python: [
-    {
-      label: "Python",
-      href: "https://www.python.org/downloads/",
-      text: "Instalador oficial. En Windows marca la casilla de añadir al PATH.",
-      brand: "site",
-    },
-  ],
+  python: [PYTHON_312, PYTHON_313],
   c: [MINGW],
-  cpp: [MINGW],
+  cpp: [MINGW, MSVC_BUILD_TOOLS],
   csharp: [
     {
       label: ".NET SDK",
@@ -148,6 +191,12 @@ const DESCARGAS_POR_SLUG: Readonly<
 const LEAD_JAVA =
   "Descarga e instala una versión LTS estable de Java (21 o 25) y elige un IDE para las clases. Recomendamos Visual Studio Code por su flexibilidad y personalización; si lo prefieres, puedes usar IntelliJ IDEA. No recomendamos NetBeans ni Eclipse para estas clases: no encajan con las herramientas de sesión compartida que usamos (Live Share en VS Code o Code With Me en IntelliJ).";
 
+const LEAD_CPP =
+  "Instala un compilador C++ estable (MinGW-w64 o MSVC Build Tools) y elige un IDE. Recomendamos Visual Studio Code con Live Share; si lo prefieres en Windows, Visual Studio Community. Descarga también la estructura de carpetas de clase.";
+
+const LEAD_PYTHON =
+  "Instala Python 3.12 o 3.13 (versiones estables habituales) y elige un IDE. Recomendamos Visual Studio Code con Live Share; si lo prefieres, PyCharm. Descarga también la estructura de carpetas de clase.";
+
 /**
  * Datos de la franja de entorno / instalación.
  * Solo lenguajes (`grupo === "Lenguaje"`); materias → null.
@@ -160,17 +209,37 @@ export function getClaseEntorno(slug: string): ClaseEntorno | null {
   if (!descargas?.length) return null;
 
   const esJava = slug === "java" || slug === "javafx";
+  const esCpp = slug === "cpp";
+  const esPython = slug === "python";
+
+  let titulo = `Instalar ${clase.nombre} e IDE`;
+  let lead = `Instala lo necesario para ejecutar ${clase.nombre} en tu máquina. En clase usamos Visual Studio Code y la extensión Live Share para escribir juntos.`;
+  let esqueleto: ClaseEntornoEnlace | null = null;
+  let ideAlt: ClaseEntornoEnlace | null = null;
+
+  if (esJava) {
+    titulo = "Instalar Java JDK e IDE";
+    lead = LEAD_JAVA;
+    esqueleto = esqueletoEnlace("java");
+    ideAlt = IDE_INTELLIJ;
+  } else if (esCpp) {
+    titulo = "Instalar C++ e IDE";
+    lead = LEAD_CPP;
+    esqueleto = esqueletoEnlace("cpp");
+    ideAlt = IDE_VS_COMMUNITY;
+  } else if (esPython) {
+    titulo = "Instalar Python e IDE";
+    lead = LEAD_PYTHON;
+    esqueleto = esqueletoEnlace("python");
+    ideAlt = IDE_PYCHARM;
+  }
 
   return {
     nombre: clase.nombre,
-    titulo: esJava
-      ? "Instalar Java JDK e IDE"
-      : `Instalar ${clase.nombre} e IDE`,
-    lead: esJava
-      ? LEAD_JAVA
-      : `Instala lo necesario para ejecutar ${clase.nombre} en tu máquina. En clase usamos Visual Studio Code y la extensión Live Share para escribir juntos.`,
+    titulo,
+    lead,
     descargas,
-    intellij: esJava,
-    esqueleto: slug === "java" ? ESQUELETO_JAVA : null,
+    esqueleto,
+    ideAlt,
   };
 }

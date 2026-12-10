@@ -14,21 +14,23 @@ type Props = {
   /** Prefill del campo asignatura en Cal.com, si aplica. */
   asignaturaPrefill?: string;
   /**
-   * Si true, monta el embed al cargar (p. ej. /clases/reservar).
+ *    * Si true, monta el embed al cargar (p. ej. /clases/reservar).
    * Si false, espera un clic (fichas).
    */
   autoStart?: boolean;
   /** Día preseleccionado YYYY-MM-DD (días libres accionables). */
   selectedDate?: string;
-  /**
-   * Si true, omite el párrafo legal/instrucciones (p. ej. ya van en FichaReserva).
-   */
+  /**   * Si true, omite el párrafo legal/instrucciones (p. ej. ya van en FichaReserva). */
   hideIntro?: boolean;
 };
 
 /**
  * Booker Cal.com inline (month_view, dark). El script de terceros solo se
  * pide al iniciar (autoStart o clic en «Mostrar calendario»).
+ *
+ * @author Agu1406
+ * @since 29/11/2026
+ * @version 1.0.0
  */
 export function CalBooker({
   calLink,

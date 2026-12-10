@@ -13,6 +13,10 @@ type Props = {
 /**
  * Franja full-bleed clara/oscura con contenedor interior.
  * Siempre `<section>` (landmark); el interior es `div.s-band-inner`.
+ *
+ * @author Agu1406
+ * @since 06/12/2026
+ * @version 1.0.0
  */
 export function SiteBand({
   dark = false,

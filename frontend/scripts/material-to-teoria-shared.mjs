@@ -235,6 +235,7 @@ export function writeTemario({
   langSlug,
   titulo,
   descripcion,
+  alcanceTitulo,
   alcanceLead,
   evaluacionesImport,
   temas,
@@ -270,6 +271,7 @@ export const temario${langSlug === "cpp" ? "Cpp" : "Python"}: TeoriaTemario = {
   titulo: ${esc(titulo)},
   descripcion: ${esc(descripcion)},
   evaluaciones: ${evaluacionesImport},
+  alcanceTitulo: ${esc(alcanceTitulo)},
   alcanceLead: ${esc(alcanceLead)},
   temas: [
 ${temasSrc}

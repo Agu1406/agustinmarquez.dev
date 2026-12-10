@@ -1,0 +1,119 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { PageIntro } from "../../../../../components/PageIntro";
+import { SiteBand } from "../../../../../components/SiteBand";
+import { MaterialCodigo } from "../../../components/MaterialCodigo";
+import { buildPageMetadata } from "../../../../../lib/seo";
+import {
+  getExamenJava,
+  listarExamenesJava,
+} from "../../../../../lib/teoria/examenesJava";
+
+type Props = { params: Promise<{ pack: string }> };
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return listarExamenesJava().map((p) => ({ pack: p.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { pack: slug } = await params;
+  const examen = getExamenJava(slug);
+  if (!examen) return {};
+  return buildPageMetadata({
+    title: `${examen.titulo} · Examen Java`,
+    description: `Examen escrito de Java (${examen.ev}): plantilla pendiente y solución. Material pedagógico.`,
+    path: `/clases/java/examenes/${examen.slug}`,
+    index: false,
+  });
+}
+
+export default async function ExamenJavaPackPage({ params }: Props) {
+  const { pack: slug } = await params;
+  const examen = getExamenJava(slug);
+  if (!examen) notFound();
+
+  return (
+    <div className="s-clases-home">
+      <SiteBand labelledBy="titulo-examen-pack">
+        <PageIntro
+          titleId="titulo-examen-pack"
+          items={[
+            { label: "Clases", href: "/clases" },
+            { label: "Java", href: "/clases/java" },
+            { label: "Exámenes", href: "/clases/java/examenes" },
+            { label: examen.titulo },
+          ]}
+          title={examen.titulo}
+          eyebrow={`${examen.ev} · examen escrito`}
+          leads={[
+            "Plantilla pendiente (Main.java) y solución (Done.java) en el editor. Descarga desde la barra de Monaco. No es una convocatoria oficial.",
+          ]}
+        >
+          <p className="mt-6">
+            <Link href="/clases/java/examenes" className="s-link">
+              Todos los exámenes
+            </Link>
+          </p>
+        </PageIntro>
+      </SiteBand>
+
+      {examen.enunciado ? (
+        <SiteBand dark labelledBy="titulo-enunciado-examen">
+          <h2 id="titulo-enunciado-examen" className="s-band-heading">
+            Enunciado
+          </h2>
+          <div className="s-examen-enunciado mx-auto mt-6 max-w-2xl whitespace-pre-wrap text-base leading-relaxed">
+            {examen.enunciado}
+          </div>
+        </SiteBand>
+      ) : null}
+
+      <SiteBand
+        dark={!examen.enunciado}
+        labelledBy="titulo-ejercicios-examen"
+        className="scroll-mt-16"
+      >
+        <h2 id="titulo-ejercicios-examen" className="s-band-heading">
+          Ejercicios
+        </h2>
+        <div className="mt-8 flex flex-col gap-12">
+          {examen.ejercicios.map((ej, index) => (
+            <section
+              key={ej.id}
+              aria-labelledby={`titulo-ej-${ej.id}`}
+              className="s-examen-ejercicio"
+            >
+              <h3
+                id={`titulo-ej-${ej.id}`}
+                className="text-xl font-medium tracking-tight"
+              >
+                {String(index + 1).padStart(2, "0")} · {ej.titulo}
+              </h3>
+              <p className="s-muted mt-2 text-sm">
+                Pendiente: {ej.pendiente.nombre}
+                {ej.resuelto ? ` · Solución: ${ej.resuelto.nombre}` : ""}
+              </p>
+              <div className="mt-4">
+                <MaterialCodigo
+                  nombre={ej.pendiente.nombre}
+                  codigo={ej.pendiente.codigo}
+                  resuelto={
+                    ej.resuelto
+                      ? {
+                          nombre: ej.resuelto.nombre,
+                          codigo: ej.resuelto.codigo,
+                        }
+                      : undefined
+                  }
+                />
+              </div>
+            </section>
+          ))}
+        </div>
+      </SiteBand>
+    </div>
+  );
+}

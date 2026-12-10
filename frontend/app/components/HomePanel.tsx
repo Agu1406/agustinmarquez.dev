@@ -8,7 +8,7 @@ type HomePanelProps = {
   /** Imagen a la izquierda, texto a la derecha (desktop). */
   reverse?: boolean;
   /**
-   * Foto/shot a sangre: alto de franja + lateral exterior (como hero).
+ *    * Foto/shot a sangre: alto de franja + lateral exterior (como hero).
    * Ignorado en logo/type.
    */
   bleed?: boolean;
@@ -25,6 +25,10 @@ type HomePanelProps = {
 /**
  * Franja de portada o hub: texto e imagen a lados opuestos.
  * Fondo papel u oscuro; en móvil se apila (imagen arriba).
+ *
+ * @author Agu1406
+ * @since 27/11/2026
+ * @version 1.0.0
  */
 export function HomePanel({
   id,

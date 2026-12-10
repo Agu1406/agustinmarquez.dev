@@ -8,6 +8,7 @@ import { JsonLd } from "../../../components/JsonLd";
 import { SiteBand } from "../../../components/SiteBand";
 import { ClaseEntorno } from "../components/ClaseEntorno";
 import { ClaseParaQuien } from "../components/ClaseParaQuien";
+import { ClasePorQueElegirnos } from "../components/ClasePorQueElegirnos";
 import { ClasePractica } from "../components/ClasePractica";
 import { ClaseTemario } from "../components/ClaseTemario";
 import { FichaReserva } from "../components/FichaReserva";
@@ -92,19 +93,23 @@ export default async function ClasePage({ params }: Props) {
       ? [
           {
             icon: "test" as const,
-            title: "Test de ayuda",
-            text: `${totalPreguntas} preguntas (${conteo.teoria} de teoría y ${conteo.practica} de práctica). Feedback y explicación al responder.`,
-            href: `/clases/${slug}/test?entrada=ayuda`,
-            label: "Hacer test",
+            title: `Tests de ${clase.nombre}`,
+            text: `${totalPreguntas} preguntas de teoría y código. Entra al configurador, elige modo ayuda o examen, alcance, orden y cronómetro.`,
+            href: `/clases/${slug}/test`,
+            label: `Tests de ${clase.nombre}`,
             primary: true,
           },
-          {
-            icon: "examen" as const,
-            title: "Modo examen",
-            text: `Misma batería (${totalPreguntas} preguntas), sin pistas hasta el final. Resultado al cerrar.`,
-            href: `/clases/${slug}/test?entrada=examen`,
-            label: "Abrir examen",
-          },
+          ...(slug === "java"
+            ? [
+                {
+                  icon: "examen" as const,
+                  title: "Exámenes prácticos",
+                  text: "Abre enunciados de examen de código, mira la plantilla pendiente y la solución en Monaco, y descarga los ficheros para practicar en local.",
+                  href: "/clases/java/examenes",
+                  label: "Exámenes prácticos",
+                },
+              ]
+            : []),
         ]
       : [];
   const practicaHeadingId = `titulo-practica-${slug}`;
@@ -112,7 +117,9 @@ export default async function ClasePage({ params }: Props) {
   const entornoHeadingId = `titulo-entorno-${slug}`;
   const hasContentBand =
     !flagship &&
-    (grupos.length > 0 || clase.pdf || (!temario && banco.length === 0));
+    (grupos.length > 0 ||
+      Boolean(clase.pdf) ||
+      (!temario && banco.length === 0));
   /* Tras práctica/contenido claros → oscura; tras reserva/temas oscuros → clara. */
   const entornoDark =
     practicaAcciones.length > 0 || (!flagship && hasContentBand);
@@ -162,6 +169,23 @@ export default async function ClasePage({ params }: Props) {
         }
       />
 
+      {flagship ? (
+        <ClasePorQueElegirnos nombre={clase.nombre} slug={slug} dark />
+      ) : null}
+
+      {flagship ? (
+        <ClaseParaQuien
+          nombre={clase.nombre}
+          slug={slug}
+          image={paraQuienImage}
+          lead={`Profesor particular de programación ${clase.nombre}, clases online desde Madrid (España), abiertas a público de todas las edades. Especialmente pensadas para ciclos DAM, DAW, SMR y ASIR, y para grados universitarios donde se imparte ${clase.nombre}: Ingeniería Informática, Ingeniería del Software, Ingeniería de Computadores y Tecnologías de la Información.`}
+          bullets={[
+            "Apuntes por unidades alineados con el material de aula (EV1–EV3).",
+            "Tests de teoría y práctica, con modo examen.",
+          ]}
+        />
+      ) : null}
+
       <SiteBand dark maxWidth="5xl">
         <FichaReserva clase={clase} />
       </SiteBand>
@@ -174,6 +198,7 @@ export default async function ClasePage({ params }: Props) {
           grupos={grupos}
           evaluaciones={temario.evaluaciones}
           alcanceLead={temario.alcanceLead}
+          alcanceTitulo={temario.alcanceTitulo}
         />
       ) : null}
 
@@ -266,19 +291,6 @@ export default async function ClasePage({ params }: Props) {
         >
           <ClaseEntorno entorno={entorno} headingId={entornoHeadingId} />
         </SiteBand>
-      ) : null}
-
-      {flagship ? (
-        <ClaseParaQuien
-          nombre={clase.nombre}
-          slug={slug}
-          image={paraQuienImage}
-          lead={`Profesor particular de programación ${clase.nombre}, clases online desde Madrid (España), abiertas a público de todas las edades. Especialmente pensadas para ciclos DAM, DAW, SMR y ASIR, y para grados universitarios donde se imparte ${clase.nombre}: Ingeniería Informática, Ingeniería del Software, Ingeniería de Computadores y Tecnologías de la Información.`}
-          bullets={[
-            "Apuntes por unidades alineados con el material de aula (EV1–EV3).",
-            "Tests de teoría y práctica, con modo examen.",
-          ]}
-        />
       ) : null}
 
       {flagship ? (

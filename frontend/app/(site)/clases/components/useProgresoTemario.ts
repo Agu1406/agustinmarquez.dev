@@ -13,6 +13,10 @@ import {
 
 /**
  * Progreso del temario de una asignatura en memoria + localStorage tras hidratar.
+ *
+ * @author Agu1406
+ * @since 06/12/2026
+ * @version 1.0.0
  */
 export function useProgresoTemario(asignaturaSlug: string) {
   const [mapa, setMapa] = useState<ProgresoMapa>({});

@@ -1,15 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Breadcrumbs } from "../../../../components/Breadcrumbs";
 import { etiquetaAlcance, etiquetaModo } from "../../../../lib/tests/config";
+import { panelDePregunta } from "../../../../lib/tests/panelPregunta";
 import { barajar } from "../../../../lib/tests/shuffle";
 import type {
   Pregunta,
   PreguntaBarajada,
   TestConfig,
 } from "../../../../lib/tests/types";
+import { JavaMonacoVista } from "../../components/JavaMonacoVista";
+import { monacoLangFromAsignatura } from "../../components/monacoLang";
 
 type Sesion = {
   preguntas: PreguntaBarajada[];
@@ -34,7 +38,9 @@ function montarSesion(preguntas: Pregunta[], config: TestConfig): Sesion {
   return {
     preguntas: orden.map((pregunta) => ({
       ...pregunta,
-      opciones: config.aleatorio ? barajar(pregunta.opciones) : [...pregunta.opciones],
+      opciones: config.aleatorio
+        ? barajar(pregunta.opciones)
+        : [...pregunta.opciones],
     })),
     respuestas: {},
     comprobadas: [],
@@ -47,7 +53,9 @@ function leerSesion(clave: string): Sesion | null {
     const crudo = sessionStorage.getItem(clave);
     if (!crudo) return null;
     const data = JSON.parse(crudo) as Sesion;
-    if (!Array.isArray(data.preguntas) || data.preguntas.length === 0) return null;
+    if (!Array.isArray(data.preguntas) || data.preguntas.length === 0) {
+      return null;
+    }
     return data;
   } catch {
     return null;
@@ -61,8 +69,17 @@ function formatoTiempo(ms: number): string {
   return `${m}:${s}`;
 }
 
+function extensionDeSlug(slug: string): string {
+  if (slug === "cpp") return "cpp";
+  if (slug === "python") return "py";
+  if (slug === "c") return "c";
+  return "java";
+}
+
 export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
+  const router = useRouter();
   const clave = useMemo(() => claveSesion(slug, config), [slug, config]);
+  const lang = useMemo(() => monacoLangFromAsignatura(slug), [slug]);
   const [sesion, setSesion] = useState<Sesion | null>(null);
   const [indice, setIndice] = useState(0);
   const [ahora, setAhora] = useState(0);
@@ -98,6 +115,12 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
     guardar(nueva);
   }
 
+  function salirAConfig() {
+    sessionStorage.removeItem(clave);
+    const entrada = config.modo === "examen" ? "examen" : "ayuda";
+    router.push(`/clases/${slug}/test?entrada=${entrada}`);
+  }
+
   if (!sesion) {
     return <p className="s-muted">Preparando el test.</p>;
   }
@@ -130,8 +153,11 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
             <button type="button" className="s-btn" onClick={reiniciar}>
               Repetir
             </button>
+            <button type="button" className="s-btn-secondary" onClick={salirAConfig}>
+              Volver a configurar
+            </button>
             <Link href={`/clases/${slug}`} className="s-link">
-              Cambiar opciones
+              Volver a {nombre}
             </Link>
           </div>
         </div>
@@ -140,8 +166,12 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
           {sesion.preguntas.map((pregunta, i) => {
             const marcada = sesion.respuestas[pregunta.id];
             const bien = marcada === pregunta.correcta;
-            const correcta = pregunta.opciones.find((opcion) => opcion.id === pregunta.correcta);
-            const elegida = pregunta.opciones.find((opcion) => opcion.id === marcada);
+            const correcta = pregunta.opciones.find(
+              (opcion) => opcion.id === pregunta.correcta,
+            );
+            const elegida = pregunta.opciones.find(
+              (opcion) => opcion.id === marcada,
+            );
             return (
               <li key={pregunta.id} className="s-line border-b py-8">
                 <p className="s-muted s-mono text-sm">
@@ -149,16 +179,16 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
                   {pregunta.tipo === "teoria" ? "Teoría" : "Práctica"} ·{" "}
                   {bien ? "Acierto" : "Fallo"}
                 </p>
-                <p className="mt-3 text-lg leading-relaxed">{pregunta.enunciado}</p>
+                <p className="mt-3 text-lg leading-relaxed">
+                  {pregunta.enunciado}
+                </p>
                 <p className="mt-4">
                   Tu respuesta: {elegida?.texto ?? "Sin contestar"}
                 </p>
-                {!bien && (
-                  <p className="mt-2">
-                    Correcta: {correcta?.texto}
-                  </p>
-                )}
-                <p className="s-muted mt-4 leading-relaxed">{pregunta.explicacion}</p>
+                {!bien && <p className="mt-2">Correcta: {correcta?.texto}</p>}
+                <p className="s-muted mt-4 leading-relaxed">
+                  {pregunta.explicacion}
+                </p>
               </li>
             );
           })}
@@ -177,6 +207,9 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
   const esAyuda = config.modo === "ayuda";
   const bloqueada = esAyuda && comprobada;
   const acerto = marcada === pregunta.correcta;
+  const panel = panelDePregunta(pregunta);
+  const tituloPregunta =
+    panel.kind === "code" ? panel.titulo : pregunta.enunciado;
 
   function marcar(opcionId: string) {
     if (bloqueada || !sesion || !pregunta) return;
@@ -205,7 +238,7 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
   const puedeSeguir = esAyuda ? comprobada : Boolean(marcada);
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="s-test-player flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="s-muted text-sm">
@@ -218,16 +251,26 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
             </span>
           </p>
           <p className="s-mono mt-3 text-sm">
-            {String(indice + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+            {String(indice + 1).padStart(2, "0")} /{" "}
+            {String(total).padStart(2, "0")}
             <span className="s-muted"> · {pregunta.tema}</span>
           </p>
         </div>
-        {config.cronometro && (
-          <p className="s-mono text-lg" aria-live="off">
-            <span className="sr-only">Tiempo transcurrido: </span>
-            {formatoTiempo(transcurrido)}
-          </p>
-        )}
+        <div className="flex flex-wrap items-center gap-3">
+          {config.cronometro ? (
+            <p className="s-mono text-lg" aria-live="off">
+              <span className="sr-only">Tiempo transcurrido: </span>
+              {formatoTiempo(transcurrido)}
+            </p>
+          ) : null}
+          <button
+            type="button"
+            className="s-btn-secondary"
+            onClick={salirAConfig}
+          >
+            Salir a configurar
+          </button>
+        </div>
       </div>
 
       <div
@@ -241,61 +284,99 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
         <span style={{ width: `${((indice + 1) / total) * 100}%` }} />
       </div>
 
-      <div>
-        <h1 className="max-w-3xl text-2xl font-semibold leading-snug tracking-tight md:text-3xl">
-          {pregunta.enunciado}
-        </h1>
-        <p className="s-muted s-mono mt-3 text-sm">
-          {pregunta.tipo === "teoria" ? "Teoría" : "Práctica"}
-        </p>
-      </div>
+      <div className="s-test-player-split">
+        <div className="s-test-player-main">
+          <div>
+            <h1 className="text-2xl font-semibold leading-snug tracking-tight md:text-3xl">
+              {tituloPregunta}
+            </h1>
+            <p className="s-muted s-mono mt-3 text-sm">
+              {pregunta.tipo === "teoria" ? "Teoría" : "Práctica"}
+            </p>
+          </div>
 
-      <div role="radiogroup" aria-label="Respuestas" className="flex flex-col">
-        {pregunta.opciones.map((opcion) => {
-          const seleccionada = marcada === opcion.id;
-          let estado: "idle" | "correcta" | "incorrecta" | "solucion" = "idle";
-          if (bloqueada) {
-            if (opcion.id === pregunta.correcta) estado = "correcta";
-            else if (seleccionada) estado = "incorrecta";
-          } else if (seleccionada) {
-            estado = "solucion";
-          }
-          return (
+          <div
+            role="radiogroup"
+            aria-label="Respuestas"
+            className="mt-6 flex flex-col"
+          >
+            {pregunta.opciones.map((opcion) => {
+              const seleccionada = marcada === opcion.id;
+              let estado: "idle" | "correcta" | "incorrecta" | "solucion" =
+                "idle";
+              if (bloqueada) {
+                if (opcion.id === pregunta.correcta) estado = "correcta";
+                else if (seleccionada) estado = "incorrecta";
+              } else if (seleccionada) {
+                estado = "solucion";
+              }
+              return (
+                <button
+                  key={opcion.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={seleccionada}
+                  data-estado={estado}
+                  className="s-choice"
+                  disabled={bloqueada}
+                  onClick={() => marcar(opcion.id)}
+                >
+                  {opcion.texto}
+                </button>
+              );
+            })}
+          </div>
+
+          {bloqueada ? (
+            <p role="status" className={`mt-6 ${acerto ? "s-ok" : "s-ko"}`}>
+              {acerto ? "Correcta. " : "Incorrecta. "}
+              {pregunta.explicacion}
+            </p>
+          ) : null}
+
+          <div className="mt-8 flex flex-wrap items-center gap-4">
             <button
-              key={opcion.id}
               type="button"
-              role="radio"
-              aria-checked={seleccionada}
-              data-estado={estado}
-              className="s-choice"
-              disabled={bloqueada}
-              onClick={() => marcar(opcion.id)}
+              className="s-btn"
+              disabled={!puedeSeguir}
+              onClick={continuar}
             >
-              {opcion.texto}
+              {indice + 1 >= total ? "Ver resultado" : "Siguiente"}
             </button>
-          );
-        })}
-      </div>
+            <button type="button" className="s-link" onClick={reiniciar}>
+              Empezar de nuevo
+            </button>
+          </div>
+        </div>
 
-      {bloqueada && (
-        <p role="status" className={acerto ? "s-ok" : "s-ko"}>
-          {acerto ? "Correcta. " : "Incorrecta. "}
-          {pregunta.explicacion}
-        </p>
-      )}
-
-      <div className="flex flex-wrap items-center gap-4">
-        <button
-          type="button"
-          className="s-btn"
-          disabled={!puedeSeguir}
-          onClick={continuar}
-        >
-          {indice + 1 >= total ? "Ver resultado" : "Siguiente"}
-        </button>
-        <button type="button" className="s-link" onClick={reiniciar}>
-          Empezar de nuevo
-        </button>
+        <aside className="s-test-player-panel" aria-label="Contexto de la pregunta">
+          {panel.kind === "code" ? (
+            <JavaMonacoVista
+              key={`${pregunta.id}-code`}
+              nombre={`pregunta.${extensionDeSlug(slug)}`}
+              codigo={panel.codigo}
+              readOnly
+              language={lang}
+            />
+          ) : (
+            <div className="s-test-player-panel-texto">
+              <p className="s-muted s-mono text-sm tracking-wider">
+                {panel.titulo}
+              </p>
+              <p className="mt-4 text-base leading-relaxed">{panel.texto}</p>
+              {bloqueada ? (
+                <p className="s-muted mt-6 text-sm leading-relaxed">
+                  {pregunta.explicacion}
+                </p>
+              ) : (
+                <p className="s-muted mt-6 text-sm leading-relaxed">
+                  Lee el enunciado con calma y elige la opción. En modo ayuda
+                  verás la explicación al responder.
+                </p>
+              )}
+            </div>
+          )}
+        </aside>
       </div>
     </div>
   );

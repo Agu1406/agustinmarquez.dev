@@ -797,6 +797,7 @@ export const temarioJava: TeoriaTemario = {
   descripcion:
     "Módulo Programación (código LOE 0485). EV1–EV3 y RA1–RA9: fundamentos, control de flujo, colecciones, POO, persistencia y programación funcional. Alineado con material/java.",
   evaluaciones: JAVA_EVALUACIONES,
+  alcanceTitulo: "Temario de Java (LOE 0485)",
   alcanceLead:
     "Módulo Programación (LOE 0485), en tres evaluaciones (EV1–EV3) y resultados de aprendizaje RA1–RA9. Abajo, un resumen de cada bloque y cuánto material hay publicado.",
   temas: [

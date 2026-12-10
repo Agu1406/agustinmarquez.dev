@@ -3,7 +3,10 @@ export type ClaseAccionIconId =
   | "test"
   | "examen"
   | "practica"
-  | "consulta";
+  | "consulta"
+  | "persona"
+  | "seguimiento"
+  | "live";
 
 type Props = {
   icon: ClaseAccionIconId;
@@ -11,6 +14,10 @@ type Props = {
 
 /**
  * Pictogramas propios 28 px para acciones de ficha (no Lucide).
+ *
+ * @author Agu1406
+ * @since 04/12/2026
+ * @version 1.0.0
  */
 export function ClaseAccionIcon({ icon }: Props) {
   const common = {
@@ -71,6 +78,37 @@ export function ClaseAccionIcon({ icon }: Props) {
         <path d="M6 7h16v11H10l-4 3v-3H6V7z" />
         <path d="M10 12h8" />
         <path d="M10 16h5" />
+      </svg>
+    );
+  }
+
+  if (icon === "persona") {
+    return (
+      <svg {...common}>
+        <circle cx="14" cy="10" r="3.5" />
+        <path d="M6 22c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+      </svg>
+    );
+  }
+
+  if (icon === "seguimiento") {
+    return (
+      <svg {...common}>
+        <path d="M5 19V9l9-5 9 5v10" />
+        <path d="M14 14v8" />
+        <path d="M9 22v-5h10v5" />
+      </svg>
+    );
+  }
+
+  if (icon === "live") {
+    return (
+      <svg {...common}>
+        <circle cx="10" cy="12" r="3" />
+        <circle cx="18" cy="12" r="3" />
+        <path d="M13 12h2" />
+        <path d="M7 18c1.2-2 2.8-3 3-3s1.8 1 3 3" />
+        <path d="M15 18c1.2-2 2.8-3 3-3s1.8 1 3 3" />
       </svg>
     );
   }

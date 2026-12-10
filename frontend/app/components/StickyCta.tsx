@@ -37,6 +37,10 @@ function IconWhatsApp() {
 /**
  * Barra inferior móvil: Reservar | WhatsApp.
  * Medidas estándar Cerrajería/Getafe (5.5 rem, icono 32, label 16/700).
+ *
+ * @author Agu1406
+ * @since 29/11/2026
+ * @version 1.0.0
  */
 export function StickyCta() {
   return (

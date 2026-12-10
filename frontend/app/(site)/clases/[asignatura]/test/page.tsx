@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageIntro } from "../../../../components/PageIntro";
+import { SiteBand } from "../../../../components/SiteBand";
 import { TestForm } from "../../components/TestForm";
 import { CLASES, getClase } from "../../../../lib/clases";
 import { buildPageMetadata } from "../../../../lib/seo";
@@ -45,17 +46,18 @@ export default async function TestPage({ params, searchParams }: Props) {
   const consulta = await searchParams;
   const banco = getBanco(slug);
   const conteo = contarPorTipo(banco);
+  const entradaExamen = uno(consulta.entrada) === "examen";
 
   const testCrumbs = [
     { label: "Clases", href: "/clases" },
     { label: clase.nombre, href: `/clases/${slug}` },
-    { label: "Test" },
+    { label: entradaExamen ? "Examen" : "Test" },
   ] as const;
 
   if (!uno(consulta.modo)) {
-    return (
-      <div>
-        {banco.length === 0 ? (
+    if (banco.length === 0) {
+      return (
+        <div>
           <PageIntro
             items={testCrumbs}
             title="No hay preguntas publicadas"
@@ -67,22 +69,44 @@ export default async function TestPage({ params, searchParams }: Props) {
               </Link>
             </p>
           </PageIntro>
-        ) : (
+        </div>
+      );
+    }
+
+    return (
+      <div className="s-clases-home">
+        <SiteBand labelledBy="titulo-test-config" className="scroll-mt-16">
           <PageIntro
+            titleId="titulo-test-config"
             items={testCrumbs}
-            title={uno(consulta.entrada) === "examen" ? "Examen" : "Test"}
+            title={entradaExamen ? "Examen" : "Test"}
             leads={[
               `${conteo.teoria} de teoría y ${conteo.practica} de práctica. Respuesta múltiple.`,
+              "Elige alcance, modo, orden y cronómetro en la franja siguiente. Al empezar se abre el jugador en esta misma URL.",
             ]}
-          >
+          />
+        </SiteBand>
+
+        <SiteBand
+          dark
+          labelledBy="titulo-test-form"
+          className="scroll-mt-16"
+          maxWidth="3xl"
+        >
+          <h2 id="titulo-test-form" className="s-band-heading">
+            Configurar e iniciar
+          </h2>
+          <p className="s-muted mx-auto mt-3 max-w-xl text-center text-base leading-relaxed">
+            {conteo.teoria + conteo.practica} preguntas en el banco de{" "}
+            {clase.nombre}.
+          </p>
+          <div className="mx-auto max-w-xl">
             <TestForm
               slug={slug}
-              modoInicial={
-                uno(consulta.entrada) === "examen" ? "examen" : "ayuda"
-              }
+              modoInicial={entradaExamen ? "examen" : "ayuda"}
             />
-          </PageIntro>
-        )}
+          </div>
+        </SiteBand>
       </div>
     );
   }
@@ -101,7 +125,10 @@ export default async function TestPage({ params, searchParams }: Props) {
           ]}
         >
           <p className="mt-6">
-            <Link href={`/clases/${slug}/test`} className="s-link">
+            <Link
+              href={`/clases/${slug}/test?entrada=${config.modo === "examen" ? "examen" : "ayuda"}`}
+              className="s-link"
+            >
               Volver al formulario
             </Link>
           </p>

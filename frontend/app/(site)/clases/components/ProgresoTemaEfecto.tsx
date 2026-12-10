@@ -12,6 +12,10 @@ type Props = {
 
 /**
  * Al abrir un apunte: pendiente → en progreso. Marca compacta en cabecera.
+ *
+ * @author Agu1406
+ * @since 06/12/2026
+ * @version 1.0.0
  */
 export function ProgresoTemaEfecto({
   asignaturaSlug,

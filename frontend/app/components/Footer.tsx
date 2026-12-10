@@ -1,11 +1,6 @@
 import Link from "next/link";
-import { CLASES } from "../lib/clases";
-import { CLASES_FOOTER_SLUGS } from "../lib/seo";
+import { FOOTER_CLASES_LINKS } from "../lib/seo";
 import { LEGAL, PROJECTS, SITE, legalLocalidadProvincia } from "../lib/site";
-
-const clasesFooter = CLASES_FOOTER_SLUGS.map((slug) =>
-  CLASES.find((clase) => clase.slug === slug),
-).filter((clase): clase is (typeof CLASES)[number] => Boolean(clase));
 
 const iconProps = {
   className: "s-footer-icon",
@@ -154,6 +149,10 @@ function IconGrid() {
 
 /**
  * Pie oscuro sobre sitio claro: legal, clases, proyectos, contacto (NAP) e iconos SVG propios.
+ *
+ * @author Agu1406
+ * @since 28/03/2026
+ * @version 1.0.0
  */
 export default function Footer() {
   return (
@@ -196,23 +195,14 @@ export default function Footer() {
             Clases
           </h2>
           <ul className="mt-4 flex flex-col gap-2">
-            {clasesFooter.map((clase) => (
-              <li key={clase.slug}>
-                <Link
-                  href={`/clases/${clase.slug}`}
-                  className="s-footer-link-icon s-link"
-                >
-                  <IconCode />
-                  <span>{clase.nombre}</span>
+            {FOOTER_CLASES_LINKS.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="s-footer-link-icon s-link">
+                  {item.href === "/clases" ? <IconGrid /> : <IconCode />}
+                  <span>{item.label}</span>
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/clases" className="s-footer-link-icon s-link">
-                <IconGrid />
-                <span>Ver todas</span>
-              </Link>
-            </li>
           </ul>
         </nav>
 

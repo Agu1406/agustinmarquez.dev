@@ -6,6 +6,10 @@ type Props = {
 
 /**
  * Pictogramas propios 28 px para el proceso de encargo (no Lucide).
+ *
+ * @author Agu1406
+ * @since 01/12/2026
+ * @version 1.0.0
  */
 export function ProcesoStepIcon({ icon }: Props) {
   const common = {

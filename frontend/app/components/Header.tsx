@@ -54,6 +54,10 @@ function IconClose() {
 /**
  * Cabecera sticky oscura sobre sitio claro: marca + nav en texto.
  * Móvil: hamburguesa accesible; WhatsApp en sticky inferior.
+ *
+ * @author Agu1406
+ * @since 28/03/2026
+ * @version 1.0.0
  */
 export default function Header() {
   const [open, setOpen] = useState(false);

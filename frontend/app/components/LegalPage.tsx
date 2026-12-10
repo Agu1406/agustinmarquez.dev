@@ -2,6 +2,10 @@ import { assertLegalIdentity, LEGAL } from "../lib/site";
 
 /**
  * Contenedor común para las páginas legales (título, fecha y texto con estilo).
+ *
+ * @author Agu1406
+ * @since 09/10/2026
+ * @version 1.0.0
  */
 export default function LegalPage({
   title,

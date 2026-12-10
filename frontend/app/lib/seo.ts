@@ -8,12 +8,12 @@ export const PHONE_E164 = SITE.phoneTel;
 export const HOME_SEO = {
   title: "Desarrollo web para negocios en Madrid",
   description:
-    "Diseño y desarrollo de sitios web para negocios locales en Madrid y Las Rozas. Proyectos publicados, contacto y clases de programación online.",
+    "Diseño y desarrollo de sitios web para negocios locales en Madrid. Proyectos publicados, contacto y clases de programación online.",
   h1: "Desarrollo web para negocios en Madrid.",
   /** Lead del hero (SSoT). Enlaces internos en page.tsx. */
   lead: {
     beforeProjects:
-      "Diseño y programo sitios web para negocios locales en Madrid y Las Rozas. Aquí tienes algunos ",
+      "Diseño y programo sitios web para negocios locales en Madrid. Aquí tienes algunos ",
     projectsLabel: "publicados",
     projectsHref: "#proyectos",
     mid: ". También doy ",
@@ -31,7 +31,7 @@ export const SEO_INTENTIONS = {
   home: {
     path: "/",
     primary: "Desarrollo web para negocios en Madrid",
-    secondary: ["sitios web negocios locales Madrid", "Las Rozas"] as const,
+    secondary: ["sitios web negocios locales Madrid"] as const,
     notPrimary: ["desarrollo de software en Madrid"] as const,
   },
   clasesHub: {
@@ -83,14 +83,20 @@ export const CONTACTO_SEO = {
   description: `Escribe a ${LEGAL.titular} desde Madrid: formulario, correo, WhatsApp, LinkedIn y GitHub. Dudas sobre webs locales o clases de programación online.`,
 } as const;
 
-/** Slugs del pie: Java y C primero (temario publicado); luego catálogo útil. */
+/** Fichas destacadas en llms.txt (no el pie: el pie usa FOOTER_CLASES_LINKS). */
 export const CLASES_FOOTER_SLUGS = [
   "java",
   "c",
   "python",
-  "javascript",
-  "sql",
-  "react",
+] as const;
+
+/** Columna Clases del pie: máx. 5 enlaces estables (navegación / conversión). */
+export const FOOTER_CLASES_LINKS = [
+  { href: "/clases", label: "Todas las materias" },
+  { href: "/clases/java", label: "Java" },
+  { href: "/clases/reservar", label: "Reservar" },
+  { href: "/proceso", label: "Cómo trabajo" },
+  { href: "/contacto", label: "Contacto" },
 ] as const;
 
 const AREA_SERVED = [

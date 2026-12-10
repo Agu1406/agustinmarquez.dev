@@ -13,6 +13,10 @@ type Props = {
 
 /**
  * Chips EV1 | EV2 | EV3 (una evaluación visible). Sin JS se ve EV1 por CSS.
+ *
+ * @author Agu1406
+ * @since 04/12/2026
+ * @version 1.0.0
  */
 export function ClaseTemarioFiltro({ value, onChange, children }: Props) {
   return (

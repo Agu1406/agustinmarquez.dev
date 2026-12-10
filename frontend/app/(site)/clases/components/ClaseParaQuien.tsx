@@ -11,11 +11,15 @@ type Props = {
 
 /**
  * Bloque «Para quién» de una ficha con temario flagship (split texto | imagen).
+ *
+ * @author Agu1406
+ * @since 09/12/2026
+ * @version 1.0.0
  */
 export function ClaseParaQuien({ nombre, slug, image, lead, bullets }: Props) {
   const headingId = `titulo-para-quien-${slug}`;
   return (
-    <HomePanel dark bleed labelledBy={headingId} image={image}>
+    <HomePanel bleed labelledBy={headingId} image={image}>
       <h2 id={headingId} className="s-band-heading">
         Para quién son las clases de {nombre}
       </h2>

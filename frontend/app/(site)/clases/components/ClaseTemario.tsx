@@ -32,6 +32,7 @@ type Props = {
   mapaEv: readonly MapaBloque[];
   grupos: readonly Grupo[];
   evaluaciones: Partial<Record<TeoriaEvaluacion, TeoriaEvaluacionMeta>>;
+  alcanceTitulo?: string;
   alcanceLead?: string;
 };
 
@@ -50,6 +51,10 @@ function etiquetaUt(grupo: Grupo): string {
 
 /**
  * Alcance (franja clara) + Temas diagrama de nodos (franja oscura).
+ *
+ * @author Agu1406
+ * @since 04/12/2026
+ * @version 1.0.0
  */
 export function ClaseTemario({
   slug,
@@ -57,6 +62,7 @@ export function ClaseTemario({
   mapaEv,
   grupos,
   evaluaciones,
+  alcanceTitulo,
   alcanceLead,
 }: Props) {
   const [ev, setEv] = useState<TeoriaEvaluacion>("EV1");
@@ -107,7 +113,7 @@ export function ClaseTemario({
       >
         <div id={`alcance-${slug}`}>
           <h2 id={`titulo-alcance-${slug}`} className="s-band-heading">
-            Qué cubre el temario
+            {alcanceTitulo ?? `Temario de ${nombre}`}
           </h2>
           <p className="s-muted mx-auto mt-3 max-w-xl text-center text-base leading-relaxed">
             {lead}
@@ -175,7 +181,7 @@ export function ClaseTemario({
         className="scroll-mt-16"
       >
         <h2 id={`titulo-temas-${slug}`} className="s-band-heading">
-          Temario {nombre}: unidades y apuntes
+          Roadmap de {nombre}
         </h2>
         <p className="s-muted mx-auto mt-3 max-w-xl text-center text-base leading-relaxed">
           Elige la evaluación. Cada caja es un tema: el título abre el apunte y

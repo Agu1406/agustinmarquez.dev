@@ -39,10 +39,12 @@ Móvil: hamburguesa accesible (drawer solo con esos enlaces). Sticky inferior: R
 | `/clases/reservar/ok` | Confirmación post-reserva (`noindex`; navegación desde embed `bookingSuccessfulV2`) |
 | `/clases/reservar/no-disponible` | Fallo suave de reserva (`noindex`; sin redirect automático de Cal) |
 | `/clases#faq` | Preguntas frecuentes (sin tarifas inventadas) |
-| `/clases/<slug>` | Ficha (Java: hero → reserva → temario `#temario-java` = alcance + temas filtrables → acciones → para quién/consulta; franjas C–O–C–O–C; todas: `FichaReserva` + consulta solo en Java) |
+| `/clases/<slug>` | Ficha flagship: hero → por qué elegirnos → para quién → reserva → temario (alcance + roadmap) → práctica (tests) → entorno → consulta; franjas C↔O; `FichaReserva` en todas; por qué/para quién/consulta solo flagship |
 | `/clases/<slug>/teoria` | Índice de teoría |
 | `/clases/<slug>/teoria/<tema>` | Tema (Java: EV1–EV3 desde `material/java`) |
-| `/clases/<slug>/test` | Test (`noindex`) |
+| `/clases/<slug>/test` | Test / configurador (`noindex`) |
+| `/clases/java/examenes` | Índice de exámenes escritos Java (`noindex`) |
+| `/clases/java/examenes/<pack>` | Pack de examen: enunciado + Monaco pendiente/resuelto (`noindex`) |
 
 Trabajo docente (no es ruta web): `material/java/src/ev1|ev2|ev3` — editar código ahí; la web no sirve esa carpeta.
 

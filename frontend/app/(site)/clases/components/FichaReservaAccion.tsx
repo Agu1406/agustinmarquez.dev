@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { SiteAviso } from "../../../components/SiteAviso";
 import {
   calLinkReserva,
@@ -13,7 +13,7 @@ import { CalBooker } from "./CalBooker";
 type Props = {
   /** Materia; si falta, reserva general. */
   clase?: Pick<Clase, "slug" | "nombre" | "evento">;
-  /** `ficha`: calendario bajo demanda. `pagina`: abre tras el primer paint (sin enlace a /reservar). */
+  /** `ficha` o `pagina`: Cal solo tras clic (o si hay selectedDate). */
   contexto?: "ficha" | "pagina";
   /** Día preseleccionado YYYY-MM-DD. */
   selectedDate?: string;
@@ -22,7 +22,11 @@ type Props = {
 };
 
 /**
- * Callout derecho: días libres + botones dentro; calendario a ancho completo.
+ * Callout derecho: días libres + botones; calendario solo si el usuario lo pide.
+ *
+ * @author Agu1406
+ * @since 04/12/2026
+ * @version 1.0.0
  */
 export function FichaReservaAccion({
   clase,
@@ -33,14 +37,6 @@ export function FichaReservaAccion({
   const esPagina = contexto === "pagina";
   const [mostrar, setMostrar] = useState(Boolean(selectedDate));
   const materia = clase?.nombre ?? "programación";
-
-  // En /reservar: primer paint sin iframe; luego monta Cal (el sticky CTA
-  // tapaba «Mostrar calendario» en móvil y parecía que no cargaba).
-  useEffect(() => {
-    if (!esPagina || selectedDate) return;
-    const id = window.setTimeout(() => setMostrar(true), 0);
-    return () => window.clearTimeout(id);
-  }, [esPagina, selectedDate]);
 
   return (
     <>

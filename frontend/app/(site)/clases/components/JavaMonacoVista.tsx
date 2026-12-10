@@ -143,6 +143,10 @@ function IconoRestaurar() {
 /**
  * Monaco incrustado (Java / C++ / Python). Barra inferior; fold; restaurar; zoom.
  * Con `alternativa`, un botón cicla pendiente ↔ solución con borradores separados.
+ *
+ * @author Agu1406
+ * @since 06/12/2026
+ * @version 1.0.0
  */
 export function JavaMonacoVista({
   nombre,

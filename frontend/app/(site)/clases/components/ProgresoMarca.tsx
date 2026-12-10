@@ -43,6 +43,10 @@ function IconoMarca({ estado }: { estado: ProgresoEstado }) {
 
 /**
  * Botón que cicla pendiente → en progreso → completado → pendiente.
+ *
+ * @author Agu1406
+ * @since 06/12/2026
+ * @version 1.0.0
  */
 export function ProgresoMarca({
   estado,

@@ -1,5 +1,10 @@
-/** Preferencia compartida de tamaño de fuente en editores Monaco del sitio. */
-
+/**
+ * Preferencia compartida de tamaño de fuente en editores Monaco del sitio.
+ *
+ * @author Agu1406
+ * @since 08/12/2026
+ * @version 1.0.0
+ */
 export const MONACO_FONT_KEY = "s-monaco-font-size";
 export const MONACO_FONT_BASE = 14;
 export const MONACO_FONT_MIN = 12;

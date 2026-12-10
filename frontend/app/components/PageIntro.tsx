@@ -17,6 +17,10 @@ type Props = {
 
 /**
  * Cabecera de página: migas opcionales + h1 + leads muted.
+ *
+ * @author Agu1406
+ * @since 06/12/2026
+ * @version 1.0.0
  */
 export function PageIntro({
   items,

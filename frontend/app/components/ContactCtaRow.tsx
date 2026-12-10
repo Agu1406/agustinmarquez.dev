@@ -9,7 +9,7 @@ type Props = {
   /** Si true, el primario usa next/link (ruta interna). */
   primaryInternal?: boolean;
   /**
-   * Destino del secundario. Por defecto WhatsApp.
+ *    * Destino del secundario. Por defecto WhatsApp.
    * Ignorado si `hideSecondary`.
    */
   secondaryHref?: string;
@@ -25,6 +25,10 @@ type Props = {
 
 /**
  * Fila CTA primario + secundario (por defecto correo + WhatsApp).
+ *
+ * @author Agu1406
+ * @since 06/12/2026
+ * @version 1.0.0
  */
 export function ContactCtaRow({
   className,

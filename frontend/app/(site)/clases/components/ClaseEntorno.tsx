@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import {
   ENTORNO_COMUN,
   type ClaseEntorno as ClaseEntornoData,
+  type ClaseEntornoBrand,
   type ClaseEntornoEnlace,
 } from "../../../lib/claseEntorno";
 
@@ -100,17 +101,45 @@ function FoldersIcon() {
   );
 }
 
-function brandClass(brand: ClaseEntornoEnlace["brand"]): string {
+function PythonIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" focusable="false">
+      <path
+        fill="currentColor"
+        d="M12 2c-2.9 0-2.7 1.3-2.7 1.3v1.6h2.8v.3H7.1S4 5.3 4 9.4c0 4.1 1.8 4 1.8 4h1.1v-1.9s-.1-2.2 2.2-2.2h3.8s2.1 0 2.1-2V3.4S15.2 2 12 2zm-1.5 1.1a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4zM9.3 13.7v1.9s.1 2.2-2.2 2.2H3.3S1 17.7 1 13.6c0-4.1 3.1-4.1 3.1-4.1h4.1v1.9s-.1 2.3 2.2 2.3h1.1zm1.5 5.3a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4z"
+      />
+    </svg>
+  );
+}
+
+function CompilerIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" focusable="false">
+      <path
+        fill="currentColor"
+        d="M4 4h16v4H4V4zm0 6h10v4H4v-4zm0 6h16v4H4v-4zm12-6h4v4h-4v-4z"
+      />
+    </svg>
+  );
+}
+
+function brandClass(brand: ClaseEntornoBrand | undefined): string {
   if (brand === "corretto") {
     return "s-clase-entorno-brand s-clase-entorno-brand--corretto";
   }
-  if (brand === "folders") {
-    return "s-clase-entorno-brand s-clase-entorno-brand--site";
+  if (brand === "intellij") {
+    return "s-clase-entorno-brand s-clase-entorno-brand--intellij";
+  }
+  if (brand === "vs") {
+    return "s-clase-entorno-brand s-clase-entorno-brand--vscode";
+  }
+  if (brand === "pycharm") {
+    return "s-clase-entorno-brand s-clase-entorno-brand--intellij";
   }
   return "s-clase-entorno-brand s-clase-entorno-brand--site";
 }
 
-function BrandIcon({ brand }: { brand: ClaseEntornoEnlace["brand"] }) {
+function BrandIcon({ brand }: { brand: ClaseEntornoBrand | undefined }) {
   if (brand === "corretto") {
     return (
       <IconMark>
@@ -125,14 +154,70 @@ function BrandIcon({ brand }: { brand: ClaseEntornoEnlace["brand"] }) {
       </IconMark>
     );
   }
+  if (brand === "site") {
+    return (
+      <IconMark>
+        <CompilerIcon />
+      </IconMark>
+    );
+  }
+  if (brand === "python") {
+    return (
+      <IconMark>
+        <PythonIcon />
+      </IconMark>
+    );
+  }
+  if (brand === "mingw" || brand === "msvc") {
+    return (
+      <IconMark>
+        <CompilerIcon />
+      </IconMark>
+    );
+  }
+  if (brand === "intellij" || brand === "pycharm") {
+    return (
+      <IconMark>
+        <IntellijIcon />
+      </IconMark>
+    );
+  }
+  if (brand === "vs") {
+    return (
+      <IconMark>
+        <VsCodeIcon />
+      </IconMark>
+    );
+  }
   return null;
 }
 
+function EnlaceConTexto({ item }: { item: ClaseEntornoEnlace }) {
+  const interno = item.href.startsWith("/");
+  return (
+    <li className="s-clase-entorno-item">
+      <EnlaceExterno
+        href={item.href}
+        className={brandClass(item.brand)}
+        download={interno}
+      >
+        <BrandIcon brand={item.brand} />
+        {item.label}
+      </EnlaceExterno>
+      <p className="s-muted text-sm leading-relaxed">{item.text}</p>
+    </li>
+  );
+}
+
 /**
- * Descargas del toolchain + VS Code, Live Share e IntelliJ (Java).
+ * Descargas del toolchain + VS Code, Live Share e IDE alternativo.
+ *
+ * @author Agu1406
+ * @since 10/12/2026
+ * @version 1.0.0
  */
 export function ClaseEntorno({ entorno, headingId }: Props) {
-  const { vscode, liveShare, intellij } = ENTORNO_COMUN;
+  const { vscode, liveShare } = ENTORNO_COMUN;
   const izquierda: ClaseEntornoEnlace[] = [
     ...entorno.descargas,
     ...(entorno.esqueleto ? [entorno.esqueleto] : []),
@@ -153,24 +238,9 @@ export function ClaseEntorno({ entorno, headingId }: Props) {
             Descargas de {entorno.nombre}
           </h3>
           <ul className="s-clase-entorno-list">
-            {izquierda.map((item) => {
-              const interno = item.href.startsWith("/");
-              return (
-                <li key={item.href} className="s-clase-entorno-item">
-                  <EnlaceExterno
-                    href={item.href}
-                    className={brandClass(item.brand)}
-                    download={interno}
-                  >
-                    <BrandIcon brand={item.brand} />
-                    {item.label}
-                  </EnlaceExterno>
-                  <p className="s-muted text-sm leading-relaxed">
-                    {item.text}
-                  </p>
-                </li>
-              );
-            })}
+            {izquierda.map((item) => (
+              <EnlaceConTexto key={item.href} item={item} />
+            ))}
           </ul>
         </div>
 
@@ -203,22 +273,7 @@ export function ClaseEntorno({ entorno, headingId }: Props) {
                 {liveShare.text}
               </p>
             </li>
-            {entorno.intellij ? (
-              <li className="s-clase-entorno-item">
-                <EnlaceExterno
-                  href={intellij.href}
-                  className="s-clase-entorno-brand s-clase-entorno-brand--intellij"
-                >
-                  <IconMark>
-                    <IntellijIcon />
-                  </IconMark>
-                  {intellij.label}
-                </EnlaceExterno>
-                <p className="s-muted text-sm leading-relaxed">
-                  {intellij.text}
-                </p>
-              </li>
-            ) : null}
+            {entorno.ideAlt ? <EnlaceConTexto item={entorno.ideAlt} /> : null}
           </ul>
         </div>
       </div>

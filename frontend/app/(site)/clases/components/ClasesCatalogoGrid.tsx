@@ -27,6 +27,10 @@ function TileMark({ clase }: { clase: Clase }) {
 
 /**
  * Rejilla de materias: pictograma o texto accent; solo «Ver más» enlaza.
+ *
+ * @author Agu1406
+ * @since 04/12/2026
+ * @version 1.0.0
  */
 export function ClasesCatalogoGrid() {
   return (

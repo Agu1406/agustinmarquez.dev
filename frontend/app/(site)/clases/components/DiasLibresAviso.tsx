@@ -14,12 +14,12 @@ type Props = {
   /** Slug de materia para el enlace a /clases/reservar. */
   asignaturaSlug?: string;
   /**
-   * Solo título + lista (o mensaje vacío corto).
+ *    * Solo título + lista (o mensaje vacío corto).
    * Los textos largos van en el aviso de FichaReserva.
    */
   compact?: boolean;
   /**
-   * Sin `<aside>` propio: el padre aporta el callout (p. ej. FichaReservaAccion
+ *    * Sin `<aside>` propio: el padre aporta el callout (p. ej. FichaReservaAccion
    * mete los botones dentro).
    */
   bare?: boolean;
@@ -38,6 +38,10 @@ function wrapAviso(bare: boolean, body: ReactNode) {
  * Aviso de próximos días con más huecos.
  * Cada fecha enlaza a /clases/reservar con esa fecha en el calendario.
  * `connection()` fuerza datos en request (no SSG congelado sin key).
+ *
+ * @author Agu1406
+ * @since 29/11/2026
+ * @version 1.0.0
  */
 export async function DiasLibresAviso({
   asignaturaSlug,

@@ -16,6 +16,10 @@ type Props = {
 /**
  * Callout `s-aviso` (default / info / warn) con título opcional.
  * `chrome="ventana"`: marco acento + barra de título clara.
+ *
+ * @author Agu1406
+ * @since 06/12/2026
+ * @version 1.0.0
  */
 export function SiteAviso({
   variant = "default",

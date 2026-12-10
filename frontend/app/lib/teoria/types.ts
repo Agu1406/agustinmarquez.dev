@@ -58,7 +58,9 @@ export type TeoriaTemario = {
   descripcion: string;
   /** Si existe, la ficha usa mapa EV + Para quién + consulta (layout flagship). */
   evaluaciones?: Partial<Record<TeoriaEvaluacion, TeoriaEvaluacionMeta>>;
-  /** Lead corto bajo «Qué cubre el temario» (opcional). */
+  /** H2 SEO del bloque de alcance (opcional). */
+  alcanceTitulo?: string;
+  /** Lead corto bajo el H2 de alcance (opcional). */
   alcanceLead?: string;
   temas: readonly TeoriaTema[];
 };

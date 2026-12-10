@@ -1,5 +1,12 @@
 type ModoInicial = "ayuda" | "examen";
 
+/**
+ * Formulario GET hacia el configurador de tests de una asignatura.
+ *
+ * @author Agu1406
+ * @since 27/11/2026
+ * @version 1.0.0
+ */
 export function TestForm({
   slug,
   modoInicial,

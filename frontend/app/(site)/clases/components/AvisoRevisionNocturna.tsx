@@ -3,6 +3,10 @@ import { RESERVA_POLITICA } from "../../../lib/clases";
 
 /**
  * Aviso de política: revisión de reservas hacia la medianoche (Madrid).
+ *
+ * @author Agu1406
+ * @since 30/11/2026
+ * @version 1.0.0
  */
 export function AvisoRevisionNocturna() {
   return (

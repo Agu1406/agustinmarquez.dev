@@ -1,7 +1,12 @@
-/** Idioma Monaco + MIME según nombre de fichero o slug de asignatura. */
-
 export type MonacoLang = "java" | "cpp" | "python";
 
+/**
+ * Idioma Monaco + MIME según nombre de fichero o slug de asignatura.
+ *
+ * @author Agu1406
+ * @since 09/12/2026
+ * @version 1.0.0
+ */
 export function monacoLangFromNombre(nombre: string): MonacoLang {
   const lower = nombre.toLowerCase();
   if (lower.endsWith(".py")) return "python";

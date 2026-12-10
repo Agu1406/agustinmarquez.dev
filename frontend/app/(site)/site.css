@@ -314,8 +314,28 @@
 }
 
 .site-theme .s-footer-rule {
+  display: flex;
+  justify-content: center;
   border-top: 1px solid var(--s-header-line);
   text-align: center;
+}
+
+.site-theme .s-band--flush {
+  border-bottom-width: 0;
+}
+
+.site-theme .s-home-contacto-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .site-theme .s-home-contacto-split {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 2.5rem 3rem;
+  }
 }
 
 /* Barra CTA móvil (estándar Cerrajería/Getafe: ~104 px) */
@@ -759,6 +779,12 @@
   }
 }
 
+/* Bleed en franja clara: relleno bajo el clip para que no se vea hueco/halo. */
+.site-theme .s-panel-bleed:not(.s-band-dark) .s-panel-media--diagonal {
+  border: none;
+  background: var(--s-bg);
+}
+
 .site-theme .s-band-dark .s-panel-bleed .s-panel-media--diagonal {
   border: none;
   background: var(--s-header-bg);
@@ -1078,9 +1104,6 @@
   flex-wrap: nowrap;
   width: 100%;
   gap: 0.5rem;
-  position: sticky;
-  top: 3.5rem;
-  z-index: 30;
   margin: 0;
   padding: 0.65rem 0;
   background: var(--s-bg);
@@ -1337,16 +1360,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
+  justify-content: center;
   gap: 0.65rem;
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-@media (max-width: 767px) {
-  .site-theme .s-clase-temario-progreso-leyenda-list {
-    justify-content: center;
-  }
 }
 
 .site-theme .s-clase-temario-leyenda-muestra {
@@ -3327,6 +3345,139 @@
   flex: 1;
 }
 
+/* Ficha: ¿Por qué elegirnos? (SiteAviso ×2, misma altura; paneles tinta en dark) */
+.site-theme .s-clase-por-que-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.site-theme .s-clase-por-que-ventajas,
+.site-theme .s-clase-por-que-fondo {
+  margin: 0;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.site-theme .s-clase-por-que-ventajas .s-aviso-titulo,
+.site-theme .s-clase-por-que-fondo .s-aviso-titulo {
+  flex: 0 0 auto;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.site-theme .s-clase-por-que-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  flex: 1 1 auto;
+}
+
+.site-theme .s-clase-por-que-fondo-cuerpo {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 1.15rem;
+  min-height: 0;
+}
+
+.site-theme .s-clase-por-que-fondo-cuerpo > p {
+  margin: 0;
+}
+
+.site-theme .s-clase-por-que-fondo-ctas {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  box-sizing: border-box;
+}
+
+.site-theme .s-clase-por-que-fondo-cta {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+}
+
+.site-theme .s-clase-por-que-fondo-cta .s-proceso-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0;
+  color: currentColor;
+  flex-shrink: 0;
+}
+
+/* Secundario legible sobre panel tinta (el default de .s-aviso es tinta sobre crema). */
+.site-theme .s-band-dark .s-clase-por-que-fondo .s-btn-secondary {
+  color: var(--s-header-fg);
+  border-color: var(--s-header-line);
+  background: transparent;
+}
+
+.site-theme .s-band-dark .s-clase-por-que-fondo .s-btn-secondary:hover {
+  background: var(--s-header-line);
+  border-color: var(--s-header-fg);
+  color: var(--s-header-fg);
+}
+
+.site-theme .s-clase-por-que-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.site-theme .s-clase-por-que-item .s-proceso-icon {
+  margin-top: 0.15rem;
+  color: var(--s-accent);
+}
+
+.site-theme .s-band-dark .s-clase-por-que-ventajas,
+.site-theme .s-band-dark .s-clase-por-que-fondo {
+  border-color: var(--s-header-line);
+  background: color-mix(in srgb, var(--s-header-bg) 70%, var(--s-header-line));
+  color: var(--s-header-fg);
+}
+
+.site-theme .s-band-dark .s-clase-por-que-ventajas .s-aviso-titulo,
+.site-theme .s-band-dark .s-clase-por-que-fondo .s-aviso-titulo {
+  color: var(--s-accent);
+}
+
+.site-theme .s-band-dark .s-clase-por-que-ventajas p,
+.site-theme .s-band-dark .s-clase-por-que-fondo p,
+.site-theme .s-band-dark .s-clase-por-que-item .s-muted {
+  color: var(--s-muted-on-dark);
+}
+
+.site-theme .s-band-dark .s-clase-por-que-item .s-proceso-icon {
+  color: var(--s-accent);
+}
+
+@media (min-width: 768px) {
+  .site-theme .s-clase-por-que-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem 2rem;
+  }
+}
+
 /* Ficha asignatura: práctica split tipo reserva (ventana + callout) */
 .site-theme .s-clase-practica-split {
   display: grid;
@@ -3412,6 +3563,51 @@
 .site-theme .s-clase-practica-accion-cta .s-btn-secondary {
   min-width: 10.5rem;
   justify-content: center;
+}
+
+.site-theme .s-clase-practica-accion-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-theme .s-clase-practica-accion-btn .s-proceso-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0;
+  color: currentColor;
+}
+
+.site-theme .s-test-player-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.site-theme .s-test-player-panel,
+.site-theme .s-test-player-panel-texto {
+  min-height: 18rem;
+}
+
+.site-theme .s-test-player-panel-texto {
+  height: 100%;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--s-line);
+  border-radius: 4px;
+  background: var(--s-surface);
+}
+
+@media (min-width: 900px) {
+  .site-theme .s-test-player-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .site-theme .s-test-player-panel,
+  .site-theme .s-test-player-panel-texto {
+    min-height: 22rem;
+  }
 }
 
 @media (min-width: 768px) {

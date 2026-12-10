@@ -30,6 +30,13 @@ function GrupoDetails({
   );
 }
 
+/**
+ * Rail lateral del temario: grupos por unidad y enlace al tema actual.
+ *
+ * @author Agu1406
+ * @since 27/11/2026
+ * @version 1.0.0
+ */
 export function TemarioLateral({
   slug,
   temas,

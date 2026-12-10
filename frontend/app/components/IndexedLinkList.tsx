@@ -43,6 +43,10 @@ function TemaChevron() {
 
 /**
  * Lista numerada `s-line` con título, subtítulo y meta opcionales.
+ *
+ * @author Agu1406
+ * @since 06/12/2026
+ * @version 1.0.0
  */
 export function IndexedLinkList({
   items,

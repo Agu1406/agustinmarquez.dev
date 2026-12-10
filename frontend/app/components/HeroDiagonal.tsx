@@ -31,6 +31,10 @@ type Props = {
 /**
  * Intro a sangre de landings: desktop split diagonal copy|imagen;
  * móvil foto + velo. Copy tipado (PageIntro) + CTA contextual.
+ *
+ * @author Agu1406
+ * @since 08/12/2026
+ * @version 1.0.0
  */
 export function HeroDiagonal({
   labelledBy,

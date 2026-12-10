@@ -22,6 +22,10 @@ type Props = {
 
 /**
  * Lista de pasos `s-proceso-list` con icono y CTA opcionales.
+ *
+ * @author Agu1406
+ * @since 06/12/2026
+ * @version 1.0.0
  */
 export function ProcesoStepList({
   items,

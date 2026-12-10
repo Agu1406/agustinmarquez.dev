@@ -13,6 +13,10 @@ type Props = {
 
 /**
  * Migas de pan. Solo si hay ≥2 tramos. Página actual sin enlace + aria-current.
+ *
+ * @author Agu1406
+ * @since 04/12/2026
+ * @version 1.0.0
  */
 export function Breadcrumbs({ items, className }: Props) {
   if (items.length < 2) return null;

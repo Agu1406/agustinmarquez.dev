@@ -15,6 +15,13 @@ function BloqueCodigo({ archivo, codigo }: { archivo?: string; codigo: string })
   );
 }
 
+/**
+ * Render tipado de bloques de teoría (sin HTML crudo).
+ *
+ * @author Agu1406
+ * @since 28/10/2026
+ * @version 1.0.0
+ */
 export default function TeoriaRenderer({ bloques }: Props) {
   return (
     <div className="s-prose s-teoria mt-10 max-w-3xl">

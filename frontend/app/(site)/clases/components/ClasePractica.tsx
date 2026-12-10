@@ -21,17 +21,24 @@ type Props = {
 };
 
 /**
- * Acceso a test y modo examen: split tipo reserva (ventana + callout de acciones).
+ * Acceso a tests y exámenes prácticos: split tipo reserva (ventana + callout).
+ *
+ * @author Agu1406
+ * @since 09/12/2026
+ * @version 1.0.0
  */
 export function ClasePractica({ nombre, headingId, acciones }: Props) {
   if (acciones.length === 0) return null;
 
   const comoId = `${headingId}-como`;
+  const tieneExamenes = acciones.some((a) => a.icon === "examen");
 
   return (
     <div className="s-clase-practica">
       <h2 id={headingId} className="s-band-heading">
-        Tests y modo examen de {nombre}
+        {tieneExamenes
+          ? `Exámenes y tests de ${nombre}`
+          : `Tests de ${nombre}`}
       </h2>
 
       <div className="s-clase-practica-split mt-6">
@@ -41,19 +48,21 @@ export function ClasePractica({ nombre, headingId, acciones }: Props) {
           titleId={comoId}
           title="Cómo practicar"
         >
-          <p>
-            En esta ficha hay tests de respuesta múltiple de {nombre} (teoría y
-            código), de acceso gratuito. No son convocatorias oficiales ni
-            certificables: solo recursos pedagógicos.
+          <p className="font-semibold">
+            Aquí puedes acceder a los tests de respuesta múltiple de {nombre}
+            {tieneExamenes
+              ? " y descargar o revisar exámenes prácticos de código"
+              : ""}
+            . Son recursos pedagógicos gratuitos: no son convocatorias oficiales
+            ni certificables.
           </p>
-          <p className="s-clase-practica-mono s-mono">
-            Banco propio · no es examen oficial ni de certificación
-          </p>
           <p>
-            A la derecha eliges el modo. Con ayuda ves si acertaste y una
-            explicación al responder; en modo examen no hay pistas hasta el
-            final. En ambos puedes limitar a teoría, práctica o ambas, y usar
-            orden y cronómetro.
+            A la derecha, «Tests de {nombre}» abre el configurador (modo ayuda o
+            examen, alcance, orden y cronómetro)
+            {tieneExamenes
+              ? ". «Exámenes prácticos» abre el listado para ver enunciados, plantilla pendiente, solución y descarga"
+              : ""}
+            .
           </p>
         </SiteAviso>
 
@@ -78,10 +87,13 @@ export function ClasePractica({ nombre, headingId, acciones }: Props) {
                       <Link
                         href={accion.href}
                         className={
-                          accion.primary ? "s-btn" : "s-btn-secondary"
+                          accion.primary
+                            ? "s-btn s-clase-practica-accion-btn"
+                            : "s-btn-secondary s-clase-practica-accion-btn"
                         }
                       >
-                        {accion.label}
+                        <ClaseAccionIcon icon={accion.icon} />
+                        <span>{accion.label}</span>
                       </Link>
                     </div>
                   </div>
