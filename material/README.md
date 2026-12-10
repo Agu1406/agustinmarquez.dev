@@ -19,7 +19,7 @@ Vídeos (`.mp4`), `.zip`, `.vs`, binarios de build. El remoto viejo `ClasesParti
 
 ## Ficha web flagship
 
-En la web, **java**, **cpp** y **python** usan layout flagship (temario EV + tests + para quién + consulta), hub Monaco + ZIP desde `material/` y `/clases/<slug>/practica`.
+En la web, **java**, **cpp** y **python** usan layout flagship (temario EV + tests + para quién + consulta), Monaco en apuntes + ZIP desde `material/`, y franja de entorno (toolchain / VS Code / Live Share) en fichas de lenguaje.
 
 ## Regenerar teoría web
 

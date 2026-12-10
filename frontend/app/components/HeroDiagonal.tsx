@@ -75,6 +75,7 @@ export function HeroDiagonal({
             alt={image.alt}
             fill
             priority={priority}
+            fetchPriority={priority ? "high" : "auto"}
             sizes="(max-width: 767px) 100vw, 50vw"
             className="object-cover"
           />

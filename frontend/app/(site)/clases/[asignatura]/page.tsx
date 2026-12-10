@@ -6,10 +6,12 @@ import { HeroDiagonal } from "../../../components/HeroDiagonal";
 import { IndexedLinkList } from "../../../components/IndexedLinkList";
 import { JsonLd } from "../../../components/JsonLd";
 import { SiteBand } from "../../../components/SiteBand";
+import { ClaseEntorno } from "../components/ClaseEntorno";
 import { ClaseParaQuien } from "../components/ClaseParaQuien";
 import { ClasePractica } from "../components/ClasePractica";
 import { ClaseTemario } from "../components/ClaseTemario";
 import { FichaReserva } from "../components/FichaReserva";
+import { getClaseEntorno } from "../../../lib/claseEntorno";
 import { CLASES, getClase, pathReserva } from "../../../lib/clases";
 import {
   buildPageMetadata,
@@ -103,20 +105,17 @@ export default async function ClasePage({ params }: Props) {
             href: `/clases/${slug}/test?entrada=examen`,
             label: "Abrir examen",
           },
-          ...(slug === "java" || slug === "cpp" || slug === "python"
-            ? [
-                {
-                  icon: "test" as const,
-                  title: "Editor en el navegador",
-                  text: "Resaltado de sintaxis para escribir, copiar o descargar un esqueleto. No compila ni ejecuta aquí.",
-                  href: `/clases/${slug}/practica`,
-                  label: "Abrir editor",
-                },
-              ]
-            : []),
         ]
       : [];
   const practicaHeadingId = `titulo-practica-${slug}`;
+  const entorno = getClaseEntorno(slug);
+  const entornoHeadingId = `titulo-entorno-${slug}`;
+  const hasContentBand =
+    !flagship &&
+    (grupos.length > 0 || clase.pdf || (!temario && banco.length === 0));
+  /* Tras práctica/contenido claros → oscura; tras reserva/temas oscuros → clara. */
+  const entornoDark =
+    practicaAcciones.length > 0 || (!flagship && hasContentBand);
   /* Java tiene fotos propias; resto de fichas (cpp, python, …) usan el hero compartido. */
   const heroImage = slug === "java" ? JAVA_HERO_IMAGE : HERO_IMAGES.claseFicha;
   const paraQuienImage =
@@ -255,6 +254,17 @@ export default async function ClasePage({ params }: Props) {
             headingId={practicaHeadingId}
             acciones={practicaAcciones}
           />
+        </SiteBand>
+      ) : null}
+
+      {entorno ? (
+        <SiteBand
+          id={`entorno-${slug}`}
+          labelledBy={entornoHeadingId}
+          dark={entornoDark}
+          className="scroll-mt-16"
+        >
+          <ClaseEntorno entorno={entorno} headingId={entornoHeadingId} />
         </SiteBand>
       ) : null}
 
