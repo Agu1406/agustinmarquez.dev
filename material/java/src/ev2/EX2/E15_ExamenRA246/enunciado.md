@@ -14,8 +14,9 @@ En este repo: carpetas `E01_AliasContador` … `E04_MaximoEquipo`.
 
 1. Duración: 2 horas. Hay **4 ejercicios**; la puntuación va junto a cada título.
 2. Completa métodos y clases; el `main` trae pruebas `[OK]` / `[ERRO]`. No cambies nombres ni parámetros.
-3. Solo lo de la evaluación: objetos, referencias, arrays. Sin herencia, JDBC ni librerías externas.
-4. Un programa que no compila no puntúa. Entrega aunque no hayas terminado.
+3. Solo lo de la evaluación: objetos, referencias, arrays. Sin herencia, JDBC ni librerías externas. Para espacios en bordes de cadena usa `trim` (no `strip`).
+4. Donde haya `Scanner`, nómbralo `teclado` y no lo cierres. Evita contadores `i`/`j`/`k`.
+5. Un programa que no compila no puntúa. Entrega aunque no hayas terminado.
 
 | Ejercicio | Puntos |
 |-----------|--------|

@@ -93,6 +93,7 @@ export default async function ReservaOkPage({ searchParams }: Props) {
           Avisos tras reservar
         </h2>
         <SiteAviso variant="info" role="status">
+          <p>{RESERVA_POLITICA.cancelar}</p>
           <p>{RESERVA_POLITICA.medianoche}</p>
           <p>{RESERVA_POLITICA.duracion}</p>
         </SiteAviso>

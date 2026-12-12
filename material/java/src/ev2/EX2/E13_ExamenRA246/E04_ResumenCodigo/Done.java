@@ -7,7 +7,7 @@ import java.util.Scanner;
  *
  * OBJETIVO: leer texto y codigo; mostrar vocales, limpio y codigo.
  *
- * SOLUCION: countVowels + cleanLetters + Codigo strip/mayusculas.
+ * SOLUCION: countVowels + cleanLetters + Codigo trim/mayusculas.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 07/12/2026
@@ -69,7 +69,7 @@ public class Done {
             System.out.println("Codigo no valido");
             return;
         }
-        normalizado = bruto.strip().toUpperCase();
+        normalizado = bruto.trim().toUpperCase();
         if (normalizado.isEmpty()) {
             System.out.println("Codigo no valido");
         } else {

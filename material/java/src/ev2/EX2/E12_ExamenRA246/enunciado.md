@@ -13,8 +13,9 @@ En este repo cada ejercicio va en su carpeta (`E01_TemperaturasSala` … `E04_En
 ## Instrucciones
 
 - Duración: 2 horas. El examen tiene 4 ejercicios y se puntúa sobre 10; la puntuación de cada uno está junto a su título.
-- Cada ejercicio es un programa completo en Java con su clase `Main`. Lee los datos con `Scanner` en el orden indicado y muestra la salida exactamente con el formato de los ejemplos: se corrige comparando la salida línea a línea.
+- Cada ejercicio es un programa completo en Java con su clase `Main`. Lee los datos con `Scanner` (nómbralo `teclado`; no lo cierres) en el orden indicado y muestra la salida exactamente con el formato de los ejemplos: se corrige comparando la salida línea a línea. Evita contadores `i`/`j`/`k`; usa nombres descriptivos.
 - Solo puedes usar lo visto en los temas de la evaluación: todo lo de la 1.ª evaluación, arrays y matrices, `String`, clases y objetos, y herencia. En los ejercicios de clases, escribe las clases en el mismo archivo, sin `public`, antes o después de `Main` (en el repo pueden ir en archivos aparte por claridad).
+- El ejercicio 4 usa herencia y clases abstractas (nivel UT6 / 3.ª evaluación): no basta con POO básica de UT5.
 - Un programa que no compila no puntúa. Entrega aunque no hayas terminado: cuenta cada prueba superada, también las ocultas.
 
 | Ejercicio | Puntos |
@@ -35,7 +36,7 @@ Una sala de ensayos tiene 3 sensores que registran la temperatura de cada día d
 
 - Guarda las lecturas en una matriz `double[3][7]` (sensor × día) con `Locale.US`. Lee 21 valores en ese orden (sensor 1 los 7 días, luego sensor 2, luego sensor 3).
 - Muestra `Media sensor 1: `, `Media sensor 2: ` y `Media sensor 3: ` con un decimal.
-- Muestra `Máxima: 22.5 en sensor 2 día 3` (índices empezando en 1; si hay empate, la primera aparición).
+- Muestra `Máxima: 22.5 en sensor 2 día 2` (índices empezando en 1; si hay empate, la primera aparición).
 - Muestra `Días bajo 18.0: ` con cuántas celdas son estrictamente menores que 18,0.
 
 ### Ejemplo
@@ -159,6 +160,8 @@ Ticket: 10.50 €
 ---
 
 ## E04_EntradasMuseo — Las entradas del museo (3 puntos)
+
+**Nivel:** herencia y clases abstractas (UT6 / 3.ª evaluación).
 
 Un museo vende tres tipos de entrada: general a 12 €; estudiante a 7 €; familia a 10 € por persona si van 3 o más miembros, y si van menos de 3 cobra como una sola entrada general (12 €).
 

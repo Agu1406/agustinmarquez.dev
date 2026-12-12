@@ -15,8 +15,9 @@ En este repo: carpetas `E01_ContarVocales` … `E04_ResumenCodigo`.
 1. Cuatro ejercicios independientes; puntuación junto a cada título.
 2. En E1–E3 completas métodos (y en E3 una clase): **devuelven** resultado; no leas ni escribas dentro del método bajo prueba salvo que se diga. Usa `check` donde exista.
 3. No cambies nombres de clases, métodos ni parámetros.
-4. Sin herencia, JDBC ni librerías externas.
-5. Si no compila, no puntúa. Entrega aunque esté a medias.
+4. Sin herencia, JDBC ni librerías externas. Para espacios en bordes de cadena usa `trim` (no `strip`).
+5. Donde haya `Scanner`, nómbralo `teclado` y no lo cierres. Evita contadores `i`/`j`/`k`.
+6. Si no compila, no puntúa. Entrega aunque esté a medias.
 
 | Ejercicio | Puntos |
 |-----------|--------|

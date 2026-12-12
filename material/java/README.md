@@ -49,7 +49,7 @@ Dentro de cada `evN`, la carpeta **`EX1` / `EX2` / `EX3`** (3 caracteres, herman
 
 - `ev1/EX1/` — `ExamenRA2` (`E01`–`E07`, `E10`, `E12`, `E13`): 1.ª eval
 - `ev2/EX2/` — `ExamenRA246` (`E08`–`E12`, `E13`–`E16` Galicia-dificultad): 2.ª eval
-- `ev3/EX3/` — stub documentado; examenes de centro de 3EV siguen en `u08examenes` / practicas de UT
+- `ev3/EX3/` — `ExamenRA3ev` Modelos A/B (`E01`–`E02`); examenes de centro de 3EV siguen en `u08examenes` / practicas de UT
 
 En cada ejercicio: `Main.java` (sin resolver) y `Done.java` (resuelto). Fuentes: `EXN/FUENTES.md`.
 
@@ -315,7 +315,6 @@ Sufijo del examen = RA que entran (mapa catalan del centro: RA2 programas sencil
 | `ev2/EX2/E08_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_ButacasCine`, `E02_CifradoCesar`, `E03_InventarioTienda`, `E04_SociosGimnasio` |
 | `ev2/EX2/E09_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_NotasGrupo`, `E02_ContrasenaSegura`, `E03_CuentaBanco`, `E04_NominasEmpresa` |
 | `ev2/EX2/E10_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_ParkingPlazas`, `E02_PalabraFrecuente`, `E03_BibliotecaLibros`, `E04_VehiculosPeaje` |
-| `ev2/EX2/E11_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_JavaPaint` |
 | `ev2/EX2/E12_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_TemperaturasSala`, `E02_ValidadorClave`, `E03_CarritoCompra`, `E04_EntradasMuseo` |
 | `ev2/EX2/E13_ExamenRA246` | 2.ª eval · Galicia (String / Builder) | `E01_ContarVocales`, `E02_LimpiarBuilder`, `E03_CodigoProducto`, `E04_ResumenCodigo` |
 | `ev2/EX2/E14_ExamenRA246` | 2.ª eval · Galicia (clases) | `E01_Producto`, `E02_PrecioValido`, `E03_PedidoUrgente`, `E04_ActaAlmacen` |

@@ -15,8 +15,9 @@ En este repo: carpetas `E01_DadoControlado` … `E04_SimulacionCorta`.
 1. Duración: 2 horas. Hay **4 ejercicios**; la puntuación va junto a cada título.
 2. Completa métodos y clases; el `main` trae pruebas. No cambies nombres ni parámetros.
 3. Para el dado, **pasa el `Random`** al método (no lo crees dentro): así se puede probar con semilla.
-4. Sin herencia, JDBC ni librerías externas.
-5. Un programa que no compila no puntúa. Entrega aunque no hayas terminado.
+4. Sin herencia, JDBC ni librerías externas. Para espacios en bordes de cadena usa `trim` (no `strip`).
+5. Donde haya `Scanner`, nómbralo `teclado` y no lo cierres. Evita contadores `i`/`j`/`k`.
+6. Un programa que no compila no puntúa. Entrega aunque no hayas terminado.
 
 | Ejercicio | Puntos |
 |-----------|--------|

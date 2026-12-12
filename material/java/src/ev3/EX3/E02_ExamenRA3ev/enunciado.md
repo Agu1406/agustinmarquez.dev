@@ -7,7 +7,7 @@
 ## Instrucciones
 
 1. Hay **4 ejercicios**. La puntuación va junto a cada título.
-2. Compila y ejecuta cada uno por separado. Lee con `Scanner` **en el orden indicado** y muestra la salida **exactamente** como en los ejemplos (`Locale.US` donde haya decimales).
+2. Compila y ejecuta cada uno por separado. Lee con `Scanner` (nómbralo `teclado`; no lo cierres) **en el orden indicado** y muestra la salida **exactamente** como en los ejemplos (`Locale.US` donde haya decimales). Evita contadores `i`/`j`/`k`; usa nombres descriptivos.
 3. Alcance 3.ª evaluación: POO/`Comparable`, ficheros binarios, colas/mapas, JDBC con transacciones (H2).
 4. Un programa que no compila no puntúa.
 5. **E04:** JAR de **H2** en el classpath en runtime.

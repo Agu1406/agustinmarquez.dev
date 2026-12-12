@@ -5,7 +5,7 @@ package ev2.EX2.E13_ExamenRA246.E03_CodigoProducto;
  *
  * OBJETIVO: completar la clase Codigo (constructor, toString, equals).
  *
- * SOLUCION: strip + mayusculas; vacio lanza IllegalArgumentException;
+ * SOLUCION: trim + mayusculas; vacio lanza IllegalArgumentException;
  * equals por valor.
  *
  * @author Agustin. A. Marquez. Pina

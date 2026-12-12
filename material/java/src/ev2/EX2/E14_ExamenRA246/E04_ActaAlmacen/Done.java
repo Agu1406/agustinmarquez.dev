@@ -41,11 +41,11 @@ public class Done {
             }
             precio = teclado.nextDouble();
             teclado.nextLine();
-            if (nombre == null || nombre.strip().isEmpty() || precio < 0) {
+            if (nombre == null || nombre.trim().isEmpty() || precio < 0) {
                 System.out.println("Datos no validos");
                 return;
             }
-            lista[posicion] = new ProductoActa(nombre.strip(), precio);
+            lista[posicion] = new ProductoActa(nombre.trim(), precio);
         }
 
         indiceMaximo = 0;

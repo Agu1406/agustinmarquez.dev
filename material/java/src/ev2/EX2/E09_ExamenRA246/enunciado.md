@@ -13,8 +13,9 @@ En este repo cada ejercicio va en su carpeta (`E01_NotasGrupo` … `E04_NominasE
 ## Instrucciones
 
 - Duración: 2 horas. El examen tiene 4 ejercicios y se puntúa sobre 10; la puntuación de cada uno está junto a su título.
-- Cada ejercicio es un programa completo en Java con su clase `Main`. Lee los datos con `Scanner` en el orden indicado y muestra la salida exactamente con el formato de los ejemplos: se corrige comparando la salida línea a línea.
+- Cada ejercicio es un programa completo en Java con su clase `Main`. Lee los datos con `Scanner` (nómbralo `teclado`; no lo cierres) en el orden indicado y muestra la salida exactamente con el formato de los ejemplos: se corrige comparando la salida línea a línea. Evita contadores `i`/`j`/`k`; usa nombres descriptivos.
 - Solo puedes usar lo visto en los temas de la evaluación: todo lo de la 1.ª evaluación, arrays y matrices, `String`, clases y objetos, y herencia. En los ejercicios de clases, escribe las clases en el mismo archivo, sin `public`, antes o después de `Main` (en el repo pueden ir en archivos aparte por claridad).
+- El ejercicio 4 usa herencia y clases abstractas (nivel UT6 / 3.ª evaluación): no basta con POO básica de UT5.
 - Un programa que no compila no puntúa. Entrega aunque no hayas terminado: cuenta cada prueba superada, también las ocultas.
 
 | Ejercicio | Puntos |
@@ -159,6 +160,8 @@ Ana López: 70.00 €
 ---
 
 ## E04_NominasEmpresa — Las nóminas de la empresa (3 puntos)
+
+**Nivel:** herencia y clases abstractas (UT6 / 3.ª evaluación).
 
 Una empresa tiene tres tipos de empleados y cada uno cobra de una forma: el fijo cobra su sueldo base; el de por horas, cada hora a su precio y, a partir de la hora 160 del mes, las horas extra a 1,5 veces el precio; el comercial, su sueldo base más un 5 % de lo que ha vendido.
 

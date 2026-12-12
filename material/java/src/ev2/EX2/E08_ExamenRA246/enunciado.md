@@ -13,8 +13,9 @@ En este repo cada ejercicio va en su carpeta (`E01_ButacasCine` … `E04_SociosG
 ## Instrucciones
 
 - Duración: 2 horas. El examen tiene 4 ejercicios y se puntúa sobre 10; la puntuación de cada uno está junto a su título.
-- Cada ejercicio es un programa completo en Java con su clase `Main`. Lee los datos con `Scanner` en el orden indicado y muestra la salida exactamente con el formato de los ejemplos: se corrige comparando la salida línea a línea.
+- Cada ejercicio es un programa completo en Java con su clase `Main`. Lee los datos con `Scanner` (nómbralo `teclado`; no lo cierres) en el orden indicado y muestra la salida exactamente con el formato de los ejemplos: se corrige comparando la salida línea a línea. Evita contadores `i`/`j`/`k`; usa nombres descriptivos.
 - Solo puedes usar lo visto en los temas de la evaluación: todo lo de la 1.ª evaluación, arrays y matrices, `String`, clases y objetos, y herencia. En los ejercicios de clases, escribe las clases en el mismo archivo, sin `public`, antes o después de `Main` (en el repo pueden ir en archivos aparte por claridad).
+- El ejercicio 4 usa herencia y clases abstractas (nivel UT6 / 3.ª evaluación): no basta con POO básica de UT5.
 - Un programa que no compila no puntúa. Entrega aunque no hayas terminado: cuenta cada prueba superada, también las ocultas.
 
 | Ejercicio | Puntos |
@@ -151,6 +152,8 @@ Valor total: 35.50 €
 ---
 
 ## E04_SociosGimnasio — Los socios del gimnasio (3 puntos)
+
+**Nivel:** herencia y clases abstractas (UT6 / 3.ª evaluación).
 
 Un gimnasio cobra a sus socios por meses según su modalidad: el básico paga 25 € al mes; el premium, 40 € al mes, pero si se apunta 12 meses o más tiene un 10 % de descuento sobre el total; el estudiante paga 18 € al mes durante como máximo 10 meses, y los meses que pasan de 10, a precio de básico.
 

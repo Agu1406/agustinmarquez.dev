@@ -87,6 +87,8 @@ export const RESERVA_POLITICA = {
     "Las reservas se revisan por última vez a medianoche (hora de Madrid). Si reservas una mañana después de esa revisión, puede no ser válida si al día siguiente ocupo la mañana en otras cosas.",
   duracion:
     "Cada reserva dura una hora. Si necesitas más tiempo, haz varias reservas seguidas.",
+  cancelar:
+    "Para cancelar o cambiar la hora usa el enlace del correo de confirmación de Cal.com. Si no lo encuentras, escríbeme por WhatsApp.",
 } as const;
 
 /**

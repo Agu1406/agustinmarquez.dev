@@ -5,7 +5,7 @@ package ev2.EX2.E14_ExamenRA246.E02_PrecioValido;
  *
  * OBJETIVO: encapsular Producto; setPrecio y nombre validos.
  *
- * SOLUCION: strip nombre; precio &lt; 0 lanza; getters private fields.
+ * SOLUCION: trim nombre; precio &lt; 0 lanza; getters private fields.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 07/12/2026
@@ -41,7 +41,7 @@ class ProductoResuelto {
         if (nombre == null) {
             throw new IllegalArgumentException("Nombre vacio");
         }
-        limpio = nombre.strip();
+        limpio = nombre.trim();
         if (limpio.isEmpty()) {
             throw new IllegalArgumentException("Nombre vacio");
         }
