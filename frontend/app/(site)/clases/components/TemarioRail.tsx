@@ -71,7 +71,7 @@ function Chevron({ abierto }: { abierto: boolean }) {
  *
  * @author Agu1406
  * @since 06/12/2026
- * @version 1.0.0
+ * @version 1.1.0
  */
 export function TemarioRail({
   slug,

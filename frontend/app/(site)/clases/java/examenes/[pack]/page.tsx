@@ -65,7 +65,7 @@ export default async function ExamenJavaPackPage({ params }: Props) {
           <h2 id="titulo-enunciado-examen" className="s-band-heading">
             Enunciado
           </h2>
-          <div className="s-examen-enunciado mx-auto mt-6 max-w-2xl whitespace-pre-wrap text-base leading-relaxed">
+          <div className="s-examen-enunciado mx-auto mt-6 max-w-2xl whitespace-pre-wrap s-text-body">
             {examen.enunciado}
           </div>
         </SiteBand>
@@ -88,11 +88,11 @@ export default async function ExamenJavaPackPage({ params }: Props) {
             >
               <h3
                 id={`titulo-ej-${ej.id}`}
-                className="text-xl font-medium tracking-tight"
+                className="s-text-subhead font-medium tracking-tight"
               >
                 {String(index + 1).padStart(2, "0")} · {ej.titulo}
               </h3>
-              <p className="s-muted mt-2 text-sm">
+              <p className="s-muted mt-2 s-text-ui">
                 Pendiente: {ej.pendiente.nombre}
                 {ej.resuelto ? ` · Solución: ${ej.resuelto.nombre}` : ""}
               </p>

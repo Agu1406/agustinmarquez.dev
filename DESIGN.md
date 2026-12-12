@@ -43,13 +43,24 @@ Sin degradados de adorno. Sin sombras difusas de plantilla. Sin orbes. Sin neón
 - Sitio: Schibsted Grotesk (`--font-schibsted`).
 - Código, índices, cronómetro, slugs: JetBrains Mono (`--font-jetbrains`).
 - No Inter. No Geist. No Space Grotesk. No Instrument Serif. Sin cursiva de adorno en titulares.
+- **Escala (7 pasos, tokens `--s-text-*` en `site.css`):** no inventar `rem` sueltos; usar el escalón más cercano.
+  - `--s-text-caption` · 0.75rem — meta densa, sticky labels, contadores.
+  - `--s-text-ui` · 0.875rem — breadcrumbs, mono labels, footer, feedback, nav fina.
+  - `--s-text-body` · 1rem — cuerpo por defecto.
+  - `--s-text-lead` · 1.125rem — lead de panel / párrafo destacado.
+  - `--s-text-subhead` · 1.25rem — H3 / títulos dentro de sección.
+  - `--s-text-section` · 1.875rem (md 2.25rem) — H2 de franja (`.s-band-heading`).
+  - `--s-text-display` · 2.25rem (md 3rem) — H1 de página / hero.
+- Utilidades: `.s-text-caption` / `.s-text-ui` / `.s-text-body` / `.s-text-lead` / `.s-text-subhead`. Display y section van en H1 / `.s-band-heading`.
+- Equivalencia Tailwind (si hace falta en JSX): `text-sm`≡ui · `text-base`≡body · `text-lg`≡lead · `text-xl`≡subhead · `text-3xl`/`md:text-4xl`≡section · `text-4xl`/`md:text-5xl`≡display. Preferir clase `.s-text-*` o el token en CSS.
+- Teoría/test densos: caption o ui; no inventar un octavo intermedio.
 
 ## Composición
 
 - Un `h1` por página. Titular con peso, párrafo corto, luego contenido.
 - Cabecera sticky **oscura** (`--s-header-bg` / `--s-header-fg`): dominio + nav en texto claro (no chips de color). Hover/foco en `--s-accent`. Móvil: hamburguesa 44×44 (SVG propio) con `aria-label` / texto sr-only «Menú» / «Cerrar menú»; no Lucide ni icono sin nombre accesible.
 - Pie **oscuro** (misma base que cabecera: `--s-header-bg` / `--s-header-fg`), enlaces claros, NAP breve. Iconos SVG propios en contacto y enlaces externos de proyectos (no Lucide).
-- **Franjas (estándar del sitio):** páginas full-bleed con `.s-band` / `.s-band-dark`. Primera franja **siempre clara** (crema). Alternar **clara ↔ oscura tinta** (`.s-band-dark` = `--s-header-bg` / `--s-header-fg`). Preferir **última franja de contenido clara** antes del footer (número impar de franjas, o fusionar la cola). Anclas de portada (`/#servicios`, `/#sobre`, `/#contacto`) siguen este ritmo. `/clases/java` y `/proceso` usan el mismo patrón. `/clases/reservar` con 2 franjas (C–O) puede terminar oscura. No aplicar a legales ni a fichas sin franjas todavía. En series con índice (`ProjectPanel`, `HomePanel` + `dark`): tras una clara previa, el 1.º bloque oscuro usa `index % 2 === 0` si la serie empieza en oscuro. **Título de franja:** H2 con `.s-band-heading` (centrado, bold, ~`text-3xl` / `md:text-4xl`, tracking tight; en oscuro `--s-header-fg`). No usarlo en legales (`.s-prose`) ni en demos de teoría (`.s-tema-material-h2--demo`, alineados a la izquierda).
+- **Franjas (estándar del sitio):** páginas full-bleed con `.s-band` / `.s-band-dark`. Primera franja **siempre clara** (crema). Alternar **clara ↔ oscura tinta** (`.s-band-dark` = `--s-header-bg` / `--s-header-fg`). Preferir **última franja de contenido clara** antes del footer (número impar de franjas, o fusionar la cola). Anclas de portada (`/#servicios`, `/#sobre`, `/#contacto`) siguen este ritmo. `/clases/java` y `/proceso` usan el mismo patrón. `/clases/reservar` con 2 franjas (C–O) puede terminar oscura. No aplicar a legales ni a fichas sin franjas todavía. En series con índice (`ProjectPanel`, `HomePanel` + `dark`): tras una clara previa, el 1.º bloque oscuro usa `index % 2 === 0` si la serie empieza en oscuro. **Título de franja:** H2 con `.s-band-heading` (centrado, bold, `--s-text-section`, tracking tight; en oscuro `--s-header-fg`). No usarlo en legales (`.s-prose`) ni en demos de teoría (`.s-tema-material-h2--demo`, alineados a la izquierda).
 - **Portada:** aplica el estándar C–O–… y acaba en contacto claro. Split texto|imagen en hero/proyectos. Sin tarjetas en el primer viewport.
 - **Hub `/clases`:** hero diagonal + rejilla de materias en oscura + FAQ (y créditos) en clara. Cada tile: pictograma + nombre + CTA «Ver más» (solo el botón enlaza); no franjas split por materia. Sin buscador en cabecera.
 - **Hero diagonal (estándar de intros de landings):** componente `HeroDiagonal` (PageIntro tipado + CTA obligatorio + `afterCta` opcional). Desktop: split diagonal izquierda copy / derecha imagen. Móvil (&lt;768px): imagen a sangre + velo `--s-hero-veil`. **Altura unificada:** `min(70svh, 520px)` móvil; `min(56vh, 520px)` desde 768 px (no 100svh). Portada: `variant` default + `HOME_HERO_IMAGE`; keywords en `h1`/lead (`HOME_SEO`); NAP local compacto (localidad + teléfono), sin nombre/dominio de marca en el hero. Resto: `variant="ficha"` (velo/links AA en móvil). CTAs: fila `.s-cta-row` con par **contextual** (no siempre Reservar/WhatsApp): hub materias/FAQ; fichas Reservar+temario/test/materias; contacto correo+WhatsApp y lista copiable debajo (`afterCta`). Assets en `HERO_IMAGES` / `JAVA_HERO_IMAGE`.

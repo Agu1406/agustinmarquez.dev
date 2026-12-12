@@ -9,6 +9,7 @@ import {
   type FormEvent,
 } from "react";
 import { SITE } from "../lib/site";
+import { SiteAviso } from "./SiteAviso";
 
 const MAX_BYTES = 3 * 1024 * 1024;
 
@@ -19,14 +20,17 @@ type Props = {
   className?: string;
   headingId?: string;
   title?: string;
+  /** Marco acento + barra de título (mismo componente en home y /contacto). */
+  chrome?: "ventana";
 };
 
 /**
  * Formulario de contacto: mensaje + PDF/ZIP opcional (máx. 3 MB).
+ * Con `chrome="ventana"`: SiteAviso ventana (panel oscuro legible).
  *
  * @author Agu1406
  * @since 04/12/2026
- * @version 1.0.0
+ * @version 1.4.0
  */
 export function ConsultaForm({
   idPrefix,
@@ -34,9 +38,11 @@ export function ConsultaForm({
   className = "",
   headingId,
   title = "Formulario de contacto",
+  chrome,
 }: Props) {
   const reactId = useId();
   const prefix = `${idPrefix}-${reactId.replace(/:/g, "")}`;
+  const titleId = headingId ?? `${prefix}-titulo`;
   const fileRef = useRef<HTMLInputElement>(null);
   const [fileName, setFileName] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">(
@@ -130,32 +136,34 @@ export function ConsultaForm({
     }
   }
 
-  const rootClass = ["s-consulta-form", className].filter(Boolean).join(" ");
+  const ventana = chrome === "ventana";
+  const rootClass = [
+    "s-consulta-form",
+    ventana ? "s-consulta-form--ventana" : null,
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
   const adjuntoLabelId = `${prefix}-adjunto-label`;
   const adjuntoStatusId = `${prefix}-adjunto-status`;
 
-  return (
-    <form className={rootClass} onSubmit={onSubmit} noValidate>
-      {headingId ? (
-        <h2 id={headingId} className="s-band-heading">
-          {title}
-        </h2>
-      ) : (
-        <p className="s-band-heading">{title}</p>
-      )}
-      <p className="s-muted s-consulta-lead">
-        Escríbeme sin urgencia para aclarar dudas, revisar temario, responder
-        preguntas o pedir información general. Si lo prefieres, también puedes
-        usar{" "}
-        <a href={SITE.whatsappUrl} className="s-link">
-          WhatsApp
-        </a>{" "}
-        o{" "}
-        <Link href="/clases/reservar" className="s-link">
-          reservar clase
-        </Link>
-        .
-      </p>
+  const fields = (
+    <>
+      {!ventana ? (
+        <p className="s-muted s-consulta-lead">
+          Escríbeme sin urgencia para aclarar dudas, revisar temario, responder
+          preguntas o pedir información general. Si lo prefieres, también puedes
+          usar{" "}
+          <a href={SITE.whatsappUrl} className="s-link">
+            WhatsApp
+          </a>{" "}
+          o{" "}
+          <Link href="/clases/reservar" className="s-link">
+            reservar clase
+          </Link>
+          .
+        </p>
+      ) : null}
 
       <input type="hidden" name="asignatura" value={asignatura} />
       <p className="s-consulta-honeypot" aria-hidden="true">
@@ -171,10 +179,10 @@ export function ConsultaForm({
         </label>
       </p>
 
-      <div className="s-consulta-fields mt-8">
+      <div className={`s-consulta-fields${ventana ? "" : " mt-8"}`}>
         <div className="s-consulta-row">
           <label className="s-consulta-label" htmlFor={`${prefix}-nombre`}>
-            Nombre o seudónimo (opcional)
+            Nombre (opcional)
             <input
               id={`${prefix}-nombre`}
               name="nombre"
@@ -207,10 +215,7 @@ export function ConsultaForm({
           />
         </label>
 
-        <div className="s-consulta-file-field">
-          <p className="s-consulta-label" id={adjuntoLabelId}>
-            Adjunto (opcional)
-          </p>
+        <div className="s-consulta-acciones">
           <input
             ref={fileRef}
             id={`${prefix}-adjunto`}
@@ -222,19 +227,23 @@ export function ConsultaForm({
             aria-describedby={adjuntoStatusId}
             onChange={onFileChange}
           />
-          <div className="s-consulta-file-row">
-            <button
-              type="button"
-              className="s-btn-secondary"
-              onClick={() => fileRef.current?.click()}
-            >
-              Adjuntar PDF o ZIP
-            </button>
-            {fileName ? (
-              <button type="button" className="s-link" onClick={clearFile}>
-                Quitar
-              </button>
-            ) : null}
+          <div className="s-consulta-acciones-meta">
+            <label className="s-consulta-check" htmlFor={`${prefix}-privacy`}>
+              <input
+                id={`${prefix}-privacy`}
+                name="privacyConsent"
+                type="checkbox"
+                value="1"
+                required
+              />
+              <span>
+                Acepto la{" "}
+                <Link href="/privacidad" className="s-link">
+                  política de privacidad
+                </Link>{" "}
+                y declaro que tengo 14 años o más.
+              </span>
+            </label>
             <p
               id={adjuntoStatusId}
               className="s-muted s-consulta-file-status"
@@ -242,30 +251,27 @@ export function ConsultaForm({
             >
               {fileName
                 ? fileName
-                : "Ningún archivo · PDF o ZIP · máx. 3 MB"}
+                : "Adjunto opcional · PDF o ZIP · máx. 3 MB"}
+              {fileName ? (
+                <>
+                  {" · "}
+                  <button type="button" className="s-link" onClick={clearFile}>
+                    Quitar
+                  </button>
+                </>
+              ) : null}
             </p>
           </div>
-        </div>
 
-        <div className="s-consulta-acciones">
-          <label className="s-consulta-check" htmlFor={`${prefix}-privacy`}>
-            <input
-              id={`${prefix}-privacy`}
-              name="privacyConsent"
-              type="checkbox"
-              value="1"
-              required
-            />
-            <span>
-              Acepto la{" "}
-              <Link href="/privacidad" className="s-link">
-                política de privacidad
-              </Link>{" "}
-              y declaro que tengo 14 años o más.
-            </span>
-          </label>
-
-          <div className="s-cta-row">
+          <div className="s-consulta-acciones-btns">
+            <button
+              type="button"
+              id={adjuntoLabelId}
+              className="s-btn-secondary"
+              onClick={() => fileRef.current?.click()}
+            >
+              Adjuntar PDF o ZIP
+            </button>
             <button
               type="submit"
               className="s-btn"
@@ -278,7 +284,7 @@ export function ConsultaForm({
       </div>
 
       <p
-        className="s-consulta-feedback s-muted mt-4 text-sm"
+        className="s-consulta-feedback s-muted mt-4 s-text-ui"
         data-consulta-feedback
         tabIndex={-1}
         role="status"
@@ -286,6 +292,36 @@ export function ConsultaForm({
       >
         {message}
       </p>
+    </>
+  );
+
+  const form = (
+    <form className={rootClass} onSubmit={onSubmit} noValidate>
+      {!ventana ? (
+        headingId ? (
+          <h2 id={headingId} className="s-band-heading">
+            {title}
+          </h2>
+        ) : (
+          <p className="s-band-heading">{title}</p>
+        )
+      ) : null}
+      {fields}
     </form>
+  );
+
+  if (!ventana) {
+    return form;
+  }
+
+  return (
+    <SiteAviso
+      chrome="ventana"
+      className="s-consulta-aviso"
+      titleId={titleId}
+      title={title}
+    >
+      {form}
+    </SiteAviso>
   );
 }

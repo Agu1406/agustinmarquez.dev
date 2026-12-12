@@ -8,7 +8,7 @@ Fuente de verdad del mapa de rutas de este portfolio (clases + webs). Look y CTA
 |---|---|
 | Marca (dominio) | `/` |
 | Proyectos | `/#proyectos` |
-| Servicios | `/#servicios` |
+| Servicios | `/servicios` |
 | Sobre | `/#sobre` |
 | Clases | `/clases` |
 | Contacto | `/contacto` |
@@ -23,10 +23,11 @@ Móvil: hamburguesa accesible (drawer solo con esos enlaces). Sticky inferior: R
 |---|---|---|
 | `/` | Hero, servicios, proceso, proyectos, sobre, contacto | Alta (existe) |
 | `/#proyectos` | Franjas de proyectos | Alta (existe) |
-| `/#servicios` | Oferta: webs locales + clases | Alta (existe) |
+| `/#servicios` | Teaser de oferta (enlace a `/servicios` y `/clases`) | Alta (existe) |
+| `/servicios` | Catálogo: gráfico, redes, web, apps, clases | Alta (existe) |
 | `/#proceso` | Resumen del proceso de encargo (enlace a `/proceso`) | Alta (existe) |
 | `/proceso` | Cómo encargar una web (briefing → propuesta → diseño → publicación) | Alta (existe) |
-| `/#sobre` | Bio breve (formación, Las Rozas) | Alta (existe) |
+| `/#sobre` | Bio breve (formación, Madrid) | Alta (existe) |
 | `/#contacto` | Teaser + enlace a `/contacto` | Media (ancla estable) |
 | `/contacto` | Formulario, email, WhatsApp, LinkedIn, GitHub | Alta (existe) |
 

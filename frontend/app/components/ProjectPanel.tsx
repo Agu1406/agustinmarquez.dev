@@ -14,7 +14,7 @@ type ProjectPanelProps = {
  *
  * @author Agu1406
  * @since 29/11/2026
- * @version 1.0.0
+ * @version 1.1.0
  */
 export function ProjectPanel({ project, index }: ProjectPanelProps) {
   /* Home C–O–C…: tras proceso clara, el 1.º proyecto es oscuro. */
@@ -34,18 +34,13 @@ export function ProjectPanel({ project, index }: ProjectPanelProps) {
       image={project.image}
       className="scroll-mt-16 s-band--flush"
     >
-      <p className="s-muted s-mono text-sm tracking-wider">
+      <p className="s-muted s-mono s-text-ui tracking-wider">
         {String(index + 1).padStart(2, "0")} · {host}
       </p>
-      <h2
-        id={titleId}
-        className="mt-3 text-3xl font-bold tracking-tight md:text-4xl"
-      >
+      <h2 id={titleId} className="s-band-heading mt-3">
         {project.name}
       </h2>
-      <p className="s-muted mt-4 text-lg leading-relaxed">
-        {project.description}
-      </p>
+      <p className="s-muted s-text-lead mt-4">{project.description}</p>
       <StackMarquee items={project.stack} className="mt-3" />
       <p className="mt-6">
         <a

@@ -23,7 +23,7 @@ type Ventaja = {
  *
  * @author Agu1406
  * @since 10/12/2026
- * @version 1.0.0
+ * @version 1.0.1
  */
 export function ClasePorQueElegirnos({ nombre, slug, dark = false }: Props) {
   const headingId = `titulo-por-que-${slug}`;
@@ -88,7 +88,7 @@ export function ClasePorQueElegirnos({ nombre, slug, dark = false }: Props) {
             {ventajas.map((item) => (
               <li key={item.texto} className="s-clase-por-que-item">
                 <ClaseAccionIcon icon={item.icon} />
-                <p className="s-muted m-0 text-base leading-relaxed">
+                <p className="s-muted m-0 s-text-body">
                   {item.texto}
                 </p>
               </li>
@@ -102,14 +102,14 @@ export function ClasePorQueElegirnos({ nombre, slug, dark = false }: Props) {
           title="Quién imparte"
         >
           <div className="s-clase-por-que-fondo-cuerpo">
-            <p className="m-0 text-base leading-relaxed">
+            <p className="m-0 s-text-body">
               Llevo más de 5 años dando clase. Cursé DAW, DAM e Ingeniería
               Industrial y trabajo desde {legalLocalidad()}: diseño y programo
               webs de cliente y enseño lenguajes de programación, entre ellos{" "}
               {nombre}. Ese doble pie (aula y proyectos reales) marca cómo
               explico: con ejemplos que se usan de verdad, no solo teoría suelta.
             </p>
-            <p className="m-0 text-base leading-relaxed">
+            <p className="m-0 s-text-body">
               Adapto el ritmo a quien llega: desde cero, con examen o entrega
               encima, o retomando lo que ya se trabó. No paso de tema hasta que
               encaje; si hace falta, lo desarmamos otra vez. El criterio es

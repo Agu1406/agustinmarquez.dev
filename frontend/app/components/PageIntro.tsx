@@ -9,7 +9,7 @@ type Props = {
   title: ReactNode;
   /** Línea mono entre migas y el h1 (p. ej. EV · UT · nivel). */
   eyebrow?: ReactNode;
-  /** Primer lead: text-lg; siguientes: text-base (p. ej. descripción del temario). */
+  /** Primer lead: lead; siguientes: body (p. ej. descripción del temario). */
   leads?: readonly ReactNode[];
   children?: ReactNode;
   className?: string;
@@ -20,7 +20,7 @@ type Props = {
  *
  * @author Agu1406
  * @since 06/12/2026
- * @version 1.0.0
+ * @version 1.1.0
  */
 export function PageIntro({
   items,
@@ -39,11 +39,11 @@ export function PageIntro({
         <Breadcrumbs className={breadcrumbsClassName} items={items} />
       ) : null}
       {eyebrow ? (
-        <p className="s-muted s-mono mt-4 text-sm">{eyebrow}</p>
+        <p className="s-muted s-mono s-text-ui mt-4">{eyebrow}</p>
       ) : null}
       <h1
         id={titleId}
-        className={`${hasTop ? "mt-4 " : ""}text-4xl font-semibold leading-tight tracking-tight md:text-5xl`}
+        className={`${hasTop ? "mt-4 " : ""}s-text-display font-semibold tracking-tight`}
       >
         {title}
       </h1>
@@ -52,8 +52,8 @@ export function PageIntro({
           key={index}
           className={
             index === 0
-              ? "s-muted mt-6 max-w-xl text-lg leading-relaxed"
-              : "s-muted mt-3 max-w-xl text-base leading-relaxed"
+              ? "s-muted s-text-lead mt-6 max-w-xl"
+              : "s-muted s-text-body mt-3 max-w-xl"
           }
         >
           {lead}

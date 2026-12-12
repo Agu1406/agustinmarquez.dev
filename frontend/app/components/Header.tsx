@@ -7,7 +7,7 @@ import { SITE } from "../lib/site";
 
 const NAV = [
   { label: "Proyectos", href: "/#proyectos" },
-  { label: "Servicios", href: "/#servicios" },
+  { label: "Servicios", href: "/servicios" },
   { label: "Sobre", href: "/#sobre" },
   { label: "Clases", href: "/clases" },
   { label: "Contacto", href: "/contacto" },

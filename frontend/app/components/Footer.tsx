@@ -152,14 +152,14 @@ function IconGrid() {
  *
  * @author Agu1406
  * @since 28/03/2026
- * @version 1.0.0
+ * @version 1.1.0
  */
 export default function Footer() {
   return (
     <footer className="s-footer">
       <div className="mx-auto grid w-full max-w-5xl gap-10 px-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <nav aria-label="Información legal">
-          <h2 className="s-footer-heading s-mono text-sm uppercase tracking-wider">
+          <h2 className="s-footer-heading s-mono s-text-ui uppercase tracking-wider">
             Información
           </h2>
           <ul className="mt-4 flex flex-col gap-2">
@@ -191,7 +191,7 @@ export default function Footer() {
         </nav>
 
         <nav aria-label="Clases">
-          <h2 className="s-footer-heading s-mono text-sm uppercase tracking-wider">
+          <h2 className="s-footer-heading s-mono s-text-ui uppercase tracking-wider">
             Clases
           </h2>
           <ul className="mt-4 flex flex-col gap-2">
@@ -207,7 +207,7 @@ export default function Footer() {
         </nav>
 
         <nav aria-label="Proyectos">
-          <h2 className="s-footer-heading s-mono text-sm uppercase tracking-wider">
+          <h2 className="s-footer-heading s-mono s-text-ui uppercase tracking-wider">
             Proyectos
           </h2>
           <ul className="mt-4 flex flex-col gap-2">
@@ -233,10 +233,10 @@ export default function Footer() {
         </nav>
 
         <nav aria-label="Contacto">
-          <h2 className="s-footer-heading s-mono text-sm uppercase tracking-wider">
+          <h2 className="s-footer-heading s-mono s-text-ui uppercase tracking-wider">
             Contacto
           </h2>
-          <p className="s-footer-nap mt-4 text-sm leading-relaxed">
+          <p className="s-footer-nap s-text-ui mt-4">
             {LEGAL.titular}
             <br />
             {legalLocalidadProvincia()}
@@ -292,7 +292,7 @@ export default function Footer() {
       </div>
 
       <div className="s-footer-rule">
-        <p className="s-footer-copy mx-auto w-full max-w-5xl px-6 py-5 text-sm">
+        <p className="s-footer-copy mx-auto w-full max-w-5xl px-6 py-5">
           &copy; {new Date().getFullYear()} {SITE.name}. Todos los derechos
           reservados.
         </p>

@@ -7,21 +7,21 @@ import type { TeoriaTema } from "../../../lib/teoria/types";
 
 function GrupoDetails({
   titulo,
-  abiertoInicial,
+  abierto,
+  onToggleGrupo,
   children,
 }: {
   titulo: string;
-  abiertoInicial: boolean;
+  abierto: boolean;
+  onToggleGrupo: (titulo: string, abierto: boolean) => void;
   children: ReactNode;
 }) {
-  const [abierto, setAbierto] = useState(abiertoInicial);
-
   return (
     <details
       className="s-rail-grupo"
       open={abierto}
       onToggle={(evento) => {
-        setAbierto(evento.currentTarget.open);
+        onToggleGrupo(titulo, evento.currentTarget.open);
       }}
     >
       <summary className="s-rail-grupo-summary">{titulo}</summary>
@@ -32,10 +32,11 @@ function GrupoDetails({
 
 /**
  * Rail lateral del temario: grupos por unidad y enlace al tema actual.
+ * Acordeón cerrado al montar; solo un grupo abierto a la vez (sin scroll interno).
  *
  * @author Agu1406
  * @since 27/11/2026
- * @version 1.0.0
+ * @version 1.1.1
  */
 export function TemarioLateral({
   slug,
@@ -52,26 +53,38 @@ export function TemarioLateral({
   hrefMapa?: string;
 }) {
   const grupos = gruposPorUnidad(temas);
+  const [grupoAbierto, setGrupoAbierto] = useState<string | null>(null);
+
+  function onToggleGrupo(titulo: string, abierto: boolean) {
+    setGrupoAbierto((prev) => {
+      if (abierto) return titulo;
+      return prev === titulo ? null : prev;
+    });
+  }
 
   return (
     <nav aria-label="Temario" className="s-rail-nav" key={actual}>
-      <p className="s-muted s-mono text-sm uppercase tracking-wider">Temario</p>
-      {hrefMapa ? (
-        <p className="mt-3">
-          <Link href={hrefMapa} className="s-link s-mono text-sm">
-            Mapa del temario
-          </Link>
+      <div className="s-rail-nav-cabecera">
+        <p className="s-muted s-mono s-text-ui uppercase tracking-wider m-0">
+          Temario
         </p>
-      ) : null}
-      {grupos.map((grupo) => {
-        const tieneActual = grupo.temas.some((tema) => tema.slug === actual);
-        return (
+        {hrefMapa ? (
+          <p className="mt-2 mb-0">
+            <Link href={hrefMapa} className="s-link s-mono s-text-ui">
+              Mapa del temario
+            </Link>
+          </p>
+        ) : null}
+      </div>
+      <div className="s-rail-nav-grupos">
+        {grupos.map((grupo) => (
           <GrupoDetails
             key={grupo.titulo}
             titulo={grupo.titulo}
-            abiertoInicial={tieneActual}
+            abierto={grupoAbierto === grupo.titulo}
+            onToggleGrupo={onToggleGrupo}
           >
-            <ol className="mt-2">
+            <ol className="s-rail-grupo-lista">
               {grupo.temas.map((tema) => (
                 <li key={tema.slug}>
                   <Link
@@ -87,8 +100,8 @@ export function TemarioLateral({
               ))}
             </ol>
           </GrupoDetails>
-        );
-      })}
+        ))}
+      </div>
       {hayTest && (
         <p className="s-rail-acciones">
           <Link href={`/clases/${slug}/test?entrada=ayuda`}>Test</Link>

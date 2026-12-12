@@ -25,7 +25,7 @@ type Props = {
  *
  * @author Agu1406
  * @since 06/12/2026
- * @version 1.0.0
+ * @version 1.1.0
  */
 export function ProcesoStepList({
   items,
@@ -36,11 +36,11 @@ export function ProcesoStepList({
   const TitleTag = titleAs;
   const titleClass =
     titleAs === "h3"
-      ? "s-muted s-mono text-sm tracking-wider font-normal"
-      : "s-muted s-mono text-sm tracking-wider";
+      ? "s-muted s-mono s-text-ui tracking-wider font-normal"
+      : "s-muted s-mono s-text-ui tracking-wider";
   const textClass = mutedText
-    ? "s-muted mt-2 text-lg leading-relaxed"
-    : "mt-2 text-lg leading-relaxed";
+    ? "s-muted s-text-lead mt-2"
+    : "s-text-lead mt-2";
 
   return (
     <ol className={olClassName}>
@@ -55,9 +55,7 @@ export function ProcesoStepList({
               <p className={textClass}>{paso.text}</p>
             ) : null}
             {paso.detail != null ? (
-              <p className="s-muted mt-3 text-base leading-relaxed">
-                {paso.detail}
-              </p>
+              <p className="s-muted s-text-body mt-3">{paso.detail}</p>
             ) : null}
             {paso.action ?? null}
           </div>

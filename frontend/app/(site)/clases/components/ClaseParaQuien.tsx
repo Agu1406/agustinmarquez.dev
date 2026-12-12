@@ -14,7 +14,7 @@ type Props = {
  *
  * @author Agu1406
  * @since 09/12/2026
- * @version 1.0.0
+ * @version 1.0.1
  */
 export function ClaseParaQuien({ nombre, slug, image, lead, bullets }: Props) {
   const headingId = `titulo-para-quien-${slug}`;
@@ -23,8 +23,8 @@ export function ClaseParaQuien({ nombre, slug, image, lead, bullets }: Props) {
       <h2 id={headingId} className="s-band-heading">
         Para quién son las clases de {nombre}
       </h2>
-      <p className="s-muted mt-3 max-w-xl text-lg leading-relaxed">{lead}</p>
-      <ul className="s-muted mt-4 max-w-xl list-disc space-y-2 pl-5 text-base leading-relaxed">
+      <p className="s-muted mt-3 max-w-xl s-text-lead">{lead}</p>
+      <ul className="s-muted mt-4 max-w-xl list-disc space-y-2 pl-5 s-text-body">
         {bullets.map((item) => (
           <li key={item}>{item}</li>
         ))}

@@ -25,7 +25,7 @@ type Props = {
  *
  * @author Agu1406
  * @since 09/12/2026
- * @version 1.0.0
+ * @version 1.0.1
  */
 export function ClasePractica({ nombre, headingId, acciones }: Props) {
   if (acciones.length === 0) return null;
@@ -80,7 +80,7 @@ export function ClasePractica({ nombre, headingId, acciones }: Props) {
                     <h3 id={titleId} className="s-clase-practica-accion-title">
                       {accion.title}
                     </h3>
-                    <p className="s-muted mt-2 text-sm leading-relaxed">
+                    <p className="s-muted mt-2 s-text-ui">
                       {accion.text}
                     </p>
                     <div className="s-cta-row s-clase-practica-accion-cta">

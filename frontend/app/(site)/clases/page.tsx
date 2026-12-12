@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ContactCtaRow } from "../../components/ContactCtaRow";
 import { HeroDiagonal } from "../../components/HeroDiagonal";
 import { JsonLd } from "../../components/JsonLd";
@@ -49,21 +48,12 @@ export default function ClasesIndex() {
         </h2>
         <div className="s-faq mt-6">
           {CLASES_FAQ.map((item) => (
-            <div key={item.q} className="s-faq-item">
-              <h3 className="s-faq-q">{item.q}</h3>
+            <details key={item.q} className="s-faq-item">
+              <summary className="s-faq-q">{item.q}</summary>
               <p className="s-muted">{item.a}</p>
-            </div>
+            </details>
           ))}
         </div>
-        <p className="s-muted mt-10 text-sm leading-relaxed">
-          Pictogramas estilo Simple Icons tintados con la paleta del sitio;
-          marcas de sus titulares. Uso informativo en el catálogo. No implica
-          afiliación ni endorsement. Detalle en{" "}
-          <Link href="/aviso-legal" className="s-link">
-            aviso legal
-          </Link>{" "}
-          y en DESIGN.md.
-        </p>
       </SiteBand>
     </div>
   );

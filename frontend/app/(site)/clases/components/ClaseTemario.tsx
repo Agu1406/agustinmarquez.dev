@@ -54,7 +54,7 @@ function etiquetaUt(grupo: Grupo): string {
  *
  * @author Agu1406
  * @since 04/12/2026
- * @version 1.0.0
+ * @version 1.0.1
  */
 export function ClaseTemario({
   slug,
@@ -115,7 +115,7 @@ export function ClaseTemario({
           <h2 id={`titulo-alcance-${slug}`} className="s-band-heading">
             {alcanceTitulo ?? `Temario de ${nombre}`}
           </h2>
-          <p className="s-muted mx-auto mt-3 max-w-xl text-center text-base leading-relaxed">
+          <p className="s-muted mx-auto mt-3 max-w-xl text-center s-text-body">
             {lead}
           </p>
           <ol className="s-proceso-list s-clase-temario-alcance-list mt-6">
@@ -134,13 +134,13 @@ export function ClaseTemario({
                     {bloque.ev}
                   </span>
                   <div className="s-proceso-step-body">
-                    <h3 className="text-xl font-medium tracking-tight">
+                    <h3 className="s-text-subhead font-medium tracking-tight">
                       {meta.titulo}
                     </h3>
-                    <p className="s-muted mt-2 max-w-xl text-base leading-relaxed">
+                    <p className="s-muted mt-2 max-w-xl s-text-body">
                       {meta.resumen}
                     </p>
-                    <ul className="s-muted mt-3 max-w-xl list-disc space-y-2 pl-5 text-sm leading-relaxed">
+                    <ul className="s-muted mt-3 max-w-xl list-disc space-y-2 pl-5 s-text-ui">
                       {meta.ras.map((ra) => (
                         <li key={ra.codigo}>
                           <span className="font-medium text-[var(--s-text)]">
@@ -151,7 +151,7 @@ export function ClaseTemario({
                       ))}
                     </ul>
                     <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-                      <p className="s-muted s-mono m-0 text-sm tracking-wider">
+                      <p className="s-muted s-mono m-0 s-text-ui tracking-wider">
                         {bloque.count > 0
                           ? `${bloque.count} tema${bloque.count === 1 ? "" : "s"} · ~${bloque.minutosTotal} min`
                           : "Sin temas aún"}
@@ -183,7 +183,7 @@ export function ClaseTemario({
         <h2 id={`titulo-temas-${slug}`} className="s-band-heading">
           Roadmap de {nombre}
         </h2>
-        <p className="s-muted mx-auto mt-3 max-w-xl text-center text-base leading-relaxed">
+        <p className="s-muted mx-auto mt-3 max-w-xl text-center s-text-body">
           Elige la evaluación. Cada caja es un tema: el título abre el apunte y
           la marca de la esquina cicla tu progreso. ¿Te gustaría saber{" "}
           <Link href="/cookies" className="s-link">
@@ -245,14 +245,14 @@ export function ClaseTemario({
               </div>
             </li>
           </ul>
-          <p className="s-muted mt-2 text-center text-sm leading-relaxed">
+          <p className="s-muted mt-2 text-center s-text-ui">
             Pulsa la marca para cambiar de estado (en este orden).
           </p>
         </div>
 
         <div className="s-clase-temario-progreso-resumen mt-6">
           <p
-            className="s-clase-temario-progreso-resumen-conteo s-muted s-mono text-sm tracking-wider"
+            className="s-clase-temario-progreso-resumen-conteo s-muted s-mono s-text-ui tracking-wider"
             aria-live="polite"
           >
             {listo
@@ -264,7 +264,7 @@ export function ClaseTemario({
         <div className="mt-4">
           <ClaseTemarioFiltro value={ev} onChange={seleccionar}>
             {gruposEv.length === 0 ? (
-              <p className="s-muted text-base">Sin temas en esta evaluación.</p>
+              <p className="s-muted s-text-body">Sin temas en esta evaluación.</p>
             ) : (
               <div className="s-clase-temario-diagrama flex flex-col gap-10">
                 {gruposEv.map((grupo) => (
@@ -273,7 +273,7 @@ export function ClaseTemario({
                     className="s-clase-temario-diagrama-grupo"
                     aria-label={grupo.titulo}
                   >
-                    <h3 className="s-muted s-mono text-sm uppercase tracking-wider">
+                    <h3 className="s-muted s-mono s-text-ui uppercase tracking-wider">
                       {etiquetaUt(grupo)}
                     </h3>
                     <TemarioMapaNodos

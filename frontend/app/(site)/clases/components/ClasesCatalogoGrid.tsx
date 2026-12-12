@@ -30,7 +30,7 @@ function TileMark({ clase }: { clase: Clase }) {
  *
  * @author Agu1406
  * @since 04/12/2026
- * @version 1.0.0
+ * @version 1.2.0
  */
 export function ClasesCatalogoGrid() {
   return (
@@ -38,11 +38,8 @@ export function ClasesCatalogoGrid() {
       aria-labelledby="titulo-materias"
       className="s-band s-band-dark scroll-mt-16"
     >
-      <div className="s-band-inner">
-        <h2
-          id="titulo-materias"
-          className="s-band-heading"
-        >
+      <div className="s-band-inner s-band-inner--5xl">
+        <h2 id="titulo-materias" className="s-band-heading">
           Materias
         </h2>
         <ul className="s-clases-grid mt-6">
@@ -62,6 +59,15 @@ export function ClasesCatalogoGrid() {
             </li>
           ))}
         </ul>
+        <p className="s-muted s-text-caption mt-8">
+          Pictogramas estilo Simple Icons tintados con la paleta del sitio;
+          marcas de sus titulares. Uso informativo en el catálogo. No implica
+          afiliación ni endorsement. Detalle en{" "}
+          <Link href="/aviso-legal" className="s-link">
+            aviso legal
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );

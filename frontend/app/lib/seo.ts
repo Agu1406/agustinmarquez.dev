@@ -64,6 +64,16 @@ export const SEO_INTENTIONS = {
     secondary: ["proceso diseño web freelance", "briefing web negocio local"] as const,
     notPrimary: ["tarifas inventadas", "plazos inventados"] as const,
   },
+  servicios: {
+    path: "/servicios",
+    primary: "Servicios de diseño y desarrollo en Madrid",
+    secondary: [
+      "diseño gráfico Madrid",
+      "desarrollo web negocios locales",
+      "clases programación online",
+    ] as const,
+    notPrimary: ["tarifas inventadas", "community management genérico"] as const,
+  },
 } as const;
 
 export const RESERVA_SEO = {
@@ -76,6 +86,12 @@ export const PROCESO_SEO = {
   title: SEO_INTENTIONS.proceso.primary,
   description:
     "Briefing, propuesta por escrito, diseño con tu contenido real y publicación en tu dominio. Cómo encargar una web para un negocio local en Madrid.",
+} as const;
+
+export const SERVICIOS_SEO = {
+  title: SEO_INTENTIONS.servicios.primary,
+  description:
+    "Diseño gráfico, piezas para redes, diseño y desarrollo web, apps multiplataforma y clases de programación online. Catálogo de servicios en Madrid.",
 } as const;
 
 export const CONTACTO_SEO = {
@@ -95,7 +111,7 @@ export const FOOTER_CLASES_LINKS = [
   { href: "/clases", label: "Todas las materias" },
   { href: "/clases/java", label: "Java" },
   { href: "/clases/reservar", label: "Reservar" },
-  { href: "/proceso", label: "Cómo trabajo" },
+  { href: "/servicios", label: "Servicios" },
   { href: "/contacto", label: "Contacto" },
 ] as const;
 
@@ -294,9 +310,9 @@ export function siteJsonLd(): Record<string, unknown> {
       {
         "@type": "ProfessionalService",
         "@id": serviceWebId,
-        name: "Desarrollo web para negocios en Madrid",
-        url: SITE.url,
-        description: HOME_SEO.description,
+        name: "Servicios de diseño y desarrollo en Madrid",
+        url: `${SITE.url}/servicios`,
+        description: SERVICIOS_SEO.description,
         provider: { "@id": personId },
         areaServed: [...AREA_SERVED],
         email: SITE.email,

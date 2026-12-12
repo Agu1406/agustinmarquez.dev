@@ -204,7 +204,7 @@ function EnlaceConTexto({ item }: { item: ClaseEntornoEnlace }) {
         <BrandIcon brand={item.brand} />
         {item.label}
       </EnlaceExterno>
-      <p className="s-muted text-sm leading-relaxed">{item.text}</p>
+      <p className="s-muted s-text-ui">{item.text}</p>
     </li>
   );
 }
@@ -214,7 +214,7 @@ function EnlaceConTexto({ item }: { item: ClaseEntornoEnlace }) {
  *
  * @author Agu1406
  * @since 10/12/2026
- * @version 1.0.0
+ * @version 1.0.1
  */
 export function ClaseEntorno({ entorno, headingId }: Props) {
   const { vscode, liveShare } = ENTORNO_COMUN;
@@ -228,7 +228,7 @@ export function ClaseEntorno({ entorno, headingId }: Props) {
       <h2 id={headingId} className="s-band-heading">
         {entorno.titulo}
       </h2>
-      <p className="s-muted mx-auto mt-3 max-w-2xl text-center text-base leading-relaxed">
+      <p className="s-muted mx-auto mt-3 max-w-2xl text-center s-text-body">
         {entorno.lead}
       </p>
 
@@ -257,7 +257,7 @@ export function ClaseEntorno({ entorno, headingId }: Props) {
                 </IconMark>
                 {vscode.label}
               </EnlaceExterno>
-              <p className="s-muted text-sm leading-relaxed">{vscode.text}</p>
+              <p className="s-muted s-text-ui">{vscode.text}</p>
             </li>
             <li className="s-clase-entorno-item">
               <EnlaceExterno
@@ -269,7 +269,7 @@ export function ClaseEntorno({ entorno, headingId }: Props) {
                 </IconMark>
                 {liveShare.label}
               </EnlaceExterno>
-              <p className="s-muted text-sm leading-relaxed">
+              <p className="s-muted s-text-ui">
                 {liveShare.text}
               </p>
             </li>

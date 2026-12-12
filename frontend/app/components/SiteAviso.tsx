@@ -6,6 +6,8 @@ type Props = {
   chrome?: "ventana";
   titleId?: string;
   title?: ReactNode;
+  /** `h2` cuando el aviso es el título de franja (p. ej. consulta). */
+  titleAs?: "p" | "h2";
   className?: string;
   role?: "status";
   /** Override de aria-labelledby; por defecto usa titleId si hay título. */
@@ -15,17 +17,18 @@ type Props = {
 
 /**
  * Callout `s-aviso` (default / info / warn) con título opcional.
- * `chrome="ventana"`: marco acento + barra de título clara.
+ * `chrome="ventana"`: marco acento + barra de título.
  *
  * @author Agu1406
  * @since 06/12/2026
- * @version 1.0.0
+ * @version 1.1.0
  */
 export function SiteAviso({
   variant = "default",
   chrome,
   titleId,
   title,
+  titleAs = "p",
   className,
   role,
   labelledBy,
@@ -50,6 +53,8 @@ export function SiteAviso({
       children
     );
 
+  const TitleTag = titleAs === "h2" ? "h2" : "p";
+
   return (
     <aside
       className={classes}
@@ -57,9 +62,9 @@ export function SiteAviso({
       aria-labelledby={ariaLabelledBy}
     >
       {title != null ? (
-        <p id={titleId} className="s-aviso-titulo">
+        <TitleTag id={titleId} className="s-aviso-titulo">
           {title}
-        </p>
+        </TitleTag>
       ) : null}
       {body}
     </aside>

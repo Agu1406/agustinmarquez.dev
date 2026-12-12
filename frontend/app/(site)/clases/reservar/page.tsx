@@ -68,7 +68,7 @@ export default async function ReservarPage({ searchParams }: Props) {
         }
       >
         {!clase && slug ? (
-          <p role="status" className="s-muted mt-4 text-base">
+          <p role="status" className="s-muted mt-4 s-text-body">
             No hay una materia con el código «{slug}». Se usa la reserva
             general.{" "}
             <Link href={pathReserva()} className="s-link">

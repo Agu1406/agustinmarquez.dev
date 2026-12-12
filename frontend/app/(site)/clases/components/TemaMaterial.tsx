@@ -46,7 +46,7 @@ function esOscura(indice: number, total: number): boolean {
  *
  * @author Agu1406
  * @since 06/12/2026
- * @version 1.0.0
+ * @version 1.1.1
  */
 export function TemaMaterial({
   paquete,
@@ -70,7 +70,7 @@ export function TemaMaterial({
       <h2 id="titulo-material" className="s-tema-material-hub__titulo">
         Material del tema
       </h2>
-      <p className="s-muted mt-3 text-sm leading-relaxed">
+      <p className="s-muted mt-3 s-text-ui">
         {conNav
           ? "Salta a ejercicios, prácticas o a cada demo de teoría."
           : "Demos de teoría de este tema, en orden. Elige una para saltar a su franja. Abajo siguen ejercicios y prácticas."}
@@ -123,7 +123,7 @@ export function TemaMaterial({
           </ul>
         </div>
       ) : (
-        <p className="s-muted mt-6 text-sm">
+        <p className="s-muted mt-6 s-text-ui">
           No hay ficheros de teoría en el material.
         </p>
       )}
@@ -156,7 +156,7 @@ export function TemaMaterial({
           aria-labelledby="titulo-material"
           className="s-band s-tema-material-diagonal scroll-mt-16"
         >
-          <div className="s-band-inner max-w-3xl s-tema-material-diagonal__frame">
+          <div className="s-band-inner s-band-inner--5xl s-tema-material-diagonal__frame">
             <div className="s-tema-material-diagonal__indice">
               <div className="s-tema-material-diagonal__panel">
                 {bloqueIndice(false)}
@@ -196,7 +196,7 @@ export function TemaMaterial({
             className="scroll-mt-16"
           >
             {codigoDemo ? (
-              <p className="s-muted s-mono text-sm">{codigoDemo}</p>
+              <p className="s-muted s-mono s-text-ui">{codigoDemo}</p>
             ) : null}
             <h2
               id={tituloId}
@@ -252,7 +252,7 @@ export function TemaMaterial({
         >
           Ejercicios
         </h2>
-        <p className="s-muted mt-3 text-sm leading-relaxed s-tema-material-lead">
+        <p className="s-muted mt-3 s-text-ui s-tema-material-lead">
           Empieza por el pendiente. En la barra del editor, Solución cambia a
           la versión resuelta. El pack de pendientes no incluye soluciones.
         </p>
@@ -264,7 +264,7 @@ export function TemaMaterial({
               <section key={par.id} aria-label={par.titulo}>
                 <h3 className="s-teoria-h3">{par.titulo}</h3>
                 {par.objetivo ? (
-                  <p className="s-muted mt-2 text-sm leading-relaxed">
+                  <p className="s-muted mt-2 s-text-ui">
                     {par.objetivo}
                   </p>
                 ) : null}
@@ -298,7 +298,7 @@ export function TemaMaterial({
         >
           Prácticas
         </h2>
-        <p className="s-muted mt-3 text-sm leading-relaxed s-tema-material-lead">
+        <p className="s-muted mt-3 s-text-ui s-tema-material-lead">
           Proyectos de <span className="s-mono">practicas/</span>. Enunciado en
           PDF, próximamente.
         </p>
@@ -311,7 +311,7 @@ export function TemaMaterial({
             {paquete.practicas.map((pr) => (
               <li key={pr.id}>
                 <h3 className="s-teoria-h3">{pr.titulo}</h3>
-                <p className="s-muted s-mono text-sm">
+                <p className="s-muted s-mono s-text-ui">
                   Enunciado en PDF, próximamente
                 </p>
                 {pr.pendiente ? (
@@ -330,7 +330,7 @@ export function TemaMaterial({
                     />
                   </div>
                 ) : (
-                  <p className="mt-3 s-muted text-sm">
+                  <p className="mt-3 s-muted s-text-ui">
                     Sin <span className="s-mono">.java</span> pendiente en esta
                     carpeta.
                   </p>
@@ -340,7 +340,7 @@ export function TemaMaterial({
           </ul>
         )}
         <p className="mt-10 s-tema-material-lead">
-          <Link href="#material" className="s-link s-mono text-sm">
+          <Link href="#material" className="s-link s-mono s-text-ui">
             Volver al material
           </Link>
         </p>

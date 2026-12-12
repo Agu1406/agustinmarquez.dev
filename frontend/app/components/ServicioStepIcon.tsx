@@ -5,11 +5,11 @@ type Props = {
 };
 
 /**
- * Pictogramas propios 28 px para la franja Servicios (no Lucide).
+ * Pictogramas propios 28 px para Servicios (no Lucide).
  *
  * @author Agu1406
  * @since 01/12/2026
- * @version 1.0.0
+ * @version 1.1.0
  */
 export function ServicioStepIcon({ icon }: Props) {
   const common = {
@@ -26,6 +26,27 @@ export function ServicioStepIcon({ icon }: Props) {
     focusable: false as const,
   };
 
+  if (icon === "grafico") {
+    return (
+      <svg {...common}>
+        <rect x="4" y="4" width="20" height="20" rx="2" />
+        <circle cx="10" cy="10" r="2" />
+        <path d="M4 18l5-5 4 4 7-8" />
+      </svg>
+    );
+  }
+
+  if (icon === "redes") {
+    return (
+      <svg {...common}>
+        <circle cx="8" cy="8" r="3" />
+        <circle cx="20" cy="8" r="3" />
+        <circle cx="14" cy="20" r="3" />
+        <path d="M10.5 9.5l3 8M17.5 9.5l-3 8M11 8h6" />
+      </svg>
+    );
+  }
+
   if (icon === "webs") {
     return (
       <svg {...common}>
@@ -33,6 +54,19 @@ export function ServicioStepIcon({ icon }: Props) {
         <path d="M3 9h22" />
         <path d="M7 13h6" />
         <path d="M7 17h10" />
+      </svg>
+    );
+  }
+
+  if (icon === "apps") {
+    return (
+      <svg {...common}>
+        <rect x="5" y="3" width="18" height="22" rx="2" />
+        <path d="M11 6h6" />
+        <rect x="9" y="10" width="4" height="4" rx="0.5" />
+        <rect x="15" y="10" width="4" height="4" rx="0.5" />
+        <rect x="9" y="16" width="4" height="4" rx="0.5" />
+        <rect x="15" y="16" width="4" height="4" rx="0.5" />
       </svg>
     );
   }

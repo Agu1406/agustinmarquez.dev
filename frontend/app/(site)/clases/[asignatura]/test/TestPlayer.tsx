@@ -142,10 +142,10 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
               { label: "Resultado" },
             ]}
           />
-          <h1 className="mt-4 text-4xl font-semibold tracking-tight md:text-5xl">
+          <h1 className="mt-4 s-text-display font-semibold tracking-tight">
             {aciertos} de {total}
           </h1>
-          <p className="s-muted mt-4 text-lg">
+          <p className="s-muted mt-4 s-text-lead">
             {etiquetaAlcance(config.alcance)}. {etiquetaModo(config.modo)}.
             {config.cronometro ? ` Tiempo ${formatoTiempo(transcurrido)}.` : ""}
           </p>
@@ -174,12 +174,12 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
             );
             return (
               <li key={pregunta.id} className="s-line border-b py-8">
-                <p className="s-muted s-mono text-sm">
+                <p className="s-muted s-mono s-text-ui">
                   {String(i + 1).padStart(2, "0")} · {pregunta.tema} ·{" "}
                   {pregunta.tipo === "teoria" ? "Teoría" : "Práctica"} ·{" "}
                   {bien ? "Acierto" : "Fallo"}
                 </p>
-                <p className="mt-3 text-lg leading-relaxed">
+                <p className="mt-3 s-text-lead">
                   {pregunta.enunciado}
                 </p>
                 <p className="mt-4">
@@ -241,7 +241,7 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
     <div className="s-test-player flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="s-muted text-sm">
+          <p className="s-muted s-text-ui">
             <Link href={`/clases/${slug}`} className="s-link">
               {nombre}
             </Link>
@@ -250,7 +250,7 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
               {etiquetaAlcance(config.alcance)}, {etiquetaModo(config.modo)}
             </span>
           </p>
-          <p className="s-mono mt-3 text-sm">
+          <p className="s-mono mt-3 s-text-ui">
             {String(indice + 1).padStart(2, "0")} /{" "}
             {String(total).padStart(2, "0")}
             <span className="s-muted"> · {pregunta.tema}</span>
@@ -258,7 +258,7 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
         </div>
         <div className="flex flex-wrap items-center gap-3">
           {config.cronometro ? (
-            <p className="s-mono text-lg" aria-live="off">
+            <p className="s-mono s-text-lead" aria-live="off">
               <span className="sr-only">Tiempo transcurrido: </span>
               {formatoTiempo(transcurrido)}
             </p>
@@ -287,10 +287,10 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
       <div className="s-test-player-split">
         <div className="s-test-player-main">
           <div>
-            <h1 className="text-2xl font-semibold leading-snug tracking-tight md:text-3xl">
+            <h1 className="s-text-subhead font-semibold tracking-tight">
               {tituloPregunta}
             </h1>
-            <p className="s-muted s-mono mt-3 text-sm">
+            <p className="s-muted s-mono mt-3 s-text-ui">
               {pregunta.tipo === "teoria" ? "Teoría" : "Práctica"}
             </p>
           </div>
@@ -360,16 +360,16 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
             />
           ) : (
             <div className="s-test-player-panel-texto">
-              <p className="s-muted s-mono text-sm tracking-wider">
+              <p className="s-muted s-mono s-text-ui tracking-wider">
                 {panel.titulo}
               </p>
-              <p className="mt-4 text-base leading-relaxed">{panel.texto}</p>
+              <p className="mt-4 s-text-body">{panel.texto}</p>
               {bloqueada ? (
-                <p className="s-muted mt-6 text-sm leading-relaxed">
+                <p className="s-muted mt-6 s-text-ui">
                   {pregunta.explicacion}
                 </p>
               ) : (
-                <p className="s-muted mt-6 text-sm leading-relaxed">
+                <p className="s-muted mt-6 s-text-ui">
                   Lee el enunciado con calma y elige la opción. En modo ayuda
                   verás la explicación al responder.
                 </p>

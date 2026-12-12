@@ -46,7 +46,7 @@ function TemaChevron() {
  *
  * @author Agu1406
  * @since 06/12/2026
- * @version 1.0.0
+ * @version 1.1.0
  */
 export function IndexedLinkList({
   items,
@@ -63,12 +63,12 @@ export function IndexedLinkList({
 
   const tituloClase = (hasHref: boolean) =>
     hasHref
-      ? "block text-2xl font-medium tracking-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4"
-      : "block text-2xl font-medium tracking-tight";
+      ? "block s-text-subhead font-medium tracking-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4"
+      : "block s-text-subhead font-medium tracking-tight";
 
   const metaClass = metaAccent
-    ? "s-accent s-mono text-sm"
-    : "s-muted s-mono text-sm";
+    ? "s-accent s-mono s-text-ui"
+    : "s-muted s-mono s-text-ui";
 
   return (
     <ol className={olClassName}>
@@ -77,7 +77,9 @@ export function IndexedLinkList({
         const middle = item.subtitle ? (
           <span>
             <span className={tituloClase(hasHref)}>{item.title}</span>
-            <span className="s-muted mt-1 block">{item.subtitle}</span>
+            <span className="s-muted s-text-body mt-1 block">
+              {item.subtitle}
+            </span>
           </span>
         ) : (
           <span className={tituloClase(hasHref)}>{item.title}</span>
@@ -85,7 +87,7 @@ export function IndexedLinkList({
 
         const body = (
           <>
-            <span className="s-muted s-mono text-sm">{item.indexLabel}</span>
+            <span className="s-muted s-mono s-text-ui">{item.indexLabel}</span>
             {middle}
             {item.meta != null ? (
               <span className={metaClass}>{item.meta}</span>

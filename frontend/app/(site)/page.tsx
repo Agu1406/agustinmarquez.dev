@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ConsultaForm } from "../components/ConsultaForm";
+import { ConsultaBand } from "../components/ConsultaBand";
 import { ContactCtaRow } from "../components/ContactCtaRow";
 import { HeroDiagonal } from "../components/HeroDiagonal";
 import { HomePanel } from "../components/HomePanel";
@@ -15,7 +15,6 @@ import {
   HOME_PROCESO,
   HOME_SERVICIOS,
   HOME_SOBRE,
-  LEGAL,
   PROJECTS,
   SITE,
   legalLocalidad,
@@ -59,7 +58,7 @@ export default function Home() {
             </div>
           }
         >
-          <p className="s-muted mt-4 text-sm leading-relaxed">
+          <p className="s-muted s-text-ui mt-4">
             {legalLocalidad()} ·{" "}
             <a href={`tel:${SITE.phoneTel}`} className="s-link">
               {SITE.phoneDisplay}
@@ -76,9 +75,7 @@ export default function Home() {
           <h2 id="titulo-servicios" className="s-band-heading">
             {HOME_SERVICIOS.title}
           </h2>
-          <p className="s-muted mt-4 text-lg leading-relaxed">
-            {HOME_SERVICIOS.lead}
-          </p>
+          <p className="s-muted s-text-lead mt-4">{HOME_SERVICIOS.lead}</p>
           <ProcesoStepList
             titleAs="h3"
             olClassName="s-proceso-list mt-8"
@@ -143,9 +140,7 @@ export default function Home() {
           <h2 id="titulo-proceso" className="s-band-heading">
             {HOME_PROCESO.title}
           </h2>
-          <p className="s-muted mt-4 text-lg leading-relaxed">
-            {HOME_PROCESO.lead}
-          </p>
+          <p className="s-muted s-text-lead mt-4">{HOME_PROCESO.lead}</p>
           <ProcesoStepList
             items={HOME_PROCESO.steps.map((step, index) => ({
               key: step.name,
@@ -179,97 +174,18 @@ export default function Home() {
           <h2 id="titulo-sobre" className="s-band-heading">
             {HOME_SOBRE.title}
           </h2>
-          <p className="s-muted mt-4 text-lg leading-relaxed">
-            {HOME_SOBRE.body}
-          </p>
+          <p className="s-muted s-text-lead mt-4">{HOME_SOBRE.body}</p>
         </HomePanel>
 
-        <SiteBand
+        <ConsultaBand
           id="contacto"
-          labelledBy="titulo-contacto"
-          className="scroll-mt-16"
+          headingId="titulo-contacto"
+          idPrefix="home-contacto"
           maxWidth="5xl"
+          bandTitle="Contacto"
+          bandLead={`${legalLocalidadProvincia()}. Formulario o contacto directo.`}
           data-home="panel"
-        >
-          <h2 id="titulo-contacto" className="s-band-heading">
-            Contacto
-          </h2>
-          <p className="s-muted mx-auto mt-3 max-w-xl text-center text-base leading-relaxed">
-            {LEGAL.titular}. {legalLocalidadProvincia()}.
-          </p>
-          <div className="s-home-contacto-split mt-8">
-            <div>
-              <ConsultaForm
-                idPrefix="home-contacto"
-                title="Escribe un mensaje"
-              />
-            </div>
-            <div className="s-home-contacto-canales">
-              <h3 className="s-muted s-mono text-sm uppercase tracking-wider">
-                Canales
-              </h3>
-              <p className="mt-3 text-base leading-relaxed">
-                {LEGAL.titular}
-                <br />
-                {legalLocalidadProvincia()}
-              </p>
-              <ul className="mt-6 flex flex-col gap-3 text-lg">
-                <li>
-                  <a href={`mailto:${SITE.email}`} className="s-link">
-                    {SITE.email}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={SITE.whatsappUrl}
-                    className="s-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    WhatsApp {SITE.phoneDisplay}
-                    <span className="sr-only">
-                      {" "}
-                      (se abre en una pestaña nueva)
-                    </span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={SITE.linkedin}
-                    className="s-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    LinkedIn
-                    <span className="sr-only">
-                      {" "}
-                      (se abre en una pestaña nueva)
-                    </span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={SITE.github}
-                    className="s-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub
-                    <span className="sr-only">
-                      {" "}
-                      (se abre en una pestaña nueva)
-                    </span>
-                  </a>
-                </li>
-              </ul>
-              <p className="mt-6">
-                <Link href="/contacto" className="s-link">
-                  Página de contacto completa
-                </Link>
-              </p>
-            </div>
-          </div>
-        </SiteBand>
+        />
       </div>
     </HomeMotion>
   );

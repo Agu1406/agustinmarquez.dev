@@ -24,14 +24,15 @@ export function GET() {
 
 ## Oferta (intención)
 
-- Webs: desarrollo web para negocios en Madrid → [Inicio](${SITE.url}/)
+- Servicios: diseño gráfico, redes, web, apps y clases → [Servicios](${SITE.url}/servicios)
 - Clases: programación online en Madrid → [Clases](${SITE.url}/clases)
 - Punta de lanza: clases particulares de Java online en Madrid → [Java](${SITE.url}/clases/java) (apuntes, tests, práctica)
 - Conversión: [Reservar clase](${SITE.url}/clases/reservar)
 
 ## Sitio
 
-- [Inicio](${SITE.url}/): desarrollo web y proyectos publicados
+- [Inicio](${SITE.url}/): portfolio, teaser de servicios y proyectos
+- [Servicios](${SITE.url}/servicios): catálogo de oferta
 - [Clases](${SITE.url}/clases): ${CLASES_HUB.title}
 - [Reservar clase](${SITE.url}/clases/reservar): calendario embebido (Cal.com)
 - [Contacto](${SITE.url}/contacto): formulario, correo, WhatsApp y redes

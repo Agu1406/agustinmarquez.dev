@@ -2,6 +2,7 @@ import type { HTMLAttributes, ReactNode } from "react";
 
 type Props = {
   dark?: boolean;
+  /** Columna interior: 5xl (64rem, default) o 3xl (48rem, prosa estrecha). */
   maxWidth?: "3xl" | "5xl";
   labelledBy?: string;
   id?: string;
@@ -16,11 +17,11 @@ type Props = {
  *
  * @author Agu1406
  * @since 06/12/2026
- * @version 1.0.0
+ * @version 1.1.0
  */
 export function SiteBand({
   dark = false,
-  maxWidth = "3xl",
+  maxWidth = "5xl",
   labelledBy,
   id,
   className,
@@ -31,7 +32,8 @@ export function SiteBand({
   const outer = ["s-band", dark ? "s-band-dark" : null, className]
     .filter(Boolean)
     .join(" ");
-  const maxClass = maxWidth === "5xl" ? "max-w-5xl" : "max-w-3xl";
+  const maxClass =
+    maxWidth === "3xl" ? "s-band-inner--3xl" : "s-band-inner--5xl";
   const inner = ["s-band-inner", maxClass, innerClassName]
     .filter(Boolean)
     .join(" ");

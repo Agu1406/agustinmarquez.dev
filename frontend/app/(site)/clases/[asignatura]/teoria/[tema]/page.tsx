@@ -177,7 +177,7 @@ export default async function TeoriaTemaPage({ params }: Props) {
           className="s-teoria-nav s-band"
           aria-label="Navegación del temario"
         >
-          <div className="s-band-inner max-w-3xl flex flex-col gap-4 border-t-0 pt-0 md:flex-row md:items-center md:justify-between">
+          <div className="s-band-inner s-band-inner--5xl flex flex-col gap-4 border-t-0 pt-0 md:flex-row md:items-center md:justify-between">
             {anterior ? (
               <Link
                 href={`/clases/${slug}/teoria/${anterior.slug}`}

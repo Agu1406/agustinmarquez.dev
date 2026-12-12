@@ -9,7 +9,7 @@ type StackMarqueeProps = {
  *
  * @author Agu1406
  * @since 29/11/2026
- * @version 1.0.0
+ * @version 1.1.0
  */
 export function StackMarquee({ items, className = "" }: StackMarqueeProps) {
   if (items.length === 0) return null;
@@ -18,7 +18,7 @@ export function StackMarquee({ items, className = "" }: StackMarqueeProps) {
   const unit = `${label} · `;
   const repeats = Math.max(3, Math.ceil(12 / items.length));
   /**
- *    * La animación recorre un chunk (`unit` × repeats = 50% del track).
+   * La animación recorre un chunk (`unit` × repeats = 50% del track).
    * Duración ∝ longitud de ese chunk, no solo de `unit`, para igualar px/s.
    */
   const chunkChars = unit.length * repeats;
@@ -28,7 +28,7 @@ export function StackMarquee({ items, className = "" }: StackMarqueeProps) {
   return (
     <div className={rootClass}>
       <p className="sr-only">Stack: {items.join(", ")}</p>
-      <p className="s-muted s-mono s-stack-marquee-static text-sm tracking-wide">
+      <p className="s-muted s-mono s-text-ui s-stack-marquee-static tracking-wide">
         {label}
       </p>
       <div
@@ -39,7 +39,7 @@ export function StackMarquee({ items, className = "" }: StackMarqueeProps) {
         {[0, 1].map((copy) => (
           <p
             key={copy}
-            className="s-muted s-mono s-stack-marquee-chunk text-sm tracking-wide"
+            className="s-muted s-mono s-text-ui s-stack-marquee-chunk tracking-wide"
           >
             {unit.repeat(repeats)}
           </p>

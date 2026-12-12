@@ -81,7 +81,7 @@ export default async function ReservaOkPage({ searchParams }: Props) {
         }
       >
         {cuando ? (
-          <p className="mt-4 text-lg leading-relaxed">
+          <p className="mt-4 s-text-lead">
             Cuando: <span className="font-semibold">{cuando}</span> (hora de
             Madrid).
           </p>

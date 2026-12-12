@@ -6,7 +6,7 @@ function BloqueCodigo({ archivo, codigo }: { archivo?: string; codigo: string })
   return (
     <figure className="s-code-fig">
       {archivo ? (
-        <figcaption className="s-muted s-mono text-sm">{archivo}</figcaption>
+        <figcaption className="s-muted s-mono s-text-ui">{archivo}</figcaption>
       ) : null}
       <pre className="s-code">
         <code>{codigo}</code>
@@ -20,11 +20,11 @@ function BloqueCodigo({ archivo, codigo }: { archivo?: string; codigo: string })
  *
  * @author Agu1406
  * @since 28/10/2026
- * @version 1.0.0
+ * @version 1.1.1
  */
 export default function TeoriaRenderer({ bloques }: Props) {
   return (
-    <div className="s-prose s-teoria mt-10 max-w-3xl">
+    <div className="s-prose s-teoria mt-10 max-w-5xl">
       {bloques.map((bloque, index) => {
         switch (bloque.kind) {
           case "p":
@@ -92,7 +92,7 @@ export default function TeoriaRenderer({ bloques }: Props) {
             return (
               <section key={index} className="s-ejercicio" aria-label={bloque.titulo}>
                 <h3 className="s-ejercicio-titulo">{bloque.titulo}</h3>
-                <p className="s-muted s-mono text-sm">{bloque.dificultad}</p>
+                <p className="s-muted s-mono s-text-ui">{bloque.dificultad}</p>
                 <p>{bloque.enunciado}</p>
                 {bloque.entrada ? (
                   <BloqueCodigo archivo="Entrada" codigo={bloque.entrada} />

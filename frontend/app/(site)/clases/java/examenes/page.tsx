@@ -62,11 +62,11 @@ export default function ExamenesJavaIndexPage() {
                 <li key={pack.slug}>
                   <Link
                     href={`/clases/java/examenes/${pack.slug}`}
-                    className="s-link text-lg"
+                    className="s-link s-text-lead"
                   >
                     {pack.titulo}
                   </Link>
-                  <p className="s-muted mt-1 text-sm">
+                  <p className="s-muted mt-1 s-text-ui">
                     {pack.ejercicios.length} ejercicio
                     {pack.ejercicios.length === 1 ? "" : "s"}
                   </p>

@@ -213,7 +213,7 @@ export default async function ClasePage({ params }: Props) {
               >
                 <h2
                   id={`titulo-grupo-${grupoIndex}`}
-                  className="s-muted s-mono text-sm uppercase tracking-wider"
+                  className="s-muted s-mono s-text-ui uppercase tracking-wider"
                 >
                   {grupo.titulo}
                 </h2>
@@ -234,7 +234,7 @@ export default async function ClasePage({ params }: Props) {
               <section aria-labelledby="titulo-material">
                 <h2
                   id="titulo-material"
-                  className="s-muted s-mono text-sm uppercase tracking-wider"
+                  className="s-muted s-mono s-text-ui uppercase tracking-wider"
                 >
                   Material
                 </h2>
@@ -245,7 +245,7 @@ export default async function ClasePage({ params }: Props) {
                 <p className="mt-4">
                   <a
                     href={`/clases/${slug}/${clase.pdf.archivo}`}
-                    className="s-link text-lg"
+                    className="s-link s-text-lead"
                     target="_blank"
                     rel="noopener noreferrer"
                   >

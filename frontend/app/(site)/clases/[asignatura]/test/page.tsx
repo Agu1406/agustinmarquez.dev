@@ -96,7 +96,7 @@ export default async function TestPage({ params, searchParams }: Props) {
           <h2 id="titulo-test-form" className="s-band-heading">
             Configurar e iniciar
           </h2>
-          <p className="s-muted mx-auto mt-3 max-w-xl text-center text-base leading-relaxed">
+          <p className="s-muted mx-auto mt-3 max-w-xl text-center s-text-body">
             {conteo.teoria + conteo.practica} preguntas en el banco de{" "}
             {clase.nombre}.
           </p>

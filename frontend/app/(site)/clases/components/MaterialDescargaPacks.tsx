@@ -22,7 +22,7 @@ type BotonPack = {
  *
  * @author Agu1406
  * @since 06/12/2026
- * @version 1.0.0
+ * @version 1.0.1
  */
 export function MaterialDescargaPacks({
   asignaturaSlug,
@@ -60,7 +60,7 @@ export function MaterialDescargaPacks({
 
   if (botones.length === 0) {
     return (
-      <p className="s-muted mt-3 text-sm leading-relaxed">
+      <p className="s-muted mt-3 s-text-ui">
         Este tema aún no tiene ficheros para descargar.
       </p>
     );
@@ -68,7 +68,7 @@ export function MaterialDescargaPacks({
 
   return (
     <>
-      <p className="s-muted mt-3 text-sm leading-relaxed">
+      <p className="s-muted mt-3 s-text-ui">
         Puedes descargar gratis la teoría, los ejercicios y las prácticas de{" "}
         {temaTitulo}. Sin registro ni cuenta. Elige el pack que necesites.
       </p>

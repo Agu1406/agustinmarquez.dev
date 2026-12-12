@@ -8,7 +8,7 @@ type HomePanelProps = {
   /** Imagen a la izquierda, texto a la derecha (desktop). */
   reverse?: boolean;
   /**
- *    * Foto/shot a sangre: alto de franja + lateral exterior (como hero).
+   * Foto/shot a sangre: alto de franja + lateral exterior (como hero).
    * Ignorado en logo/type.
    */
   bleed?: boolean;
@@ -25,10 +25,11 @@ type HomePanelProps = {
 /**
  * Franja de portada o hub: texto e imagen a lados opuestos.
  * Fondo papel u oscuro; en móvil se apila (imagen arriba).
+ * Shots sin clip diagonal; fotos (Sobre) mantienen diagonal.
  *
  * @author Agu1406
  * @since 27/11/2026
- * @version 1.0.0
+ * @version 1.2.0
  */
 export function HomePanel({
   id,
@@ -42,6 +43,7 @@ export function HomePanel({
 }: HomePanelProps) {
   const isLogo = image.kind === "logo" || image.kind === "type";
   const isShot = image.kind === "shot";
+  const isPhoto = image.kind === "photo" || (!image.kind && !isLogo && !isShot);
   const useBleed = bleed && !isLogo;
 
   const bandClass = [
@@ -49,6 +51,13 @@ export function HomePanel({
     useBleed ? "s-panel-bleed" : null,
     useBleed && reverse ? "s-panel-bleed--reverse" : null,
     className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const imageClass = [
+    "object-cover",
+    isPhoto ? "s-panel-photo--portrait" : "object-top",
   ]
     .filter(Boolean)
     .join(" ");
@@ -63,7 +72,7 @@ export function HomePanel({
       alt={image.alt}
       fill
       sizes="(max-width: 768px) 100vw, 50vw"
-      className="object-cover object-top"
+      className={imageClass}
     />
   );
 
@@ -72,6 +81,7 @@ export function HomePanel({
       "s-panel-media",
       "s-panel-media--diagonal",
       isShot ? "s-panel-shot" : null,
+      isPhoto ? "s-panel-media--photo" : null,
     ]
       .filter(Boolean)
       .join(" ");
@@ -94,10 +104,11 @@ export function HomePanel({
   const splitClass = reverse
     ? "s-panel-split s-panel-split-reverse"
     : "s-panel-split";
+  /* Shots: sin diagonal. Fotos/resto: diagonal. */
   const mediaClass = isLogo
     ? "s-panel-media s-panel-logo"
     : isShot
-      ? "s-panel-media s-panel-shot s-panel-media--diagonal"
+      ? "s-panel-media s-panel-shot"
       : "s-panel-media s-panel-media--diagonal";
 
   return (
@@ -107,7 +118,7 @@ export function HomePanel({
       data-home="panel"
       className={bandClass}
     >
-      <div className={`s-band-inner ${splitClass}`}>
+      <div className={`s-band-inner s-band-inner--5xl ${splitClass}`}>
         <div className="s-panel-copy">{children}</div>
         <div className={mediaClass}>{media}</div>
       </div>

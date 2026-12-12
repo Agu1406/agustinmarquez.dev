@@ -5,7 +5,7 @@ import { assertLegalIdentity, LEGAL } from "../lib/site";
  *
  * @author Agu1406
  * @since 09/10/2026
- * @version 1.0.0
+ * @version 1.1.0
  */
 export default function LegalPage({
   title,
@@ -18,10 +18,8 @@ export default function LegalPage({
 
   return (
     <article className="max-w-2xl">
-      <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
-        {title}
-      </h1>
-      <p className="s-muted mt-3 text-sm">
+      <h1 className="s-text-display font-semibold tracking-tight">{title}</h1>
+      <p className="s-muted s-text-ui mt-3">
         Última actualización: {LEGAL.lastUpdate}
       </p>
       <div className="s-prose mt-6">{children}</div>

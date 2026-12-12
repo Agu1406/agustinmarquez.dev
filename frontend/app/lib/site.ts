@@ -50,6 +50,44 @@ export const LEGAL = {
 } as const;
 
 /**
+ * Panel compañero del formulario de consulta (split form | aside).
+ * Una sola fuente de verdad para home, /contacto y fichas.
+ * Iconos: ids de ClaseAccionIcon.
+ */
+export const CONTACTO_COMPANERO = {
+  title: "Contacto directo",
+  intro:
+    "Escríbeme sin urgencia para aclarar dudas, revisar temario, responder preguntas o pedir información general. Para qué escribir:",
+  motivos: [
+    {
+      icon: "seguimiento" as const,
+      texto: "Web para un negocio local",
+    },
+    {
+      icon: "apuntes" as const,
+      texto: "Clase o temario de programación",
+    },
+    {
+      icon: "examen" as const,
+      texto: "Presupuesto o alcance de un encargo",
+    },
+    {
+      icon: "consulta" as const,
+      texto: "Otra duda",
+    },
+  ],
+  cierreAntes:
+    "Asignatura o URL del negocio, plazo si lo hay, y adjunto si aplica.",
+  horarioNegrita: "Contesto entre las 12:00 y las 00:00 (Madrid).",
+  cierreDespues:
+    "Respuesta en menos de 24 horas. Si prefieres no usar el formulario, escríbeme por correo:",
+  atajos: {
+    primary: { href: "/clases/reservar", label: "Reservar clase" },
+    secondary: { href: "/servicios", label: "Ver servicios" },
+  },
+} as const;
+
+/**
  * Localidad pública (NAP, pie, schema, marketing): provincia del domicilio.
  * El municipio completo solo sale en páginas legales vía `LEGAL.domicilio`.
  */
@@ -133,35 +171,13 @@ export const JAVA_PARA_QUIEN_IMAGE = {
   alt: "Dos personas programando en monitores en un aula o coworking",
 } as const;
 
-/** Franja Servicios (home). Dos ofertas; solo hechos CONTEXT / LEGAL. Ancla: #servicios. */
-export const HOME_SERVICIOS = {
-  title: "Webs y clases",
-  lead: `Trabajo desde Madrid en dos líneas: sitios para negocios locales y clases particulares de programación online.`,
-  items: [
-    {
-      icon: "webs" as const,
-      name: "Sitios para negocios locales en Madrid",
-      text: "Diseño y desarrollo de webs claras en Madrid, con datos legales y contacto usable. Proyectos publicados en la portada; el precio se concreta al encargar.",
-      primaryHref: `mailto:${SITE.email}`,
-      primaryLabel: "¡Enviar un correo!",
-      secondaryHref: SITE.whatsappUrl,
-      secondaryLabel: "WhatsApp",
-      secondaryExternal: true,
-    },
-    {
-      icon: "clases" as const,
-      name: "Clases de programación online en Madrid",
-      text: "Clases particulares online desde Madrid: Grado Superior y universidad, con apuntes, tests y reserva de hora. Java es la ficha más completa; el resto según catálogo.",
-      primaryHref: "/clases",
-      primaryLabel: "Ver clases",
-      secondaryHref: "/clases/java",
-      secondaryLabel: "Ver Java",
-      secondaryExternal: false,
-    },
-  ],
-} as const;
-
-export type ServicioIconId = (typeof HOME_SERVICIOS.items)[number]["icon"];
+/** Teaser `#servicios` + catálogo `/servicios`: ver `servicios.ts`. */
+export {
+  HOME_SERVICIOS,
+  SERVICIOS_CATALOGO,
+  SERVICIOS_PAGE,
+  type ServicioIconId,
+} from "./servicios";
 
 /** Proceso de encargo (home + `/proceso`). Sin tarifas ni plazos inventados. */
 export const HOME_PROCESO = {
