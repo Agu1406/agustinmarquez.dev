@@ -1,96 +1,118 @@
-# E08 — Examen práctico de la 2.ª evaluación (Modelo B)
+# E08 — Examen práctico de la 2.ª evaluación (Galicia · azar y estáticos)
 
 **Módulo:** 0485 · Programación  
-**Curso:** CFGS DAM / DAW · 1.er curso  
-**Duración:** 2 h  
-**Puntuación:** 4 ejercicios · 10 puntos  
-**Temas:** Fundamentos, Introducción a Java, Condicionales, Bucles, Métodos, Arrays, Strings, Clases y Objetos, Herencia.
+**Curso:** CFGS DAM · 1.er curso  
+**Origen:** simulacro propio · dificultad CIFP Adolfo Ucha Piñeiro (Galicia)  
+**Duración:** 2 h · **Total:** 10 puntos  
+**Temas:** `Random` como parámetro, miembros `static`, encapsulación, `Scanner`
 
-En este repo cada ejercicio va en su carpeta (`E01_ButacasCine` … `E04_SociosGimnasio`).
+En este repo: carpetas `E01_DadoControlado` … `E04_SimulacionCorta`.
 
 ---
 
 ## Instrucciones
 
-- Duración: 2 horas. El examen tiene 4 ejercicios y se puntúa sobre 10; la puntuación de cada uno está junto a su título.
-- Cada ejercicio es un programa completo en Java con su clase `Main`. Lee los datos con `Scanner` (nómbralo `teclado`; no lo cierres) en el orden indicado y muestra la salida exactamente con el formato de los ejemplos: se corrige comparando la salida línea a línea. Evita contadores `i`/`j`/`k`; usa nombres descriptivos.
-- Solo puedes usar lo visto en los temas de la evaluación: todo lo de la 1.ª evaluación, arrays y matrices, `String`, clases y objetos, y herencia. En los ejercicios de clases, escribe las clases en el mismo archivo, sin `public`, antes o después de `Main` (en el repo pueden ir en archivos aparte por claridad).
-- El ejercicio 4 usa herencia y clases abstractas (nivel UT6 / 3.ª evaluación): no basta con POO básica de UT5.
-- Un programa que no compila no puntúa. Entrega aunque no hayas terminado: cuenta cada prueba superada, también las ocultas.
+1. Duración: 2 horas. Hay **4 ejercicios**; la puntuación va junto a cada título.
+2. Completa métodos y clases; el `main` trae pruebas. No cambies nombres ni parámetros.
+3. Para el dado, **pasa el `Random`** al método (no lo crees dentro): así se puede probar con semilla.
+4. Sin herencia, JDBC ni librerías externas. Para espacios en bordes de cadena usa `trim` (no `strip`).
+5. Donde haya `Scanner`, nómbralo `teclado` y no lo cierres. Evita contadores `i`/`j`/`k`.
+6. Un programa que no compila no puntúa. Entrega aunque no hayas terminado.
 
 | Ejercicio | Puntos |
 |-----------|--------|
-| 1. Las butacas del cine | 2 |
-| 2. El cifrado César | 2,5 |
-| 3. El inventario de la tienda | 2,5 |
-| 4. Los socios del gimnasio | 3 |
+| 1. Dado controlado | 2,5 |
+| 2. Contador de serie | 2 |
+| 3. Plaza de garaje | 2,5 |
+| 4. Simulación corta | 3 |
 | **Total** | **10** |
 
 ---
 
-## E01_ButacasCine — Las butacas del cine (2 puntos)
+## E01_DadoControlado — Dado controlado (2,5 puntos)
 
-Un cine de barrio tiene una sala pequeña de 4 filas con 6 butacas cada una. La taquilla anota las reservas una a una, y el programa tiene que avisar si alguien pide una butaca que no existe o que ya está ocupada.
+En los juegos de mesa hace falta un dado de seis caras que se pueda probar con una semilla fija.
 
-### Tu programa tiene que
+`public static int rollDie(Random random)`:
 
-- Guarda la sala en una matriz `boolean[4][6]`. Lee reservas `fila butaca` (empezando en 1) hasta `0 0`.
-- Comprueba si existe con `sala.length` y `sala[0].length` (no escribas a ojo `4` ni `6` en el `if` ni en los bucles del plano). Misma idea para el contador inicial de libres (`sala.length * sala[0].length`).
-- Si la butaca no existe, muestra `Butaca 5-1 no existe`; si ya está ocupada, `Butaca 1-3 ya ocupada`. Si no, se reserva sin mostrar nada.
-- Al terminar, muestra cada fila con su número y sus butacas (`X` ocupada, `.` libre), como `1 ..X...`, y después `Libres: ` con cuántas quedan.
+- Devuelve un entero de **1 a 6** con la expresión `1 + random.nextInt(6)`.
+- No construyas `Random` dentro del método.
 
-### Ejemplo
+El `main` lanza 100 tiradas con `new Random(1)` y comprueba que todas están en 1…6.
 
-**Entrada**
+### Ejemplo de salida
 
 ```text
-1 3
-2 3
-1 3
-5 1
-0 0
-```
-
-**Salida**
-
-```text
-Butaca 1-3 ya ocupada
-Butaca 5-1 no existe
-1 ..X...
-2 ..X...
-3 ......
-4 ......
-Libres: 22
+100 tiradas en 1..6 -> OK
 ```
 
 ---
 
-## E02_CifradoCesar — El cifrado César (2,5 puntos)
+## E02_ContadorSerie — Contador de serie (2 puntos)
 
-Julio César protegía sus mensajes desplazando cada letra un número fijo de posiciones en el alfabeto: con un desplazamiento de 3, la A se escribe D, la B se escribe E y, al llegar al final, la Z vuelve al principio y se escribe C.
+Cada vez que se crea una `Serie`, el contador de clase aumenta (útil para estadísticas del examen).
 
-Escribe un programa que cifre un mensaje así. Solo cambian las letras del alfabeto inglés, de la a a la z, en mayúscula o en minúscula; la ñ, las vocales con tilde, los números y los signos se quedan igual.
+Clase `Serie` con:
 
-### Tu programa tiene que
+- `private static int creadas`
+- Constructor sin parámetros que incrementa `creadas`
+- `static int getCreadas()`
 
-- Lee el desplazamiento (un entero, que puede ser negativo o mayor que 26) y, en la línea siguiente, el mensaje.
-- Muestra `Cifrado: ` con el mensaje cifrado y `Letras cambiadas: ` con cuántas letras se han desplazado.
-- Una mayúscula sigue siendo mayúscula y una minúscula, minúscula.
+### Ejemplo de salida
 
-### Ejemplo 1
+```text
+tras 3 new -> 3 [OK]
+```
+
+---
+
+## E03_PlazaGaraje — Plaza de garaje (2,5 puntos)
+
+El garaje solo tiene pisos del 1 al 5. Fuera de ese rango no se admite la plaza.
+
+Clase `Plaza`:
+
+- Constante `public static final int MAX_PISO = 5`
+- `private int piso`
+- Constructor: si `piso < 1` o `piso > MAX_PISO` → `IllegalArgumentException` con mensaje `Piso no valido`; si no, asigna.
+- `getPiso()`
+
+### Ejemplo de salida
+
+```text
+piso 3 -> 3 [OK]
+piso 9 -> IllegalArgumentException [OK]
+```
+
+---
+
+## E04_SimulacionCorta — Simulación corta (3 puntos)
+
+Programa que simula varias tiradas de dado y registra que se ha abierto **una** serie de pruebas.
+
+### Qué debe hacer el programa
+
+1. Lee un entero `n` (1…10): número de tiradas. Si está fuera de rango → `Datos no validos`.
+2. Crea **una** `Serie` (para que `Serie.getCreadas()` sea 1).
+3. Crea `Random` con semilla fija **`1`** (`new Random(1)`).
+4. Suma `n` resultados de `rollDie(random)`.
+5. Muestra exactamente:
+   - `Suma: ` + total
+   - `Series creadas: ` + `Serie.getCreadas()`
+
+### Ejemplo 1 (corregible)
 
 **Entrada**
 
 ```text
 3
-Hola, mundo
 ```
 
-**Salida**
+**Salida** (con `Random(1)` y `1 + nextInt(6)`)
 
 ```text
-Cifrado: Krod, pxqgr
-Letras cambiadas: 9
+Suma: 11
+Series creadas: 1
 ```
 
 ### Ejemplo 2
@@ -98,90 +120,11 @@ Letras cambiadas: 9
 **Entrada**
 
 ```text
--1
-ABC xyz
+0
 ```
 
 **Salida**
 
 ```text
-Cifrado: ZAB wxy
-Letras cambiadas: 6
-```
-
----
-
-## E03_InventarioTienda — El inventario de la tienda (2,5 puntos)
-
-Una ferretería quiere controlar el almacén. Escribe una clase `Producto` con su código, su precio y sus unidades en stock, y los métodos `boolean vender(int unidades)` (no vende si no hay bastantes), `void reponer(int unidades)` y `double valor()`, que es el stock por el precio.
-
-El programa carga los productos en un array y aplica las ventas y reposiciones del día.
-
-### Tu programa tiene que
-
-- Lee el número de productos y, después, una línea por producto: `A1 2.50 10` (código, precio con `Locale.US` y stock).
-- Lee operaciones hasta `FIN`: `V A1 3` para vender y `R B2 10` para reponer.
-- Si el código no existe, muestra `No existe el producto C3`. Si no hay stock suficiente para una venta, `Stock insuficiente de B2 (quedan 5)`.
-- Al terminar, muestra cada producto como `A1: 7 unidades · 17.50 €` y, al final, `Valor total: ` con la suma.
-
-### Ejemplo
-
-**Entrada**
-
-```text
-2
-A1 2.50 10
-B2 1.20 5
-V A1 3
-V B2 6
-R B2 10
-V C3 1
-FIN
-```
-
-**Salida**
-
-```text
-Stock insuficiente de B2 (quedan 5)
-No existe el producto C3
-A1: 7 unidades · 17.50 €
-B2: 15 unidades · 18.00 €
-Valor total: 35.50 €
-```
-
----
-
-## E04_SociosGimnasio — Los socios del gimnasio (3 puntos)
-
-**Nivel:** herencia y clases abstractas (UT6 / 3.ª evaluación).
-
-Un gimnasio cobra a sus socios por meses según su modalidad: el básico paga 25 € al mes; el premium, 40 € al mes, pero si se apunta 12 meses o más tiene un 10 % de descuento sobre el total; el estudiante paga 18 € al mes durante como máximo 10 meses, y los meses que pasan de 10, a precio de básico.
-
-Escribe una clase abstracta `Socio` con el nombre, los meses, un método abstracto `double importe()` y otro `String modalidad()`, y una subclase para cada modalidad.
-
-### Tu programa tiene que
-
-- Lee el número de socios `n` y, después, `n` líneas como `B Ana 3`, `P Luis 12` o `E Eva 12` (modalidad, nombre de una palabra y meses).
-- Muestra una línea por socio, `Ana (básico, 3 meses): 75.00 €`, con la modalidad `básico`, `premium` o `estudiante`, y `1 mes` en singular.
-- Termina con `Total: ` y `Socio que más paga: ` (el primero si hay empate).
-
-### Ejemplo
-
-**Entrada**
-
-```text
-3
-B Ana 3
-P Luis 12
-E Eva 12
-```
-
-**Salida**
-
-```text
-Ana (básico, 3 meses): 75.00 €
-Luis (premium, 12 meses): 432.00 €
-Eva (estudiante, 12 meses): 230.00 €
-Total: 737.00 €
-Socio que más paga: Luis
+Datos no validos
 ```

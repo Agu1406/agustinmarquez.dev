@@ -2,9 +2,11 @@
 
 **Autorizadas:** titular + [apuntesdam.com](https://apuntesdam.com) con atribución.
 
+Numeración **propia de EX2** (`E01`…), independiente de EX1/EX3.
+
 | Carpeta | Origen |
 |---------|--------|
-| `E08`–`E12_ExamenRA246` | Modelos 2.ª eval (apuntesdam / banco del repo); enunciados nivel E10; Main stub TODO+UOE. Incluyen herencia en varios E4. No hay `E11` (hueco de numeración) |
-| `E13`–`E16_ExamenRA246` | **Simulacros propios**, dificultad Galicia (CIFP Adolfo Ucha). Temario: objetos, String, referencias, Random/static. **Sin** herencia obligatoria ni JDBC. Derivados del checklist de estudio de la alumna (U3 objetos), no de un PDF de centro; Main stubs alineados (p. ej. E14 E04) |
+| `E01`–`E04_ExamenRA246` | Modelos 2.ª eval (apuntesdam / banco del repo); enunciados nivel E10 (calidad); Main stub TODO+UOE. Incluyen herencia UT6 en varios E4. |
+| `E05`–`E08_ExamenRA246` | **Simulacros propios**, dificultad Galicia (CIFP Adolfo Ucha). Temario: objetos, String, referencias, Random/static. **Sin** herencia obligatoria ni JDBC. Derivados del checklist de estudio de la alumna (U3 objetos), no de un PDF de centro; Main stubs alineados (p. ej. E06 E04) |
 
-`E13`–`E16` no sustituyen a `E08`–`E12`: son más cortos y al estilo de los exames U2 del CIFP (métodos + `check`).
+`E05`–`E08` no sustituyen a `E01`–`E04`: son más cortos y al estilo de los exames U2 del CIFP (métodos + `check`).

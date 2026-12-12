@@ -7,4 +7,4 @@ Como indica el centro: trabajar y entregar `U2E1_usuario.java` … `U2E4_usuario
 - PDF del enunciado y test de teoría en esta carpeta.
 
 Simulacro del banco EX1 (enunciado en castellano + `Main`/`Done` por ejercicio):  
-[`ev1/EX1/E13_ExamenRA2/enunciado.md`](../../../../EX1/E13_ExamenRA2/enunciado.md).
+[`ev1/EX1/E10_ExamenRA2/enunciado.md`](../../../../EX1/E10_ExamenRA2/enunciado.md).

@@ -1,187 +1,173 @@
-# E10 — Examen práctico (1.ª evaluación)
+# E10 — Examen práctico (1.ª evaluación · Galicia U2)
 
-**Módulo:** 0485 Programación · Consola Java  
-**Duración:** 2 horas · **Total:** 10 puntos
+**Módulo:** 0485 · Programación  
+**Curso:** CFGS DAM · 1.er curso  
+**Origen:** CIFP Adolfo Ucha Piñeiro (Galicia) · exame práctico U2 (torneo de videojuegos)  
+**Duración:** ~2 h 35 min (ventana del centro) · **Total:** 10 puntos  
+**Temas:** Condicionales, bucles, métodos, arrays, `Scanner`, `printf`
+
+En este repo cada ejercicio va en su carpeta (`E01_PremioPartida` … `E04_ActaPartido`), con `Main.java` (pendiente) y `Done.java` (resuelto).  
+Práctica de centro (ficheros `U2E*_usuario.java` y PDF):  
+`ev1/ut2_controlflujometodos/u05repaso/practicas/galiciacifprodolfouchapineiroexameu2torneovideoxogos/`  
+(`galicia-cifprodolfouchapineiro-exame-u2-practico.pdf`).
+
+---
 
 ## Instrucciones
 
-1. Duración: 2 horas. Hay **4 ejercicios**; la puntuación va junto a cada título.
-2. Cada ejercicio es un programa completo con clase `Main`. Lee con `Scanner` **en el orden indicado** y muestra la salida **exactamente** como en los ejemplos.
-3. Solo lo visto en la evaluación: variables, operadores, entrada/salida, condicionales, bucles y **métodos**. No hacen falta arrays ni métodos de `String`.
-4. Un programa que no compila no puntúa. Entrega aunque no hayas terminado.
-5. En el simulacro: sin apuntes ni Internet hasta entregar.
+1. Hay **4 ejercicios independientes**; puedes hacerlos en cualquier orden. La puntuación va junto a cada título.
+2. En E1–E3 completas un método estático: **devuelve** el resultado; no leas del teclado ni escribas en pantalla dentro de ese método. El `main` ya trae (o pide) pruebas con `check`.
+3. No cambies los nombres de las clases ni de los métodos ni sus parámetros.
+4. Solo lo visto en la unidad: variables, operadores, condicionales, bucles, métodos, arrays y entrada/salida. No hace falta POO con clases propias ni `Math` en E2.
+5. Un programa que no compila no puntúa. Entrega aunque no hayas terminado: cada ejercicio se corrige aparte.
 
 | Ejercicio | Puntos |
 |-----------|--------|
-| 1. La tarifa del aparcamiento | 2 |
-| 2. El registro de temperaturas | 2,5 |
-| 3. Los primos gemelos | 2,5 |
-| 4. El cajero automático | 3 |
+| 1. Premio de una partida | 3,5 |
+| 2. Rondas de un torneo | 1,5 |
+| 3. El jugador con más puntos | 2 |
+| 4. El acta de un partido | 3 |
 | **Total** | **10** |
 
 ---
 
-## E01_TarifaAparcamiento (2 puntos)
+## E01_PremioPartida — Premio de una partida (3,5 puntos)
 
-Los primeros **15 minutos** son gratis. Si ha estado **más de 15 minutos**, paga **0,04 € por cada minuto** de estancia (contando desde el primero). El importe nunca pasa de **18 €**. Con etiqueta **CERO** (`1`) paga la mitad; el descuento se aplica **después** del tope.
+Al terminar una partida, el jugador gana monedas según los puntos y su nivel.
+
+Completa `public static int reward(int points, String level)`.
+
+### Reglas
+
+- `points` debe estar entre **0 y 999** (ambos inclusive). Si es negativo o mayor que 999, o si el nivel no es uno de los tres válidos, devuelve **`-1`**.
+- Premio **base** por tramos (cada tramo incluye los extremos):
+
+| Puntos | Premio base |
+|--------|-------------|
+| 0 … 99 | 10 |
+| 100 … 499 | 25 |
+| 500 … 999 | 60 |
+
+- Extra según `level` (compara con `equals`):
+  - `"bronce"` → 0
+  - `"prata"` → 5
+  - `"ouro"` → 15
+- Resultado: base + extra. Ejemplo: `reward(250, "prata")` → `30`.
 
 ### Qué debe hacer el programa
 
-1. Lee dos enteros: minutos y etiqueta (`1` = CERO, `0` = no).
-2. Si los minutos son negativos o la etiqueta no es 0 ni 1: `Datos no válidos`.
-3. Si no: `Importe: X.XX €` con `Locale.US`.
+1. Implementar `reward` como arriba.
+2. El `main` trae tres `check`. **Añade otras dos** calculadas a mano:
+   - 100 puntos y `"bronce"` (esperado `25`)
+   - 1000 puntos y `"ouro"` (esperado `-1`)
+3. Al ejecutar, las **cinco** líneas deben terminar en `[OK]`.
 
-### Ejemplos
-
-```text
-16
-0
-```
+### Ejemplo de salida (tras completar)
 
 ```text
-Importe: 0.64 €
-```
-
-```text
-600
-1
-```
-
-```text
-Importe: 9.00 €
-```
-
-```text
--5
-0
-```
-
-```text
-Datos no válidos
+reward 50 "bronce" -> 10 [OK]
+reward 250 "prata" -> 30 [OK]
+reward 700 "ouro" -> 75 [OK]
+reward 100 "bronce" -> 25 [OK]
+reward 1000 "ouro" -> -1 [OK]
 ```
 
 ---
 
-## E02_RegistroTemperaturas (2,5 puntos)
+## E02_RondasTorneo — Rondas de un torneo (1,5 puntos)
 
-Lecturas enteras hasta el centinela **999** (no cuenta). Alerta si la temperatura es **> 35** o **< 2**.
+Torneo por eliminatorias: en cada ronda se enfrentan por parejas y pasa la mitad, hasta quedar uno.
+
+Completa `public static int rounds(int players)`.
+
+### Reglas
+
+- `players` es siempre una potencia de 2: 1, 2, 4, 8, 16…
+- Devuelve cuántas rondas hacen falta. Ejemplos: `rounds(8)` → `3`; `rounds(1)` → `0`.
+- **Obligatorio un bucle** que haga una iteración por ronda. Sin fórmula cerrada y sin `Math` (u otros métodos de otras clases): si no hay bucle, no puntúa.
 
 ### Qué debe hacer el programa
 
-1. Lee temperaturas hasta `999`.
-2. Si no hay lecturas: `Sin lecturas`.
-3. Si las hay, cuatro líneas: `Lecturas: `, `Media: ` (1 decimal, `Locale.US`), `Máxima: `, `Alertas: `.
+1. Implementar `rounds` con un bucle.
+2. Ejecutar el `main` hasta que las cuatro líneas terminen en `[OK]`.
 
-### Ejemplos
+### Ejemplo de salida
 
 ```text
-20
+rounds 8 -> 3 [OK]
+rounds 2 -> 1 [OK]
+rounds 1 -> 0 [OK]
+rounds 64 -> 6 [OK]
+```
+
+---
+
+## E03_MaximoAnotador — El jugador con más puntos (2 puntos)
+
+El array `points` guarda los puntos de cada jugador del equipo (`points[0]` es el primero).
+
+Completa `public static int topScorer(int[] points)` y su JavaDoc (`@param`, `@return`).
+
+### Reglas
+
+- Devuelve la **posición** (desde 0) del máximo, no los puntos.
+- Si el máximo se repite, la **primera** aparición (`>` en la comparación, no `>=`).
+- El array tiene al menos un elemento; no hace falta tratar el vacío.
+- Ejemplos: `{12, 25, 8}` → `1`; `{30, 5, 30}` → `0`.
+
+### Qué debe hacer el programa
+
+1. Implementar `topScorer` y documentarlo.
+2. Ejecutar el `main` hasta que las tres líneas terminen en `[OK]`.
+
+### Ejemplo de salida
+
+```text
+topScorer [12, 25, 8] -> 1 [OK]
+topScorer [30, 5, 30] -> 0 [OK]
+topScorer [7] -> 0 [OK]
+```
+
+---
+
+## E04_ActaPartido — El acta de un partido (3 puntos)
+
+`readInt` ya viene hecho: muestra la pregunta, repite hasta leer un entero en el intervalo y lo devuelve.
+
+Escribe el `main` que lea los puntos del equipo e imprima el acta.
+
+### Qué debe hacer el programa
+
+1. Leer con `readInt` el número de jugadores (**1…6**) con la pregunta `Jugadores: `.
+2. Leer con `readInt` los puntos de cada uno (**0…60**) con `Puntos 1: `, `Puntos 2: `, … y guardarlos en un array.
+3. Una línea en blanco y la cabecera `Jugador  Puntos` (**dos espacios** entre las palabras).
+4. Una línea por jugador: número desde 1 alineado a la derecha en **7** caracteres, puntos en **8**. Si hizo **más de 20** puntos, la línea termina con un espacio y un asterisco (` *`).
+5. Total del equipo: `Total: 45 puntos` (sin alinear con las columnas).
+
+### Ejemplo
+
+**Entrada** (respuestas válidas)
+
+```text
+3
+12
 25
-36
-1
-30
-999
+8
 ```
+
+**Salida** (tras las preguntas)
 
 ```text
-Lecturas: 5
-Media: 22.4
-Máxima: 36
-Alertas: 2
+Jugadores: 3
+Puntos 1: 12
+Puntos 2: 25
+Puntos 3: 8
+
+Jugador  Puntos
+      1      12
+      2      25 *
+      3       8
+Total: 45 puntos
 ```
 
-```text
-999
-```
-
-```text
-Sin lecturas
-```
-
----
-
-## E03_PrimosGemelos (2,5 puntos)
-
-Dos primos son gemelos si se diferencian en 2. Escribe `static boolean esPrimo(int n)` y úsalo desde `main`.
-
-### Qué debe hacer el programa
-
-1. Lee extremos `a` y `b`.
-2. Si `a > b`: `Intervalo no válido`.
-3. Si no, una línea por cada pareja `(p, p + 2)` con ambos en el intervalo, y al final `Parejas: N`.
-
-### Ejemplos
-
-```text
-1
-20
-```
-
-```text
-3 5
-5 7
-11 13
-17 19
-Parejas: 4
-```
-
-```text
-10
-1
-```
-
-```text
-Intervalo no válido
-```
-
----
-
-## E04_CajeroAutomatico (3 puntos)
-
-Billetes de **50**, **20** y **10 €**. De los de 50 solo queda un número limitado. Da primero todos los de 50 posibles, luego 20 y luego 10.
-
-Método `static void mostrar(int cantidad, int valor)`: escribe la línea de ese billete, o nada si la cantidad es 0 (singular/plural).
-
-### Qué debe hacer el programa
-
-1. Lee cantidad a sacar y billetes de 50 disponibles.
-2. Validar **en este orden**:
-   - cantidad ≤ 0 → `Cantidad no válida`
-   - no múltiplo de 10 → `El cajero solo entrega múltiplos de 10 €`
-   - > 600 → `Supera el límite diario de 600 €`
-3. Si se puede: líneas de billetes (mayor a menor) y `Total de billetes: N`.
-
-### Ejemplos
-
-```text
-180
-10
-```
-
-```text
-3 billetes de 50 €
-1 billete de 20 €
-1 billete de 10 €
-Total de billetes: 5
-```
-
-```text
-180
-1
-```
-
-```text
-1 billete de 50 €
-6 billetes de 20 €
-1 billete de 10 €
-Total de billetes: 8
-```
-
-```text
-15
-5
-```
-
-```text
-El cajero solo entrega múltiplos de 10 €
-```
+(El formato de columnas es el de `printf` con `%7d` y `%8d`; consulta `Formatter` en la documentación de Java si lo necesitas.)

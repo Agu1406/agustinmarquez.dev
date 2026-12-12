@@ -1,5 +1,5 @@
 /**
- * Alinea E08 (Modelo B EV2) y E09 (Modelo A EV2) a enunciados oficiales Apuntes DAM.
+ * Alinea E01 (Modelo B EV2) y E02 (Modelo A EV2) a enunciados oficiales Apuntes DAM.
  * Genera Done funcionales + Main esqueleto + enunciado.md resumido oficial.
  */
 import fs from "node:fs";
@@ -35,19 +35,19 @@ function w(base, rel, content) {
   fs.writeFileSync(full, content.replace(/\r\n/g, "\n"), "utf8");
 }
 
-// ——— E09 Modelo A ———
+// ——— E02 Modelo A ———
 {
-  const root = path.join(SRC, "E09_ExamenRA246");
+  const root = path.join(SRC, "E02_ExamenRA246");
   wipeDirs(root);
   w(
     root,
     "enunciado.md",
-    `# E09 — 2.ª evaluación Modelo A (Apuntes DAM)
+    `# E02 — 2.ª evaluación Modelo A (Apuntes DAM)
 
 Notas del grupo · Contraseña segura · Cuenta del banco · Nóminas. Ver \`../FUENTES.md\`.
 `,
   );
-  const pkg = (e) => `ev2.EX2.E09_ExamenRA246.${e}`;
+  const pkg = (e) => `ev2.EX2.E02_ExamenRA246.${e}`;
 
   w(
     root,
@@ -328,12 +328,12 @@ public class Done {
   );
 }
 
-// ——— E08 Modelo B ———
+// ——— E01 Modelo B ———
 {
-  const root = path.join(SRC, "E08_ExamenRA246");
+  const root = path.join(SRC, "E01_ExamenRA246");
   wipeDirs(root);
-  w(root, "enunciado.md", `# E08 — 2.ª evaluación Modelo B (Apuntes DAM)\n\nButacas · César · Inventario · Socios. Ver \`../FUENTES.md\`.\n`);
-  const pkg = (e) => `ev2.EX2.E08_ExamenRA246.${e}`;
+  w(root, "enunciado.md", `# E01 — 2.ª evaluación Modelo B (Apuntes DAM)\n\nButacas · César · Inventario · Socios. Ver \`../FUENTES.md\`.\n`);
+  const pkg = (e) => `ev2.EX2.E01_ExamenRA246.${e}`;
 
   w(root, "E01_ButacasCine/Main.java", `package ${pkg("E01_ButacasCine")};\nimport java.util.Scanner;\n${jd("Butacas — pendiente.")}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner teclado = new Scanner(System.in);\n        // TODO\n    }\n}\n`);
   w(
@@ -559,4 +559,4 @@ public class Done {
   );
 }
 
-console.log("EX2 E08+E09 generados");
+console.log("EX2 E01+E02 generados");

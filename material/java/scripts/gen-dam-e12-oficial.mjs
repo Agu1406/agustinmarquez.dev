@@ -1,12 +1,12 @@
 /**
- * Genera E12 Modelo A oficial Apuntes DAM (IMC, ticket, capicúa, expendedora).
+ * Genera E09 Modelo A oficial Apuntes DAM (IMC, ticket, capicúa, expendedora).
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const root = path.join(__dirname, "../src/ev1/EX1/E12_ExamenRA2");
+const root = path.join(__dirname, "../src/ev1/EX1/E09_ExamenRA2");
 const enc = { encoding: "utf8" };
 
 function jd(extra = "") {
@@ -39,7 +39,7 @@ if (fs.existsSync(root)) {
 
 write(
   "enunciado.md",
-  `# E12 — Examen práctico 1.ª evaluación (Modelo A) — Apuntes DAM
+  `# E09 — Examen práctico 1.ª evaluación (Modelo A) — Apuntes DAM
 
 Fuente autorizada: [apuntesdam.com](https://apuntesdam.com/subject/programacion/examen-practico). Ver \`../FUENTES.md\`.
 
@@ -67,7 +67,7 @@ Precio en céntimos; monedas 200/100/50/20/10/5; 0 cancela. \`desglosar(cambio)\
 `,
 );
 
-const pkg = (e) => `ev1.EX1.E12_ExamenRA2.${e}`;
+const pkg = (e) => `ev1.EX1.E09_ExamenRA2.${e}`;
 
 write(
   "E01_IndiceMasaCorporal/Main.java",

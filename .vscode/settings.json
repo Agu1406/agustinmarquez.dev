@@ -1,0 +1,11 @@
+{
+  "[java]": {
+    "editor.defaultFormatter": "redhat.java",
+    "editor.formatOnSave": false,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true
+  },
+  "java.format.enabled": true,
+  "java.format.settings.url": "${workspaceFolder}/material/java/eclipse-java-formatter.xml",
+  "java.format.settings.profile": "aula-java"
+}

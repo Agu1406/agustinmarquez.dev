@@ -47,8 +47,8 @@ java/
 
 Dentro de cada `evN`, la carpeta **`EX1` / `EX2` / `EX3`** (3 caracteres, hermana de las `ut*`) concentra los **simulacros de evaluacion**. Por orden alfabetico queda **antes** que las UT.
 
-- `ev1/EX1/` — `ExamenRA2` (`E01`–`E07`, `E10`, `E12`, `E13`): 1.ª eval
-- `ev2/EX2/` — `ExamenRA246` (`E08`–`E12`, `E13`–`E16` Galicia-dificultad): 2.ª eval
+- `ev1/EX1/` — `ExamenRA2` (`E01`–`E10`, numeración propia de la 1.ª eval)
+- `ev2/EX2/` — `ExamenRA246` (`E01`–`E04` banco, `E05`–`E08` Galicia-dificultad; numeración propia de la 2.ª eval)
 - `ev3/EX3/` — `ExamenRA3ev` Modelos A/B (`E01`–`E02`); examenes de centro de 3EV siguen en `u08examenes` / practicas de UT
 
 En cada ejercicio: `Main.java` (sin resolver) y `Done.java` (resuelto). Fuentes: `EXN/FUENTES.md`.
@@ -309,17 +309,17 @@ Sufijo del examen = RA que entran (mapa catalan del centro: RA2 programas sencil
 | `ev1/EX1/E05_ExamenRA2` | RA2 (1.ª eval) | `E01_CalculadoraIMC`, `E02_MultiplosEnRango`, `E03_AdivinaNumero` |
 | `ev1/EX1/E06_ExamenRA2` | RA2 (1.ª eval) | `E01_NominaSimple`, `E02_SumaHastaLimite`, `E03_MenuEstadisticas` |
 | `ev1/EX1/E07_ExamenRA2` | RA2 (1.ª eval) | `E01_FacturaLuz`, `E02_ContadorPasos`, `E03_SimplificarFracciones`, `E04_DiaDelAno` (2 h / 10 pts; permite metodos) |
-| `ev1/EX1/E10_ExamenRA2` | RA2 (1.ª eval) | `E01_TarifaAparcamiento`, `E02_RegistroTemperaturas`, `E03_PrimosGemelos`, `E04_CajeroAutomatico` |
-| `ev1/EX1/E12_ExamenRA2` | RA2 (1.ª eval, apuntesdam Modelo A) | `E01_IndiceMasaCorporal`, `E02_TicketCompra`, `E03_NumerosCapicua`, `E04_MaquinaExpendedora` |
-| `ev1/EX1/E13_ExamenRA2` | RA2 (1.ª eval, Galicia CIFP Adolfo Ucha · U2 torneo) | `E01_PremioPartida`, `E02_RondasTorneo`, `E03_MaximoAnotador`, `E04_ActaPartido` |
-| `ev2/EX2/E08_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_ButacasCine`, `E02_CifradoCesar`, `E03_InventarioTienda`, `E04_SociosGimnasio` |
-| `ev2/EX2/E09_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_NotasGrupo`, `E02_ContrasenaSegura`, `E03_CuentaBanco`, `E04_NominasEmpresa` |
-| `ev2/EX2/E10_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_ParkingPlazas`, `E02_PalabraFrecuente`, `E03_BibliotecaLibros`, `E04_VehiculosPeaje` |
-| `ev2/EX2/E12_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_TemperaturasSala`, `E02_ValidadorClave`, `E03_CarritoCompra`, `E04_EntradasMuseo` |
-| `ev2/EX2/E13_ExamenRA246` | 2.ª eval · Galicia (String / Builder) | `E01_ContarVocales`, `E02_LimpiarBuilder`, `E03_CodigoProducto`, `E04_ResumenCodigo` |
-| `ev2/EX2/E14_ExamenRA246` | 2.ª eval · Galicia (clases) | `E01_Producto`, `E02_PrecioValido`, `E03_PedidoUrgente`, `E04_ActaAlmacen` |
-| `ev2/EX2/E15_ExamenRA246` | 2.ª eval · Galicia (referencias) | `E01_AliasContador`, `E02_IgualdadFicha`, `E03_CopiaEquipo`, `E04_MaximoEquipo` |
-| `ev2/EX2/E16_ExamenRA246` | 2.ª eval · Galicia (Random / static) | `E01_DadoControlado`, `E02_ContadorSerie`, `E03_PlazaGaraje`, `E04_SimulacionCorta` |
+| `ev1/EX1/E08_ExamenRA2` | RA2 (1.ª eval) | `E01_TarifaAparcamiento`, `E02_RegistroTemperaturas`, `E03_PrimosGemelos`, `E04_CajeroAutomatico` |
+| `ev1/EX1/E09_ExamenRA2` | RA2 (1.ª eval, apuntesdam Modelo A) | `E01_IndiceMasaCorporal`, `E02_TicketCompra`, `E03_NumerosCapicua`, `E04_MaquinaExpendedora` |
+| `ev1/EX1/E10_ExamenRA2` | RA2 (1.ª eval, Galicia CIFP Adolfo Ucha · U2 torneo) | `E01_PremioPartida`, `E02_RondasTorneo`, `E03_MaximoAnotador`, `E04_ActaPartido` |
+| `ev2/EX2/E01_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_ButacasCine`, `E02_CifradoCesar`, `E03_InventarioTienda`, `E04_SociosGimnasio` |
+| `ev2/EX2/E02_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_NotasGrupo`, `E02_ContrasenaSegura`, `E03_CuentaBanco`, `E04_NominasEmpresa` |
+| `ev2/EX2/E03_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_ParkingPlazas`, `E02_PalabraFrecuente`, `E03_BibliotecaLibros`, `E04_VehiculosPeaje` |
+| `ev2/EX2/E04_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_TemperaturasSala`, `E02_ValidadorClave`, `E03_CarritoCompra`, `E04_EntradasMuseo` |
+| `ev2/EX2/E05_ExamenRA246` | 2.ª eval · Galicia (String / Builder) | `E01_ContarVocales`, `E02_LimpiarBuilder`, `E03_CodigoProducto`, `E04_ResumenCodigo` |
+| `ev2/EX2/E06_ExamenRA246` | 2.ª eval · Galicia (clases) | `E01_Producto`, `E02_PrecioValido`, `E03_PedidoUrgente`, `E04_ActaAlmacen` |
+| `ev2/EX2/E07_ExamenRA246` | 2.ª eval · Galicia (referencias) | `E01_AliasContador`, `E02_IgualdadFicha`, `E03_CopiaEquipo`, `E04_MaximoEquipo` |
+| `ev2/EX2/E08_ExamenRA246` | 2.ª eval · Galicia (Random / static) | `E01_DadoControlado`, `E02_ContadorSerie`, `E03_PlazaGaraje`, `E04_SimulacionCorta` |
 | `ev3/EX3/E01_ExamenRA3ev` | 3.ª eval (apuntesdam A) | `E01_TarifasAparcamiento`, `E02_LecturasContador`, `E03_InscripcionesCampus`, `E04_AlmacenJdbc` |
 | `ev3/EX3/E02_ExamenRA3ev` | 3.ª eval (apuntesdam B) | `E01_ClasificacionLiga`, `E02_EstacionMeteorologica`, `E03_ColaImpresion`, `E04_TransferenciasBanco` |
 
@@ -338,6 +338,8 @@ Indice de enlaces: `ev1/EX1/FUENTES.md`, `ev2/EX2/FUENTES.md`, `ev3/EX3/FUENTES.
 ## Estilo de codigo de aula
 
 Detalle normativo: `.cursor/rules/estilo-codigo-aula.mdc`. Skill de agente: `.cursor/skills/material-java-aula/` (en la raiz del monorepo).
+
+**Format Document** = Eclipse JDT (Red Hat) con perfil `aula-java` (`eclipse-java-formatter.xml`). Aula = nombres/`Scanner`/vars al inicio; no pelear el formato a mano contra el formateador.
 
 - `Scanner teclado = new Scanner(System.in);` — nunca otro nombre; **no** `close`.
 - Variables descriptivas en camelCase; **prohibido** `i`, `j`, `k` (usar `indice`, `contador`, …).
