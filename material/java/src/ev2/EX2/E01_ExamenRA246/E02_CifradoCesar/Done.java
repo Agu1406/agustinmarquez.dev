@@ -64,7 +64,7 @@ public class Done {
                 cadenaCifrada = cadenaCifrada + minusculas.charAt(nuevo);
                 cambiadas = cambiadas + 1;
 
-            // ¿Está en mayúsculas?
+                // ¿Está en mayúsculas?
             } else {
                 indice = mayusculas.indexOf(caracter);
                 if (indice >= 0) {
@@ -75,7 +75,7 @@ public class Done {
                     cadenaCifrada = cadenaCifrada + mayusculas.charAt(nuevo);
                     cambiadas = cambiadas + 1;
 
-                // Espacio, coma, ñ, número… se deja igual.
+                    // Espacio, coma, ñ, número… se deja igual.
                 } else {
                     cadenaCifrada = cadenaCifrada + caracter;
                 }

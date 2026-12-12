@@ -6,6 +6,6 @@
     "editor.insertSpaces": true
   },
   "java.format.enabled": true,
-  "java.format.settings.url": "${workspaceFolder}/material/java/eclipse-java-formatter.xml",
+  "java.format.settings.url": "file:./material/java/eclipse-java-formatter.xml",
   "java.format.settings.profile": "aula-java"
 }
