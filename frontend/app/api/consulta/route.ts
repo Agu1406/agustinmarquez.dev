@@ -1,5 +1,16 @@
 import { NextResponse } from "next/server";
 import {
+  CONSULTA_ALLOWED_EXT,
+  CONSULTA_ALLOWED_MIME,
+  CONSULTA_MAX_BYTES,
+  extOf,
+  matchesMagicBytes,
+} from "../../lib/consultaAdjunto";
+import {
+  clientIp,
+  consumeConsultaSlot,
+} from "../../lib/consultaRateLimit";
+import {
   escapeHtml,
   mailConfig,
   sendHtmlMail,
@@ -9,25 +20,22 @@ import { SITE } from "../../lib/site";
 
 export const runtime = "nodejs";
 
-const MAX_BYTES = 3 * 1024 * 1024;
-const ALLOWED_EXT = new Set([".pdf", ".zip"]);
-const ALLOWED_MIME = new Set([
-  "application/pdf",
-  "application/zip",
-  "application/x-zip-compressed",
-  "application/octet-stream",
-]);
-
 function json(body: Record<string, unknown>, status = 200) {
   return NextResponse.json(body, { status });
 }
 
-function extOf(name: string): string {
-  const i = name.lastIndexOf(".");
-  return i >= 0 ? name.slice(i).toLowerCase() : "";
-}
-
 export async function POST(request: Request) {
+  const ip = clientIp(request);
+  if (!consumeConsultaSlot(ip)) {
+    return json(
+      {
+        error: true,
+        message: "Demasiados envíos. Prueba más tarde o usa WhatsApp.",
+      },
+      429,
+    );
+  }
+
   let form: FormData;
   try {
     form = await request.formData();
@@ -82,7 +90,7 @@ export async function POST(request: Request) {
   const attachments: MailAttachment[] = [];
   const file = form.get("adjunto");
   if (file && typeof file !== "string" && file.size > 0) {
-    if (file.size > MAX_BYTES) {
+    if (file.size > CONSULTA_MAX_BYTES) {
       return json(
         {
           error: true,
@@ -94,24 +102,32 @@ export async function POST(request: Request) {
     const filename = file.name || "adjunto";
     const ext = extOf(filename);
     const mime = (file.type || "").toLowerCase();
-    if (!ALLOWED_EXT.has(ext)) {
+    if (!CONSULTA_ALLOWED_EXT.has(ext)) {
       return json(
         { error: true, message: "Solo se admiten PDF o ZIP." },
         400,
       );
     }
-    if (mime && !ALLOWED_MIME.has(mime)) {
+    if (mime && !CONSULTA_ALLOWED_MIME.has(mime)) {
       return json(
         { error: true, message: "Tipo de fichero no permitido." },
         400,
       );
     }
     const buffer = Buffer.from(await file.arrayBuffer());
+    if (!matchesMagicBytes(buffer, ext)) {
+      return json(
+        {
+          error: true,
+          message: "El adjunto no es un PDF o ZIP válido.",
+        },
+        400,
+      );
+    }
     attachments.push({
       filename,
       content: buffer,
-      contentType:
-        ext === ".pdf" ? "application/pdf" : "application/zip",
+      contentType: ext === ".pdf" ? "application/pdf" : "application/zip",
     });
   }
 

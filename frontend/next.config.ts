@@ -9,7 +9,47 @@ if (!ikaro) {
   );
 }
 
+/** CSP alineada al informe de auditoría + Cal.com embed + Next. */
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://app.cal.com https://cal.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://app.cal.com https://cal.com",
+  "font-src 'self' data:",
+  "connect-src 'self' https://api.cal.com https://app.cal.com https://cal.com",
+  "frame-src https://app.cal.com https://cal.com",
+  "worker-src 'self' blob:",
+  "frame-ancestors 'none'",
+  "form-action 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+].join("; ");
+
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=()",
+  },
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains; preload",
+  },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
+];
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: securityHeaders,
+      },
+    ];
+  },
   async redirects() {
     return [
       {
