@@ -1,168 +1,114 @@
 package ev1.ut2_controlflujometodos.u02condicionales.teoria;
 
+import java.util.Scanner;
+
 /**
- * OBJETIVO: juntar en un solo programa lo visto en condicionales:
- * {@code if}, {@code else if}, {@code switch}, ternario y condiciones compuestas.
+ * Repaso de condicionales con menu {@code do-while}.
  *
- * Aqui se usa el {@code switch} clasico de {@link U03_Switch}, con {@code break},
- * el de los examenes: sin {@code break}, la ejecucion sigue en el {@code case}
- * de debajo. La version con flechas esta en {@link U04_SwitchExpresion}.
+ * Objetivo: practicar if, if-else, switch clasico y switch expresion en un solo programa.
+ * Cada opcion delega en un metodo.
  *
  * @author Agustin. A. Marquez. Pina
- * @since 26/10/2026
+ * @since 13/12/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U05_Repaso {
 
-    public static void main(String[] args) {
-        double peso, altura, imc, suma, media, tarifa;
-        String categoria, usuario, escrito, aviso, acceso;
-        int mes, anio, dias, opcion, x, z, temperatura, edad, asistencia, gramos;
-        boolean bisiesto, activo, promociona, urgente;
+    public static void demoIfNota() {
+        int nota;
 
-        /*
-        PRIMERA PARTE - Varias franjas con else if.
-          Solo entra una rama. El orden importa: de la mas restrictiva a la menos.
-        */
-        System.out.println("\nPRIMERA PARTE: IMC");
-
-        peso = 72.5;
-        altura = 1.78;
-        imc = peso / (altura * altura);
-        if (imc < 18.5) {
-            categoria = "bajo peso";
-        } else if (imc < 25) {
-            categoria = "peso normal";
-        } else if (imc < 30) {
-            categoria = "sobrepeso";
+        nota = 6;
+        if (nota >= 5) {
+            System.out.println("Nota " + nota + ": aprobado");
         } else {
-            categoria = "obesidad";
+            System.out.println("Nota " + nota + ": suspenso");
         }
-        System.out.printf("Peso %.1f kg, altura %.2f m -> IMC %.1f: %s%n",
-                peso, altura, imc, categoria);
+    }
 
-        /*
-        SEGUNDA PARTE - switch con casos agrupados y anio bisiesto.
-          Varios case seguidos, sin break, comparten el mismo bloque.
-        */
-        System.out.println("\nSEGUNDA PARTE: Dias del mes");
+    public static void demoIfElseEdad() {
+        int edad;
 
-        mes = 2;
-        anio = 2024;
-        bisiesto = (anio % 4 == 0 && anio % 100 != 0) || anio % 400 == 0;
-        switch (mes) {
-            case 4:
-            case 6:
-            case 9:
-            case 11:
-                dias = 30;
-                break;
-            case 2:
-                dias = bisiesto ? 29 : 28;
-                break;
-            default:
-                dias = 31;
-                break;
+        edad = 20;
+        if (edad >= 18) {
+            System.out.println("Edad " + edad + ": mayor de edad");
+        } else {
+            System.out.println("Edad " + edad + ": menor de edad");
         }
-        System.out.println("El mes " + mes + " del anio " + anio + " tiene " + dias + " dias");
+    }
 
-        /*
-        TERCERA PARTE - Menu. Cada case termina en break.
-        */
-        System.out.println("\nTERCERA PARTE: Menu");
+    public static void demoSwitchDia() {
+        int dia;
 
-        opcion = 2;
-        switch (opcion) {
+        dia = 3;
+        switch (dia) {
+        case 1:
+            System.out.println("Lunes");
+            break;
+        case 2:
+            System.out.println("Martes");
+            break;
+        case 3:
+            System.out.println("Miercoles");
+            break;
+        default:
+            System.out.println("Otro dia de la semana");
+            break;
+        }
+    }
+
+    public static void demoSwitchMes() {
+        int mes;
+        int dias;
+
+        mes = 4;
+        dias = switch (mes) {
+        case 2 -> 28;
+        case 4, 6, 9, 11 -> 30;
+        default -> 31;
+        };
+        System.out.println("Mes " + mes + " tiene " + dias + " dias");
+    }
+
+    public static void mostrarMenu() {
+        System.out.println("\n¡Opciones del menu!\n"
+                + "[1] - If con nota\n"
+                + "[2] - If-else con edad\n"
+                + "[3] - Switch int dia de la semana\n"
+                + "[4] - Switch expresion dias del mes\n"
+                + "[0] - Salir");
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado;
+        int opcion;
+
+        teclado = new Scanner(System.in);
+        do {
+            mostrarMenu();
+            System.out.print("Opcion: ");
+            opcion = teclado.nextInt();
+            switch (opcion) {
             case 1:
-                System.out.println("Has elegido: Ver perfil");
+                demoIfNota();
                 break;
             case 2:
-                System.out.println("Has elegido: Editar datos");
+                demoIfElseEdad();
                 break;
             case 3:
-                System.out.println("Has elegido: Cerrar sesion");
+                demoSwitchDia();
+                break;
+            case 4:
+                demoSwitchMes();
+                break;
+            case 0:
+                System.out.println("Hasta luego");
                 break;
             default:
-                System.out.println("Opcion invalida");
+                System.out.println("Opcion no valida");
                 break;
-        }
-
-        /*
-        CUARTA PARTE - Errores que salen en el examen.
-          En un if de int, = no compila: la condicion tiene que ser boolean.
-          Con un boolean, = si compila y ademas cambia la variable.
-          Los double no se comparan con ==. Los String se comparan con equals.
-          Un rango se escribe con las dos comparaciones unidas por &&.
-        */
-        System.out.println("\nCUARTA PARTE: Cuatro comprobaciones");
-
-        x = 3;
-        if (x == 5) {
-            System.out.println("x vale 5");
-        } else {
-            System.out.println("x vale " + x + ". En el if se compara con ==");
-        }
-
-        activo = true;
-        if (activo = false) {
-            System.out.println("Este texto no sale: la asignacion vale false");
-        }
-        System.out.println("activo = false dentro del if dejo activo en " + activo);
-
-        suma = 0.1 + 0.2;
-        System.out.println("0.1 + 0.2 == 0.3 -> " + (suma == 0.3));
-        System.out.println("con tolerancia     -> " + (Math.abs(suma - 0.3) < 1e-9));
-
-        usuario = "admin";
-        escrito = new String("admin");
-        System.out.println("== entre textos     -> " + (usuario == escrito));
-        System.out.println("equals entre textos -> " + usuario.equals(escrito));
-
-        z = 7;
-        if (z >= 0 && z <= 10) {
-            System.out.println("z (" + z + ") esta entre 0 y 10");
-        }
-
-        /*
-        QUINTA PARTE - Anidado, ternario y condiciones compuestas.
-        */
-        System.out.println("\nQUINTA PARTE: Anidado, ternario y tarifa");
-
-        temperatura = 28;
-        if (temperatura > 30) {
-            aviso = "Alerta de calor";
-        } else if (temperatura >= 20) {
-            aviso = "Dia agradable";
-        } else {
-            aviso = "Dia fresco";
-        }
-        System.out.println("Temp " + temperatura + " C -> " + aviso);
-
-        edad = 17;
-        acceso = edad >= 18 ? "Acceso permitido" : "Acceso denegado";
-        System.out.println("Edad " + edad + ": " + acceso);
-
-        media = 8.2;
-        asistencia = 65;
-        promociona = (media >= 5 && asistencia >= 80) || media >= 8;
-        System.out.printf("media=%.1f asistencia=%d%% -> %s%n",
-                media, asistencia, promociona ? "PROMOCIONA" : "NO PROMOCIONA");
-
-        gramos = 1200;
-        urgente = true;
-        if (gramos <= 500) {
-            tarifa = 3.50;
-        } else if (gramos <= 2000) {
-            tarifa = 6.00;
-        } else {
-            tarifa = 9.50;
-        }
-        if (urgente) {
-            tarifa = tarifa * 1.40;
-        }
-        System.out.printf("Paquete %d g, urgente: %s -> %.2f euros%n",
-                gramos, urgente ? "si" : "no", tarifa);
+            }
+        } while (opcion != 0);
     }
 }

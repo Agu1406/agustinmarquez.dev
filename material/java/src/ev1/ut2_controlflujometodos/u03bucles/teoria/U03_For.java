@@ -1,50 +1,45 @@
 package ev1.ut2_controlflujometodos.u03bucles.teoria;
 
+import java.util.Scanner;
+
 /**
  * Teoria: bucle {@code for} en Java.
  *
- * Objetivo: entender la sintaxis y el uso del {@code for} cuando conoces
- * de antemano cuantas veces debe repetirse un bloque.
- *
- * El {@code for} agrupa en una sola linea:
- * 
- *   - Inicializacion - suele declarar el contador (ej. {@code int numero = 0}).
- *   - Condicion - se evalua antes de cada vuelta; si es falsa, el bucle termina.
- *   - Actualizacion - se ejecuta al final de cada vuelta (ej. {@code numero++}).
- * 
- *
- * Sintaxis:
- * {@code
- * for (inicializacion; condicion; actualizacion) {
- *     // cuerpo del bucle
- * }
- * }
- *
- * Ejemplos tipicos: recorrer un rango de numeros, tablas de multiplicar, sumar acumuladores.
- * Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, del E21 al E30.
+ * Objetivo: tabla de multiplicar (7 fija o leida) y tablas anidadas del 1 al 5.
  *
  * @author Agustin. A. Marquez. Pina
- * @since 02/06/2026
+ * @since 13/12/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U03_For {
 
     public static void main(String[] args) {
-        System.out.println("\nfor: del 1 al 5");
-        for (int numero = 1; numero <= 5; numero++) {
-            System.out.println(numero);
+        Scanner teclado;
+        int tabla;
+        int multiplicador;
+        int fila;
+        int columna;
+
+        teclado = new Scanner(System.in);
+        System.out.print("\nTabla del numero (Enter para usar 7): ");
+        if (teclado.hasNextInt()) {
+            tabla = teclado.nextInt();
+        } else {
+            tabla = 7;
+            teclado.nextLine();
+        }
+        for (multiplicador = 1; multiplicador <= 10; multiplicador++) {
+            System.out.println(tabla + " x " + multiplicador + " = " + (tabla * multiplicador));
         }
 
-        System.out.println("\nfor: pares del 2 al 10");
-        for (int numero = 2; numero <= 10; numero += 2) {
-            System.out.println(numero);
-        }
-
-        System.out.println("\nfor: cuenta atras 5 a 1");
-        for (int numero = 5; numero >= 1; numero--) {
-            System.out.println(numero);
+        System.out.println("\nTablas del 1 al 5 con for anidado");
+        for (fila = 1; fila <= 5; fila++) {
+            for (columna = 1; columna <= 10; columna++) {
+                System.out.print(fila + "x" + columna + "=" + (fila * columna) + "\t");
+            }
+            System.out.println();
         }
     }
 }

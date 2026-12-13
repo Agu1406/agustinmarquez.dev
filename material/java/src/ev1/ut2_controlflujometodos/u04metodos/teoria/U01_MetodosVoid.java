@@ -15,15 +15,15 @@ import java.util.Scanner;
  *   - Sin return: el metodo termina al llegar a la ultima linea o con {@code return;} vacio (salida anticipada).
  *
  * Ejercicios en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}: del E11 al E20.
- * Bloque anterior: {@link U01_Metodos}. Siguiente: {@link U03_MetodosReturn}.
+ * Siguiente: {@link U02_MetodosReturn}.
  *
  * @author Agustin. A. Marquez. Pina
- * @since 03/06/2026
+ * @since 13/12/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
-public class U02_MetodosVoid {
+public class U01_MetodosVoid {
 
     public static void mostrarMensaje() {
         System.out.println("Hola desde un metodo void");

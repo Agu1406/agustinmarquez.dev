@@ -1,50 +1,57 @@
 package ev1.ut2_controlflujometodos.u03bucles.teoria;
 
+import java.util.Scanner;
+
 /**
  * Teoria: bucle {@code do-while} en Java.
  *
- * Objetivo: ejecutar el cuerpo del bucle al menos una vez y repetir mientras
- * la condicion sea verdadera.
- *
- * Sintaxis:
- * {@code
- * do {
- *     // cuerpo (siempre se ejecuta al menos una vez)
- * } while (condicion);
- * }
- *
- * Diferencia clave respecto a {@code while}:
- * 
- *   - La condicion se comprueba despues del cuerpo.
- *   - Garantiza una ejecucion minima (menus, peticion de datos al usuario).
- * 
- *
- * Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, del E11 al E20.
+ * Objetivo: comparar {@code while} y {@code do-while} con {@code continuar} en false
+ * y un menu do-while tipico de examen.
  *
  * @author Agustin. A. Marquez. Pina
- * @since 02/06/2026
+ * @since 13/12/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U02_DoWhile {
 
     public static void main(String[] args) {
-        int numero, opcion, intentos;
+        Scanner teclado;
+        boolean continuar;
+        int opcion;
 
-        System.out.println("\ndo-while: del 1 al 5");
-        numero = 1;
+        System.out.println("\nComparacion: while vs do-while con continuar = false al inicio");
+        continuar = false;
+        System.out.println("--- while ---");
+        while (continuar) {
+            System.out.println("El while no entra");
+        }
+        System.out.println("--- do-while ---");
         do {
-            System.out.println(numero);
-            numero++;
-        } while (numero <= 5);
+            System.out.println("El do-while se ejecuta al menos una vez");
+            continuar = true;
+        } while (!continuar);
 
-        System.out.println("\ndo-while: menu simplificado (sale con 0)");
-        intentos = 0;
+        teclado = new Scanner(System.in);
         do {
-            intentos++;
-            opcion = intentos == 1 ? 1 : 0; // simulacion: primera vuelta 1, luego 0
-            System.out.println("Opcion simulada: " + opcion);
+            System.out.println("\n¡Opciones del menu!\n[1] - Saludo\n[2] - Creditos\n[0] - Salir");
+            System.out.print("Opcion: ");
+            opcion = teclado.nextInt();
+            switch (opcion) {
+            case 1:
+                System.out.println("Hola desde do-while");
+                break;
+            case 2:
+                System.out.println("Material de Agustin Marquez");
+                break;
+            case 0:
+                System.out.println("Hasta luego");
+                break;
+            default:
+                System.out.println("Opcion no valida");
+                break;
+            }
         } while (opcion != 0);
     }
 }

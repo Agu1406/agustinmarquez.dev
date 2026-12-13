@@ -20,15 +20,15 @@ package ev1.ut2_controlflujometodos.u04metodos.teoria;
  * los parametros ya llegan definidos con los valores de la llamada.
  *
  * Ejercicios en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}: del E31 al E40.
- * Bloque anterior: {@link U03_MetodosReturn}. Siguiente: {@link U05_MetodosEstructuras}.
+ * Bloque anterior: {@link U02_MetodosReturn}. Siguiente: {@link U04_MetodosEstructuras}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
-public class U04_MetodosParametros {
+public class U03_MetodosParametros {
 
     public static double calcularMedia(double notaUno, double notaDos, double notaTres) {
         double suma, media;

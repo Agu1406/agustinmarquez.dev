@@ -20,15 +20,15 @@ package ev1.ut2_controlflujometodos.u04metodos.teoria;
  *   - Tambien puedes usarlo directamente: {@code System.out.println(esPar(14));}
  *
  * Ejercicios en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}: del E21 al E30.
- * Bloque anterior: {@link U02_MetodosVoid}. Siguiente: {@link U04_MetodosParametros}.
+ * Bloque anterior: {@link U01_MetodosVoid}. Siguiente: {@link U03_MetodosParametros}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
-public class U03_MetodosReturn {
+public class U02_MetodosReturn {
 
     public static int sumar(int primero, int segundo) {
         return primero + segundo;

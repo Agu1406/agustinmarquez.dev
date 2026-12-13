@@ -8,13 +8,13 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.teoria;
  * El 45 es {@code 00101101} porque 32 + 8 + 4 + 1 = 45.
  *
  * 
- *   - {@code &} AND: 1 solo si los dos bits son 1. Apaga y comprueba.
- *   - {@code |} OR: 1 si alguno es 1. Enciende.
- *   - {@code ^} XOR: 1 si los bits son distintos. Invierte el bit elegido.
- *   - {@code ~} NOT: invierte todos los bits.
- *   - {@code x << n} desplaza a la izquierda: equivale a multiplicar por 2^n.
- *   - {@code x >> n} desplaza a la derecha conservando el signo.
- *   - {@code x >>> n} desplaza a la derecha rellenando con ceros. Es propio de Java.
+ * - {@code &} AND: 1 solo si los dos bits son 1. Apaga y comprueba.
+ * - {@code |} OR: 1 si alguno es 1. Enciende.
+ * - {@code ^} XOR: 1 si los bits son distintos. Invierte el bit elegido.
+ * - {@code ~} NOT: invierte todos los bits.
+ * - {@code x << n} desplaza a la izquierda: equivale a multiplicar por 2^n.
+ * - {@code x >> n} desplaza a la derecha conservando el signo.
+ * - {@code x >>> n} desplaza a la derecha rellenando con ceros. Es propio de Java.
  * 
  *
  * En un {@code int} el desplazamiento usa solo los 5 bits bajos de la
@@ -26,7 +26,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.teoria;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U04_OperadoresBitABit {
@@ -41,8 +41,17 @@ public class U04_OperadoresBitABit {
     private static final int PERMISO_EJECUTAR = 1 << 2;
 
     public static void main(String[] args) {
-        int numero, otro, izq, der, x, v, w, permisos, bit, valorBits;
+        int numero;
+        int otro;
+        int izq;
+        int der;
+        int x;
+        int v;
+        int w;
+        int permisos;
         String bits;
+        int bit;
+        int valorBits;
 
         /*
         PRIMERA PARTE - Ocho bits, el mas significativo a la izquierda.
@@ -195,7 +204,8 @@ public class U04_OperadoresBitABit {
         System.out.println("puede leer?     " + ((permisos & PERMISO_LEER) != 0 ? "si" : "no"));
         System.out.println("puede ejecutar? " + ((permisos & PERMISO_EJECUTAR) != 0 ? "si" : "no"));
 
-        permisos |= PERMISO_EJECUTAR, &= ~PERMISO_ESCRIBIR;
+        permisos |= PERMISO_EJECUTAR;
+        permisos &= ~PERMISO_ESCRIBIR;
         System.out.println("tras cambios: leer=" + ((permisos & PERMISO_LEER) != 0 ? "si" : "no")
                 + " escribir=" + ((permisos & PERMISO_ESCRIBIR) != 0 ? "si" : "no")
                 + " ejecutar=" + ((permisos & PERMISO_EJECUTAR) != 0 ? "si" : "no"));

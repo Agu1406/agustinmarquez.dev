@@ -16,15 +16,15 @@ package ev1.ut2_controlflujometodos.u04metodos.teoria;
  * ({@code maximoEntero}, {@code maximoDecimal}).
  *
  * Ejercicios en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}: del E51 al E60.
- * Bloque anterior: {@link U05_MetodosEstructuras}. Siguiente: {@link U07_MetodosComparacion}.
+ * Bloque anterior: {@link U04_MetodosEstructuras}. Siguiente: {@link U06_Repaso}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
-public class U06_MetodosSobrecarga {
+public class U05_MetodosSobrecarga {
 
     public static int maximo(int primero, int segundo) {
         return primero >= segundo ? primero : segundo;

@@ -15,15 +15,15 @@ package ev1.ut2_controlflujometodos.u04metodos.teoria;
  * llama al metodo adecuado e imprime el resultado.
  *
  * Ejercicios en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}: del E41 al E50.
- * Bloque anterior: {@link U04_MetodosParametros}. Siguiente: {@link U06_MetodosSobrecarga}.
+ * Bloque anterior: {@link U03_MetodosParametros}. Siguiente: {@link U05_MetodosSobrecarga}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
-public class U05_MetodosEstructuras {
+public class U04_MetodosEstructuras {
 
     public static String calificarNota(double nota) {
         if (nota >= 5) {
