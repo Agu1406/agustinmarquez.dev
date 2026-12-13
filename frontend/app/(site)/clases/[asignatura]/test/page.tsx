@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ContactCtaRow } from "../../../../components/ContactCtaRow";
+import { HeroDiagonal } from "../../../../components/HeroDiagonal";
 import { PageIntro } from "../../../../components/PageIntro";
 import { SiteBand } from "../../../../components/SiteBand";
 import { TestForm } from "../../components/TestForm";
@@ -8,6 +10,7 @@ import { CLASES, getClase } from "../../../../lib/clases";
 import { buildPageMetadata } from "../../../../lib/seo";
 import { contarPorTipo, filtrarBanco, getBanco } from "../../../../lib/tests/bancos";
 import { parseConfig } from "../../../../lib/tests/config";
+import { HERO_IMAGES } from "../../../../lib/site";
 import TestPlayer from "./TestPlayer";
 
 type Props = {
@@ -21,21 +24,30 @@ export function generateStaticParams() {
   return CLASES.map((clase) => ({ asignatura: clase.slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { asignatura } = await params;
-  const clase = getClase(asignatura);
-  if (!clase) return {};
-  return buildPageMetadata({
-    title: `Test · ${clase.nombre}`,
-    description: `Test de ${clase.nombre}.`,
-    path: `/clases/${asignatura}/test`,
-    index: false,
-  });
-}
-
 function uno(valor: string | string[] | undefined): string | undefined {
   if (Array.isArray(valor)) return valor[0];
   return valor;
+}
+
+export async function generateMetadata({
+  params,
+  searchParams,
+}: Props): Promise<Metadata> {
+  const { asignatura } = await params;
+  const consulta = await searchParams;
+  const clase = getClase(asignatura);
+  if (!clase) return {};
+  const entradaExamen = uno(consulta.entrada) === "examen";
+  const titulo = entradaExamen
+    ? `Examen de ${clase.nombre}`
+    : `Test de ${clase.nombre}`;
+  return buildPageMetadata({
+    title: titulo,
+    description: `${titulo}. Respuesta múltiple con modo ayuda o examen.`,
+    path: `/clases/${asignatura}/test`,
+    index: false,
+    absoluteTitle: true,
+  });
 }
 
 export default async function TestPage({ params, searchParams }: Props) {
@@ -73,19 +85,36 @@ export default async function TestPage({ params, searchParams }: Props) {
       );
     }
 
+    const tituloConfig = entradaExamen
+      ? `Examen de ${clase.nombre}`
+      : `Test de ${clase.nombre}`;
+    const totalBanco = conteo.teoria + conteo.practica;
+
     return (
       <div className="s-clases-home">
-        <SiteBand labelledBy="titulo-test-config" className="scroll-mt-16">
-          <PageIntro
-            titleId="titulo-test-config"
-            items={testCrumbs}
-            title={entradaExamen ? "Examen" : "Test"}
-            leads={[
-              `${conteo.teoria} de teoría y ${conteo.practica} de práctica. Respuesta múltiple.`,
-              "Elige alcance, modo, orden y cronómetro en la franja siguiente. Al empezar se abre el jugador en esta misma URL.",
-            ]}
-          />
-        </SiteBand>
+        <HeroDiagonal
+          labelledBy="titulo-test-config"
+          variant="ficha"
+          image={HERO_IMAGES.claseFicha}
+          items={testCrumbs}
+          title={tituloConfig}
+          leads={[
+            totalBanco === 1
+              ? `1 pregunta en el banco: ${conteo.teoria === 1 ? "teoría" : "práctica"}.`
+              : `${totalBanco} preguntas en el banco: ${conteo.teoria} de teoría y ${conteo.practica} de práctica.`,
+            "Respuesta múltiple. Elige alcance, modo, orden y cronómetro; al empezar se abre el jugador en esta misma URL.",
+          ]}
+          cta={
+            <ContactCtaRow
+              primaryHref="#titulo-test-form"
+              primaryLabel="Configurar"
+              primaryInternal
+              secondaryHref={`/clases/${slug}`}
+              secondaryLabel={`Volver a ${clase.nombre}`}
+              secondaryInternal
+            />
+          }
+        />
 
         <SiteBand
           dark
@@ -96,10 +125,6 @@ export default async function TestPage({ params, searchParams }: Props) {
           <h2 id="titulo-test-form" className="s-band-heading">
             Configurar e iniciar
           </h2>
-          <p className="s-muted mx-auto mt-3 max-w-xl text-center s-text-body">
-            {conteo.teoria + conteo.practica} preguntas en el banco de{" "}
-            {clase.nombre}.
-          </p>
           <div className="mx-auto max-w-xl">
             <TestForm
               slug={slug}

@@ -66,7 +66,7 @@ Cada `Pregunta`:
 - Cuatro opciones `a`–`d`; `correcta` una letra.
 - `explicacion`: por qué la correcta y qué error cometen las demás (errores de examen, no distractores aleatorios).
 
-No tocar `TestPlayer` salvo bug global. Páginas de test: `noindex` (ya en metadata del reproductor si existe; mantener convención).
+No tocar `TestPlayer` salvo bug global o rediseño UX global que pida el titular (excepción explícita). Páginas de test: `noindex` (ya en metadata del reproductor si existe; mantener convención).
 
 PDF de simulacro (opcional): `frontend/public/clases/<slug>/` + campo `pdf` en `clases.ts`.
 

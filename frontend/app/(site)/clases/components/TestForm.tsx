@@ -1,11 +1,35 @@
+import type { ReactNode } from "react";
+
 type ModoInicial = "ayuda" | "examen";
+
+type ChoiceProps = {
+  name: string;
+  value: string;
+  defaultChecked?: boolean;
+  children: ReactNode;
+};
+
+function ChoiceTile({ name, value, defaultChecked, children }: ChoiceProps) {
+  return (
+    <label className="s-choice-tile">
+      <input
+        type="radio"
+        name={name}
+        value={value}
+        defaultChecked={defaultChecked}
+        className="sr-only"
+      />
+      <span>{children}</span>
+    </label>
+  );
+}
 
 /**
  * Formulario GET hacia el configurador de tests de una asignatura.
  *
  * @author Agu1406
  * @since 27/11/2026
- * @version 1.0.0
+ * @version 1.1.0
  */
 export function TestForm({
   slug,
@@ -20,66 +44,47 @@ export function TestForm({
       method="get"
       className="s-form mt-8 max-w-xl"
     >
-      <fieldset>
+      <fieldset className="s-form-field-choices">
         <legend>Qué preguntas</legend>
-        <label>
-          <input type="radio" name="tipo" value="ambas" defaultChecked />
+        <ChoiceTile name="tipo" value="ambas" defaultChecked>
           Teoría y práctica
-        </label>
-        <label>
-          <input type="radio" name="tipo" value="teoria" />
+        </ChoiceTile>
+        <ChoiceTile name="tipo" value="teoria">
           Solo teoría
-        </label>
-        <label>
-          <input type="radio" name="tipo" value="practica" />
+        </ChoiceTile>
+        <ChoiceTile name="tipo" value="practica">
           Solo práctica
-        </label>
+        </ChoiceTile>
       </fieldset>
 
-      <fieldset>
+      <fieldset className="s-form-field-choices">
         <legend>Modo</legend>
-        <label>
-          <input
-            type="radio"
-            name="modo"
-            value="ayuda"
-            defaultChecked={modoInicial === "ayuda"}
-          />
+        <ChoiceTile name="modo" value="ayuda" defaultChecked={modoInicial === "ayuda"}>
           Ayuda: al contestar dice si está bien o mal y explica
-        </label>
-        <label>
-          <input
-            type="radio"
-            name="modo"
-            value="examen"
-            defaultChecked={modoInicial === "examen"}
-          />
+        </ChoiceTile>
+        <ChoiceTile name="modo" value="examen" defaultChecked={modoInicial === "examen"}>
           Examen: sin pistas hasta el final
-        </label>
+        </ChoiceTile>
       </fieldset>
 
-      <fieldset>
+      <fieldset className="s-form-field-choices">
         <legend>Orden</legend>
-        <label>
-          <input type="radio" name="orden" value="aleatorio" defaultChecked />
+        <ChoiceTile name="orden" value="aleatorio" defaultChecked>
           Desordenar preguntas y respuestas
-        </label>
-        <label>
-          <input type="radio" name="orden" value="fijo" />
+        </ChoiceTile>
+        <ChoiceTile name="orden" value="fijo">
           Dejar el orden del banco
-        </label>
+        </ChoiceTile>
       </fieldset>
 
-      <fieldset>
+      <fieldset className="s-form-field-choices">
         <legend>Cronómetro</legend>
-        <label>
-          <input type="radio" name="cronometro" value="no" defaultChecked />
+        <ChoiceTile name="cronometro" value="no" defaultChecked>
           Sin tiempo
-        </label>
-        <label>
-          <input type="radio" name="cronometro" value="si" />
+        </ChoiceTile>
+        <ChoiceTile name="cronometro" value="si">
           Contar el tiempo que tardo
-        </label>
+        </ChoiceTile>
       </fieldset>
 
       <button type="submit" className="s-btn">

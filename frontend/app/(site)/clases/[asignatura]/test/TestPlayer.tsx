@@ -12,7 +12,7 @@ import type {
   PreguntaBarajada,
   TestConfig,
 } from "../../../../lib/tests/types";
-import { JavaMonacoVista } from "../../components/JavaMonacoVista";
+import { CodigoVista } from "../../components/CodigoVista";
 import { monacoLangFromAsignatura } from "../../components/monacoLang";
 
 type Sesion = {
@@ -28,6 +28,13 @@ type Props = {
   config: TestConfig;
   preguntas: Pregunta[];
 };
+
+const TEST_LEGAL_LINKS = [
+  { href: "/aviso-legal", label: "Aviso legal" },
+  { href: "/privacidad", label: "Privacidad" },
+  { href: "/derechos", label: "Derechos" },
+  { href: "/cookies", label: "Cookies" },
+] as const;
 
 function claveSesion(slug: string, config: TestConfig): string {
   return `clases:${slug}:${config.alcance}:${config.modo}:${config.aleatorio ? "aleatorio" : "fijo"}:${config.cronometro ? "crono" : "no"}`;
@@ -100,6 +107,14 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
     const id = window.setInterval(() => setAhora(Date.now()), 250);
     return () => window.clearInterval(id);
   }, [config.cronometro, terminado, sesion]);
+
+  useEffect(() => {
+    if (!sesion || terminado) return;
+    document.documentElement.classList.add("s-test-playing");
+    return () => {
+      document.documentElement.classList.remove("s-test-playing");
+    };
+  }, [sesion, terminado]);
 
   function guardar(siguiente: Sesion) {
     setSesion(siguiente);
@@ -210,6 +225,8 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
   const panel = panelDePregunta(pregunta);
   const tituloPregunta =
     panel.kind === "code" ? panel.titulo : pregunta.enunciado;
+  const enunciadoAccesible =
+    panel.kind === "code" ? pregunta.enunciado : tituloPregunta;
 
   function marcar(opcionId: string) {
     if (bloqueada || !sesion || !pregunta) return;
@@ -235,7 +252,14 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
     setIndice((valor) => valor + 1);
   }
 
+  function anterior() {
+    if (indice <= 0) return;
+    setIndice((valor) => valor - 1);
+  }
+
   const puedeSeguir = esAyuda ? comprobada : Boolean(marcada);
+  const etiquetaSiguiente =
+    indice + 1 >= total ? "Ver resultado" : "Siguiente";
 
   return (
     <div className="s-test-player flex flex-col gap-8">
@@ -263,15 +287,23 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
               {formatoTiempo(transcurrido)}
             </p>
           ) : null}
-          <button
-            type="button"
-            className="s-btn-secondary"
-            onClick={salirAConfig}
-          >
+          <button type="button" className="s-link" onClick={salirAConfig}>
             Salir a configurar
           </button>
         </div>
       </div>
+
+      <nav className="s-test-player-legal" aria-label="Enlaces legales">
+        <ul>
+          {TEST_LEGAL_LINKS.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} className="s-link">
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <div
         className="s-progress"
@@ -286,19 +318,24 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
 
       <div className="s-test-player-split">
         <div className="s-test-player-main">
-          <div>
-            <h1 className="s-text-subhead font-semibold tracking-tight">
+          <h1 className="s-test-player-enunciado s-text-subhead font-semibold tracking-tight">
+            {enunciadoAccesible}
+          </h1>
+          {panel.kind === "code" ? (
+            <p className="s-muted s-mono mt-3 s-text-ui">
+              {pregunta.tipo === "teoria" ? "Teoría" : "Práctica"} ·{" "}
               {tituloPregunta}
-            </h1>
+            </p>
+          ) : (
             <p className="s-muted s-mono mt-3 s-text-ui">
               {pregunta.tipo === "teoria" ? "Teoría" : "Práctica"}
             </p>
-          </div>
+          )}
 
           <div
             role="radiogroup"
             aria-label="Respuestas"
-            className="mt-6 flex flex-col"
+            className="s-test-player-opciones mt-6 flex flex-col"
           >
             {pregunta.opciones.map((opcion) => {
               const seleccionada = marcada === opcion.id;
@@ -334,14 +371,22 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
             </p>
           ) : null}
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="s-test-player-nav-desktop mt-8 flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              className="s-btn-secondary"
+              disabled={indice === 0}
+              onClick={anterior}
+            >
+              Anterior
+            </button>
             <button
               type="button"
               className="s-btn"
               disabled={!puedeSeguir}
               onClick={continuar}
             >
-              {indice + 1 >= total ? "Ver resultado" : "Siguiente"}
+              {etiquetaSiguiente}
             </button>
             <button type="button" className="s-link" onClick={reiniciar}>
               Empezar de nuevo
@@ -351,11 +396,10 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
 
         <aside className="s-test-player-panel" aria-label="Contexto de la pregunta">
           {panel.kind === "code" ? (
-            <JavaMonacoVista
+            <CodigoVista
               key={`${pregunta.id}-code`}
               nombre={`pregunta.${extensionDeSlug(slug)}`}
               codigo={panel.codigo}
-              readOnly
               language={lang}
             />
           ) : (
@@ -377,6 +421,29 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
             </div>
           )}
         </aside>
+      </div>
+
+      <div
+        className="s-sticky-cta s-test-player-sticky-nav"
+        role="navigation"
+        aria-label="Navegación del test"
+      >
+        <button
+          type="button"
+          className="s-sticky-cta-btn"
+          disabled={indice === 0}
+          onClick={anterior}
+        >
+          <span>Anterior</span>
+        </button>
+        <button
+          type="button"
+          className="s-sticky-cta-btn"
+          disabled={!puedeSeguir}
+          onClick={continuar}
+        >
+          <span>{etiquetaSiguiente}</span>
+        </button>
       </div>
     </div>
   );
