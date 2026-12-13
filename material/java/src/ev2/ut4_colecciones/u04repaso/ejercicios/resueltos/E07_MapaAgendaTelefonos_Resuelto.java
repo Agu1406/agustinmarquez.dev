@@ -13,13 +13,15 @@ import java.util.Scanner;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E07_MapaAgendaTelefonos_Resuelto {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        HashMap<String, String> agenda = new HashMap<>();
+        Scanner teclado;
+        HashMap<String, String> agenda;
+        teclado = new Scanner(System.in);
+        agenda = new HashMap<>();
         String nombre, telefono, buscado;
         int contador;
 

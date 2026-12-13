@@ -15,13 +15,15 @@ import java.util.regex.Pattern;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E15_RegexBuscarNumeros_Resuelto {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        Pattern patron = Pattern.compile("\\d+");
+        Scanner teclado;
+        Pattern patron;
+        teclado = new Scanner(System.in);
+        patron = Pattern.compile("\\d+");
         Matcher buscador;
         String frase;
         int contador = 0;

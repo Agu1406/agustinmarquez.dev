@@ -21,7 +21,7 @@ package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
  * @author Agustin. A. Marquez. Pina
  * @since 14/06/2025
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E134_ArrayBidimensionalOperaciones_Resuelto {
@@ -33,8 +33,10 @@ public class E134_ArrayBidimensionalOperaciones_Resuelto {
      * @return Nueva matriz transpuesta
      */
     public static int[][] transpuesta(int[][] matriz) {
-        int filas = matriz.length, columnas = matriz[0].length;
-        int[][] resultado = new int[columnas][filas];
+        int filas;
+        int[][] resultado;
+        filas = matriz.length, columnas = matriz[0].length;
+        resultado = new int[columnas][filas];
         
         for (int fila = 0; fila < filas; fila++) {
             for (int columna = 0; columna < columnas; columna++) {
@@ -66,8 +68,10 @@ public class E134_ArrayBidimensionalOperaciones_Resuelto {
      * @return Nueva matriz con la suma de ambas
      */
     public static int[][] sumarMatrices(int[][] matrizA, int[][] matrizB) {
-        int filas = matrizA.length, columnas = matrizA[0].length;
-        int[][] resultado = new int[filas][columnas];
+        int filas;
+        int[][] resultado;
+        filas = matrizA.length, columnas = matrizA[0].length;
+        resultado = new int[filas][columnas];
         
         for (int fila = 0; fila < filas; fila++) {
             for (int columna = 0; columna < columnas; columna++) {

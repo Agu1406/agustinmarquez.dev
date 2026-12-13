@@ -8,7 +8,7 @@ import java.util.Scanner;
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U02_ArraysBucles {
@@ -25,22 +25,22 @@ public class U02_ArraysBucles {
             opcion = teclado.nextInt();
 
             switch (opcion) {
-                case 1:
-                    System.out.println("¡Dime el tamaño del array!");
-                    tamano = teclado.nextInt();
+            case 1:
+                System.out.println("¡Dime el tamaño del array!");
+                tamano = teclado.nextInt();
 
-                    arrayNumeros = new int[tamano];
-                    break;
-                case 2:
-                    break;
-                case 3:
-                    break;
-                case 4:
-                    System.out.println("¡Gracias por usar el programa! Hasta luego.");
-                    break;
-                default:
-                    System.out.println("¡Error! Introduce una opción valida.");
-                    break;
+                arrayNumeros = new int[tamano];
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            case 4:
+                System.out.println("¡Gracias por usar el programa! Hasta luego.");
+                break;
+            default:
+                System.out.println("¡Error! Introduce una opción valida.");
+                break;
             }
 
         } while (opcion != 4);

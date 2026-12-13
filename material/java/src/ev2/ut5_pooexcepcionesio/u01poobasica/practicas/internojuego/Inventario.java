@@ -1,18 +1,15 @@
-package ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U10_Inventario;
+package ev2.ut5_pooexcepcionesio.u01poobasica.practicas.internojuego;
 
 /**
- * Ejemplo de clase: objeto de inventario de un videojuego. Es el tercer tipo de objeto del
- * ejemplo de juego, junto a {@link Jugador} y {@link Partida}.
+ * Practica interna: inventario de videojuego.
  *
  * @author Agustin. A. Marquez. Pina
- * @since 05/09/2026
- * @see U11_EjemploObjetosJuego
+ * @since 13/12/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Inventario {
-
     public String objeto;
     public int cantidad;
     public double pesoTotal;

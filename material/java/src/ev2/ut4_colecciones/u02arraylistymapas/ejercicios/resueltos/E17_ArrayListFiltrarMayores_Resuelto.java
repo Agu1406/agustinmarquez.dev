@@ -10,14 +10,15 @@ import java.util.ArrayList;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E17_ArrayListFiltrarMayores_Resuelto {
 
     public static void main(String[] args) {
-            ArrayList<Integer> original = new ArrayList<>();
-            ArrayList<Integer> filtrada = new ArrayList<>();
+            ArrayList<Integer> original, filtrada;
+            original = new ArrayList<>();
+            filtrada = new ArrayList<>();
 
             original.add(4);
             original.add(12);

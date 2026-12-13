@@ -14,7 +14,7 @@ import java.util.Scanner;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E07_IntercambiarGenerico_Resuelto {
@@ -26,9 +26,12 @@ public class E07_IntercambiarGenerico_Resuelto {
     }
 
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        Integer[] numeros = {10, 20, 30, 40};
-        String[] letras = {"A", "B", "C", "D"};
+        Scanner teclado;
+        Integer[] numeros;
+        String[] letras;
+        teclado = new Scanner(System.in);
+        numeros = {10, 20, 30, 40};
+        letras = {"A", "B", "C", "D"};
         int posicionA, posicionB;
 
         System.out.print("Posicion A (0-3): ");

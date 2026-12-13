@@ -9,14 +9,16 @@ package ev2.ut4_colecciones.u01arrays.teoria;
  * @author Agustin. A. Marquez. Pina
  * @since 17/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U06_InsertarArrayEnOtro {
 
     public static void main(String[] args) {
-        int[] destino = { 0, 0, 0, 0, 0, 0, 0, 0 }, origen = { 7, 8, 9 };
-        int inicio = 2, indice;
+        int[] destino;
+        int inicio;
+        destino = { 0, 0, 0, 0, 0, 0, 0, 0 }, origen = { 7, 8, 9 };
+        inicio = 2, indice;
 
         /*
          * destino (antes) => [0][0][0][0][0][0][0][0]

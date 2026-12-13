@@ -8,13 +8,15 @@ package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E44_Sumar4_Resuelto {
     public static void main(String[] args) {
-        int[] datos = { 4, 6, 8 };
-        int suma = 0;
+        int[] datos;
+        int suma;
+        datos = { 4, 6, 8 };
+        suma = 0;
         for (int valor : datos) {
             suma += valor;
         }

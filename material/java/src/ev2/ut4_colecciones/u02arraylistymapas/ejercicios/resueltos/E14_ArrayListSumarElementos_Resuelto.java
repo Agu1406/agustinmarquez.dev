@@ -10,14 +10,16 @@ import java.util.ArrayList;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E14_ArrayListSumarElementos_Resuelto {
 
     public static void main(String[] args) {
-            ArrayList<Integer> numeros = new ArrayList<>();
-            int suma = 0;
+            ArrayList<Integer> numeros;
+            int suma;
+            numeros = new ArrayList<>();
+            suma = 0;
 
             numeros.add(3);
             numeros.add(8);

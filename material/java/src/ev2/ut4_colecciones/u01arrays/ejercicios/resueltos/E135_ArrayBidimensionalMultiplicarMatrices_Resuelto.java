@@ -16,7 +16,7 @@ package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
  * @author Agustin. A. Marquez. Pina
  * @since 14/06/2025
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E135_ArrayBidimensionalMultiplicarMatrices_Resuelto {
@@ -29,8 +29,10 @@ public class E135_ArrayBidimensionalMultiplicarMatrices_Resuelto {
      * @return Nueva matriz con el producto A por B
      */
     public static int[][] multiplicarMatrices(int[][] matrizA, int[][] matrizB) {
-        int tamano = matrizA.length, acumulador;
-        int[][] resultado = new int[tamano][tamano];
+        int tamano;
+        int[][] resultado;
+        tamano = matrizA.length, acumulador;
+        resultado = new int[tamano][tamano];
         
         for (int fila = 0; fila < tamano; fila++) {
             for (int columna = 0; columna < tamano; columna++) {

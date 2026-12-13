@@ -5,16 +5,14 @@ package ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U07_Objetos;
  * sus propios valores de atributo.
  *
  * La demo ampliada con varias clases del dominio juego está en
- * {@link U11_EjemploObjetosJuego}, que usa {@link U08_Jugador}, {@link U09_Partida} y
- * {@link U10_Inventario}.
+ * {@code practicas/internojuego/Main.java} (Jugador, Partida, Inventario).
  *
  * Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, de E01 a E10.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 02/06/2026
- * @see U11_EjemploObjetosJuego
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Main {

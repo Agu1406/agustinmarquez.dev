@@ -8,13 +8,15 @@ package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E52_Insertar2_Resuelto {
     public static void main(String[] args) {
-        int[] baseArr = { 1, 2, 4, 5 }, resultado = new int[baseArr.length + 1];
-        int pos = 1, valorNuevo = 99;
+        int[] baseArr;
+        int pos;
+        baseArr = { 1, 2, 4, 5 }, resultado = new int[baseArr.length + 1];
+        pos = 1, valorNuevo = 99;
         for (int indice = 0, destino = 0; indice < baseArr.length; indice++) {
             if (destino == pos) {
                 resultado[destino++] = valorNuevo;

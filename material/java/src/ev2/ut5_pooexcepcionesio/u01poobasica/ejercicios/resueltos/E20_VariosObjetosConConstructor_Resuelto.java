@@ -11,7 +11,7 @@ package ev2.ut5_pooexcepcionesio.u01poobasica.ejercicios.resueltos;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E20_VariosObjetosConConstructor_Resuelto {
@@ -27,8 +27,10 @@ public class E20_VariosObjetosConConstructor_Resuelto {
     }
 
     public static void main(String[] args) {
-        Pelicula pelicula1 = new Pelicula("Matrix", 120), pelicula2 = new Pelicula("Up", 95), pelicula3 = new Pelicula("Interstellar", 150);
-        int total = pelicula1.duracion + pelicula2.duracion + pelicula3.duracion;
+        Pelicula pelicula1;
+        int total;
+        pelicula1 = new Pelicula("Matrix", 120), pelicula2 = new Pelicula("Up", 95), pelicula3 = new Pelicula("Interstellar", 150);
+        total = pelicula1.duracion + pelicula2.duracion + pelicula3.duracion;
 
         System.out.println("Duracion total: " + total + " minutos");
     }

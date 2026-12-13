@@ -29,7 +29,7 @@ import java.util.regex.Pattern;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U02_RepasoMapasSetsYRegex {
@@ -46,8 +46,10 @@ public class U02_RepasoMapasSetsYRegex {
     }
 
     private static void demoMapa() {
-        HashMap<String, Integer> stock = new HashMap<>();
-        String producto = "tornillos";
+        HashMap<String, Integer> stock;
+        String producto;
+        stock = new HashMap<>();
+        producto = "tornillos";
 
         System.out.println("\nHashMap: producto -> unidades");
         stock.put("tornillos", 40);

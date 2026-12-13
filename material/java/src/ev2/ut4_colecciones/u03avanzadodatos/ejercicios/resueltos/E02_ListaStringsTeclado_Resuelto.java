@@ -14,13 +14,15 @@ import java.util.Scanner;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E02_ListaStringsTeclado_Resuelto {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        ArrayList<String> palabras = new ArrayList<>();
+        Scanner teclado;
+        ArrayList<String> palabras;
+        teclado = new Scanner(System.in);
+        palabras = new ArrayList<>();
         String palabra;
         int contador;
 

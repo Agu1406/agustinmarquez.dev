@@ -11,15 +11,18 @@ import java.util.Map;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E60_HashMapClaveConMayorNota_Resuelto {
 
     public static void main(String[] args) {
-            HashMap<String, Double> notas = new HashMap<>();
-            String mejorAlumno = null;
-            double mejorNota = Double.MIN_VALUE;
+            HashMap<String, Double> notas;
+            String mejorAlumno;
+            double mejorNota;
+            notas = new HashMap<>();
+            mejorAlumno = null;
+            mejorNota = Double.MIN_VALUE;
 
             notas.put("Ana", 7.5);
             notas.put("Luis", 9.2);

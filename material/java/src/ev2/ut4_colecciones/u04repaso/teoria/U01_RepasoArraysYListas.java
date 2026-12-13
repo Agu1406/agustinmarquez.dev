@@ -23,14 +23,17 @@ import java.util.Scanner;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U01_RepasoArraysYListas {
 
     private static void demoArray(Scanner teclado) {
-        int[] notas = new int[3];
-        int indice, suma = 0;
+        int[] notas;
+        int indice, suma;
+        notas = new int[3];
+        indice = 0;
+        suma = 0;
         double media;
 
         System.out.println("\nArray: tamano fijo");
@@ -79,8 +82,9 @@ public class U01_RepasoArraysYListas {
     }
 
     private static void demoFiltrarLista() {
-        ArrayList<Integer> numeros = new ArrayList<>();
-        ArrayList<Integer> pares = new ArrayList<>();
+        ArrayList<Integer> numeros, pares;
+        numeros = new ArrayList<>();
+        pares = new ArrayList<>();
         int contador;
 
         System.out.println("\nFiltrar una lista");

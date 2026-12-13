@@ -6,7 +6,7 @@ package ev2.ut4_colecciones.u01arrays.teoria;
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U03_ArraysLiteralesYLength {
@@ -19,7 +19,7 @@ public class U03_ArraysLiteralesYLength {
          * Posiciones    => [0][1][2][3]
          * Valores       => [10][20][30][40]
          */
-        int[] notas = {10, 20, 30, 40};
+        int[] notas = { 10, 20, 30, 40 };
 
         /*
          * length devuelve cuantas posiciones tiene el array (no el ultimo indice).
