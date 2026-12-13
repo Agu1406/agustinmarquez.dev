@@ -7,6 +7,7 @@ type Props = {
   image: { src: string; alt: string; kind?: "photo" | "logo" | "type" | "shot" };
   lead: string;
   bullets: readonly string[];
+  dark?: boolean;
 };
 
 /**
@@ -14,12 +15,19 @@ type Props = {
  *
  * @author Agu1406
  * @since 09/12/2026
- * @version 1.0.1
+ * @version 1.1.0
  */
-export function ClaseParaQuien({ nombre, slug, image, lead, bullets }: Props) {
+export function ClaseParaQuien({
+  nombre,
+  slug,
+  image,
+  lead,
+  bullets,
+  dark = false,
+}: Props) {
   const headingId = `titulo-para-quien-${slug}`;
   return (
-    <HomePanel bleed labelledBy={headingId} image={image}>
+    <HomePanel bleed labelledBy={headingId} image={image} dark={dark}>
       <h2 id={headingId} className="s-band-heading">
         Para quién son las clases de {nombre}
       </h2>

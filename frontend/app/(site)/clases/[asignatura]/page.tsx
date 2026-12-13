@@ -169,23 +169,6 @@ export default async function ClasePage({ params }: Props) {
         }
       />
 
-      {flagship ? (
-        <ClasePorQueElegirnos nombre={clase.nombre} slug={slug} dark />
-      ) : null}
-
-      {flagship ? (
-        <ClaseParaQuien
-          nombre={clase.nombre}
-          slug={slug}
-          image={paraQuienImage}
-          lead={`Profesor particular de programación ${clase.nombre}, clases online desde Madrid (España), abiertas a público de todas las edades. Especialmente pensadas para ciclos DAM, DAW, SMR y ASIR, y para grados universitarios donde se imparte ${clase.nombre}: Ingeniería Informática, Ingeniería del Software, Ingeniería de Computadores y Tecnologías de la Información.`}
-          bullets={[
-            "Apuntes por unidades alineados con el material de aula (EV1–EV3).",
-            "Tests de teoría y práctica, con modo examen.",
-          ]}
-        />
-      ) : null}
-
       <SiteBand dark maxWidth="5xl">
         <FichaReserva clase={clase} />
       </SiteBand>
@@ -199,6 +182,24 @@ export default async function ClasePage({ params }: Props) {
           evaluaciones={temario.evaluaciones}
           alcanceLead={temario.alcanceLead}
           alcanceTitulo={temario.alcanceTitulo}
+        />
+      ) : null}
+
+      {flagship ? (
+        <ClasePorQueElegirnos nombre={clase.nombre} slug={slug} />
+      ) : null}
+
+      {flagship ? (
+        <ClaseParaQuien
+          nombre={clase.nombre}
+          slug={slug}
+          image={paraQuienImage}
+          dark
+          lead={`Profesor particular de programación ${clase.nombre}, clases online desde Madrid (España), abiertas a público de todas las edades. Especialmente pensadas para ciclos DAM, DAW, SMR y ASIR, y para grados universitarios donde se imparte ${clase.nombre}: Ingeniería Informática, Ingeniería del Software, Ingeniería de Computadores y Tecnologías de la Información.`}
+          bullets={[
+            "Apuntes por unidades alineados con el material de aula (EV1–EV3).",
+            "Tests de teoría y práctica, con modo examen.",
+          ]}
         />
       ) : null}
 
