@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage from "../../components/LegalPage";
 import { buildPageMetadata } from "../../lib/seo";
-import { LEGAL, SITE } from "../../lib/site";
+import { LEGAL, LICENCIA_IES_VENTURA, SITE } from "../../lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Aviso legal",
@@ -66,6 +66,17 @@ export default function AvisoLegal() {
         Fotografías de stock (Pexels), usadas bajo la licencia de Pexels:
         franja «Para quién» en clases de Java, Mikhail Nilov; heroes de
         landings (carpeta heroes), cottonbro y Fotios Photos.
+      </p>
+
+      <h2>Licencia educativa IES Ventura Rodríguez</h2>
+      <p>
+        {LEGAL.titular} concede al {LICENCIA_IES_VENTURA.centro} un permiso
+        gratuito, no exclusivo y limitado al uso educativo interno del centro
+        sobre {LICENCIA_IES_VENTURA.alcance.toLowerCase()}.
+      </p>
+      <p>{LICENCIA_IES_VENTURA.exclusiones}.</p>
+      <p>
+        {LICENCIA_IES_VENTURA.atribucion}. {LICENCIA_IES_VENTURA.nota}.
       </p>
 
       <h2>Enlaces externos</h2>
