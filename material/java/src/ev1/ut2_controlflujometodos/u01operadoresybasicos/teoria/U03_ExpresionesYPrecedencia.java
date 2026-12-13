@@ -6,30 +6,20 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.teoria;
  *
  * De mayor a menor precedencia, lo que más vas a usar:
  * 
- *   ()  []  .   x++  x--
- *   ++x  --x  +x  -x  !  ~  (tipo)
- *   *  /  %
- *   +  -
- *   &lt;&lt;  &gt;&gt;  &gt;&gt;&gt;
- *   &lt;  &lt;=  &gt;  &gt;=
- *   ==  !=
- *   &amp;
- *   ^
- *   |
- *   &amp;&amp;
- *   ||
- *   ? :
- *   =  +=  -=  *=  /=  %=
- * 
- *
- * Con la misma precedencia, casi todos se agrupan de izquierda a derecha.
- * La asignación y el ternario se agrupan de derecha a izquierda:
- * {@code a = b = 4} es {@code a = (b = 4)}.
- *
- * En Java, {@code flags & 4 == 4} no compila: {@code ==} devuelve
- * {@code boolean} y {@code &} entre un {@code int} y un {@code boolean} no
- * existe. La forma que sí compila y hace lo que quieres es
- * {@code (flags & 4) == 4}.
+ * () [] . x++ x--
+ * ++x --x +x -x ! ~ (tipo)
+ * * / %
+ * + -
+ * &lt;&lt; &gt;&gt; &gt;&gt;&gt;
+ * &lt; &lt;= &gt; &gt;=
+ * == !=
+ * &amp;
+ * ^
+ * |
+ * &amp;&amp;
+ * ||
+ * ? :
+ * = += -= *= /= %=
  *
  * Ejercicios de esta parte: E21 a E30 (precedencia).
  *
@@ -41,91 +31,104 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.teoria;
  */
 public class U03_ExpresionesYPrecedencia {
 
-    public static void main(String[] args) {
-        int a, b, c, media, flags, fahrenheit, celsius, malCelsius, horasTotales, dias, horasSobrantes;
-        boolean p, q, r, encendido;
+  public static void main(String[] args) {
+    int a;
+    int b;
+    int c;
+    int media;
+    boolean p;
+    boolean q;
+    boolean r;
+    int flags;
+    boolean encendido;
+    int fahrenheit;
+    int celsius;
+    int malCelsius;
+    int horasTotales;
+    int dias;
+    int horasSobrantes;
 
-        /*
-        PRIMERA PARTE - * y / van antes que + y -.
-          2 + 3 * 4  se lee  2 + (3 * 4)  = 14
-        */
-        System.out.println("\nPRIMERA PARTE: Aritmetica\n");
+    /*
+    PRIMERA PARTE - * y / van antes que + y -.
+      2 + 3 * 4  se lee  2 + (3 * 4)  = 14
+    */
+    System.out.println("\nPRIMERA PARTE: Aritmetica\n");
 
-        System.out.println("2 + 3 * 4     = " + (2 + 3 * 4));
-        System.out.println("(2 + 3) * 4   = " + ((2 + 3) * 4));
-        System.out.println("[10] - 6 / 2    = " + (10 - 6 / 2));
-        System.out.println("[10] - 4 - 3    = " + (10 - 4 - 3) + "  (izquierda a derecha)");
-        System.out.println("100 / 5 / 2   = " + (100 / 5 / 2));
-        System.out.println("-3 * 2        = " + (-3 * 2));
-        System.out.println("7 % 4 * 2     = " + (7 % 4 * 2) + "  (% y * empatan)");
-        System.out.println();
+    System.out.println("2 + 3 * 4     = " + (2 + 3 * 4));
+    System.out.println("(2 + 3) * 4   = " + ((2 + 3) * 4));
+    System.out.println("[10] - 6 / 2    = " + (10 - 6 / 2));
+    System.out.println("[10] - 4 - 3    = " + (10 - 4 - 3) + "  (izquierda a derecha)");
+    System.out.println("100 / 5 / 2   = " + (100 / 5 / 2));
+    System.out.println("-3 * 2        = " + (-3 * 2));
+    System.out.println("7 % 4 * 2     = " + (7 % 4 * 2) + "  (% y * empatan)");
+    System.out.println();
 
-        /*
-        SEGUNDA PARTE - Asociatividad.
-          a = b = c = 4  se lee de derecha a izquierda.
-        */
-        System.out.println("\nSEGUNDA PARTE: Asociatividad\n");
+    /*
+    SEGUNDA PARTE - Asociatividad.
+      a = b = c = 4  se lee de derecha a izquierda.
+    */
+    System.out.println("\nSEGUNDA PARTE: Asociatividad\n");
 
-        a = b = c = 4;
-        System.out.println("a = b = c = 4 -> a=" + a + " b=" + b + " c=" + c);
-        System.out.println("2 * 3 % 4 = " + (2 * 3 % 4) + "  ((2*3)%4)");
+    a = b = c = 4;
+    System.out.println("a = b = c = 4 -> a=" + a + " b=" + b + " c=" + c);
+    System.out.println("2 * 3 % 4 = " + (2 * 3 % 4) + "  ((2*3)%4)");
 
-        media = (8 + 6 + 10) / 3;
-        System.out.println("Media de 8, 6 y 10 = " + media);
-        System.out.println();
+    media = (8 + 6 + 10) / 3;
+    System.out.println("Media de 8, 6 y 10 = " + media);
+    System.out.println();
 
-        /*
-        TERCERA PARTE - Comparar y combinar.
-          La aritmetica se resuelve antes que la comparacion.
-          && se agrupa antes que ||:
-              p || q && r    equivale a    p || (q && r)
-          Escribe los parentesis para que quien lea no tenga que recordarlo.
-        */
-        System.out.println("\nTERCERA PARTE: Logica\n");
+    /*
+    TERCERA PARTE - Comparar y combinar.
+      La aritmetica se resuelve antes que la comparacion.
+      && se agrupa antes que ||:
+          p || q && r    equivale a    p || (q && r)
+      Escribe los parentesis para que quien lea no tenga que recordarlo.
+    */
+    System.out.println("\nTERCERA PARTE: Logica\n");
 
-        p = true;
-        q = false;
-        r = false;
-        System.out.println("p || (q && r) = " + (p || (q && r)));
-        System.out.println("(p || q) && r = " + ((p || q) && r));
-        System.out.println("!p || q       = " + (!p || q));
-        System.out.println("5 + 3 > 2 * 3 = " + (5 + 3 > 2 * 3));
-        System.out.println();
+    p = true;
+    q = false;
+    r = false;
+    System.out.println("p || (q && r) = " + (p || (q && r)));
+    System.out.println("(p || q) && r = " + ((p || q) && r));
+    System.out.println("!p || q       = " + (!p || q));
+    System.out.println("5 + 3 > 2 * 3 = " + (5 + 3 > 2 * 3));
+    System.out.println();
 
-        /*
-        CUARTA PARTE - Bits y comparacion.
-          & tiene menos precedencia que ==, pero en Java hay que parentizar
-          porque el tipo boolean no se mezcla con el int.
-        */
-        System.out.println("\nCUARTA PARTE: & y ==\n");
+    /*
+    CUARTA PARTE - Bits y comparacion.
+      & tiene menos precedencia que ==, pero en Java hay que parentizar
+      porque el tipo boolean no se mezcla con el int.
+    */
+    System.out.println("\nCUARTA PARTE: & y ==\n");
 
-        flags = 4;
-        encendido = (flags & 4) == 4;
-        System.out.println("(flags & 4) == 4 -> " + encendido);
-        System.out.println();
+    flags = 4;
+    encendido = (flags & 4) == 4;
+    System.out.println("(flags & 4) == 4 -> " + encendido);
+    System.out.println();
 
-        /*
-        QUINTA PARTE - El casteo llega cuando lo escribes.
-          (double) (7 / 2)  parte de la division entera 3 y luego la convierte.
-          (double) 7 / 2   convierte el 7 antes de dividir.
-        */
-        System.out.println("\nQUINTA PARTE: Casteo dentro de la expresion\n");
+    /*
+    QUINTA PARTE - El casteo llega cuando lo escribes.
+      (double) (7 / 2)  parte de la division entera 3 y luego la convierte.
+      (double) 7 / 2   convierte el 7 antes de dividir.
+    */
+    System.out.println("\nQUINTA PARTE: Casteo dentro de la expresion\n");
 
-        System.out.println("7 / 2           = " + (7 / 2));
-        System.out.println("7 / 2.0         = " + (7 / 2.0));
-        System.out.println("7.0 / 2         = " + (7.0 / 2));
-        System.out.println("(double) (7 / 2) = " + ((double) (7 / 2)));
-        System.out.println("(double) 7 / 2   = " + ((double) 7 / 2));
+    System.out.println("7 / 2           = " + (7 / 2));
+    System.out.println("7 / 2.0         = " + (7 / 2.0));
+    System.out.println("7.0 / 2         = " + (7.0 / 2));
+    System.out.println("(double) (7 / 2) = " + ((double) (7 / 2)));
+    System.out.println("(double) 7 / 2   = " + ((double) 7 / 2));
 
-        fahrenheit = 98;
-        celsius = (fahrenheit - 32) * 5 / 9;
-        malCelsius = fahrenheit - 32 * 5 / 9;
-        System.out.println("(98 - 32) * 5 / 9 = " + celsius);
-        System.out.println("[98] - 32 * 5 / 9   = " + malCelsius);
+    fahrenheit = 98;
+    celsius = (fahrenheit - 32) * 5 / 9;
+    malCelsius = fahrenheit - 32 * 5 / 9;
+    System.out.println("(98 - 32) * 5 / 9 = " + celsius);
+    System.out.println("[98] - 32 * 5 / 9   = " + malCelsius);
 
-        horasTotales = 47;
-        dias = horasTotales / 24;
-        horasSobrantes = horasTotales % 24;
-        System.out.println(horasTotales + " horas = " + dias + " dia y " + horasSobrantes + " horas");
-    }
+    horasTotales = 47;
+    dias = horasTotales / 24;
+    horasSobrantes = horasTotales % 24;
+    System.out.println(horasTotales + " horas = " + dias + " dia y " + horasSobrantes + " horas");
+  }
 }
