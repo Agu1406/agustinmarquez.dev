@@ -218,20 +218,12 @@ export const CLASES: readonly Clase[] = [
     image: typeMark("ingles", "Marca tipográfica de Inglés"),
   },
   {
-    slug: "algebra",
-    nombre: "Álgebra",
+    slug: "espanol",
+    nombre: "Español",
     grupo: "Materia",
     descripcion:
-      "Teoría y práctica de álgebra universitaria y de apoyo a informática: matrices, sistemas y lo que pide el grado. Resolvemos a mano y comprobamos el razonamiento. Menos trucos de calculadora, más método.",
-    image: typeMark("algebra", "Marca tipográfica de Álgebra"),
-  },
-  {
-    slug: "calculo",
-    nombre: "Cálculo",
-    grupo: "Materia",
-    descripcion:
-      "Teoría y práctica de cálculo a nivel universitario: límites, derivadas e integrales. Enunciados de examen y pasos claros en la pizarra. Sirve para aprobar y para no perder el hilo en asignaturas siguientes.",
-    image: typeMark("calculo", "Marca tipográfica de Cálculo"),
+      "Teoría y práctica de lengua española para ciclo, universidad y refuerzo: comprensión, expresión escrita y lo que pide cada asignatura. Textos y ejercicios de clase y examen, sin relleno genérico.",
+    image: typeMark("espanol", "Marca tipográfica de Español"),
   },
   {
     slug: "laboratorio-informatica",

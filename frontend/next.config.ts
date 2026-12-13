@@ -92,6 +92,16 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      {
+        source: "/clases/algebra",
+        destination: "/clases",
+        permanent: true,
+      },
+      {
+        source: "/clases/calculo",
+        destination: "/clases",
+        permanent: true,
+      },
     ];
   },
 };

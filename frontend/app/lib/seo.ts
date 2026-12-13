@@ -106,10 +106,9 @@ export const CLASES_FOOTER_SLUGS = [
   "python",
 ] as const;
 
-/** Columna Clases del pie: máx. 5 enlaces estables (navegación / conversión). */
+/** Columna Clases del pie: 4 enlaces estables (hub, reserva, servicios, contacto). */
 export const FOOTER_CLASES_LINKS = [
   { href: "/clases", label: "Todas las materias" },
-  { href: "/clases/java", label: "Java" },
   { href: "/clases/reservar", label: "Reservar" },
   { href: "/servicios", label: "Servicios" },
   { href: "/contacto", label: "Contacto" },

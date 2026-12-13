@@ -237,9 +237,7 @@ export default function Footer() {
             Contacto
           </h2>
           <p className="s-footer-nap s-text-ui mt-4">
-            {LEGAL.titular}
-            <br />
-            {legalLocalidadProvincia()}
+            {LEGAL.titular} · {legalLocalidadProvincia()}
           </p>
           <ul className="mt-4 flex flex-col gap-2">
             <li>
