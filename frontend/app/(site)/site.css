@@ -2749,35 +2749,82 @@ html.s-test-playing .s-footer {
   color: #f14c4c;
 }
 
-/* Código estático (Shiki) — wrap + alto por contenido */
-.site-theme .s-codigo-vista-frame {
-  overflow-x: hidden;
-  box-sizing: border-box;
+/* Código estático (Shiki): wrap; alto = contenido; sin scroll anidado */
+.site-theme .s-codigo-vista .s-monaco-vista-chrome {
+  overflow: visible;
 }
 
-.site-theme .s-codigo-vista-medida {
-  display: block;
-  width: 100%;
+.site-theme .s-codigo-vista .s-monaco-vista-fallback,
+.site-theme .s-codigo-vista-fallback {
+  overflow: visible !important;
+  max-height: none;
+  height: auto;
+}
+
+.site-theme .s-codigo-vista-frame {
+  box-sizing: border-box;
+  height: auto !important;
+  max-height: none;
+  overflow: visible;
+  overflow-x: clip;
 }
 
 .site-theme .s-codigo-vista-shiki {
   width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
 .site-theme .s-codigo-vista-shiki pre,
 .site-theme .s-codigo-vista-shiki pre.shiki,
 .site-theme .s-codigo-vista-fallback {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
   margin: 0;
-  padding: 12px 16px;
+  padding: 8px 0 8px 0;
   background: #1e1e1e !important;
   font-family: var(--font-jetbrains), ui-monospace, monospace;
   font-size: var(--s-codigo-vista-font-size, var(--s-text-ui));
   line-height: var(--s-codigo-vista-line-height, 1.35);
   tab-size: 4;
+  white-space: normal;
+  overflow: visible;
+}
+
+.site-theme .s-codigo-vista-shiki code,
+.site-theme .s-codigo-vista-fallback code {
+  display: block;
+  width: 100%;
+}
+
+.site-theme .s-codigo-vista-line {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  min-height: var(--s-codigo-vista-line-height, 1.35em);
+}
+
+.site-theme .s-codigo-vista-line-gutter {
+  flex: 0 0 calc(var(--s-codigo-vista-gutter-ch, 2) * 1ch + 1.25rem);
+  box-sizing: border-box;
+  padding: 0 0.75rem 0 0.5rem;
+  color: #858585;
+  text-align: right;
+  user-select: none;
+  -webkit-user-select: none;
+  white-space: nowrap;
+}
+
+.site-theme .s-codigo-vista-line-code {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-right: 1rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   word-break: break-word;
-  overflow-x: hidden;
 }
 
 .site-theme .s-codigo-vista-fallback {
@@ -2982,6 +3029,7 @@ html.s-test-playing .s-footer {
 }
 
 .site-theme .s-code {
+  max-width: 100%;
   overflow-x: auto;
   padding: 1rem 1.1rem;
   border: 1px solid var(--s-line);
@@ -2993,10 +3041,19 @@ html.s-test-playing .s-footer {
   tab-size: 4;
 }
 
+.site-theme pre.s-code,
 .site-theme .s-teoria pre.s-code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  word-break: break-word;
   overflow-x: visible;
+  overflow-y: visible;
+}
+
+@media (max-width: 1023px) {
+  .site-theme .s-code {
+    overflow-x: visible;
+  }
 }
 
 .site-theme .s-nota {
@@ -4322,7 +4379,11 @@ html.s-test-playing .s-footer {
 
 .site-theme .s-test-player-panel,
 .site-theme .s-test-player-panel-texto {
-  min-height: 18rem;
+  min-height: 0;
+}
+
+.site-theme .s-test-player-panel .s-codigo-vista {
+  min-width: 0;
 }
 
 .site-theme .s-test-player-panel-texto {
@@ -4354,7 +4415,6 @@ html.s-test-playing .s-footer {
     gap: 2rem;
   }
 
-  .site-theme .s-test-player-panel,
   .site-theme .s-test-player-panel-texto {
     min-height: 22rem;
   }

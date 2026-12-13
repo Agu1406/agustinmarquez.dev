@@ -3,12 +3,16 @@
 import {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
-  useRef,
   useState,
+  type CSSProperties,
+  type ReactNode,
 } from "react";
-import { createHighlighter, type Highlighter } from "shiki";
+import {
+  createHighlighter,
+  type Highlighter,
+  type ShikiTransformer,
+} from "shiki";
 import {
   acotarFontSize,
   guardarFontSize,
@@ -38,14 +42,79 @@ type Props = {
   language?: MonacoLang;
 };
 
-const MIN_HEIGHT_PX = 128;
-
-function maxAlturaViewport(): number {
-  return typeof window !== "undefined" ? window.innerHeight * 0.9 : 900;
-}
-
 function shikiLang(lang: MonacoLang): "java" | "cpp" | "python" {
   return lang;
+}
+
+/** Gutter de números (estilo VS Code); una marca por línea lógica. */
+function transformerNumerosLinea(): ShikiTransformer {
+  return {
+    name: "s-codigo-vista-line-numbers",
+    line(node, line) {
+      const props = node.properties ?? (node.properties = {});
+      const prev = props.class;
+      const classes = Array.isArray(prev)
+        ? prev
+        : typeof prev === "string"
+          ? prev.split(/\s+/).filter(Boolean)
+          : [];
+      if (!classes.includes("s-codigo-vista-line")) {
+        classes.push("s-codigo-vista-line");
+      }
+      props.class = classes.join(" ");
+      props["data-line"] = String(line);
+      const contenido = node.children;
+      node.children = [
+        {
+          type: "element",
+          tagName: "span",
+          properties: {
+            class: "s-codigo-vista-line-gutter",
+            "aria-hidden": "true",
+          },
+          children: [{ type: "text", value: String(line) }],
+        },
+        {
+          type: "element",
+          tagName: "span",
+          properties: { class: "s-codigo-vista-line-code" },
+          children: contenido,
+        },
+      ];
+    },
+  };
+}
+
+function lineasCodigo(fuente: string): string[] {
+  if (fuente.length === 0) return [""];
+  return fuente.split("\n");
+}
+
+function FallbackConLineas({ codigo }: { codigo: string }) {
+  const lineas = lineasCodigo(codigo);
+  return (
+    <pre className="s-monaco-vista-fallback s-codigo-vista-fallback">
+      <code>
+        {lineas.map((linea, i) => {
+          const n = i + 1;
+          return (
+            <span
+              key={n}
+              className="s-codigo-vista-line"
+              data-line={n}
+            >
+              <span className="s-codigo-vista-line-gutter" aria-hidden>
+                {n}
+              </span>
+              <span className="s-codigo-vista-line-code">
+                {linea}
+              </span>
+            </span>
+          );
+        })}
+      </code>
+    </pre>
+  );
 }
 
 let highlighterPromise: Promise<Highlighter> | null = null;
@@ -119,11 +188,11 @@ function IconoDescargar() {
 
 /**
  * Vista de código estática (Shiki dark-plus) con la misma barra que Monaco.
- * Alto = contenido (con wrap); scroll vertical solo si supera ~90vh.
+ * Alto natural al contenido (wrap); gutter de líneas estilo VS Code; sin scroll interno.
  *
  * @author Agu1406
  * @since 13/12/2026
- * @version 1.1.0
+ * @version 1.3.0
  */
 export function CodigoVista({
   nombre,
@@ -135,14 +204,11 @@ export function CodigoVista({
   const [vista, setVista] = useState<"base" | "alternativa">("base");
   const [fontSize, setFontSize] = useState(MONACO_FONT_BASE);
   const lineHeight = lineHeightFor(fontSize);
-  const [alturaPx, setAlturaPx] = useState(MIN_HEIGHT_PX);
-  const [scrollY, setScrollY] = useState(false);
   const [estadoCopia, setEstadoCopia] = useState<"idle" | "ok" | "error">(
     "idle",
   );
   const [htmlResaltado, setHtmlResaltado] = useState<string | null>(null);
   const [resaltoError, setResaltoError] = useState(false);
-  const contenidoRef = useRef<HTMLDivElement>(null);
 
   const fuenteActiva =
     vista === "alternativa" && alternativa ? alternativa.codigo : codigo;
@@ -153,14 +219,10 @@ export function CodigoVista({
       ? monacoLangFromNombre(alternativa.nombre)
       : language;
 
-  const medirAltura = useCallback(() => {
-    const nodo = contenidoRef.current;
-    if (!nodo) return;
-    const natural = Math.max(nodo.scrollHeight, MIN_HEIGHT_PX);
-    const tope = maxAlturaViewport();
-    setScrollY(natural > tope);
-    setAlturaPx(Math.min(natural, tope));
-  }, []);
+  const gutterCh = useMemo(() => {
+    const n = lineasCodigo(fuenteActiva).length;
+    return Math.max(2, String(n).length);
+  }, [fuenteActiva]);
 
   useEffect(() => {
     setFontSize(leerFontSize());
@@ -179,6 +241,7 @@ export function CodigoVista({
         const html = hl.codeToHtml(fuenteActiva, {
           lang: shikiLang(langActivo),
           theme: "dark-plus",
+          transformers: [transformerNumerosLinea()],
         });
         if (vivo) setHtmlResaltado(html);
       })
@@ -190,33 +253,14 @@ export function CodigoVista({
     };
   }, [fuenteActiva, langActivo]);
 
-  useLayoutEffect(() => {
-    medirAltura();
-  }, [medirAltura, htmlResaltado, resaltoError, fuenteActiva, fontSize]);
-
-  useEffect(() => {
-    const nodo = contenidoRef.current;
-    if (!nodo || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() => medirAltura());
-    ro.observe(nodo);
-    window.addEventListener("resize", medirAltura);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", medirAltura);
-    };
-  }, [medirAltura, htmlResaltado, resaltoError]);
-
   const frameStyle = useMemo(
     () =>
       ({
-        height: `${alturaPx}px`,
-        maxHeight: "90vh",
-        overflowX: "hidden" as const,
-        overflowY: scrollY ? ("auto" as const) : ("hidden" as const),
         "--s-codigo-vista-font-size": `${fontSize}px`,
         "--s-codigo-vista-line-height": `${lineHeight}px`,
-      }) as React.CSSProperties,
-    [alturaPx, scrollY, fontSize, lineHeight],
+        "--s-codigo-vista-gutter-ch": String(gutterCh),
+      }) as CSSProperties,
+    [fontSize, lineHeight, gutterCh],
   );
 
   const cambiarFontSize = useCallback((delta: number) => {
@@ -261,6 +305,18 @@ export function CodigoVista({
       : (alternativa?.etiqueta ?? "Solución");
   const mostrandoAlternativa = vista === "alternativa";
 
+  let cuerpo: ReactNode;
+  if (htmlResaltado && !resaltoError) {
+    cuerpo = (
+      <div
+        className="s-codigo-vista-shiki"
+        dangerouslySetInnerHTML={{ __html: htmlResaltado }}
+      />
+    );
+  } else {
+    cuerpo = <FallbackConLineas codigo={fuenteActiva} />;
+  }
+
   return (
     <div className="s-codigo-vista s-monaco-vista">
       <div className="s-monaco-vista-chrome">
@@ -273,18 +329,7 @@ export function CodigoVista({
           className="s-monaco-vista-frame s-codigo-vista-frame"
           style={frameStyle}
         >
-          <div ref={contenidoRef} className="s-codigo-vista-medida">
-            {htmlResaltado && !resaltoError ? (
-              <div
-                className="s-codigo-vista-shiki"
-                dangerouslySetInnerHTML={{ __html: htmlResaltado }}
-              />
-            ) : (
-              <pre className="s-monaco-vista-fallback s-codigo-vista-fallback">
-                <code>{fuenteActiva}</code>
-              </pre>
-            )}
-          </div>
+          {cuerpo}
         </div>
         <div
           className="s-monaco-vista-bar"
