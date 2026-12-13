@@ -18,21 +18,21 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Cuenta;
 public class Main {
 
     public static void main(String[] args) {
-        System.out.println("POLIMORFISMO: array de Cuenta \n");
+        System.out.println("POLIMORFISMO: array de Cuenta\n");
 
         Cuenta[] cuentas = new Cuenta[3];
         cuentas[0] = new CuentaAhorro("Ana", 500, 200);
         cuentas[1] = new CuentaCredito("Luis", 100, 300);
         cuentas[2] = new CuentaAhorro("Maria", 1000, 500);
 
-        System.out.println("--- Retirar 150 en todas (enlace dinamico) ---");
+        System.out.println("\nRetirar 150 en todas (enlace dinamico)");
         for (Cuenta c : cuentas) {
             System.out.println(c.tipoCuenta() + " de " + c.getTitular() + ":");
             c.retirar(150);
             System.out.println();
         }
 
-        System.out.println("--- toString ---");
+        System.out.println("\ntoString");
         for (Cuenta c : cuentas) {
             System.out.println(c);
         }

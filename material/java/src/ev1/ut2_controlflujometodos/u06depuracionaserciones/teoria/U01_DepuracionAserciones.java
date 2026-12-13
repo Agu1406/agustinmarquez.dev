@@ -85,31 +85,31 @@ public class U01_DepuracionAserciones {
     }
 
     public static void main(String[] args) {
-        System.out.println("--- 1. Estan activadas las aserciones? ---");
+        System.out.println("\n1. Estan activadas las aserciones?");
         demoAsercionesActivas();
 
-        System.out.println("\n--- 2. assert que se cumple ---");
+        System.out.println("\n2. assert que se cumple");
         demoAssertBasico();
 
-        System.out.println("\n--- 3. assert que falla (con -ea) o error normal (sin -ea) ---");
+        System.out.println("\n3. assert que falla (con -ea) o error normal (sin -ea)");
         demoAssertFalla();
 
-        System.out.println("\n--- 4. Precondicion y postcondicion ---");
+        System.out.println("\n4. Precondicion y postcondicion");
         demoPrePost();
 
-        System.out.println("\n--- 5. Error comun: off-by-one ---");
+        System.out.println("\n5. Error comun: off-by-one");
         demoOffByOne();
 
-        System.out.println("\n--- 6. Error comun: punto y coma tras el if ---");
+        System.out.println("\n6. Error comun: punto y coma tras el if");
         demoPuntoYComa();
 
-        System.out.println("\n--- 7. Error comun: division entera ---");
+        System.out.println("\n7. Error comun: division entera");
         demoDivisionEntera();
 
-        System.out.println("\n--- 8. Error comun: desbordamiento ---");
+        System.out.println("\n8. Error comun: desbordamiento");
         demoDesbordamiento();
 
-        System.out.println("\n--- 9. Depuracion basica con System.out ---");
+        System.out.println("\n9. Depuracion basica con System.out");
         demoTrazaPrintln();
     }
 

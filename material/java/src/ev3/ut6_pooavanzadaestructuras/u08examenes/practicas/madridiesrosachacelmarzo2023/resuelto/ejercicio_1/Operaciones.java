@@ -36,32 +36,32 @@ public class Operaciones {
 
 		try {
 			// Pruebo venderEntrada en el primer concierto.
-			System.out.println("--- venderEntrada (concierto 1) ---");
+			System.out.println("\nvenderEntrada (concierto 1)");
 			int codigoVendido = operaciones.venderEntrada(concierto1);
 			System.out.println("Codigo asignado: " + codigoVendido);
 
 			// Pruebo venderEntrada dos veces en el segundo concierto.
-			System.out.println("--- venderEntrada (concierto 2) ---");
+			System.out.println("\nvenderEntrada (concierto 2)");
 			operaciones.venderEntrada(concierto2);
 			operaciones.venderEntrada(concierto2);
 
 			// Pruebo ingresosConcierto.
-			System.out.println("--- ingresosConcierto ---");
+			System.out.println("\ningresosConcierto");
 			double ingresos = operaciones.ingresosConcierto(concierto1);
 			System.out.println("Total ingresado: " + ingresos);
 
 			// Pruebo conciertoMasExito.
-			System.out.println("--- conciertoMasExito ---");
+			System.out.println("\nconciertoMasExito");
 			Concierto[] conciertos = {concierto1, concierto2};
 			Concierto masExito = operaciones.conciertoMasExito(conciertos);
 			System.out.println("Con mas entradas vendidas: " + masExito.getNombreGrupo());
 
 			// Pruebo comprobarEntrada con el codigo vendido antes.
-			System.out.println("--- comprobarEntrada ---");
+			System.out.println("\ncomprobarEntrada");
 			operaciones.comprobarEntrada(concierto1, codigoVendido);
 
 			// Pruebo comprobarTipoEntrada.
-			System.out.println("--- comprobarTipoEntrada ---");
+			System.out.println("\ncomprobarTipoEntrada");
 			System.out.print("NOMBRE COMPRADOR: ");
 			String nombre = teclado.nextLine().trim();
 			operaciones.comprobarTipoEntrada(nombre, concierto1);
@@ -83,7 +83,7 @@ public class Operaciones {
 		int opcion;
 		boolean opcionValida = false;
 		do {
-			System.out.println("¿Que entrada deseas comprar? Elige una opción: \n" +
+			System.out.println("¿Que entrada deseas comprar? Elige una opción:\n" +
 					"[1] Entrada VIP. \n" +
 					"[2] Entrada General. \n" +
 					"Introduce una opción: ");

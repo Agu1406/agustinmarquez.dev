@@ -32,17 +32,17 @@ package ev1.ut2_controlflujometodos.u03bucles.teoria;
 public class U03_For {
 
     public static void main(String[] args) {
-        System.out.println("--- for: del 1 al 5 ---");
+        System.out.println("\nfor: del 1 al 5");
         for (int numero = 1; numero <= 5; numero++) {
             System.out.println(numero);
         }
 
-        System.out.println("--- for: pares del 2 al 10 ---");
+        System.out.println("\nfor: pares del 2 al 10");
         for (int numero = 2; numero <= 10; numero += 2) {
             System.out.println(numero);
         }
 
-        System.out.println("--- for: cuenta atras 5 a 1 ---");
+        System.out.println("\nfor: cuenta atras 5 a 1");
         for (int numero = 5; numero >= 1; numero--) {
             System.out.println(numero);
         }

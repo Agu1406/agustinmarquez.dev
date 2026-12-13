@@ -40,7 +40,7 @@ public class U07_MapasOperacionesYRecorridos {
 		 * Recorrido con entrySet(): accedemos a cada par clave y valor.
 		 * Es la forma mas habitual cuando necesitamos los dos datos.
 		 */
-		System.out.println("--- Todos los pares (entrySet) ---");
+		System.out.println("\nTodos los pares (entrySet)");
 		for (Map.Entry<String, Double> entrada : notas.entrySet()) {
 			System.out.println(entrada.getKey() + " -> " + entrada.getValue());
 		}

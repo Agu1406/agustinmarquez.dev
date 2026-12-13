@@ -15,7 +15,7 @@ package ev1.ut2_controlflujometodos.u04metodos.ejercicios.resueltos;
  */
 public class E02_LlamarVariasVeces_Resuelto {
     public static void mostrarLinea() {
-        System.out.println("--------------------");
+        System.out.println("");
     }
 
     public static void main(String[] args) {

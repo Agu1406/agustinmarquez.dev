@@ -42,10 +42,10 @@ public class U01_StreamsFundamentos {
 
         nombres = List.of("Alice", "Bob", "John", "Jane");
 
-        System.out.println("--- Imperativo ---");
+        System.out.println("\nImperativo");
         System.out.println(filtrarImperativo(nombres));
 
-        System.out.println("--- Stream ---");
+        System.out.println("\nStream");
         System.out.println(filtrarConStream(nombres));
     }
 

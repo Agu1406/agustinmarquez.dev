@@ -18,7 +18,7 @@ public class E08_InterfacesPoli_Resuelto {
         public void dibujar() { System.out.println("."); }
     }
     static class Linea implements Dibujable {
-        public void dibujar() { System.out.println("---"); }
+        public void dibujar() { System.out.println(""); }
     }
     public static void main(String[] args) {
         Dibujable[] d = { new Punto(), new Linea() };

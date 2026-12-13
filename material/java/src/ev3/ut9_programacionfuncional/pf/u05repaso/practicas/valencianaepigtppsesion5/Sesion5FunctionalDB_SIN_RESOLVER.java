@@ -141,12 +141,13 @@ public class Sesion5FunctionalDB_SIN_RESOLVER {
 			}
 			System.out.println("\nPress Enter to continue...");
 			teclado.nextLine();
-		}	}
+		}
+	}
 
 	private static void printMenu() {
-		System.out.println("\n--------------------------------------------------");
+		System.out.println("\n");
 		System.out.println("HR MANAGEMENT SYSTEM");
-		System.out.println("--------------------------------------------------");
+		System.out.println("");
 		System.out.println("1. Employee Directory (Sort by Name)");
 		System.out.println("2. Talent Retention (Senior High-Performers)");
 		System.out.println("3. Compensation (Bonus Calculations)");
@@ -156,12 +157,12 @@ public class Sesion5FunctionalDB_SIN_RESOLVER {
 		System.out.println("7. [Optional] Complex Sorting Comp.");
 		System.out.println("8. [Optional] Average salary per Dept");
 		System.out.println("0. Exit");
-		System.out.println("--------------------------------------------------");
+		System.out.println("");
 	}
 
 	// 1. Employee Directory (Sort by Name)
 	private static void showEmployeeDirectory(List<Employee> employees) {
-		System.out.println("\n--- 1. Employee Directory (Sorted by Name) ---");
+		System.out.println("\n1. Employee Directory (Sorted by Name)");
 		System.out.println("Sorting employees by name using Collections.sort() with a lambda expression...");
 
 		// TODO Sort employees by name with a lambda expression
@@ -169,7 +170,7 @@ public class Sesion5FunctionalDB_SIN_RESOLVER {
 
 	// 2. Talent Retention (Senior High-Performers)
 	private static void showTalentRetention(List<Employee> employees) {
-		System.out.println("\n--- 2. Talent Retention (Senior High-Performers) ---");
+		System.out.println("\n2. Talent Retention (Senior High-Performers)");
 
 		// TODO Show the name of the employees of the to 10 sorted in descending order
 		// by performance score with a score equal or grater than 4.5 and more than 5
@@ -179,7 +180,7 @@ public class Sesion5FunctionalDB_SIN_RESOLVER {
 
 	// 3. Compensation (Bonus Calculations)
 	private static void showCompensationAnalysis(List<Employee> employees) {
-		System.out.println("\n--- 3. Compensation (Bonus Calculations) ---");
+		System.out.println("\n3. Compensation (Bonus Calculations)");
 
 		// TODO Show for the first 5 employees the name and the salary with a bonus of
 		// 10% with the salary formatted as currency
@@ -189,7 +190,7 @@ public class Sesion5FunctionalDB_SIN_RESOLVER {
 
 	// 4. HR Analytics Dashboard
 	private static void showHRAnalytics(List<Employee> employees) {
-		System.out.println("\n--- 4. HR Analytics Dashboard ---");
+		System.out.println("\n4. HR Analytics Dashboard");
 
 		// TODO Show:
 		// 1st -> The name of all departments without duplicates
@@ -205,7 +206,7 @@ public class Sesion5FunctionalDB_SIN_RESOLVER {
 
 	// 5. Data Quality Report
 	private static void showDataQualityReport(List<Employee> employees) {
-		System.out.println("\n--- 5. Data Quality Report ---");
+		System.out.println("\n5. Data Quality Report");
 		System.out.println("Identifying missing or invalid fields (marked as 0 or Unknown)...");
 
 		// TODO Show:
@@ -217,18 +218,18 @@ public class Sesion5FunctionalDB_SIN_RESOLVER {
 
 		// 4th -> The number of employees with role as "Unknown"
 
-//		System.out.println("----------------------------------------------");
+//		System.out.println("");
 //		System.out.printf("Missing Salaries  : %d%n", missingSalaries);
 //		System.out.printf("Missing Ages      : %d%n", missingAges);
 //		System.out.printf("Unknown Depts     : %d%n", unknownDepts);
 //		System.out.printf("Unknown Roles     : %d%n", unknownRoles);
-//		System.out.println("----------------------------------------------");
+//		System.out.println("");
 //		System.out.println("Total Issues found: " + (missingSalaries + missingAges + unknownDepts + unknownRoles));
 	}
 
 	// 6. [Optional] Dynamic Filtering (Combining Predicates with Reduce)
 	private static void filterEmployees(List<Employee> employees, List<Predicate<Employee>> predicates) {
-		System.out.println("\n--- 6. (Optional) Dynamic Filtering ---");
+		System.out.println("\n6. (Optional) Dynamic Filtering");
 
 		// TODO Combine all the predicates with the and operator, filter the employees
 		// based on the combined predicate and show the result
@@ -237,7 +238,7 @@ public class Sesion5FunctionalDB_SIN_RESOLVER {
 
 	// 7. [Optional] Complex Sorting (Comparator composition)
 	private static void sortEmployeesComplex(List<Employee> employees) {
-		System.out.println("\n--- 7. (Optional) Complex Sorting ---");
+		System.out.println("\n7. (Optional) Complex Sorting");
 
 		System.out.println("Sorting by Dept (ASC) -> Performance (DESC) -> Salary (DESC)...");
 
@@ -248,7 +249,7 @@ public class Sesion5FunctionalDB_SIN_RESOLVER {
 
 	// 8. [Optional] Average salary per Department (Using GroupingBy)
 	private static void showAverSalaryDepartment(List<Employee> employees) {
-		System.out.println("\n--- 8. (Optional) Average salary per Department ---");
+		System.out.println("\n8. (Optional) Average salary per Department");
 
 		// TODO Show the departments and their average salary in descending order by
 		// salary

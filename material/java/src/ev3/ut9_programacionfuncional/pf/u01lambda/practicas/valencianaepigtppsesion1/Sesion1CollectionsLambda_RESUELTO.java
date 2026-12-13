@@ -246,7 +246,7 @@ class TaskManagerExampleResuelto {
     // Prints the main menu.
     // -----------------------------------------------------------------------
     private static void printMenu() {
-        System.out.println("----------- MENU -----------");
+        System.out.println("\nMENU");
         System.out.println("1. Show all tasks");
         System.out.println("2. Add new task");
         System.out.println("3. Mark a task as completed");

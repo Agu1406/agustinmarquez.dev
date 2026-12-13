@@ -51,7 +51,7 @@ public class Main {
 	}
 
 	static void imprimirMenu() {
-		System.out.println("¡Menu de opciones! \n" +
+		System.out.println("¡Menu de opciones!\n" +
 				"[1]. Añadir particula. \n" +
 				"[2]. Buscar particula por rango de masa. \n" +
 				"[3]. Eliminar particula mas cercana a una posicion. \n" +

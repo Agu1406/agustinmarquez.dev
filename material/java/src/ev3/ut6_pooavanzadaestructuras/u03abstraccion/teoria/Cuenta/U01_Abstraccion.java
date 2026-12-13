@@ -65,7 +65,7 @@ public class U01_Abstraccion {
                 new CuentaCredito("Luis", 50, 300)
         };
         for (Cuenta c : cuentas) {
-            System.out.println("--- " + c.tipoCuenta() + " ---");
+            System.out.println("\n" + c.tipoCuenta() + "");
             c.retirar(100);
             System.out.println("Saldo tras retiro: " + c.getSaldo());
         }

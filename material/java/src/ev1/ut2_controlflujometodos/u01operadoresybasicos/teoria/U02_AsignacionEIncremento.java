@@ -44,7 +44,7 @@ public class U02_AsignacionEIncremento {
           x += 5   equivale a   x = x + 5
           Lo mismo con  -=  *=  /=  %=
         */
-        System.out.println("--- PRIMERA PARTE: Asignacion compuesta ---\n");
+        System.out.println("\nPRIMERA PARTE: Asignacion compuesta\n");
 
         valor = 20;
         System.out.println("valor inicial: " + valor);
@@ -73,7 +73,7 @@ public class U02_AsignacionEIncremento {
           Tres incrementos y un decremento. Prefijo y postfijo coinciden
           cuando la linea no usa el valor para otra cosa.
         */
-        System.out.println("--- SEGUNDA PARTE: ++ y -- sueltos ---\n");
+        System.out.println("\nSEGUNDA PARTE: ++ y -- sueltos\n");
 
         contador = 0;
         contador++;
@@ -89,7 +89,7 @@ public class U02_AsignacionEIncremento {
           y = x++  -> y recibe el valor antiguo y despues x sube.
           y = ++x  -> x sube primero y y recibe el valor nuevo.
         */
-        System.out.println("--- TERCERA PARTE: Prefijo y postfijo ---\n");
+        System.out.println("\nTERCERA PARTE: Prefijo y postfijo\n");
 
         x = 5;
         y = x++;
@@ -110,7 +110,7 @@ public class U02_AsignacionEIncremento {
           n = n++ guarda el valor de antes del incremento y anula la subida.
           n = ++n si deja el valor nuevo. Escribelo en dos lineas y se lee solo.
         */
-        System.out.println("--- CUARTA PARTE: Evitar mezclar ---\n");
+        System.out.println("\nCUARTA PARTE: Evitar mezclar\n");
 
         n = 10;
         n = n++;
@@ -131,7 +131,7 @@ public class U02_AsignacionEIncremento {
           CONTADOR:    cuenta cuantas veces ocurre algo     -> pares++
           ACUMULADOR:  va sumando valores                   -> suma += numero
         */
-        System.out.println("--- QUINTA PARTE: Contador y acumulador ---\n");
+        System.out.println("\nQUINTA PARTE: Contador y acumulador\n");
 
         pares = 0;
         sumaPares = 0;

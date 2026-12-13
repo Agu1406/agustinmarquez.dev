@@ -42,7 +42,7 @@ public class U09_SetOperacionesYRecorridos {
 		/*
 		 * Recorrido con for-each: igual que en ArrayList, pero cada valor aparece una sola vez.
 		 */
-		System.out.println("--- Recorrido for-each ---");
+		System.out.println("\nRecorrido for-each");
 		for (String alumno : grupoA) {
 			System.out.println("Alumno: " + alumno);
 		}

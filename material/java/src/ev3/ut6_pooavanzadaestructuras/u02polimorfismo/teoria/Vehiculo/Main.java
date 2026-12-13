@@ -20,7 +20,7 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Vehiculo;
 public class Main {
 
     public static void main(String[] args) {
-        System.out.println("POLIMORFISMO: array de Vehiculo \n");
+        System.out.println("POLIMORFISMO: array de Vehiculo\n");
 
         Vehiculo[] flota = new Vehiculo[4];
         // AnyArgsConstructor del padre (motorEncendido = false por defecto)
@@ -30,7 +30,7 @@ public class Main {
         flota[2] = new Coche("9999ZZZ", "blanco", "Tesla", 0, 250, true, 4);
         flota[3] = new Moto("1111AAA", "azul", "Harley", 0, 200, true, true);
 
-        System.out.println("--- Encender motores apagados ---");
+        System.out.println("\nEncender motores apagados");
         for (Vehiculo v : flota) {
             if (v.getMotorEncendido() != null && !v.getMotorEncendido()) {
                 v.encenderMotor();
@@ -38,12 +38,12 @@ public class Main {
             }
         }
 
-        System.out.println("\n--- Acelerar (enlace dinamico) ---");
+        System.out.println("\nAcelerar (enlace dinamico)");
         for (Vehiculo v : flota) {
             v.acelerar();
         }
 
-        System.out.println("\n--- toString ---");
+        System.out.println("\ntoString");
         for (Vehiculo v : flota) {
             System.out.println(v);
         }

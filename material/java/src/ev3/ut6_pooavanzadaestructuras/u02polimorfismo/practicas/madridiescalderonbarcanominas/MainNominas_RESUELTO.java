@@ -51,7 +51,7 @@ public class MainNominas_RESUELTO {
 
     private static void mostrarMenu() {
         System.out.println();
-        System.out.println("--- NOMINAS ---");
+        System.out.println("\nNOMINAS");
         System.out.println("1. Alta de empleado");
         System.out.println("2. Baja de empleado");
         System.out.println("3. Calcular sueldo de empleados");

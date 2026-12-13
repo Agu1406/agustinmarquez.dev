@@ -113,7 +113,7 @@ public class EjerciciosInicialesFunciones_RESUELTO {
         float resultadoDivision;
         do {
             System.out.println();
-            System.out.println("--- Calculadora avanzada ---");
+            System.out.println("\nCalculadora avanzada");
             System.out.println("1. Suma");
             System.out.println("2. Resta");
             System.out.println("3. Multiplicacion");
@@ -313,6 +313,7 @@ public class EjerciciosInicialesFunciones_RESUELTO {
         System.out.println();
 
         System.out.println("12. calculadoraAvanzada (interactivo, descomentar para probar):");
-        System.out.println("   // calculadoraAvanzada(teclado);");        System.out.println("\n=== Fin de pruebas automaticas ===");
+        System.out.println("   // calculadoraAvanzada(teclado);");
+        System.out.println("\n=== Fin de pruebas automaticas ===");
     }
 }

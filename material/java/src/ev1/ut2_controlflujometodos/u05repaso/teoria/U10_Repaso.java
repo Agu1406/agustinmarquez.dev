@@ -105,7 +105,7 @@ public class U10_Repaso {
         int edad;
         int precio;
 
-        System.out.println("--- 1. If/else tarifas ---");
+        System.out.println("\n1. If/else tarifas");
         edad = 20;
         if (edad < 0 || edad > 120) {
             precio = -1;
@@ -132,7 +132,7 @@ public class U10_Repaso {
         String minusculas;
         String mayusculas;
 
-        System.out.println("--- 2. String equals y case ---");
+        System.out.println("\n2. String equals y case");
         literal = "XOVE";
         leido = new String("XOVE");
         minusculas = literal.toLowerCase();
@@ -157,7 +157,7 @@ public class U10_Repaso {
         int fee;
         int extraHours;
 
-        System.out.println("--- 3. Parking centimos ---");
+        System.out.println("\n3. Parking centimos");
         minutos = 61;
         residente = false;
 
@@ -193,7 +193,7 @@ public class U10_Repaso {
         int diasExpresion;
         boolean bisiesto;
 
-        System.out.println("--- 4. Switch y bisiesto ---");
+        System.out.println("\n4. Switch y bisiesto");
         mes = 2;
         anio = 2024;
         bisiesto = anio % 4 == 0 && (anio % 100 != 0 || anio % 400 == 0);
@@ -237,7 +237,7 @@ public class U10_Repaso {
         int posicion;
         int vueltas;
 
-        System.out.println("--- 5. Tres bucles ---");
+        System.out.println("\n5. Tres bucles");
 
         System.out.print("while (0..2): ");
         posicion = 0;
@@ -268,7 +268,7 @@ public class U10_Repaso {
     public static void repasoBreakContinue() {
         int posicion;
 
-        System.out.println("--- 6. Break y continue ---");
+        System.out.println("\n6. Break y continue");
         System.out.print("continue (salta el 2): ");
         for (posicion = 0; posicion < 5; posicion++) {
             if (posicion == 2) {
@@ -296,7 +296,7 @@ public class U10_Repaso {
         int numero;
         String texto;
 
-        System.out.println("--- 7. Validar Scanner ---");
+        System.out.println("\n7. Validar Scanner");
         System.out.println("TRUCO: if (!hasNextInt()) { mensaje; return; }");
         System.out.print("Escribe un entero de prueba: ");
         if (!teclado.hasNextInt()) {
@@ -319,7 +319,7 @@ public class U10_Repaso {
         int minutos;
         String texto;
 
-        System.out.println("--- 8. Printf y duracion ---");
+        System.out.println("\n8. Printf y duracion");
         minutos = 125;
         texto = String.format("%d h %02d min", minutos / 60, minutos % 60);
         System.out.println(minutos + " -> " + texto);
@@ -338,7 +338,7 @@ public class U10_Repaso {
         int posicion;
         int digito;
 
-        System.out.println("--- 9. Digitos con while ---");
+        System.out.println("\n9. Digitos con while");
         codigo = 185L;
         suma = 0;
         posicion = 0;
@@ -364,7 +364,7 @@ public class U10_Repaso {
     public static void repasoMetodosFirma() {
         int resultado;
 
-        System.out.println("--- 10. Metodos ---");
+        System.out.println("\n10. Metodos");
         System.out.println("void -> hace algo (imprimir); no devuelve valor.");
         System.out.println("int/boolean/String -> return valor; lo guardas o usas.");
         mostrarSaludo("alumna");
@@ -403,7 +403,7 @@ public class U10_Repaso {
         int minimo;
         int posicion;
 
-        System.out.println("--- 11. Arrays heladas ---");
+        System.out.println("\n11. Arrays heladas");
         temps = new int[] {2, -1, 0, -3};
         desvio = 1;
         System.out.println("length -> " + temps.length);

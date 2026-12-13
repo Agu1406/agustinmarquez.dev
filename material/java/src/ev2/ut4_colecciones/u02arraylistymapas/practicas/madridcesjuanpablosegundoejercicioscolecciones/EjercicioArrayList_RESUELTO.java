@@ -77,13 +77,14 @@ public class EjercicioArrayList_RESUELTO {
             
             System.out.println(); // Linea en blanco para mejor legibilidad
             
-        } while (opcion != 7);    }
+        } while (opcion != 7);
+    }
     
     /**
      * Funcion encargada de mostrar el menu y sus opciones.
      */
     private static void mostrarMenu() {
-        System.out.println("!Menu del programa! \n" +
+        System.out.println("!Menu del programa!\n" +
                 "Opcion 1: Agregar un producto a la lista. \n" +
                 "Opcion 2: Mostrar todos los productos de la lista. \n" +
                 "Opcion 3: Eliminar un producto de la lista. \n" +

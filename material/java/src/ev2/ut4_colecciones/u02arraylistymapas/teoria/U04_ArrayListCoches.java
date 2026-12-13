@@ -76,7 +76,7 @@ public class U04_ArrayListCoches {
 		/*
 		 * Recorrer el stock e imprimir la ficha de cada vehiculo.
 		 */
-		System.out.println("\n--- Inventario del concesionario ---");
+		System.out.println("\nInventario del concesionario");
 		for (Coche coche : stock) {
 			System.out.println(coche);
 		}

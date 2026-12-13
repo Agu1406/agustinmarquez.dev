@@ -75,7 +75,7 @@ public class GestionEconomica {
 		GestionEconomica gestion = new GestionEconomica();
 		Scanner teclado = new Scanner(System.in);
 
-		System.out.println("--- Crear dos apuntes ---");
+		System.out.println("\nCrear dos apuntes");
 
 		System.out.println("Apunte 1 - TIPO (factura/gasto): ");
 		String tipo1 = teclado.nextLine().trim();

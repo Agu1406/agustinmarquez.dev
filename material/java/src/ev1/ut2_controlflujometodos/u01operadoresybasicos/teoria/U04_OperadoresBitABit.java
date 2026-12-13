@@ -57,7 +57,7 @@ public class U04_OperadoresBitABit {
         PRIMERA PARTE - Ocho bits, el mas significativo a la izquierda.
           Se arma el texto bit a bit (del 7 al 0) para leer el byte.
         */
-        System.out.println("--- PRIMERA PARTE: Binario ---\n");
+        System.out.println("\nPRIMERA PARTE: Binario\n");
 
         numero = 45;
         bits = "";
@@ -78,7 +78,7 @@ public class U04_OperadoresBitABit {
         SEGUNDA PARTE - &  |  ^  ~
           Se muestra solo el byte de la derecha para poder leerlo.
         */
-        System.out.println("--- SEGUNDA PARTE: &, |, ^, ~ ---\n");
+        System.out.println("\nSEGUNDA PARTE: &, |, ^, ~\n");
 
         izq = 45;
         der = 12;
@@ -129,7 +129,7 @@ public class U04_OperadoresBitABit {
           << y >> sobre positivos coinciden con * y / por potencias de 2.
           >>> rellena con ceros: en un negativo se ve la diferencia con >>.
         */
-        System.out.println("--- TERCERA PARTE: << >> >>> ---\n");
+        System.out.println("\nTERCERA PARTE: << >> >>>\n");
 
         x = 5;
         System.out.println(x + " << 1 = " + (x << 1));
@@ -148,7 +148,7 @@ public class U04_OperadoresBitABit {
           INVERTIR el bit n:   valor ^= (1 << n)
           COMPROBAR el bit n:  (valor >> n) & 1
         */
-        System.out.println("--- CUARTA PARTE: Mascaras ---\n");
+        System.out.println("\nCUARTA PARTE: Mascaras\n");
 
         v = 0;
         bits = "";
@@ -193,7 +193,7 @@ public class U04_OperadoresBitABit {
         QUINTA PARTE - Varias opciones en un solo entero.
           Cada permiso ocupa un bit. Es la idea de los permisos rwx.
         */
-        System.out.println("--- QUINTA PARTE: Permisos ---\n");
+        System.out.println("\nQUINTA PARTE: Permisos\n");
 
         permisos = PERMISO_LEER | PERMISO_ESCRIBIR;
         bits = "";

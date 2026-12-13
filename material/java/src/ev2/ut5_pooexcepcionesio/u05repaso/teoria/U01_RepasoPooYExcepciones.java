@@ -81,7 +81,7 @@ public class U01_RepasoPooYExcepciones {
     private static void demoPooYPolimorfismo() {
         ArrayList<Cuenta> cuentas = new ArrayList<>();
 
-        System.out.println("--- Clases, herencia y polimorfismo ---");
+        System.out.println("\nClases, herencia y polimorfismo");
         cuentas.add(new Cuenta("Ana", 200));
         cuentas.add(new CuentaJoven("Luis", 50));
 
@@ -95,7 +95,7 @@ public class U01_RepasoPooYExcepciones {
         Cuenta cuenta = new Cuenta("Marta", 100);
         double retirada;
 
-        System.out.println("\n--- Excepcion propia y try/catch/finally ---");
+        System.out.println("\nExcepcion propia y try/catch/finally");
         System.out.print("Cuanto quieres retirar de 100 euros?: ");
         try {
             retirada = Double.parseDouble(teclado.nextLine());
@@ -115,7 +115,7 @@ public class U01_RepasoPooYExcepciones {
         String texto = "abc";
         int resultado;
 
-        System.out.println("\n--- Excepciones del sistema ---");
+        System.out.println("\nExcepciones del sistema");
         try {
             resultado = datos[3];
             System.out.println(resultado);

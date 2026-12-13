@@ -63,7 +63,7 @@ public class U11_LinkedListOperacionesYExtremos {
 		cola.addLast("Cliente B");
 		cola.addLast("Cliente C");
 
-		System.out.println("--- Cola FIFO ---");
+		System.out.println("\nCola FIFO");
 		while (!cola.isEmpty()) {
 			String atendido = cola.removeFirst();
 			System.out.println("Atendiendo: " + atendido + " | Restantes: " + cola);

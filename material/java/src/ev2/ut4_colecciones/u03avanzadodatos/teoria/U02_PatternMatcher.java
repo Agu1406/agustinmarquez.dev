@@ -40,7 +40,7 @@ public class U02_PatternMatcher {
         String[] codigos = {"28013", "2801", "28O13"};
         int posicion;
 
-        System.out.println("--- matches(): el texto completo cumple el patron ---");
+        System.out.println("\nmatches(): el texto completo cumple el patron");
         for (posicion = 0; posicion < codigos.length; posicion++) {
             comprobador = patronCodigo.matcher(codigos[posicion]);
             System.out.println(codigos[posicion] + " -> " + comprobador.matches());
@@ -60,7 +60,7 @@ public class U02_PatternMatcher {
         String texto = "Pedido 15: 3 cafes y 12 tostadas";
         int contador = 0;
 
-        System.out.println("\n--- find(): coincidencias dentro del texto ---");
+        System.out.println("\nfind(): coincidencias dentro del texto");
         buscador = patronNumero.matcher(texto);
         while (buscador.find()) {
             contador++;
@@ -74,7 +74,7 @@ public class U02_PatternMatcher {
         Matcher comprobador;
         String fecha = "25/12/2026";
 
-        System.out.println("\n--- Grupos de captura ---");
+        System.out.println("\nGrupos de captura");
         comprobador = patronFecha.matcher(fecha);
         if (comprobador.matches()) {
             System.out.println("Todo: " + comprobador.group(0));
@@ -92,7 +92,7 @@ public class U02_PatternMatcher {
         String[] partes;
         int posicion;
 
-        System.out.println("\n--- Flags, replaceAll y split ---");
+        System.out.println("\nFlags, replaceAll y split");
         buscador = patronJava.matcher(frase);
         System.out.println("Sin distinguir mayusculas: " + buscador.replaceAll("LENGUAJE"));
         System.out.println("Espacios normalizados: " + sinEspacios.replaceAll("\\s+", " "));
@@ -107,7 +107,7 @@ public class U02_PatternMatcher {
         Pattern patronEmail = Pattern.compile("[\\w.]+@\\w+(\\.\\w+)+");
         String email;
 
-        System.out.println("\n--- Validacion por teclado ---");
+        System.out.println("\nValidacion por teclado");
         System.out.print("Escribe un email: ");
         email = teclado.nextLine();
 

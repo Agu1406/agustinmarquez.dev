@@ -88,7 +88,7 @@ public class Main {
         String texto;
         int[] numeros;
 
-        System.out.println("--- 1. Excepciones habituales ---");
+        System.out.println("\n1. Excepciones habituales");
         texto = null;
         numeros = new int[] {10, 20};
 
@@ -123,7 +123,7 @@ public class Main {
         int numero;
         int indice;
 
-        System.out.println("--- 2. Varios catch ---");
+        System.out.println("\n2. Varios catch");
         entradas = new String[] {"5", "0", "x"};
         for (indice = 0; indice < entradas.length; indice++) {
             try {
@@ -142,7 +142,7 @@ public class Main {
      * U03: finally se ejecuta con o sin error.
      */
     public static void repasoFinally() {
-        System.out.println("--- 3. Finally ---");
+        System.out.println("\n3. Finally");
         intentarDividir(10, 2);
         intentarDividir(10, 0);
         System.out.println("TRUCO: finally cierra recursos y mensajes de fin de operacion.");
@@ -163,7 +163,7 @@ public class Main {
      * U04: throw con RuntimeException; no obliga a capturar.
      */
     public static void repasoThrowUnchecked() {
-        System.out.println("--- 4. Throw unchecked ---");
+        System.out.println("\n4. Throw unchecked");
         try {
             validarDescuento(150);
         } catch (IllegalArgumentException e) {
@@ -182,7 +182,7 @@ public class Main {
      * U04: excepcion propia comprobada; el compilador obliga a gestionarla.
      */
     public static void repasoThrowsChecked() {
-        System.out.println("--- 5. Throws checked ---");
+        System.out.println("\n5. Throws checked");
         try {
             validarEdad(-3);
         } catch (EdadInvalidaException e) {
@@ -204,7 +204,7 @@ public class Main {
     public static void repasoExcepcionesYPoo() {
         Cuenta cuenta;
 
-        System.out.println("--- 6. Excepciones y POO ---");
+        System.out.println("\n6. Excepciones y POO");
         cuenta = new Cuenta(100);
         try {
             cuenta.retirar(40);

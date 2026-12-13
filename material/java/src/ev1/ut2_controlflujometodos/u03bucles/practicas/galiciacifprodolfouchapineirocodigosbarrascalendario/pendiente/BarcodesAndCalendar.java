@@ -124,7 +124,7 @@ public class BarcodesAndCalendar {
         checkEan(12345678905L, true);
         System.out.println();
         printMonth(31, 4);
-        System.out.println("---");
+        System.out.println("");
         System.out.println();
 
         // Coma decimal en cualquier ordenador (U2A3)

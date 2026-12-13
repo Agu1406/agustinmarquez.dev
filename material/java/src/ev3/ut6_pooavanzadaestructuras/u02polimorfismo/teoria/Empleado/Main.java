@@ -18,7 +18,7 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Empleado;
 public class Main {
 
     public static void main(String[] args) {
-        System.out.println("POLIMORFISMO: array de Empleado \n");
+        System.out.println("POLIMORFISMO: array de Empleado\n");
 
         Empleado[] plantilla = new Empleado[4];
         // Con edad (AllArgs del padre)
@@ -28,7 +28,7 @@ public class Main {
         plantilla[2] = new EmpleadoAsalariado("Maria", "33333333C", 2200);
         plantilla[3] = new EmpleadoPorHoras("Pablo", "44444444D", 25, 40, 15);
 
-        System.out.println("--- Nominas (enlace dinamico) ---");
+        System.out.println("\nNominas (enlace dinamico)");
         double total = 0;
         for (Empleado e : plantilla) {
             double nomina = e.calcularNomina();
@@ -37,7 +37,7 @@ public class Main {
         }
         System.out.println("Total nominas: " + total + " €");
 
-        System.out.println("\n--- toString ---");
+        System.out.println("\ntoString");
         for (Empleado e : plantilla) {
             System.out.println(e);
         }

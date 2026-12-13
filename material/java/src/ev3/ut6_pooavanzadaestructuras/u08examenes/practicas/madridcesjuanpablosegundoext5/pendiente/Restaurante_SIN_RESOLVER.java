@@ -140,7 +140,7 @@ public class Restaurante_SIN_RESOLVER {
         System.out.println("Restaurante_SIN_RESOLVER: " + nombre);
         System.out.println("NIF: " + nif);
         System.out.println("Cliente_SIN_RESOLVER: " + pedido.getCliente().getNombre() + " (DNI: " + pedido.getCliente().getDni() + ")");
-        System.out.println("----------------------------------------");
+        System.out.println("");
         pedido.listaproductos();
         System.out.println("========================================\n");
     }

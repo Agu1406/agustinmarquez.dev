@@ -62,7 +62,7 @@ public class U03_ExpresionesYPrecedencia {
         PRIMERA PARTE - * y / van antes que + y -.
           2 + 3 * 4  se lee  2 + (3 * 4)  = 14
         */
-        System.out.println("--- PRIMERA PARTE: Aritmetica ---\n");
+        System.out.println("\nPRIMERA PARTE: Aritmetica\n");
 
         System.out.println("2 + 3 * 4     = " + (2 + 3 * 4));
         System.out.println("(2 + 3) * 4   = " + ((2 + 3) * 4));
@@ -77,7 +77,7 @@ public class U03_ExpresionesYPrecedencia {
         SEGUNDA PARTE - Asociatividad.
           a = b = c = 4  se lee de derecha a izquierda.
         */
-        System.out.println("--- SEGUNDA PARTE: Asociatividad ---\n");
+        System.out.println("\nSEGUNDA PARTE: Asociatividad\n");
 
         a = b = c = 4;
         System.out.println("a = b = c = 4 -> a=" + a + " b=" + b + " c=" + c);
@@ -94,7 +94,7 @@ public class U03_ExpresionesYPrecedencia {
               p || q && r    equivale a    p || (q && r)
           Escribe los parentesis para que quien lea no tenga que recordarlo.
         */
-        System.out.println("--- TERCERA PARTE: Logica ---\n");
+        System.out.println("\nTERCERA PARTE: Logica\n");
 
         p = true;
         q = false;
@@ -110,7 +110,7 @@ public class U03_ExpresionesYPrecedencia {
           & tiene menos precedencia que ==, pero en Java hay que parentizar
           porque el tipo boolean no se mezcla con el int.
         */
-        System.out.println("--- CUARTA PARTE: & y == ---\n");
+        System.out.println("\nCUARTA PARTE: & y ==\n");
 
         flags = 4;
         encendido = (flags & 4) == 4;
@@ -122,7 +122,7 @@ public class U03_ExpresionesYPrecedencia {
           (double) (7 / 2)  parte de la division entera 3 y luego la convierte.
           (double) 7 / 2   convierte el 7 antes de dividir.
         */
-        System.out.println("--- QUINTA PARTE: Casteo dentro de la expresion ---\n");
+        System.out.println("\nQUINTA PARTE: Casteo dentro de la expresion\n");
 
         System.out.println("7 / 2           = " + (7 / 2));
         System.out.println("7 / 2.0         = " + (7 / 2.0));

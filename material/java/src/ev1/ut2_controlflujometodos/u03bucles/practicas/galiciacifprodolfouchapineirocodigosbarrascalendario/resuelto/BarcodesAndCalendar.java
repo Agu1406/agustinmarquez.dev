@@ -196,17 +196,17 @@ public class BarcodesAndCalendar {
 
         // Pruebas 4_d (meses reales)
         printMonth(31, 4);
-        System.out.println("---");
+        System.out.println("");
         printMonth(30, 1);
-        System.out.println("---");
+        System.out.println("");
         printMonth(28, 7);
-        System.out.println("---");
+        System.out.println("");
         printMonth(28, 1);
-        System.out.println("---");
+        System.out.println("");
         printMonth(31, 6);
-        System.out.println("---");
+        System.out.println("");
         printMonth(30, 7);
-        System.out.println("---");
+        System.out.println("");
         System.out.println();
 
         // Ampliacion 4_g
@@ -215,7 +215,7 @@ public class BarcodesAndCalendar {
         checkWeekday(2, 2028, 2);
         System.out.println();
         printMonth(daysInMonth(2, 2028), firstWeekday(2, 2028));
-        System.out.println("---");
+        System.out.println("");
         System.out.println();
 
         // Coma decimal en cualquier ordenador (U2A3)

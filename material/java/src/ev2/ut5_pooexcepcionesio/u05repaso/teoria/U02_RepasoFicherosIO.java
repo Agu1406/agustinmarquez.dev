@@ -61,7 +61,7 @@ public class U02_RepasoFicherosIO {
         int contador;
         int lineasLeidas = 0;
 
-        System.out.println("--- Fichero de texto: escribir y leer ---");
+        System.out.println("\nFichero de texto: escribir y leer");
         try {
             fichero = File.createTempFile("repaso_teoria", ".txt");
 
@@ -96,7 +96,7 @@ public class U02_RepasoFicherosIO {
         Alumno original = new Alumno("Pablo", 19);
         Alumno copia;
 
-        System.out.println("\n--- Objetos: serializar y deserializar ---");
+        System.out.println("\nObjetos: serializar y deserializar");
         try {
             fichero = File.createTempFile("repaso_alumno", ".dat");
 
@@ -121,7 +121,7 @@ public class U02_RepasoFicherosIO {
     private static void demoFicheroInexistente() {
         String ruta = "ruta_que_no_existe.txt";
 
-        System.out.println("\n--- Fichero inexistente ---");
+        System.out.println("\nFichero inexistente");
         try (BufferedReader lector = new BufferedReader(new FileReader(ruta))) {
             System.out.println(lector.readLine());
         } catch (FileNotFoundException error) {

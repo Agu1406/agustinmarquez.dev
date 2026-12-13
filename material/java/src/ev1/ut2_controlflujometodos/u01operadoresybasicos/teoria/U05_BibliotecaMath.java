@@ -47,7 +47,7 @@ public class U05_BibliotecaMath {
           cbrt(x) raiz cubica       hypot(a, b) raiz(a*a + b*b)
           Todas trabajan con double.
         */
-        System.out.println("--- PRIMERA PARTE: sqrt y pow ---\n");
+        System.out.println("\nPRIMERA PARTE: sqrt y pow\n");
 
         System.out.println("sqrt(144)   = " + Math.sqrt(144));
         System.out.println("pow(2, 10)  = " + Math.pow(2, 10));
@@ -64,7 +64,7 @@ public class U05_BibliotecaMath {
           Math.round(double) devuelve long.
           Con .5, round(2.5) da 3 y round(-2.5) da -2: suma 0.5 y aplica floor.
         */
-        System.out.println("--- SEGUNDA PARTE: Redondeos ---\n");
+        System.out.println("\nSEGUNDA PARTE: Redondeos\n");
 
         System.out.println("    x   floor   ceil  round  (int)");
         System.out.printf("%5.1f %6.0f %6.0f %6d %6d%n",
@@ -83,7 +83,7 @@ public class U05_BibliotecaMath {
         /*
         TERCERA PARTE - Trigonometria en radianes.
         */
-        System.out.println("--- TERCERA PARTE: Trigonometria ---\n");
+        System.out.println("\nTERCERA PARTE: Trigonometria\n");
 
         grados = 30.0;
         radianes = Math.toRadians(grados);
@@ -98,7 +98,7 @@ public class U05_BibliotecaMath {
           log     neperiano (base e)     log10  base 10     exp  e elevado a x
           El numero de cifras de un entero positivo es floor(log10(n)) + 1.
         */
-        System.out.println("--- CUARTA PARTE: log y exp ---\n");
+        System.out.println("\nCUARTA PARTE: log y exp\n");
 
         System.out.println("log10(1000) = " + Math.log10(1000));
         System.out.println("log(e)      = " + Math.log(Math.E));
@@ -110,7 +110,7 @@ public class U05_BibliotecaMath {
           Semilla fija: la serie no cambia entre ejecuciones.
           nextInt(6) devuelve 0, 1, 2, 3, 4 o 5. Sumar 1 lo lleva a 1..6.
         */
-        System.out.println("--- QUINTA PARTE: Random ---\n");
+        System.out.println("\nQUINTA PARTE: Random\n");
 
         fijo = new Random(12345);
         dado1 = fijo.nextInt(6) + 1;
@@ -128,7 +128,7 @@ public class U05_BibliotecaMath {
         SEXTA PARTE - Distancia entre dos puntos.
           d = raiz( (x2-x1)^2 + (y2-y1)^2 )
         */
-        System.out.println("--- SEXTA PARTE: Distancia ---\n");
+        System.out.println("\nSEXTA PARTE: Distancia\n");
 
         x1 = 1;
         y1 = 2;

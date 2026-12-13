@@ -17,6 +17,7 @@ import {
   monacoLangFromNombre,
   type MonacoLang,
 } from "./monacoLang";
+import { ensureMonacoLoader } from "./monacoLoader";
 
 type MonacoStandalone = Parameters<OnMount>[0];
 
@@ -146,7 +147,7 @@ function IconoRestaurar() {
  *
  * @author Agu1406
  * @since 06/12/2026
- * @version 1.0.0
+ * @version 1.0.1
  */
 export function JavaMonacoVista({
   nombre,
@@ -169,10 +170,21 @@ export function JavaMonacoVista({
   );
   const [codigoBaseVisto, setCodigoBaseVisto] = useState(codigo);
   const [codigoAltVisto, setCodigoAltVisto] = useState(alternativa?.codigo);
+  const [monacoListo, setMonacoListo] = useState(false);
   const editorRef = useRef<MonacoStandalone | null>(null);
 
   useEffect(() => {
     setFontSize(leerFontSize());
+  }, []);
+
+  useEffect(() => {
+    let vivo = true;
+    ensureMonacoLoader().then(() => {
+      if (vivo) setMonacoListo(true);
+    });
+    return () => {
+      vivo = false;
+    };
   }, []);
 
   const codigoAlt = alternativa?.codigo;
@@ -349,43 +361,47 @@ export function JavaMonacoVista({
           className="s-monaco-vista-frame"
           style={{ minHeight: alturaCss }}
         >
-          <Editor
-            height={alturaCss}
-            defaultLanguage={language}
-            language={language}
-            theme="vs-dark"
-            value={texto}
-            onMount={onMount}
-            onChange={
-              readOnly
-                ? undefined
-                : (next) => {
-                    const valor = next ?? "";
-                    if (vista === "alternativa" && alternativa) {
-                      setBorradorAlt(valor);
-                    } else {
-                      setBorradorBase(valor);
+          {monacoListo ? (
+            <Editor
+              height={alturaCss}
+              defaultLanguage={language}
+              language={language}
+              theme="vs-dark"
+              value={texto}
+              onMount={onMount}
+              onChange={
+                readOnly
+                  ? undefined
+                  : (next) => {
+                      const valor = next ?? "";
+                      if (vista === "alternativa" && alternativa) {
+                        setBorradorAlt(valor);
+                      } else {
+                        setBorradorBase(valor);
+                      }
                     }
-                  }
-            }
-            options={{
-              readOnly,
-              fontSize,
-              lineHeight,
-              minimap: { enabled: false },
-              scrollBeyondLastLine: false,
-              wordWrap: "on",
-              tabSize: 4,
-              automaticLayout: true,
-              padding: { top: 12, bottom: 12 },
-              domReadOnly: readOnly,
-              folding: true,
-              showFoldingControls: "always",
-            }}
-            loading={
-              <p className="s-monaco-vista-loading">Cargando editor…</p>
-            }
-          />
+              }
+              options={{
+                readOnly,
+                fontSize,
+                lineHeight,
+                minimap: { enabled: false },
+                scrollBeyondLastLine: false,
+                wordWrap: "on",
+                tabSize: 4,
+                automaticLayout: true,
+                padding: { top: 12, bottom: 12 },
+                domReadOnly: readOnly,
+                folding: true,
+                showFoldingControls: "always",
+              }}
+              loading={
+                <p className="s-monaco-vista-loading">Cargando editor…</p>
+              }
+            />
+          ) : (
+            <p className="s-monaco-vista-loading">Cargando editor…</p>
+          )}
         </div>
         <div className="s-monaco-vista-bar" role="toolbar" aria-label="Acciones del código">
           <button

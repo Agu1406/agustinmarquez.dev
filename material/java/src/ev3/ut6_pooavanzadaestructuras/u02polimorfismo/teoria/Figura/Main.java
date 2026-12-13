@@ -20,7 +20,7 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.teoria.Figura;
 public class Main {
 
     public static void main(String[] args) {
-        System.out.println("POLIMORFISMO: array de Figura \n");
+        System.out.println("POLIMORFISMO: array de Figura\n");
 
         Figura[] figuras = new Figura[4];
         figuras[0] = new Circulo(2.5);

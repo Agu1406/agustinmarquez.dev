@@ -114,7 +114,7 @@ public class U05_ArrayListConcesionario {
 		/*
 		 * Ejercicio 5: mostrar el inventario final.
 		 */
-		System.out.println("\n--- Stock final ---");
+		System.out.println("\nStock final");
 		for (Coche coche : stock) {
 			System.out.println(coche);
 		}

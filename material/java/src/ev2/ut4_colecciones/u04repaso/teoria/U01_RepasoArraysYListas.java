@@ -34,7 +34,7 @@ public class U01_RepasoArraysYListas {
         int suma = 0;
         double media;
 
-        System.out.println("--- Array: tamano fijo ---");
+        System.out.println("\nArray: tamano fijo");
         for (indice = 0; indice < notas.length; indice++) {
             System.out.print("Nota " + (indice + 1) + ": ");
             notas[indice] = Integer.parseInt(teclado.nextLine());
@@ -50,7 +50,7 @@ public class U01_RepasoArraysYListas {
         int columna;
         int sumaFila;
 
-        System.out.println("\n--- Matriz: suma por filas ---");
+        System.out.println("\nMatriz: suma por filas");
         for (fila = 0; fila < tabla.length; fila++) {
             sumaFila = 0;
             for (columna = 0; columna < tabla[fila].length; columna++) {
@@ -64,7 +64,7 @@ public class U01_RepasoArraysYListas {
         ArrayList<String> nombres = new ArrayList<>();
         int posicion;
 
-        System.out.println("\n--- ArrayList: tamano variable ---");
+        System.out.println("\nArrayList: tamano variable");
         nombres.add("Marta");
         nombres.add("Alberto");
         nombres.add("Zoe");
@@ -86,7 +86,7 @@ public class U01_RepasoArraysYListas {
         ArrayList<Integer> pares = new ArrayList<>();
         int contador;
 
-        System.out.println("\n--- Filtrar una lista ---");
+        System.out.println("\nFiltrar una lista");
         for (contador = 1; contador <= 8; contador++) {
             numeros.add(contador * 3);
         }

@@ -37,6 +37,7 @@ Scanner teclado = new Scanner(System.in);
 ## Salida por consola
 
 - Sin banners `¡INICIO DEL PROGRAMA!` / `¡FIN DEL PROGRAMA!`.
+- Sin banners con `---` / rayas (`----…----`) en `System.out.print` / `println`. Texto plano; si hace falta aire, `\n` al principio o al final.
 - Si hace falta aire visual, un solo `println` con `\n` al principio o al final del mensaje.
 
 ## Nomenclatura de archivos

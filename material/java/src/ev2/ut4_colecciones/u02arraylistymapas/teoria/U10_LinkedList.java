@@ -49,7 +49,7 @@ public class U10_LinkedList {
 		/*
 		 * Recorrido con for-each: identico al de ArrayList.
 		 */
-		System.out.println("--- Recorrido for-each ---");
+		System.out.println("\nRecorrido for-each");
 		for (String ciudad : ciudades) {
 			System.out.println("Ciudad: " + ciudad);
 		}

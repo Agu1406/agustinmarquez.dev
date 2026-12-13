@@ -47,7 +47,7 @@ public class U05_Repaso {
         PRIMERA PARTE - Varias franjas con else if.
           Solo entra una rama. El orden importa: de la mas restrictiva a la menos.
         */
-        System.out.println("\n--- PRIMERA PARTE: IMC ---");
+        System.out.println("\nPRIMERA PARTE: IMC");
 
         peso = 72.5;
         altura = 1.78;
@@ -68,7 +68,7 @@ public class U05_Repaso {
         SEGUNDA PARTE - switch con casos agrupados y anio bisiesto.
           Varios case seguidos, sin break, comparten el mismo bloque.
         */
-        System.out.println("\n--- SEGUNDA PARTE: Dias del mes ---");
+        System.out.println("\nSEGUNDA PARTE: Dias del mes");
 
         mes = 2;
         anio = 2024;
@@ -92,7 +92,7 @@ public class U05_Repaso {
         /*
         TERCERA PARTE - Menu. Cada case termina en break.
         */
-        System.out.println("\n--- TERCERA PARTE: Menu ---");
+        System.out.println("\nTERCERA PARTE: Menu");
 
         opcion = 2;
         switch (opcion) {
@@ -117,7 +117,7 @@ public class U05_Repaso {
           Los double no se comparan con ==. Los String se comparan con equals.
           Un rango se escribe con las dos comparaciones unidas por &&.
         */
-        System.out.println("\n--- CUARTA PARTE: Cuatro comprobaciones ---");
+        System.out.println("\nCUARTA PARTE: Cuatro comprobaciones");
 
         x = 3;
         if (x == 5) {
@@ -149,7 +149,7 @@ public class U05_Repaso {
         /*
         QUINTA PARTE - Anidado, ternario y condiciones compuestas.
         */
-        System.out.println("\n--- QUINTA PARTE: Anidado, ternario y tarifa ---");
+        System.out.println("\nQUINTA PARTE: Anidado, ternario y tarifa");
 
         temperatura = 28;
         if (temperatura > 30) {

@@ -33,11 +33,11 @@ public class EnunciadoPersona_RESUELTO {
         ana.saludar("");
 
         auxiliar = pepe;
-        System.out.println("--- auxiliar apunta al mismo objeto que pepe ---");
+        System.out.println("\nauxiliar apunta al mismo objeto que pepe");
         auxiliar.saludar("");
 
         ana = auxiliar;
-        System.out.println("--- ana ahora apunta al objeto de pepe; el objeto Ana original ya no tiene referencia ---");
+        System.out.println("\nana ahora apunta al objeto de pepe; el objeto Ana original ya no tiene referencia");
         ana.saludar("");
     }
 

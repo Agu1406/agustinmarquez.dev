@@ -142,7 +142,7 @@ public class Restaurante_RESUELTO {
         System.out.println("Restaurante_RESUELTO: " + nombre);
         System.out.println("NIF: " + nif);
         System.out.println("Cliente_RESUELTO: " + pedido.getCliente().getNombre() + " (DNI: " + pedido.getCliente().getDni() + ")");
-        System.out.println("----------------------------------------");
+        System.out.println("");
         pedido.listaproductos();
         System.out.println("========================================\n");
     }

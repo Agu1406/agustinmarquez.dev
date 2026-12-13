@@ -49,7 +49,7 @@ public class U02_RepasoMapasSetsYRegex {
         HashMap<String, Integer> stock = new HashMap<>();
         String producto = "tornillos";
 
-        System.out.println("--- HashMap: producto -> unidades ---");
+        System.out.println("\nHashMap: producto -> unidades");
         stock.put("tornillos", 40);
         stock.put("clavos", 25);
         stock.put("tornillos", 55);
@@ -68,7 +68,7 @@ public class U02_RepasoMapasSetsYRegex {
         String[] palabras;
         int posicion;
 
-        System.out.println("\n--- Contar palabras con TreeMap ---");
+        System.out.println("\nContar palabras con TreeMap");
         System.out.print("Escribe una frase: ");
         frase = teclado.nextLine().trim().toLowerCase();
         palabras = frase.split("\\s+");
@@ -86,7 +86,7 @@ public class U02_RepasoMapasSetsYRegex {
         int indice;
         int repetidos = 0;
 
-        System.out.println("\n--- Set: sin duplicados ---");
+        System.out.println("\nSet: sin duplicados");
         for (indice = 0; indice < datos.length; indice++) {
             if (!conjunto.add(datos[indice])) {
                 repetidos++;
@@ -103,7 +103,7 @@ public class U02_RepasoMapasSetsYRegex {
         String[] matriculas = {"1234BCD", "12BCD", "9876XYZ"};
         int posicion;
 
-        System.out.println("\n--- Genericos y regex juntos ---");
+        System.out.println("\nGenericos y regex juntos");
         System.out.println("Maximo de la lista: " + maximo(numeros));
         for (posicion = 0; posicion < matriculas.length; posicion++) {
             comprobador = patronMatricula.matcher(matriculas[posicion]);

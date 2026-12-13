@@ -34,14 +34,14 @@ public class U02_DoWhile {
         int opcion;
         int intentos;
 
-        System.out.println("--- do-while: del 1 al 5 ---");
+        System.out.println("\ndo-while: del 1 al 5");
         numero = 1;
         do {
             System.out.println(numero);
             numero++;
         } while (numero <= 5);
 
-        System.out.println("--- do-while: menu simplificado (sale con 0) ---");
+        System.out.println("\ndo-while: menu simplificado (sale con 0)");
         intentos = 0;
         do {
             intentos++;

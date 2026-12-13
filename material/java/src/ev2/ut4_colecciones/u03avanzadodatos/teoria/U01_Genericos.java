@@ -110,7 +110,7 @@ public class U01_Genericos {
         String nombre;
         int edad;
 
-        System.out.println("\n--- Clase generica: Caja<T> y Par<A, B> ---");
+        System.out.println("\nClase generica: Caja<T> y Par<A, B>");
         System.out.print("Nombre: ");
         nombre = teclado.nextLine();
         System.out.print("Edad: ");
@@ -129,7 +129,7 @@ public class U01_Genericos {
         ArrayList<String> frutas = new ArrayList<>();
         String primera;
 
-        System.out.println("\n--- Coleccion tipada: ArrayList<String> ---");
+        System.out.println("\nColeccion tipada: ArrayList<String>");
         frutas.add("manzana");
         frutas.add("pera");
 
@@ -146,7 +146,7 @@ public class U01_Genericos {
         List<String> nombres = new ArrayList<>();
         List<Double> decimales = new ArrayList<>();
 
-        System.out.println("\n--- Metodos genericos ---");
+        System.out.println("\nMetodos genericos");
         numeros.add(7);
         numeros.add(3);
         nombres.add("Ana");

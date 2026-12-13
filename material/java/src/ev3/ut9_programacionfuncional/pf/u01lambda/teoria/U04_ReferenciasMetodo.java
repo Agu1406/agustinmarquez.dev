@@ -102,14 +102,14 @@ public class U04_ReferenciasMetodo {
         System.out.println();
         System.out.println("TIPO 2: recorrer lista (for, for-each, forEach, ::)");
 
-        System.out.println("--- for con indice (control total) ---");
+        System.out.println("\nfor con indice (control total)");
 
         // Enfoque tradicional: controlas el indice, la condicion de parada y el acceso con get().
         for (posicion = 0; posicion < listaNombres.size(); posicion++) {
             System.out.println("Posicion " + posicion + " - nombre: " + listaNombres.get(posicion));
         }
 
-        System.out.println("--- for-each (menos ruido, misma idea) ---");
+        System.out.println("\nfor-each (menos ruido, misma idea)");
 
         // for-each recorre cada elemento sin manejar el indice a mano.
         // La variable nombre es una COPIA de cada String: aunque se reasigne, no modifica la lista
@@ -118,13 +118,13 @@ public class U04_ReferenciasMetodo {
             System.out.println("Nombre: " + nombre);
         }
 
-        System.out.println("--- forEach con lambda ---");
+        System.out.println("\nforEach con lambda");
 
         // Enfoque funcional: la coleccion aplica una accion por elemento (Consumer).
         // Se pierde control fino del indice a cambio de codigo mas declarativo.
         listaNombres.forEach(nombre -> System.out.println(nombre));
 
-        System.out.println("--- forEach con referencia (maxima simplificacion) ---");
+        System.out.println("\nforEach con referencia (maxima simplificacion)");
 
         // System.out::println significa "usa println de este objeto concreto".
         // Equivale a la lambda anterior cuando solo se imprime el parametro tal cual.

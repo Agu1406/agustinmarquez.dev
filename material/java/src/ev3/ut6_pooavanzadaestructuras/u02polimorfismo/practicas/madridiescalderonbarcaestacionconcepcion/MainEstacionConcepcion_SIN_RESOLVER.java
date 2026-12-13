@@ -47,7 +47,7 @@ public class MainEstacionConcepcion_SIN_RESOLVER {
 
     private static void mostrarMenu() {
         System.out.println();
-        System.out.println("--- Metro Linea 6 ? Estacion Concepcion ---");
+        System.out.println("\nMetro Linea 6 ? Estacion Concepcion");
         System.out.println("1. Registrar llegada de pasajero al anden");
         System.out.println("2. Simular llegada de tren y embarque");
         System.out.println("3. Mostrar estado de la estacion");

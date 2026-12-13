@@ -37,14 +37,14 @@ public class U01_While {
         int suma;
         int contador;
 
-        System.out.println("--- while: del 1 al 5 ---");
+        System.out.println("\nwhile: del 1 al 5");
         numero = 1;
         while (numero <= 5) {
             System.out.println(numero);
             numero++;
         }
 
-        System.out.println("--- while: suma acumulada 1+2+3+4+5 ---");
+        System.out.println("\nwhile: suma acumulada 1+2+3+4+5");
         suma = 0;
         contador = 1;
         while (contador <= 5) {

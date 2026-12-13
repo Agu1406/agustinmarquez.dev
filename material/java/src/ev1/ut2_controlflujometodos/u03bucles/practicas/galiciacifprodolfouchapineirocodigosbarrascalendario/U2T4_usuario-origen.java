@@ -106,7 +106,7 @@ class BarcodesAndCalendar {
         System.out.println();
 
         printMonth(31, 4);
-        System.out.println("---");
+        System.out.println("");
         System.out.println();
 
         // Coma decimal en calquera computador (U2A3)

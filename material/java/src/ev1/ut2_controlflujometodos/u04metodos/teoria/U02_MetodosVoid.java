@@ -34,7 +34,7 @@ public class U02_MetodosVoid {
     }
 
     public static void mostrarSeparador() {
-        System.out.println("--------------------");
+        System.out.println("");
     }
 
     public static void main(String[] args) {

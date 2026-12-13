@@ -30,7 +30,7 @@ public class Operaciones {
 		int opcion;
 		boolean opcionValida = false;
 		do {
-			System.out.println("¿Que entrada deseas comprar? Elige una opción: \n" +
+			System.out.println("¿Que entrada deseas comprar? Elige una opción:\n" +
 					"[1] Entrada VIP. \n" +
 					"[2] Entrada General. \n" +
 					"Introduce una opción: ");

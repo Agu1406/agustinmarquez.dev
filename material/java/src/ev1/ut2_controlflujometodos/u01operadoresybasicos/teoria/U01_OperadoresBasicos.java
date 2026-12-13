@@ -52,7 +52,7 @@ public class U01_OperadoresBasicos {
           + suma    - resta    * producto    / cociente    % resto (modulo)
           Si los dos operandos son int, / descarta los decimales.
         */
-        System.out.println("--- PRIMERA PARTE: Aritmeticos (int) ---\n");
+        System.out.println("\nPRIMERA PARTE: Aritmeticos (int)\n");
 
         a = 17;
         b = 5;
@@ -69,7 +69,7 @@ public class U01_OperadoresBasicos {
           Basta con que un operando sea double para que / conserve los decimales.
           El + con un String concatena: "2" + 3 da el texto "23".
         */
-        System.out.println("--- SEGUNDA PARTE: Entera frente a decimal ---\n");
+        System.out.println("\nSEGUNDA PARTE: Entera frente a decimal\n");
 
         total = 10;
         personas = 3;
@@ -89,7 +89,7 @@ public class U01_OperadoresBasicos {
           % devuelve el resto. Sirve para paridad, multiplos y partir cantidades.
           En Java el signo del resto es el del dividendo: -7 % 4 vale -3.
         */
-        System.out.println("--- TERCERA PARTE: Modulo ---\n");
+        System.out.println("\nTERCERA PARTE: Modulo\n");
 
         minutos = 127;
         horas = minutos / 60;
@@ -109,7 +109,7 @@ public class U01_OperadoresBasicos {
           == compara valores. Para textos, == compara referencias; equals()
           compara el contenido (lo veras con String).
         */
-        System.out.println("--- CUARTA PARTE: Comparacion ---\n");
+        System.out.println("\nCUARTA PARTE: Comparacion\n");
 
         nota = 7;
         System.out.println("nota >= 5  -> " + (nota >= 5));
@@ -124,7 +124,7 @@ public class U01_OperadoresBasicos {
           ||  OR:  true si alguna parte lo es. Si la izquierda es true, no evalua la derecha.
           !   NOT: invierte el boolean.
         */
-        System.out.println("--- QUINTA PARTE: Logicos ---\n");
+        System.out.println("\nQUINTA PARTE: Logicos\n");
 
         mayorDeEdad = true;
         tieneEntrada = false;
@@ -144,7 +144,7 @@ public class U01_OperadoresBasicos {
           condicion ? valorSiTrue : valorSiFalse
           Encadenarlo mucho lo hace dificil de leer.
         */
-        System.out.println("--- SEXTA PARTE: Ternario ---\n");
+        System.out.println("\nSEXTA PARTE: Ternario\n");
 
         System.out.println("Nota " + nota + ": " + (nota >= 5 ? "Aprobado" : "Suspenso"));
         x = 12;
@@ -158,7 +158,7 @@ public class U01_OperadoresBasicos {
         SEPTIMA PARTE - La asignacion es una expresion.
           a = b = 7  guarda 7 en b y ese mismo 7 en a.
         */
-        System.out.println("--- SEPTIMA PARTE: Expresiones ---\n");
+        System.out.println("\nSEPTIMA PARTE: Expresiones\n");
 
         p = q = 7;
         System.out.println("p = " + p + ", q = " + q);
@@ -169,7 +169,7 @@ public class U01_OperadoresBasicos {
         OCTAVA PARTE - La coma solo en el for.
           Aqui izquierda sube de 3 en 3 y derecha baja de 3 en 3 hasta cruzarse.
         */
-        System.out.println("--- OCTAVA PARTE: Coma en el for ---\n");
+        System.out.println("\nOCTAVA PARTE: Coma en el for\n");
 
         for (izquierda = 0, derecha = 10; izquierda < derecha; izquierda += 3, derecha -= 3) {
             System.out.println("izquierda = " + izquierda + ", derecha = " + derecha);

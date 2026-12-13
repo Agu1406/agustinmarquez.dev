@@ -50,7 +50,7 @@ public class NominasApp_RESUELTO {
     }
 
     private static void altaEmpleado() {
-        System.out.println("--- ALTA EMPLEADO ---");
+        System.out.println("\nALTA EMPLEADO");
         System.out.println("Tipos disponibles:");
         System.out.println("1. Mozo de almacen");
         System.out.println("2. Jefe de seccion");
@@ -88,7 +88,7 @@ public class NominasApp_RESUELTO {
     }
 
     private static void bajaEmpleado() {
-        System.out.println("--- BAJA EMPLEADO ---");
+        System.out.println("\nBAJA EMPLEADO");
         System.out.print("Introduce el DNI del empleado a dar de baja: ");
         String dni = teclado.nextLine().trim();
 
@@ -109,7 +109,7 @@ public class NominasApp_RESUELTO {
     }
 
     private static void listarSueldos() {
-        System.out.println("--- LISTADO DE SUELDOS NETOS ---");
+        System.out.println("\nLISTADO DE SUELDOS NETOS");
         if (EMPLEADOS.isEmpty()) {
             System.out.println("No hay empleados dados de alta.\n");
             return;
@@ -125,7 +125,7 @@ public class NominasApp_RESUELTO {
     }
 
     private static void mostrarIndemnizaciones() {
-        System.out.println("--- INDEMNIZACIONES POR DESPIDO (TEORICAS) ---");
+        System.out.println("\nINDEMNIZACIONES POR DESPIDO (TEORICAS)");
         if (EMPLEADOS.isEmpty()) {
             System.out.println("No hay empleados dados de alta.\n");
             return;
