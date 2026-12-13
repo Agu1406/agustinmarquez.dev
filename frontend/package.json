@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check:titulos": "node scripts/check-titulos-material.mjs"
+    "check:titulos": "node scripts/check-titulos-material.mjs",
+    "pdf:enunciado": "node scripts/pdf-enunciado.mjs"
   },
   "dependencies": {
     "@calcom/embed-react": "^1.5.3",
@@ -20,7 +21,8 @@
     "next": "^16.5.1",
     "nodemailer": "^10.6.3",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "shiki": "^4.6.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -30,6 +32,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "^16.5.1",
+    "playwright": "^1.66.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

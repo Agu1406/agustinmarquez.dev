@@ -1,6 +1,6 @@
 "use client";
 
-import { JavaMonacoVista } from "./JavaMonacoVista";
+import { CodigoVista } from "./CodigoVista";
 import { monacoLangFromNombre } from "./monacoLang";
 
 type Props = {
@@ -11,11 +11,11 @@ type Props = {
 };
 
 /**
- * Código del material con Monaco (editable + restaurar / copiar / descargar).
+ * Código estático del material (Shiki) con copiar, descargar y solución.
  *
  * @author Agu1406
  * @since 06/12/2026
- * @version 1.0.0
+ * @version 1.1.0
  */
 export function MaterialCodigo({ nombre, codigo, resuelto }: Props) {
   return (
@@ -23,11 +23,10 @@ export function MaterialCodigo({ nombre, codigo, resuelto }: Props) {
       className="s-code-fig s-monaco-vista-fig"
       aria-label={nombre}
     >
-      <JavaMonacoVista
+      <CodigoVista
         nombre={nombre}
         codigo={codigo}
         language={monacoLangFromNombre(nombre)}
-        readOnly={false}
         alternativa={
           resuelto
             ? {
