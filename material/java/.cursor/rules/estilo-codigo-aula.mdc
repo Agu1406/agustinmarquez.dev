@@ -35,6 +35,11 @@ Scanner teclado = new Scanner(System.in);
 - Declarar **todas** las variables locales al **inicio del método**, justo debajo de la firma. Nada «sobre la marcha» a mitad del cuerpo.
 - **Desde UT2** (`ut2_controlflujometodos` en adelante): en el **bloque inicial** de locales del método, **una línea por tipo** con todos los nombres de ese tipo (`int a, b, total, unidades;`, luego `double precio;`, etc.). Orden de líneas = primera aparición de cada tipo. UT1 (`ut1_fundamentosjava`) puede seguir una declaración por línea (didáctica). Campos de clase POO: una por línea.
 
+## Menús
+
+- Demos atómicas de concepto: **sin** menú envolvente (solo en `*Repaso*`, `u05repaso` y programas multipropósito).
+- Texto estándar: `¡Opciones del menu!\n[1] - …\n[0] - Salir` (o equivalente con `[0]` al final).
+
 ## Salida por consola
 
 - Sin banners `¡INICIO DEL PROGRAMA!` / `¡FIN DEL PROGRAMA!`.

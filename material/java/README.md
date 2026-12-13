@@ -176,14 +176,14 @@ Indice detallado: [`src/recuperacionordinaria/README.md`](src/recuperacionordina
 
 **Reglas transversales (todos los roles):** solo minusculas, ASCII y guiones `-` (nunca espacios, tildes, `(1)`, `Prog04…`, `_` de codigo de centro ni `--` doble). Preferir `.pdf`; `.md` solo material propio.
 
-**PDF sin origen claro (o propio no atribuible a otro centro):** siempre prefijo **`madrid-iesarquitectoventurarodriguez-`**. Prohibido en PDF: `interno-`, `desconocido` u otros placeholders. Los `.md` de plantillas `ejemplointerno…` siguen con `interno-ejemplo-` / `interno-tpp-`.
+**PDF propio / generado por nosotros (no atribuible a otro centro):** siempre prefijo **`madrid-agustinmarquezdev-`**. El prefijo `madrid-iesarquitectoventurarodriguez-` solo si el PDF es realmente de ese centro. Prohibido en PDF: `interno-`, `desconocido` u otros placeholders. Los `.md` de plantillas `ejemplointerno…` siguen con `interno-ejemplo-` / `interno-tpp-`.
 
 | Rol | Patron | Ejemplo |
 |-----|--------|---------|
 | Practicas / examenes de centro | `{comunidad}-{centro}-{nombre}.pdf` | `madrid-iesrosachacel-condicionales-ejercicios.pdf` |
 | Teoria / apunte de centro | `{comunidad}-{centro}-{tema}-teoria.pdf` | `santiago-usc-herencia-teoria.pdf` |
 | Materiales / autoaval / anexos | `{comunidad}-{centro}-{codigo-o-tema}.pdf` | `galicia-cifprodolfouchapineiro-t1z-autoaval.pdf` |
-| PDF sin CCAA/centro conocido (o guia propia) | `madrid-iesarquitectoventurarodriguez-{tema}.pdf` | `madrid-iesarquitectoventurarodriguez-guia-estudio-primera-evaluacion-ut1-ut4.pdf` |
+| PDF propio / guia propia (titular) | `madrid-agustinmarquezdev-{tema}.pdf` | `madrid-agustinmarquezdev-guia-estudio-primera-evaluacion-ut1-ut4.pdf` |
 | Plantilla interna (`ejemplointerno…`, sinteticos del repo) | `interno-ejemplo-…` / `interno-tpp-…` (solo `.md`) | `interno-ejemplo-condicionales.md` |
 
 Web publica (`frontend/public/clases/{slug}/`): kebab del producto (p. ej. `simulacro-ejercicios-soluciones.pdf`). PDFs de otras asignaturas fuera de `material/java` no usan este prefijo CCAA-centro.
@@ -197,7 +197,7 @@ Web publica (`frontend/public/clases/{slug}/`): kebab del producto (p. ej. `simu
 | Parte | Reglas | Ejemplos |
 |-------|--------|----------|
 | **comunidad** | CCAA o ambito, minusculas, sin tildes | `madrid`, `valenciana`, `sevilla`, `alicante`, `valladolid`, `salamanca`, `interno` |
-| **centro** | Tipo + nombre del centro, pegado, sin guiones internos | `iescalderonbarca`, `iesrosachacel`, `iesarquitectoventurarodriguez`, `cesjuanpablosegundo`, `iesvelazquez`, `ua`, `uax`, `epig`, `cifprodolfouchapineiro` |
+| **centro** | Tipo + nombre del centro, pegado, sin guiones internos | `iescalderonbarca`, `iesrosachacel`, `iesarquitectoventurarodriguez`, `agustinmarquezdev` (material propio), `cesjuanpablosegundo`, `iesvelazquez`, `ua`, `uax`, `epig`, `cifprodolfouchapineiro` |
 | **nombre-practica** | Tema en kebab-case (palabras separadas por `-`) | `quinielas-i`, `ejercicios-funciones`, `practica-libros`, `examen-1-evaluacion`, `u2a1-seleccion` |
 | **extension** | Preferir **PDF** para enunciados oficiales del centro; `md` solo para material propio del repo | `.pdf`, `.docx` (pendiente de convertir), `.md` |
 
