@@ -28,8 +28,10 @@ export default function OpenGraphImage() {
             gap: 16,
             background: "#E8E3D5",
             padding: "20px 28px",
-            margin: "-64px -64px 0",
-            width: "calc(100% + 128px)",
+            marginTop: -64,
+            marginLeft: -64,
+            marginRight: -64,
+            width: 1200,
             borderBottom: "1px solid #9FA4A8",
           }}
         >
@@ -49,15 +51,34 @@ export default function OpenGraphImage() {
           >
             A
           </div>
-          <span style={{ fontSize: 28, fontWeight: 700 }}>{SITE.domain}</span>
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ fontSize: 52, fontWeight: 700, lineHeight: 1.1 }}>
-            Desarrollo web y clases
-            <br />
-            de programación en Madrid
+          <div style={{ display: "flex", fontSize: 28, fontWeight: 700 }}>
+            {SITE.domain}
           </div>
-          <div style={{ fontSize: 26, color: "#4A4D50" }}>{SITE.name}</div>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 20,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              fontSize: 52,
+              fontWeight: 700,
+              lineHeight: 1.1,
+            }}
+          >
+            <div style={{ display: "flex" }}>Desarrollo web y clases</div>
+            <div style={{ display: "flex" }}>
+              de programación en Madrid
+            </div>
+          </div>
+          <div style={{ display: "flex", fontSize: 26, color: "#4A4D50" }}>
+            {SITE.name}
+          </div>
         </div>
         <div
           style={{
