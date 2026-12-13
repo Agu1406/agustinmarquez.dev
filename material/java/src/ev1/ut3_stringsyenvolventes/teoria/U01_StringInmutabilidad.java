@@ -21,15 +21,8 @@ package ev1.ut3_stringsyenvolventes.teoria;
 public class U01_StringInmutabilidad {
 
     public static void main(String[] args) {
-        String original = "Hola";
-        String referenciaMisma = original;
-        String concatenado;
-        String conMas;
-        String nombre1 = "Daniel";
-        String nombre2 = "Agustin";
-        String literalA = "Ana";
-        String literalB = "Ana";
-        String conNew = new String("Ana");
+        String original = "Hola", referenciaMisma = original, concatenado, conMas, nombre1 = "Daniel",
+                nombre2 = "Agustin", literalA = "Ana", literalB = "Ana", conNew = new String("Ana");
 
         // concat y + no modifican original: crean otro String
         concatenado = original.concat(" mundo");

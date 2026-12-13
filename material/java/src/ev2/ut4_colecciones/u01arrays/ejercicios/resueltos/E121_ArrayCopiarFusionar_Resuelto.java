@@ -68,11 +68,9 @@ public class E121_ArrayCopiarFusionar_Resuelto {
     }
     
     public static void main(String[] args) {
-        int[] array1 = {1, 2, 3, 4};
-        int[] array2 = {5, 6, 7};
+        int[] array1 = {1, 2, 3, 4}, array2 = {5, 6, 7};
         
-        int[] copia = copiar(array1);
-        int[] fusion = fusionar(array1, array2);
+        int[] copia = copiar(array1), fusion = fusionar(array1, array2);
         
         System.out.print("Copia de array1:        ");
         mostrar(copia);

@@ -10,8 +10,7 @@ package ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U13_RepasoMoto;
  */
 public class Main {
     public static void main(String[] args) {
-        Moto moto001 = new Moto("ABC123", "Kawazaki", "Daniel", 180);
-        Moto moto002 = new Moto("DF5432", "Yamaha", "Agustin", 120);
+        Moto moto001 = new Moto("ABC123", "Kawazaki", "Daniel", 180), moto002 = new Moto("DF5432", "Yamaha", "Agustin", 120);
 
         System.out.println(moto001);
         System.out.println(moto002);

@@ -18,10 +18,7 @@ public class E36_NumeroATexto_Resuelto {
     public static void main(String[] args) {
         int numero = 2026;
         double decimal = 3.5;
-        String formaUno;
-        String formaDos;
-        String formaTres;
-        String textoDecimal;
+        String formaUno, formaDos, formaTres, textoDecimal;
 
         formaUno = Integer.toString(numero);
         formaDos = String.valueOf(numero);

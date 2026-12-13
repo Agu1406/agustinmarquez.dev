@@ -64,8 +64,7 @@ public class Tariffs {
      * @return el importe en centimos, o -1 si la duracion no es valida
      */
     public static int parkingFee(int minutes, boolean resident) {
-        int fee;
-        int extraHours;
+        int fee, extraHours;
 
         if (minutes < 0 || minutes > 1440) {
             return -1;
@@ -139,8 +138,7 @@ public class Tariffs {
         System.out.print("Carne (Intro se non tes): ");
         String card = teclado.nextLine();
         System.out.print("Idade: ");
-        int age = teclado.nextInt();
-        int price = ticketPrice(age, card);
+        int age = teclado.nextInt(), price = ticketPrice(age, card);
         System.out.println("Prezo: " + price + " euros");
     }
 }

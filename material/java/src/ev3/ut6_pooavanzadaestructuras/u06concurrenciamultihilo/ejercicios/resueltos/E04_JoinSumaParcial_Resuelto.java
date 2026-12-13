@@ -44,10 +44,8 @@ public class E04_JoinSumaParcial_Resuelto {
 
     public static void main(String[] args) throws InterruptedException {
         int[] datos;
-        SumaRango primeraMitad;
-        SumaRango segundaMitad;
-        Thread hiloUno;
-        Thread hiloDos;
+        SumaRango primeraMitad, segundaMitad;
+        Thread hiloUno, hiloDos;
         int indice;
 
         datos = new int[100];

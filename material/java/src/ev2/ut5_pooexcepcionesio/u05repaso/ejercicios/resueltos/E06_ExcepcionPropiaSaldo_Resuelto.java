@@ -46,8 +46,7 @@ public class E06_ExcepcionPropiaSaldo_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         Monedero monedero;
-        double saldoInicial;
-        double retirada;
+        double saldoInicial, retirada;
 
         System.out.print("Saldo inicial: ");
         saldoInicial = Double.parseDouble(teclado.nextLine());

@@ -17,8 +17,7 @@ import java.util.Scanner;
  */
 public class E48_ConForFactorial_Resuelto {
     public static int factorial(int n) {
-        int resultado;
-        int factor;
+        int resultado, factor;
         resultado = 1;
         for (factor = 2; factor <= n; factor++) {
             resultado = resultado * factor;

@@ -15,9 +15,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E25_MediaTres_Resuelto {
     public static void main(String[] args) {
-        int a = 6;
-        int b = 8;
-        int c = 10;
+        int a = 6, b = 8, c = 10;
         double media;
 
         media = (a + b + c) / 3.0;

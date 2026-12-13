@@ -19,9 +19,7 @@ public class E38_PrecioEntradaYield_Resuelto {
 
         tipoEntrada = "JOVEN";
         precio = switch (tipoEntrada) {
-            case "NINO" -> 5.0;
-            case "JOVEN" -> 8.5;
-            case "ADULTO" -> 12.0;
+            case "NINO" -> 5.0, "JOVEN" -> 8.5, "ADULTO" -> 12.0;
             default -> {
                 System.out.println("Tipo desconocido");
                 yield 0.0;

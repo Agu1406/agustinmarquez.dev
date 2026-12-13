@@ -9,10 +9,8 @@ public class Torre extends Pieza {
 
     @Override
     public boolean esMovimientoValido(String posicionDestino) {
-        char columnaOrigen = getPosicion().charAt(0);
-        int filaOrigen = Character.getNumericValue(getPosicion().charAt(1));
-        char columnaDestino = posicionDestino.charAt(0);
-        int filaDestino = Character.getNumericValue(posicionDestino.charAt(1));
+        char columnaOrigen = getPosicion().charAt(0), columnaDestino = posicionDestino.charAt(0);
+        int filaOrigen = Character.getNumericValue(getPosicion().charAt(1)), filaDestino = Character.getNumericValue(posicionDestino.charAt(1));
 
         // La torre se mueve en linea recta (misma columna o misma fila)
         return columnaOrigen == columnaDestino || filaOrigen == filaDestino;

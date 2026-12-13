@@ -48,8 +48,7 @@ public class MinTemperatures {
      *         si hay varios, o 0 si el array esta vacio
      */
     public static int coldestDay(int[] temps) {
-        int min = temps[0];
-        int day = 1;
+        int min = temps[0], day = 1;
         for (int indice = 1; indice < temps.length; i++) {
             if (temps[i] < min) {
                 min = temps[i];
@@ -202,5 +201,6 @@ public class MinTemperatures {
         checkCalibrate(new int[]{2, -1, 0, -3}, 1,
                 new int[]{1, -2, -1, -4});
 
-        Scanner teclado = new Scanner(System.in);    }
+        Scanner teclado = new Scanner(System.in);
+    }
 }

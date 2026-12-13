@@ -14,8 +14,7 @@ package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
 public class E62_Extremos2_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 3, 9, 1, 7 };
-        int maximo = datos[0];
-        int minimo = datos[0];
+        int maximo = datos[0], minimo = datos[0];
         for (int valor : datos) {
             if (valor > maximo) maximo = valor;
             if (valor < minimo) minimo = valor;

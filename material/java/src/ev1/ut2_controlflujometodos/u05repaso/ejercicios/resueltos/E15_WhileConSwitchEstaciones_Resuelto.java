@@ -19,10 +19,7 @@ public class E15_WhileConSwitchEstaciones_Resuelto {
         mes = 1;
         while (mes <= 12) {
             switch (mes) {
-                case 12, 1, 2 -> System.out.println("Mes " + mes + ": Invierno");
-                case 3, 4, 5 -> System.out.println("Mes " + mes + ": Primavera");
-                case 6, 7, 8 -> System.out.println("Mes " + mes + ": Verano");
-                case 9, 10, 11 -> System.out.println("Mes " + mes + ": Otono");
+                case 12, 1, 2 -> System.out.println("Mes " + mes + ": Invierno"), 3, 4, 5 -> System.out.println("Mes " + mes + ": Primavera"), 6, 7, 8 -> System.out.println("Mes " + mes + ": Verano"), 9, 10, 11 -> System.out.println("Mes " + mes + ": Otono");
                 default -> System.out.println("Mes invalido");
             }
             mes++;

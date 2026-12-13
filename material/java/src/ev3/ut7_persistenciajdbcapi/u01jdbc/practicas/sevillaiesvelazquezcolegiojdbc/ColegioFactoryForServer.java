@@ -24,10 +24,8 @@ public class ColegioFactoryForServer {
             throw new java.sql.SQLException("Driver MySQL no disponible", e);
         }
 
-        String host = ColegioConnection.getHost();
+        String host = ColegioConnection.getHost(), user = ColegioConnection.getUser(), password = ColegioConnection.getPassword();
         int port = ColegioConnection.getPort();
-        String user = ColegioConnection.getUser();
-        String password = ColegioConnection.getPassword();
 
         String url = "jdbc:mysql://" + host + ":" + port +
                 "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";

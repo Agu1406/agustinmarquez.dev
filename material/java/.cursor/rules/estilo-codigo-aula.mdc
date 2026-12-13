@@ -33,6 +33,7 @@ Scanner teclado = new Scanner(System.in);
 - Nombres **descriptivos** en camelCase (`edadAlumno`, `sumaTotal`, `indice`).
 - **Prohibido** usar `i`, `j`, `k` como contadores o índices. Usar `indice`, `contador`, `fila`, `columna`, `paso`, etc.
 - Declarar **todas** las variables locales al **inicio del método**, justo debajo de la firma. Nada «sobre la marcha» a mitad del cuerpo.
+- **Desde UT2** (`ut2_controlflujometodos` en adelante): en el **bloque inicial** de locales del método, **una línea por tipo** con todos los nombres de ese tipo (`int a, b, total, unidades;`, luego `double precio;`, etc.). Orden de líneas = primera aparición de cada tipo. UT1 (`ut1_fundamentosjava`) puede seguir una declaración por línea (didáctica). Campos de clase POO: una por línea.
 
 ## Salida por consola
 

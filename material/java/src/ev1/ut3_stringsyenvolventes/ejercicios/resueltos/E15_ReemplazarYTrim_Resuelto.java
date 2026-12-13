@@ -15,10 +15,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E15_ReemplazarYTrim_Resuelto {
     public static void main(String[] args) {
-        String texto = "   Programacion en Java   ";
-        String limpio;
-        String conMayusculaA;
-        String conPython;
+        String texto = "   Programacion en Java   ", limpio, conMayusculaA, conPython;
 
         limpio = texto.trim();
         conMayusculaA = limpio.replace('a', 'A');

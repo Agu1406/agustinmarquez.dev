@@ -24,8 +24,7 @@ public class E07_OverrideEqualsIdea_Resuelto {
         }
     }
     public static void main(String[] args) {
-        Persona a = new Persona("Ana");
-        Persona b = new Persona("Ana");
+        Persona a = new Persona("Ana"), b = new Persona("Ana");
         System.out.println(a.equals(b));
     }
 }

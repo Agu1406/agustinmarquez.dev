@@ -26,9 +26,7 @@ public class E32_IdAutoincremental_Resuelto {
     }
 
     public static void main(String[] args) {
-        Cliente cliente1 = new Cliente();
-        Cliente cliente2 = new Cliente();
-        Cliente cliente3 = new Cliente();
+        Cliente cliente1 = new Cliente(), cliente2 = new Cliente(), cliente3 = new Cliente();
 
         System.out.println("Cliente 1: id " + cliente1.id);
         System.out.println("Cliente 2: id " + cliente2.id);

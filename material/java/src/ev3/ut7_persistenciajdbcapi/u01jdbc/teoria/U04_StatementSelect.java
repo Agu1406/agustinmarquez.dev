@@ -42,12 +42,9 @@ public class U04_StatementSelect {
     }
 
     private static void listarTodos() {
-        String sql;
-        int id;
-        String titulo;
-        String autor;
+        String sql, titulo, autor;
+        int id, stock;
         double precio;
-        int stock;
 
         sql = "SELECT id, titulo, autor, precio, stock FROM libros ORDER BY id";
 

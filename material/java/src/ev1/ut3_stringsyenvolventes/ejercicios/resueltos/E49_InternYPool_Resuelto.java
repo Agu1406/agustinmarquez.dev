@@ -15,9 +15,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E49_InternYPool_Resuelto {
     public static void main(String[] args) {
-        String literal = "Java";
-        String conNew = new String("Java");
-        String internado;
+        String literal = "Java", conNew = new String("Java"), internado;
 
         System.out.println("literal == conNew: " + (literal == conNew));
         System.out.println("literal.equals(conNew): " + literal.equals(conNew));

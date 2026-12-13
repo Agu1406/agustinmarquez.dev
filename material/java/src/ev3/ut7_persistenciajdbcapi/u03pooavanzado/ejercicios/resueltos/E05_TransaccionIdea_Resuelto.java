@@ -15,11 +15,8 @@ package ev3.ut7_persistenciajdbcapi.u03pooavanzado.ejercicios.resueltos;
 public class E05_TransaccionIdea_Resuelto {
     static class Cuenta { int saldo; Cuenta(int s) { saldo = s; } }
     public static void main(String[] args) {
-        Cuenta origen;
-        Cuenta destino;
-        int importe;
-        int antesO;
-        int antesD;
+        Cuenta origen, destino;
+        int importe, antesO, antesD;
         boolean ok;
         origen = new Cuenta(50);
         destino = new Cuenta(10);

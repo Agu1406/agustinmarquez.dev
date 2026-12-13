@@ -26,10 +26,8 @@ public class E123_ArrayRotar_Resuelto {
      * @return Nuevo array rotado
      */
     public static int[] rotarDerecha(int[] array, int posiciones) {
-        int longitud = array.length;
-        int desplazamiento = posiciones % longitud;
+        int longitud = array.length, desplazamiento = posiciones % longitud, nuevaPosicion;
         int[] rotado = new int[longitud];
-        int nuevaPosicion;
         
         for (int indice = 0; indice < longitud; indice++) {
             nuevaPosicion = (indice + desplazamiento) % longitud;

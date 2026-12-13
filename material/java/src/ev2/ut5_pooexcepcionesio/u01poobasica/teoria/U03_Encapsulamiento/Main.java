@@ -18,9 +18,7 @@ package ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U03_Encapsulamiento;
  */
 public class Main {
     public static void main(String[] args) {
-        Cuenta cuenta1 = new Cuenta("Daniel", 123456.99);
-        Cuenta cuenta2 = new Cuenta("Agustin", 2000.56);
-        Cuenta cuenta3 = new Cuenta("Ejemplo", 0);
+        Cuenta cuenta1 = new Cuenta("Daniel", 123456.99), cuenta2 = new Cuenta("Agustin", 2000.56), cuenta3 = new Cuenta("Ejemplo", 0);
 
         /*
          * No se puede: cuenta1.titular = "...";  (private)

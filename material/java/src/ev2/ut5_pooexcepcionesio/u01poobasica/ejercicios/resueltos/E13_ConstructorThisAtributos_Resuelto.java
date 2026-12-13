@@ -19,8 +19,8 @@ public class E13_ConstructorThisAtributos_Resuelto {
 
     static class Alumno {
         String nombre;
-        int edad;
         String curso;
+        int edad;
 
         Alumno(String nombre, int edad, String curso) {
             this.nombre = nombre;

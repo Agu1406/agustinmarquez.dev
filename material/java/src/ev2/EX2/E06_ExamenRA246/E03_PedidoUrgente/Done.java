@@ -65,8 +65,7 @@ class PedidoResuelto {
     }
 
     ProductoLinea masCaro() {
-        int posicion;
-        int indiceMaximo;
+        int posicion, indiceMaximo;
 
         if (count == 0) {
             return null;

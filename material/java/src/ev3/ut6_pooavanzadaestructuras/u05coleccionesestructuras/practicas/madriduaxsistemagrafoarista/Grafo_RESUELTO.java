@@ -99,9 +99,8 @@ public class Grafo_RESUELTO {
         
         // 2. Copiar las aristas, cambiando el signo de las negativas
         for (int indice = 0; indice < numAristas; i++) {
-            Arista_RESUELTO arista = this.aristas[i];
+            Arista_RESUELTO arista = this.aristas[i], nuevaArista = new Arista_RESUELTO(arista.getV1(), arista.getV2(), nuevoPeso);
             int nuevoPeso = arista.getPeso() < 0 ? -arista.getPeso() : arista.getPeso();
-            Arista_RESUELTO nuevaArista = new Arista_RESUELTO(arista.getV1(), arista.getV2(), nuevoPeso);
             grafoLimpio.anadirArista(nuevaArista);
         }
         

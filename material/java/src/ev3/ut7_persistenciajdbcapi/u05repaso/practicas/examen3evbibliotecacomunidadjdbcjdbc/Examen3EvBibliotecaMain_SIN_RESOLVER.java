@@ -17,10 +17,8 @@ public class Examen3EvBibliotecaMain_SIN_RESOLVER {
         LibroDAO_SIN_RESOLVER libroDao = new LibroDAO_SIN_RESOLVER();
 
         // TODO 1: insertar 2 bibliotecas y 2 autores
-        Biblioteca bibliotecaUno = null;
-        Biblioteca bibliotecaDos = null;
-        Autor autorUno = null;
-        Autor autorDos = null;
+        Biblioteca bibliotecaUno = null, bibliotecaDos = null;
+        Autor autorUno = null, autorDos = null;
 
         // TODO 2: DNI duplicado (error 1062)
         // TODO 3: insertar libros; ISBN duplicado

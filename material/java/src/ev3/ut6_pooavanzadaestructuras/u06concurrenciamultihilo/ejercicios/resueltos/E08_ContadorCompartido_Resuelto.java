@@ -18,8 +18,7 @@ public class E08_ContadorCompartido_Resuelto {
 
     public static void main(String[] args) throws InterruptedException {
         Runnable sumar;
-        Thread t1;
-        Thread t2;
+        Thread t1, t2;
 
         sumar = () -> {
             int paso;

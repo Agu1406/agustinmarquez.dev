@@ -29,8 +29,7 @@ public class E07_IntercambiarGenerico_Resuelto {
         Scanner teclado = new Scanner(System.in);
         Integer[] numeros = {10, 20, 30, 40};
         String[] letras = {"A", "B", "C", "D"};
-        int posicionA;
-        int posicionB;
+        int posicionA, posicionB;
 
         System.out.print("Posicion A (0-3): ");
         posicionA = Integer.parseInt(teclado.nextLine());

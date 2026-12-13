@@ -99,9 +99,8 @@ public class Grafo_SIN_RESOLVER {
         
         // 2. Copiar las aristas, cambiando el signo de las negativas
         for (int indice = 0; indice < numAristas; i++) {
-            Arista_SIN_RESOLVER arista = this.aristas[i];
+            Arista_SIN_RESOLVER arista = this.aristas[i], nuevaArista = new Arista_SIN_RESOLVER(arista.getV1(), arista.getV2(), nuevoPeso);
             int nuevoPeso = arista.getPeso() < 0 ? -arista.getPeso() : arista.getPeso();
-            Arista_SIN_RESOLVER nuevaArista = new Arista_SIN_RESOLVER(arista.getV1(), arista.getV2(), nuevoPeso);
             grafoLimpio.anadirArista(nuevaArista);
         }
         

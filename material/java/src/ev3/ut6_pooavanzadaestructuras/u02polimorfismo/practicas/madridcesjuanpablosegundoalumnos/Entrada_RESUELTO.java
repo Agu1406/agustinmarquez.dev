@@ -6,8 +6,7 @@ public class Entrada_RESUELTO {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         Colegio_RESUELTO colegio = new Colegio_RESUELTO();
-        int opcion = 0;
-        int nextId = 1;
+        int opcion = 0, nextId = 1;
         do {
             System.out.println("1. Matricular alumno");
             System.out.println("2. Listar alumnos");
@@ -25,17 +24,14 @@ public class Entrada_RESUELTO {
                     System.out.println("Apellido");
                     String apellido = teclado.nextLine();
                     System.out.println("Telefono (enter si no tiene)");
-                    String telefonoRaw = teclado.nextLine();
-                    String telefono = telefonoRaw.isBlank() ? null : telefonoRaw;
+                    String telefonoRaw = teclado.nextLine(), telefono = telefonoRaw.isBlank() ? null : telefonoRaw;
                     System.out.println("Correo (enter si no tiene)");
-                    String correoRaw = teclado.nextLine();
-                    String correo = correoRaw.isBlank() ? null : correoRaw;
+                    String correoRaw = teclado.nextLine(), correo = correoRaw.isBlank() ? null : correoRaw;
                     colegio.matricular(new Alumno_RESUELTO(nextId, nombre, apellido, telefono, correo));
                     nextId++;
                     break;
                 }
-                case 2: colegio.listarAlumnos(); break;
-                case 3: colegio.listarMatriculados(); break;
+                case 2: colegio.listarAlumnos(); break, 3: colegio.listarMatriculados(); break;
                 case 4:
                     System.out.println("Id");
                     colegio.mostrarPorId(Integer.parseInt(teclado.nextLine()));
@@ -55,5 +51,6 @@ public class Entrada_RESUELTO {
                 case 7: System.out.println("Saliendo"); break;
                 default: System.out.println("Opcion no valida");
             }
-        } while (opcion != 7);    }
+        } while (opcion != 7);
+    }
 }

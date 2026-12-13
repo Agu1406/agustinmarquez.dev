@@ -58,8 +58,7 @@ public class U02_RepasoFicherosIO {
     private static void demoFicheroTexto(Scanner teclado) {
         File fichero = null;
         String linea;
-        int contador;
-        int lineasLeidas = 0;
+        int contador, lineasLeidas = 0;
 
         System.out.println("\nFichero de texto: escribir y leer");
         try {
@@ -93,8 +92,7 @@ public class U02_RepasoFicherosIO {
 
     private static void demoSerializacion() {
         File fichero = null;
-        Alumno original = new Alumno("Pablo", 19);
-        Alumno copia;
+        Alumno original = new Alumno("Pablo", 19), copia;
 
         System.out.println("\nObjetos: serializar y deserializar");
         try {

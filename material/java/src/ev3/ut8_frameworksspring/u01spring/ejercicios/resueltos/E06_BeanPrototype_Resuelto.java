@@ -42,9 +42,7 @@ public class E06_BeanPrototype_Resuelto {
 
     public static void main(String[] args) {
         ContenedorPrototype contenedor;
-        Ticket primero;
-        Ticket segundo;
-        Ticket tercero;
+        Ticket primero, segundo, tercero;
 
         contenedor = new ContenedorPrototype(Ticket::new);
         primero = contenedor.obtener();

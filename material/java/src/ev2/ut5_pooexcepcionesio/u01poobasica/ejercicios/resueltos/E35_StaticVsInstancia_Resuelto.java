@@ -27,8 +27,7 @@ public class E35_StaticVsInstancia_Resuelto {
     }
 
     public static void main(String[] args) {
-        Boton boton1 = new Boton();
-        Boton boton2 = new Boton();
+        Boton boton1 = new Boton(), boton2 = new Boton();
 
         boton1.pulsar();
         boton1.pulsar();

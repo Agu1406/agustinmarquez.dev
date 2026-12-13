@@ -23,9 +23,8 @@ public class E03_AsercionPrePost_Pendiente {
     }
 
     public static void main(String[] args) {
-        double precioOriginal = 80.0;
+        double precioOriginal = 80.0, precioFinal;
         int porcentajeDescuento = 25;
-        double precioFinal;
 
         precioFinal = aplicarDescuento(precioOriginal, porcentajeDescuento);
         System.out.println("Precio final = " + precioFinal);

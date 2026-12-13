@@ -26,8 +26,7 @@ public class Done {
                 st.execute("CREATE TABLE cuenta (id INT PRIMARY KEY, titular VARCHAR(40) NOT NULL, saldo DECIMAL(10,2) NOT NULL)");
                 st.execute("CREATE TABLE movimiento (id INT AUTO_INCREMENT PRIMARY KEY, origen INT NOT NULL, destino INT NOT NULL, importe DECIMAL(10,2) NOT NULL)");
             }
-            int cantidad = teclado.nextInt();
-            int indice = 0;
+            int cantidad = teclado.nextInt(), indice = 0;
             try (PreparedStatement ins = con.prepareStatement("INSERT INTO cuenta(id, titular, saldo) VALUES (?,?,?)")) {
                 while (indice < cantidad) {
                     ins.setInt(1, teclado.nextInt());
@@ -42,8 +41,7 @@ public class Done {
             String linea = teclado.nextLine();
             while (!linea.equals("FIN")) {
                 String[] partes = linea.split(" ");
-                int origen = Integer.parseInt(partes[0]);
-                int destino = Integer.parseInt(partes[1]);
+                int origen = Integer.parseInt(partes[0]), destino = Integer.parseInt(partes[1]);
                 double importe = Double.parseDouble(partes[2]);
                 try {
                     int filasOrigen;

@@ -17,9 +17,7 @@ package ev1.ut2_controlflujometodos.u06depuracionaserciones.ejercicios.resueltos
  */
 public class E08_TrazaFactorial_Resuelto {
     public static void main(String[] args) {
-        int numero = 5;
-        int acumulado = 1;
-        int contador;
+        int numero = 5, acumulado = 1, contador;
 
         for (contador = 1; contador <= numero; contador++) {
             acumulado *= contador;

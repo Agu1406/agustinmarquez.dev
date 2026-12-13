@@ -16,10 +16,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E41_HipotenusaYArea_Resuelto {
     public static void main(String[] args) {
-        double c1 = 3;
-        double c2 = 4;
-        double hipotenusa;
-        double area;
+        double c1 = 3, c2 = 4, hipotenusa, area;
 
         hipotenusa = Math.sqrt(c1 * c1 + c2 * c2);
         area = c1 * c2 / 2.0;

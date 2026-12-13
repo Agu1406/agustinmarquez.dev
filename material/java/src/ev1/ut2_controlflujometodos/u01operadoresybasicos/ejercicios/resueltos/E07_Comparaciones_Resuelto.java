@@ -16,8 +16,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E07_Comparaciones_Resuelto {
     public static void main(String[] args) {
-        int a = 12;
-        int b = 20;
+        int a = 12, b = 20;
 
         System.out.println("a == b -> " + (a == b));
         System.out.println("a != b -> " + (a != b));

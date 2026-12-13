@@ -25,11 +25,7 @@ public class NominasApp_SIN_RESOLVER {
             mostrarMenu();
             opcion = leerEntero("Elige una opcion: ");
             switch (opcion) {
-                case 1 -> altaEmpleado();
-                case 2 -> bajaEmpleado();
-                case 3 -> listarSueldos();
-                case 4 -> mostrarIndemnizaciones();
-                case 0 -> System.out.println("Saliendo de la aplicacion de nominas...");
+                case 1 -> altaEmpleado(), 2 -> bajaEmpleado(), 3 -> listarSueldos(), 4 -> mostrarIndemnizaciones(), 0 -> System.out.println("Saliendo de la aplicacion de nominas...");
                 default -> System.out.println("Opcion no valida.");
             }
         } while (opcion != 0);

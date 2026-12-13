@@ -19,13 +19,7 @@ public class E31_DiaDeLaSemanaExpresion_Resuelto {
 
         dia = 3;
         nombre = switch (dia) {
-            case 1 -> "Lunes";
-            case 2 -> "Martes";
-            case 3 -> "Miercoles";
-            case 4 -> "Jueves";
-            case 5 -> "Viernes";
-            case 6 -> "Sabado";
-            case 7 -> "Domingo";
+            case 1 -> "Lunes", 2 -> "Martes", 3 -> "Miercoles", 4 -> "Jueves", 5 -> "Viernes", 6 -> "Sabado", 7 -> "Domingo";
             default -> "Valor invalido";
         };
         System.out.println(nombre);

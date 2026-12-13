@@ -83,8 +83,7 @@ public class U02_RepasoMapasSetsYRegex {
         HashSet<Integer> conjunto = new HashSet<>();
         TreeSet<Integer> ordenado;
         int[] datos = {5, 3, 5, 1, 3, 9};
-        int indice;
-        int repetidos = 0;
+        int indice, repetidos = 0;
 
         System.out.println("\nSet: sin duplicados");
         for (indice = 0; indice < datos.length; indice++) {

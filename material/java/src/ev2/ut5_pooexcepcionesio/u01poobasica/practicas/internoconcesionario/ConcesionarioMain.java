@@ -20,9 +20,7 @@ public class ConcesionarioMain {
         Concesionario concesionarioDaniel = new Concesionario("Cochazos Daniel");
 
         System.out.println("\n¡Creando vehiculos de prueba!");
-        Coche coche1 = new Coche("ABC123", "Ford", "Fiesta", 15000);
-        Coche coche2 = new Coche("DFG579", "Seat", "Ibiza", 12000);
-        Coche coche3 = new Coche("THJ532", "Peugeot", "206", 10000);
+        Coche coche1 = new Coche("ABC123", "Ford", "Fiesta", 15000), coche2 = new Coche("DFG579", "Seat", "Ibiza", 12000), coche3 = new Coche("THJ532", "Peugeot", "206", 10000);
 
         System.out.println("\n¡Dando de alta vehiculos!");
         concesionarioDaniel.agregarCoche(coche1);

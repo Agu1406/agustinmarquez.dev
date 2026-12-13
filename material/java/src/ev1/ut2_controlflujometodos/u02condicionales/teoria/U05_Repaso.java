@@ -17,31 +17,10 @@ package ev1.ut2_controlflujometodos.u02condicionales.teoria;
 public class U05_Repaso {
 
     public static void main(String[] args) {
-        double peso;
-        double altura;
-        double imc;
-        String categoria;
-        int mes;
-        int anio;
-        boolean bisiesto;
-        int dias;
-        int opcion;
-        int x;
-        boolean activo;
-        double suma;
-        String usuario;
-        String escrito;
-        int z;
-        int temperatura;
-        String aviso;
-        int edad;
-        String acceso;
-        double media;
-        int asistencia;
-        boolean promociona;
-        int gramos;
-        boolean urgente;
-        double tarifa;
+        double peso, altura, imc, suma, media, tarifa;
+        String categoria, usuario, escrito, aviso, acceso;
+        int mes, anio, dias, opcion, x, z, temperatura, edad, asistencia, gramos;
+        boolean bisiesto, activo, promociona, urgente;
 
         /*
         PRIMERA PARTE - Varias franjas con else if.

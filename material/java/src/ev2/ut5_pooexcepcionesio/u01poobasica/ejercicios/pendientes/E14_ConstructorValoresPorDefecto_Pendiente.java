@@ -16,9 +16,9 @@ public class E14_ConstructorValoresPorDefecto_Pendiente {
     static class Jugador {
         String nombre;
         int edad;
+        int nivel;
         boolean online;
         double saldo;
-        int nivel;
 
         Jugador(String nombre, int edad) {
             // TODO: guardar nombre y edad; online false, saldo 0.0 y nivel 1.

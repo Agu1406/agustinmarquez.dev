@@ -15,8 +15,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E06_LiteralesPool_Resuelto {
     public static void main(String[] args) {
-        String literalA = "Ana";
-        String literalB = "Ana";
+        String literalA = "Ana", literalB = "Ana";
 
         // Los literales iguales comparten objeto en el pool de Strings
         System.out.println("literalA == literalB: " + (literalA == literalB));

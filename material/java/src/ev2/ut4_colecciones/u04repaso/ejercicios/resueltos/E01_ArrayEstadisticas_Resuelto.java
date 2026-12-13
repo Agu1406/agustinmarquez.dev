@@ -20,10 +20,7 @@ public class E01_ArrayEstadisticas_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         int[] numeros = new int[5];
-        int indice;
-        int suma = 0;
-        int maximo;
-        int minimo;
+        int indice, suma = 0, maximo, minimo;
         double media;
 
         for (indice = 0; indice < numeros.length; indice++) {

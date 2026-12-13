@@ -19,9 +19,7 @@ public class BicicletaCarretera_SIN_RESOLVER extends Bicicleta_SIN_RESOLVER {
     public double reparar() {
         setVelocidades(getVelocidades() + 1);
         setPulgadas(getPulgadas() + 2);
-        int minimo = 50;
-        int maximo = 100;
-        int coste = (int) (Math.random() * (maximo - minimo + 1)) + minimo;
+        int minimo = 50, maximo = 100, coste = (int) (Math.random() * (maximo - minimo + 1)) + minimo;
         return coste;
     }
 

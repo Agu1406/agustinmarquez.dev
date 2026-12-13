@@ -12,8 +12,7 @@ package ev2.ut4_colecciones.u01arrays.practicas.madridiescalderonbarcaarraysejer
  */
 public class Ejercicio8_Arrays_MultiplicarPorPotencia10_RESUELTO {
     public static void main(String[] args) {
-        int[] array = {2, 3, 4, 7, 8};
-        int[] resultado = new int[array.length];
+        int[] array = {2, 3, 4, 7, 8}, resultado = new int[array.length];
         
         // Bucle que recorre el array para multiplicar cada elemento por una potencia de 10
         for (int indice = 0; indice < array.length; indice++) {

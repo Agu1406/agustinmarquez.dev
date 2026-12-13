@@ -14,9 +14,7 @@ package ev2.EX2.E05_ExamenRA246.E03_CodigoProducto;
 public class Main {
 
     public static void main(String[] args) {
-        Codigo primero;
-        Codigo segundo;
-        Codigo tercero;
+        Codigo primero, segundo, tercero;
         boolean iguales;
         String verdict;
 

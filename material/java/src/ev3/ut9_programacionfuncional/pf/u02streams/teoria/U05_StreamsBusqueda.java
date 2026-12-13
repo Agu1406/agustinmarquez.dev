@@ -37,9 +37,7 @@ public class U05_StreamsBusqueda {
         Random generador;
         List<Integer> muestra;
         Optional<Integer> primero;
-        boolean alguno;
-        boolean todosNegativos;
-        boolean ningunoNegativo;
+        boolean alguno, todosNegativos, ningunoNegativo;
 
         generador = new Random(0);
         muestra = Stream.generate(() -> generador.nextInt(10))

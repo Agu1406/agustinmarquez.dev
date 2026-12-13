@@ -15,18 +15,10 @@ import java.util.Scanner;
 public class Done {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int cantidad = teclado.nextInt();
-        String[] palabras;
-        String[] distintas;
-        String[] ordenadas;
-        int indice;
-        int indiceComparacion;
-        int veces;
-        int maxVeces;
+        int cantidad = teclado.nextInt(), indice, indiceComparacion, veces, maxVeces, numDistintas, indiceDistinta;
+        String[] palabras, distintas, ordenadas;
         String masFrecuente;
-        int numDistintas;
         boolean yaVista;
-        int indiceDistinta;
 
         if (cantidad == 0) {
             System.out.println("Sin palabras");

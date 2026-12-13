@@ -40,9 +40,7 @@ public class Done {
     }
 
     public static void check(String text, String expected) {
-        String result;
-        String verdict;
-        String shown;
+        String result, verdict, shown;
 
         result = cleanLetters(text);
         verdict = expected.equals(result) ? "OK" : "ERRO";

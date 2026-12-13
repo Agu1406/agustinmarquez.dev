@@ -25,8 +25,7 @@ public class Main {
 
     public static void check(String text, int expected) {
         int result;
-        String verdict;
-        String shown;
+        String verdict, shown;
 
         result = countVowels(text);
         verdict = result == expected ? "OK" : "ERRO";

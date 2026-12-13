@@ -16,8 +16,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E34_AndOrXor_Resuelto {
     public static void main(String[] args) {
-        int a = 45;
-        int b = 12;
+        int a = 45, b = 12;
 
         System.out.println(a & b);
         System.out.println(a | b);

@@ -20,9 +20,7 @@ public class E07_MapaAgendaTelefonos_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         HashMap<String, String> agenda = new HashMap<>();
-        String nombre;
-        String telefono;
-        String buscado;
+        String nombre, telefono, buscado;
         int contador;
 
         for (contador = 1; contador <= 3; contador++) {

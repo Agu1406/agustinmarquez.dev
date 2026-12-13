@@ -33,8 +33,7 @@ public class E03_RunnableTablas_Resuelto {
     }
 
     public static void main(String[] args) throws InterruptedException {
-        Thread hiloDos;
-        Thread hiloCinco;
+        Thread hiloDos, hiloCinco;
 
         hiloDos = new Thread(new TablaMultiplicar(2), "Tabla-2");
         hiloCinco = new Thread(new TablaMultiplicar(5), "Tabla-5");

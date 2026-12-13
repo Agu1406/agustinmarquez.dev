@@ -15,11 +15,7 @@ package ev3.ut7_persistenciajdbcapi.u05repaso.ejercicios.resueltos;
 public class E08_Transaccion_Resuelto {
 
     public static void main(String[] args) {
-        int cuentaA;
-        int cuentaB;
-        int antesA;
-        int antesB;
-        int movimiento;
+        int cuentaA, cuentaB, antesA, antesB, movimiento;
         cuentaA = 100;
         cuentaB = 0;
         movimiento = 40;

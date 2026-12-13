@@ -13,9 +13,7 @@ package ev1.ut2_controlflujometodos.u06depuracionaserciones.ejercicios.pendiente
  */
 public class E08_TrazaFactorial_Pendiente {
     public static void main(String[] args) {
-        int numero = 5;
-        int acumulado = 0;
-        int contador;
+        int numero = 5, acumulado = 0, contador;
 
         for (contador = 1; contador <= numero; contador++) {
             acumulado *= contador;

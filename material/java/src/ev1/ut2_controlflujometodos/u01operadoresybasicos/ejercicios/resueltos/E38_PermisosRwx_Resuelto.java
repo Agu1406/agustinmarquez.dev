@@ -23,9 +23,7 @@ public class E38_PermisosRwx_Resuelto {
     public static void main(String[] args) {
         int permisos;
 
-        permisos = PERMISO_LEER | PERMISO_ESCRIBIR;
-        permisos |= PERMISO_EJECUTAR;
-        permisos &= ~PERMISO_ESCRIBIR;
+        permisos = PERMISO_LEER | PERMISO_ESCRIBIR, |= PERMISO_EJECUTAR, &= ~PERMISO_ESCRIBIR;
         System.out.println(permisos);
         System.out.println((permisos & PERMISO_ESCRIBIR) != 0);
     }

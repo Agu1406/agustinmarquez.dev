@@ -43,8 +43,7 @@ public class E50_ConcesionarioRepasoOps_Resuelto {
                     stock.add(new Coche("Seat", 12000));
                     stock.add(new Coche("Toyota", 22000));
                     stock.add(new Coche("Renault", 11000));
-                    double suma;
-                    double maximo;
+                    double suma, maximo;
                     int posicion;
                     suma = 0;
                     maximo = stock.get(0).getPrecio();

@@ -14,8 +14,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E03_MultiplicarNumeros_Resuelto {
     public static void main(String[] args) {
-        int a = 6;
-        int b = 4;
+        int a = 6, b = 4;
 
         System.out.println(a * b);
     }

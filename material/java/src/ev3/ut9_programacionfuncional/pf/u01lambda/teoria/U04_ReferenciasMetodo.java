@@ -63,8 +63,7 @@ public class U04_ReferenciasMetodo {
         System.out.println("TIPO 1: metodo estatico (Integer::parseInt)");
 
         // Tradicional: se llama al metodo estatico parseInt y se usa el Integer resultante.
-        numeroTradicional = Integer.parseInt(numeroTexto);
-        numeroTradicional += 1406;
+        numeroTradicional = Integer.parseInt(numeroTexto), += 1406;
         System.out.println("Tradicional (parseInt + suma): " + numeroTradicional);
 
         // Tradicional con metodo propio: mismo parseInt, pero con nombre reutilizable.

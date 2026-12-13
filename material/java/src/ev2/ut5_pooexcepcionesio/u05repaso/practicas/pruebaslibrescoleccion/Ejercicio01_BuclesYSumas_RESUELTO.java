@@ -9,8 +9,7 @@ public class Ejercicio01_BuclesYSumas_RESUELTO {
     }
 
     public static int sumaCeroANueve() {
-        int x = 0;
-        int suma = 0;
+        int x = 0, suma = 0;
         while (x < 10) {
             suma += x;
             x++;
@@ -19,9 +18,7 @@ public class Ejercicio01_BuclesYSumas_RESUELTO {
     }
 
     public static int suma100PrimerosImpares() {
-        int suma = 0;
-        int y = 1;
-        int contador = 0;
+        int suma = 0, y = 1, contador = 0;
         while (contador < 100) {
             if (y % 2 != 0) {
                 suma += y;

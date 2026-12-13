@@ -27,10 +27,7 @@ public class E138_ArrayBidimensionalEspiral_Resuelto {
      * @param matriz Matriz a recorrer
      */
     public static void recorrerEnEspiral(int[][] matriz) {
-        int filaArriba = 0;
-        int filaAbajo = matriz.length - 1;
-        int columnaIzquierda = 0;
-        int columnaDerecha = matriz[0].length - 1;
+        int filaArriba = 0, filaAbajo = matriz.length - 1, columnaIzquierda = 0, columnaDerecha = matriz[0].length - 1;
         
         while (filaArriba <= filaAbajo && columnaIzquierda <= columnaDerecha) {
             for (int columna = columnaIzquierda; columna <= columnaDerecha; columna++) {

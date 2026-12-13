@@ -27,9 +27,7 @@ public class E20_VariosObjetosConConstructor_Resuelto {
     }
 
     public static void main(String[] args) {
-        Pelicula pelicula1 = new Pelicula("Matrix", 120);
-        Pelicula pelicula2 = new Pelicula("Up", 95);
-        Pelicula pelicula3 = new Pelicula("Interstellar", 150);
+        Pelicula pelicula1 = new Pelicula("Matrix", 120), pelicula2 = new Pelicula("Up", 95), pelicula3 = new Pelicula("Interstellar", 150);
         int total = pelicula1.duracion + pelicula2.duracion + pelicula3.duracion;
 
         System.out.println("Duracion total: " + total + " minutos");

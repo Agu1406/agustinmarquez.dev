@@ -31,8 +31,7 @@ public class U03_Normalizacion {
     public static void main(String[] args) {
         String[][] matriculas;
         Map<String, String> profesorPorCurso;
-        int fila;
-        int repeticiones;
+        int fila, repeticiones;
 
         matriculas = new String[][] {
                 {"Ana", "DAM", "Sr. Lopez"},

@@ -41,12 +41,9 @@ package ev3.ut7_persistenciajdbcapi.u01jdbc.teoria;
 public class U01_EntornoXampp {
 
     public static void main(String[] args) {
-        String host;
-        int puerto;
-        String baseDatos;
-        String url;
+        String host, baseDatos, url;
+        int puerto, paso;
         String[] pasos;
-        int paso;
 
         host = "localhost";
         puerto = 3306;

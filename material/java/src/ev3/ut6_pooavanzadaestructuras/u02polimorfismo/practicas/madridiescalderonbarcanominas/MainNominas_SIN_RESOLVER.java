@@ -38,10 +38,7 @@ public class MainNominas_SIN_RESOLVER {
             mostrarMenu();
             int opcion = leerOpcion();
             switch (opcion) {
-                case 1 -> altaEmpleado();
-                case 2 -> bajaEmpleado();
-                case 3 -> calcularSueldos();
-                case 4 -> calcularIndemnizaciones();
+                case 1 -> altaEmpleado(), 2 -> bajaEmpleado(), 3 -> calcularSueldos(), 4 -> calcularIndemnizaciones();
                 default -> System.out.println("Opcion no valida.");
             }
         }

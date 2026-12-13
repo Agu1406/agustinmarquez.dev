@@ -140,9 +140,7 @@ public class BarcodesAndCalendar {
      */
     public static int daysInMonth(int month, int year) {
         return switch (month) {
-            case 1, 3, 5, 7, 8, 10, 12 -> 31;
-            case 4, 6, 9, 11 -> 30;
-            case 2 -> isLeapYear(year) ? 29 : 28;
+            case 1, 3, 5, 7, 8, 10, 12 -> 31, 4, 6, 9, 11 -> 30, 2 -> isLeapYear(year) ? 29 : 28;
             default -> -1;
         };
     }
@@ -221,8 +219,7 @@ public class BarcodesAndCalendar {
         // Coma decimal en cualquier ordenador (U2A3)
         Locale.setDefault(Locale.of("gl", "ES"));
         Scanner teclado = new Scanner(System.in);
-        int checked = 0;
-        int valid = 0;
+        int checked = 0, valid = 0;
         long code = readCode(teclado);
         while (code != 0) {
             checked++;

@@ -20,11 +20,8 @@ import java.util.Scanner;
 public class E05_TryCatchDivision_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        String textoDividendo;
-        String textoDivisor;
-        int dividendo;
-        int divisor;
-        int cociente;
+        String textoDividendo, textoDivisor;
+        int dividendo, divisor, cociente;
 
         System.out.print("Dividendo: ");
         textoDividendo = teclado.nextLine();

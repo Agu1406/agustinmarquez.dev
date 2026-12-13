@@ -19,9 +19,9 @@ public class E14_ConstructorValoresPorDefecto_Resuelto {
     static class Jugador {
         String nombre;
         int edad;
+        int nivel;
         boolean online;
         double saldo;
-        int nivel;
 
         Jugador(String nombre, int edad) {
             this.nombre = nombre;

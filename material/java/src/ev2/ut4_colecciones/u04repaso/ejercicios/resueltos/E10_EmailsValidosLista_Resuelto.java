@@ -24,8 +24,7 @@ public class E10_EmailsValidosLista_Resuelto {
         Pattern patron = Pattern.compile("[\\w.]+@\\w+(\\.\\w+)+");
         ArrayList<String> validos = new ArrayList<>();
         String email;
-        int descartados = 0;
-        int contador;
+        int descartados = 0, contador;
 
         for (contador = 1; contador <= 3; contador++) {
             System.out.print("Email " + contador + ": ");

@@ -16,9 +16,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E12_IntercambiarValores_Resuelto {
     public static void main(String[] args) {
-        int a = 7;
-        int b = 3;
-        int auxiliar;
+        int a = 7, b = 3, auxiliar;
 
         System.out.println(a + " " + b);
         auxiliar = a;

@@ -15,8 +15,7 @@ public class E08_ForConIfVocales_Resuelto {
 
     public static void main(String[] args) {
         String texto;
-        int vocales;
-        int posicion;
+        int vocales, posicion;
         char letra;
 
         texto = "programacion";

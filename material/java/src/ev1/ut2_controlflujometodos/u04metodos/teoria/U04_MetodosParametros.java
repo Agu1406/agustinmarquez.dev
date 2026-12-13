@@ -31,8 +31,7 @@ package ev1.ut2_controlflujometodos.u04metodos.teoria;
 public class U04_MetodosParametros {
 
     public static double calcularMedia(double notaUno, double notaDos, double notaTres) {
-        double suma;
-        double media;
+        double suma, media;
         suma = notaUno + notaDos + notaTres;
         media = suma / 3.0;
         return media;

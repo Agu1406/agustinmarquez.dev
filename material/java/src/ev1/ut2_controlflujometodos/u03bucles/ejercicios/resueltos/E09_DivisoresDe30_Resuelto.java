@@ -15,8 +15,7 @@ package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 
 public class E09_DivisoresDe30_Resuelto {
     public static void main(String[] args) {
-        int limite = 30;
-        int numero = 1;
+        int limite = 30, numero = 1;
         while (numero <= limite) {
             if (limite % numero == 0) {
                 System.out.println(numero);

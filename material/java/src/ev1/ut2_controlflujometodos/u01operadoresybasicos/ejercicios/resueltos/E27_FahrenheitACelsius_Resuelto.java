@@ -17,9 +17,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E27_FahrenheitACelsius_Resuelto {
     public static void main(String[] args) {
-        int fahrenheit = 98;
-        int celsius;
-        int malCelsius;
+        int fahrenheit = 98, celsius, malCelsius;
 
         celsius = (fahrenheit - 32) * 5 / 9;
         malCelsius = fahrenheit - 32 * 5 / 9;

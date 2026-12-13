@@ -14,8 +14,7 @@ package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
 public class E103_Buscar3_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 2, 4, 4, 6 };
-        int buscado = 4;
-        int veces = 0;
+        int buscado = 4, veces = 0;
         for (int valor : datos) {
             if (valor == buscado) veces++;
         }

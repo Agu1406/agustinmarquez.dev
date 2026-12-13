@@ -21,8 +21,7 @@ public class E02_ObjetosPersona_Resuelto {
     }
 
     public static void main(String[] args) {
-        Persona persona1 = new Persona();
-        Persona persona2 = new Persona();
+        Persona persona1 = new Persona(), persona2 = new Persona();
 
         persona1.nombre = "Ana";
         persona1.edad = 20;

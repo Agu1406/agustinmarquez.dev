@@ -17,11 +17,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
 public class E17_ContarCaracteres_Resuelto {
     public static void main(String[] args) {
         String texto = "Programacion en Java";
-        int caracteresConEspacios;
-        int caracteresSinEspacios;
-        int cantidadEspacios = 0;
-        int contador = 0;
-        int posicion;
+        int caracteresConEspacios, caracteresSinEspacios, cantidadEspacios = 0, contador = 0, posicion;
 
         caracteresConEspacios = texto.length();
         caracteresSinEspacios = texto.replace(" ", "").length();

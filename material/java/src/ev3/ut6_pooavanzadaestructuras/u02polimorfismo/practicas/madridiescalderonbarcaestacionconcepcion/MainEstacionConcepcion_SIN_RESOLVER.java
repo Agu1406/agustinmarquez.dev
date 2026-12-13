@@ -36,10 +36,7 @@ public class MainEstacionConcepcion_SIN_RESOLVER {
             opcion = leerEntero("Opcion: ");
             System.out.println();
             switch (opcion) {
-                case 1 -> registrarPasajero();
-                case 2 -> simularLlegadaTren();
-                case 3 -> ESTACION.mostrarEstado();
-                case 4 -> System.out.println("Fin de la simulacion.");
+                case 1 -> registrarPasajero(), 2 -> simularLlegadaTren(), 3 -> ESTACION.mostrarEstado(), 4 -> System.out.println("Fin de la simulacion.");
                 default -> System.out.println("Opcion no valida.");
             }
         } while (opcion != 4);

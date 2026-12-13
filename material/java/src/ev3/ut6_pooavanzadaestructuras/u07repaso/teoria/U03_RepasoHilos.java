@@ -31,8 +31,7 @@ public class U03_RepasoHilos {
     public static void main(String[] args) throws InterruptedException {
         Cuenta cuenta;
         Runnable tarea;
-        Thread hiloUno;
-        Thread hiloDos;
+        Thread hiloUno, hiloDos;
 
         cuenta = new Cuenta();
         tarea = () -> {

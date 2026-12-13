@@ -19,8 +19,7 @@ package ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U07_Objetos;
  */
 public class Main {
     public static void main(String[] args) {
-        Persona ana = new Persona();
-        Persona luis = new Persona();
+        Persona ana = new Persona(), luis = new Persona();
 
         ana.nombre = "Ana";
         ana.edad = 20;

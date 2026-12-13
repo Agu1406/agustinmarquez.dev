@@ -24,9 +24,7 @@ public class E33_MediaDeTresNotas_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        double notaUno;
-        double notaDos;
-        double notaTres;
+        double notaUno, notaDos, notaTres;
         System.out.print("Nota 1: ");
         notaUno = teclado.nextDouble();
         System.out.print("Nota 2: ");

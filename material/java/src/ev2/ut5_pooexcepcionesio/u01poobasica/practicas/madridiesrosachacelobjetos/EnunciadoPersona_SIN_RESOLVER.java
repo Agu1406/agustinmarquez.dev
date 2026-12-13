@@ -28,9 +28,7 @@ package ev2.ut5_pooexcepcionesio.u01poobasica.practicas.madridiesrosachacelobjet
 public class EnunciadoPersona_SIN_RESOLVER {
 
     public static void main(String[] args) {
-        Persona pepe;
-        Persona ana;
-        Persona auxiliar;
+        Persona pepe, ana, auxiliar;
 
         // TODO: crear pepe, saludar, despedir, mostrar atributos, cambiar datos
         // TODO: crear ana y hacer saludar a pepe y ana

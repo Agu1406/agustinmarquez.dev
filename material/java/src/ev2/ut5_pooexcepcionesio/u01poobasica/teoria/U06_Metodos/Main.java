@@ -16,8 +16,7 @@ package ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U06_Metodos;
  */
 public class Main {
     public static void main(String[] args) {
-        Rectangulo figura1 = new Rectangulo(10, 10);
-        Rectangulo figura2 = new Rectangulo(15, 20);
+        Rectangulo figura1 = new Rectangulo(10, 10), figura2 = new Rectangulo(15, 20);
 
         System.out.println("Area figura 1 --> " + figura1.calcularArea());
         System.out.println("Area figura 2 --> " + figura2.calcularArea());

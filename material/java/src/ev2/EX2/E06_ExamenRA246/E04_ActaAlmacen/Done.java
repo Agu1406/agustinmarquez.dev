@@ -18,9 +18,7 @@ public class Done {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int cantidad;
-        int posicion;
-        int indiceMaximo;
+        int cantidad, posicion, indiceMaximo;
         String nombre;
         double precio;
         ProductoActa[] lista;

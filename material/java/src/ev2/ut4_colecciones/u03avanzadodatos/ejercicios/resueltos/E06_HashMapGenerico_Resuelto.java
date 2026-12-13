@@ -22,8 +22,7 @@ public class E06_HashMapGenerico_Resuelto {
         Scanner teclado = new Scanner(System.in);
         HashMap<String, Integer> stock = new HashMap<>();
         String producto;
-        int unidades;
-        int contador;
+        int unidades, contador;
 
         for (contador = 1; contador <= 3; contador++) {
             System.out.print("Producto " + contador + ": ");

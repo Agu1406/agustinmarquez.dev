@@ -41,17 +41,8 @@ public class U04_OperadoresBitABit {
     private static final int PERMISO_EJECUTAR = 1 << 2;
 
     public static void main(String[] args) {
-        int numero;
-        int otro;
-        int izq;
-        int der;
-        int x;
-        int v;
-        int w;
-        int permisos;
+        int numero, otro, izq, der, x, v, w, permisos, bit, valorBits;
         String bits;
-        int bit;
-        int valorBits;
 
         /*
         PRIMERA PARTE - Ocho bits, el mas significativo a la izquierda.
@@ -204,8 +195,7 @@ public class U04_OperadoresBitABit {
         System.out.println("puede leer?     " + ((permisos & PERMISO_LEER) != 0 ? "si" : "no"));
         System.out.println("puede ejecutar? " + ((permisos & PERMISO_EJECUTAR) != 0 ? "si" : "no"));
 
-        permisos |= PERMISO_EJECUTAR;
-        permisos &= ~PERMISO_ESCRIBIR;
+        permisos |= PERMISO_EJECUTAR, &= ~PERMISO_ESCRIBIR;
         System.out.println("tras cambios: leer=" + ((permisos & PERMISO_LEER) != 0 ? "si" : "no")
                 + " escribir=" + ((permisos & PERMISO_ESCRIBIR) != 0 ? "si" : "no")
                 + " ejecutar=" + ((permisos & PERMISO_EJECUTAR) != 0 ? "si" : "no"));

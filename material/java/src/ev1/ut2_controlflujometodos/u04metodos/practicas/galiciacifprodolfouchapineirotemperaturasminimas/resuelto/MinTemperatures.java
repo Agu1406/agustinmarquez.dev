@@ -51,8 +51,7 @@ public class MinTemperatures {
         if (temps.length == 0) {
             return 0;
         }
-        int min = temps[0];
-        int day = 1;
+        int min = temps[0], day = 1;
         for (int posicion = 1; posicion < temps.length; posicion++) {
             if (temps[posicion] < min) {
                 min = temps[posicion];
@@ -100,8 +99,7 @@ public class MinTemperatures {
      * @return longitud de la racha mas larga de temperaturas &lt; 0
      */
     public static int longestFrostSpell(int[] temps) {
-        int longest = 0;
-        int current = 0;
+        int longest = 0, current = 0;
         for (int posicion = 0; posicion < temps.length; posicion++) {
             if (temps[posicion] < 0) {
                 current++;
@@ -284,17 +282,16 @@ public class MinTemperatures {
 
         // --- 7_d: lectura, calibrado y resumen ---
         Scanner teclado = new Scanner(System.in);
-        int days;
+        int days, offset, posicion;
         int[] temps;
-        int offset;
-        int posicion;
 
         days = readInt(teclado, "Dias: ", 1, 31);
         temps = new int[days];
         for (posicion = 0; posicion < days; posicion++) {
             temps[posicion] = readInt(teclado, "Dia " + (posicion + 1) + ": ", -50, 50);
         }
-        offset = readInt(teclado, "Desvio del sensor: ", -5, 5);        calibrate(temps, offset);
+        offset = readInt(teclado, "Desvio del sensor: ", -5, 5);
+        calibrate(temps, offset);
         printSummary(temps);
     }
 }

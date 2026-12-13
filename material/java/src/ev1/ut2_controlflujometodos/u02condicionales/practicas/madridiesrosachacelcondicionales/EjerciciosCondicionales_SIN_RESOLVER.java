@@ -32,10 +32,7 @@ import java.util.Scanner;
 public class EjerciciosCondicionales_SIN_RESOLVER {
 
     public static void ecuacionSegundoGrado(Scanner teclado) {
-        double coeficienteA;
-        double coeficienteB;
-        double coeficienteC;
-        double determinante;
+        double coeficienteA, coeficienteB, coeficienteC, determinante;
         // TODO: pedir a, b, c; calcular determinante b*b - 4*a*c
         // TODO: si determinante >= 0 mostrar x1 y x2 con (-b +/- sqrt(determinante)) / (2*a)
         // TODO: si no, indicar que no hay soluciones reales
@@ -47,8 +44,7 @@ public class EjerciciosCondicionales_SIN_RESOLVER {
     }
 
     public static void compararDosNumeros(Scanner teclado) {
-        int primero;
-        int segundo;
+        int primero, segundo;
         // TODO: pedir dos enteros; decir si son iguales, cual es mayor y mostrarlos ordenados
     }
 
@@ -70,10 +66,7 @@ public class EjerciciosCondicionales_SIN_RESOLVER {
         opcion = teclado.nextInt();
 
         switch (opcion) {
-            case 1 -> ecuacionSegundoGrado(teclado);
-            case 2 -> areaYLongitudCirculo(teclado);
-            case 3 -> compararDosNumeros(teclado);
-            case 4 -> notaATexto(teclado);
+            case 1 -> ecuacionSegundoGrado(teclado), 2 -> areaYLongitudCirculo(teclado), 3 -> compararDosNumeros(teclado), 4 -> notaATexto(teclado);
             default -> System.out.println("Opcion no implementada aun.");
         }
     }

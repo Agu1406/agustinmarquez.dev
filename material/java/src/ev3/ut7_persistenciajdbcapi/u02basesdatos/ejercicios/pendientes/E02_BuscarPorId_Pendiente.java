@@ -18,8 +18,8 @@ public class E02_BuscarPorId_Pendiente {
 
     static class Alumno {
         int id;
-        String nombre;
         int idCurso;
+        String nombre;
         boolean activo;
 
         Alumno(int id, String nombre, int idCurso) {

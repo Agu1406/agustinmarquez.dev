@@ -15,8 +15,7 @@ package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 
 public class E14_Suma1A100_Resuelto {
     public static void main(String[] args) {
-        int numero = 1;
-        int suma = 0;
+        int numero = 1, suma = 0;
         do {
             suma += numero;
             numero++;

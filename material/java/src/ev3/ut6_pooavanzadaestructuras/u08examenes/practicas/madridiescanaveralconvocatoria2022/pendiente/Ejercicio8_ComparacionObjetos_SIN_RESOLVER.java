@@ -17,9 +17,7 @@ public class Ejercicio8_ComparacionObjetos_SIN_RESOLVER {
     }
     
     public static void main(String[] args) {
-        MiClase a1 = new MiClase();
-        MiClase a2 = new MiClase();
-        MiClase a3 = new MiClase();
+        MiClase a1 = new MiClase(), a2 = new MiClase(), a3 = new MiClase();
         
         a1.valor = 150;
         a2.valor = 150;

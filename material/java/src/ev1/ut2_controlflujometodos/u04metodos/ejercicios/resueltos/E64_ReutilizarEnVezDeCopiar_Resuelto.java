@@ -27,8 +27,7 @@ public class E64_ReutilizarEnVezDeCopiar_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        double radioExterior;
-        double radioInterior;
+        double radioExterior, radioInterior;
         System.out.print("Radio exterior: ");
         radioExterior = teclado.nextDouble();
         System.out.print("Radio interior: ");

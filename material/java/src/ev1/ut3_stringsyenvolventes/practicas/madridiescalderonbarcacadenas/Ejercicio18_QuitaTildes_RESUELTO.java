@@ -15,22 +15,19 @@ public class Ejercicio18_QuitaTildes_RESUELTO {
         // Pruebas de la funcion quitaTildes
         System.out.println("=== Pruebas de quitaTildes ===");
         
-        String texto1 = "Jose Maria";
-        String resultado1 = quitaTildes(texto1);
+        String texto1 = "Jose Maria", resultado1 = quitaTildes(texto1);
         System.out.println("Texto: \"" + texto1 + "\"");
         System.out.println("Resultado: \"" + resultado1 + "\"");
         System.out.println("Esperado: \"Jose Maria\"");
         System.out.println();
         
-        String texto2 = "Programacion";
-        String resultado2 = quitaTildes(texto2);
+        String texto2 = "Programacion", resultado2 = quitaTildes(texto2);
         System.out.println("Texto: \"" + texto2 + "\"");
         System.out.println("Resultado: \"" + resultado2 + "\"");
         System.out.println("Esperado: \"Programacion\"");
         System.out.println();
         
-        String texto3 = "aeiou AEIOU";
-        String resultado3 = quitaTildes(texto3);
+        String texto3 = "aeiou AEIOU", resultado3 = quitaTildes(texto3);
         System.out.println("Texto: \"" + texto3 + "\"");
         System.out.println("Resultado: \"" + resultado3 + "\"");
         System.out.println("Esperado: \"aeiou AEIOU\"");
@@ -52,16 +49,7 @@ public class Ejercicio18_QuitaTildes_RESUELTO {
         for (int indice = 0; indice < texto.length(); i++) {
             char c = texto.charAt(i);
             switch (c) {
-                case 'a': resultado.append('a'); break;
-                case 'e': resultado.append('e'); break;
-                case 'i': resultado.append('i'); break;
-                case 'o': resultado.append('o'); break;
-                case 'u': resultado.append('u'); break;
-                case 'A': resultado.append('A'); break;
-                case 'E': resultado.append('E'); break;
-                case 'I': resultado.append('I'); break;
-                case 'O': resultado.append('O'); break;
-                case 'U': resultado.append('U'); break;
+                case 'a': resultado.append('a'); break, 'e': resultado.append('e'); break, 'i': resultado.append('i'); break, 'o': resultado.append('o'); break, 'u': resultado.append('u'); break, 'A': resultado.append('A'); break, 'E': resultado.append('E'); break, 'I': resultado.append('I'); break, 'O': resultado.append('O'); break, 'U': resultado.append('U'); break;
                 default: resultado.append(c); break;
             }
         }

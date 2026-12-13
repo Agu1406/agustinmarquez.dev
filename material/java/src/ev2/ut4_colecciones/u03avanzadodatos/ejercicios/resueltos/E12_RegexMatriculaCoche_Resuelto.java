@@ -19,8 +19,7 @@ import java.util.regex.Pattern;
 public class E12_RegexMatriculaCoche_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        String patron = "\\d{4}[BCDFGHJKLMNPRSTVWXYZ]{3}";
-        String matricula;
+        String patron = "\\d{4}[BCDFGHJKLMNPRSTVWXYZ]{3}", matricula;
 
         System.out.print("Matricula: ");
         matricula = teclado.nextLine().toUpperCase();

@@ -16,9 +16,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E29_ParentesisLogicos_Resuelto {
     public static void main(String[] args) {
-        boolean p = true;
-        boolean q = false;
-        boolean r = false;
+        boolean p = true, q = false, r = false;
 
         System.out.println(p || q && r);
         System.out.println((p || q) && r);

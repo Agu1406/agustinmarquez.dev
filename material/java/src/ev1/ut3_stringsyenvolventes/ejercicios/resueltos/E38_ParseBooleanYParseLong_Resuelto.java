@@ -16,9 +16,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E38_ParseBooleanYParseLong_Resuelto {
     public static void main(String[] args) {
-        boolean primero;
-        boolean segundo;
-        boolean tercero;
+        boolean primero, segundo, tercero;
         long grande;
 
         primero = Boolean.parseBoolean("true");

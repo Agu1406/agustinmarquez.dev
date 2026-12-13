@@ -36,8 +36,7 @@ public class U05_PreparedStatementCrud {
 
     public static void main(String[] args) {
         int idNuevo;
-        boolean actualizado;
-        boolean borrado;
+        boolean actualizado, borrado;
 
         idNuevo = insertarLibro("Patrones de diseno", "GoF", 42.00, 3);
         System.out.println("Insertado id: " + idNuevo);

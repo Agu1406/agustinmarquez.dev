@@ -20,9 +20,8 @@ public class E05_MapFrecuencias_Resuelto {
     public static void main(String[] args) {
         Map<String, Integer> freq;
         String[] palabras;
-        int indice;
+        int indice, cuenta;
         String palabra;
-        int cuenta;
 
         freq = new HashMap<>();
         palabras = new String[] { "sol", "sol", "mar", "sol" };

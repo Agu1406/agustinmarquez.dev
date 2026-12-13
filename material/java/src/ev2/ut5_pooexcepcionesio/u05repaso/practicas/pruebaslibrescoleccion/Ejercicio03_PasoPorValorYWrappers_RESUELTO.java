@@ -7,8 +7,7 @@ public class Ejercicio03_PasoPorValorYWrappers_RESUELTO {
         annadirCinco(i);
         System.out.println("Integer tras annadirCinco(i): " + i);
 
-        int valor = 10;
-        int duplicado = duplicar(valor);
+        int valor = 10, duplicado = duplicar(valor);
         System.out.println("Original: " + valor + ", duplicado: " + duplicado);
     }
 

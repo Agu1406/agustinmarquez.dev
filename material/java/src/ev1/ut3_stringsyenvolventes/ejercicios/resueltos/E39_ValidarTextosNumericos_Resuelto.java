@@ -16,10 +16,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
 public class E39_ValidarTextosNumericos_Resuelto {
     public static void main(String[] args) {
         String[] textos = {"12", "abc", "7", "3.5", "-4"};
-        int validos = 0;
-        int suma = 0;
-        int valor;
-        int posicion;
+        int validos = 0, suma = 0, valor, posicion;
 
         for (posicion = 0; posicion < textos.length; posicion++) {
             try {

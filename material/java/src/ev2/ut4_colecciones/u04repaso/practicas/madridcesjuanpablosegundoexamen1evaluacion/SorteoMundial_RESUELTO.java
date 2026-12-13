@@ -82,8 +82,7 @@ public class SorteoMundial_RESUELTO {
         // Mostrar los emparejamientos
         System.out.println("Los emparejamientos son:\n");
         for (int indice = 0; indice < 5; indice++) {
-            String equipo1 = bombo1.get(indice);
-            String equipo2 = bombo2Copia.get(indice);
+            String equipo1 = bombo1.get(indice), equipo2 = bombo2Copia.get(indice);
             System.out.println("Partido " + (indice + 1) + ": " + equipo1 + " vs " + equipo2);
         }
         

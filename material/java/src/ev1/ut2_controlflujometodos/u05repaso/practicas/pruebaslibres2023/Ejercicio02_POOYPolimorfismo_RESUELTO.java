@@ -3,8 +3,7 @@ package ev1.ut2_controlflujometodos.u05repaso.practicas.pruebaslibres2023;
 public class Ejercicio02_POOYPolimorfismo_RESUELTO {
 
     public static void main(String[] args) {
-        Object o1 = new A2023R();
-        Object o2 = new B2023R();
+        Object o1 = new A2023R(), o2 = new B2023R();
         System.out.println(o1 instanceof A2023R);
         System.out.println(o1 instanceof B2023R);
         System.out.println(o2 instanceof A2023R);

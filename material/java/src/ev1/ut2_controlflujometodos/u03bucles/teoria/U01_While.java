@@ -33,9 +33,7 @@ package ev1.ut2_controlflujometodos.u03bucles.teoria;
 public class U01_While {
 
     public static void main(String[] args) {
-        int numero;
-        int suma;
-        int contador;
+        int numero, suma, contador;
 
         System.out.println("\nwhile: del 1 al 5");
         numero = 1;

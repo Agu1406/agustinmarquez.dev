@@ -18,12 +18,8 @@ import java.util.Random;
  */
 public class E48_DadoAleatorio_Resuelto {
     public static void main(String[] args) {
-        Random fijo = new Random(12345);
-        Random variable = new Random();
-        int dado1;
-        int dado2;
-        int dado3;
-        int dado4;
+        Random fijo = new Random(12345), variable = new Random();
+        int dado1, dado2, dado3, dado4;
 
         dado1 = 1 + fijo.nextInt(6);
         dado2 = 1 + fijo.nextInt(6);

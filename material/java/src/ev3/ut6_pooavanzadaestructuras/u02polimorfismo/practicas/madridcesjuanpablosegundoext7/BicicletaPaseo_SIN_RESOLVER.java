@@ -17,8 +17,7 @@ public class BicicletaPaseo_SIN_RESOLVER extends Bicicleta_SIN_RESOLVER {
 
     @Override
     public double reparar() {
-        int minimo = 50;
-        int maximo = 100;
+        int minimo = 50, maximo = 100;
         return (int) (Math.random() * (maximo - minimo + 1)) + minimo;
     }
 

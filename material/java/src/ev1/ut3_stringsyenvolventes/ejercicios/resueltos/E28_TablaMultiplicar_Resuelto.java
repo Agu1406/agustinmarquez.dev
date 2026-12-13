@@ -15,8 +15,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E28_TablaMultiplicar_Resuelto {
     public static void main(String[] args) {
-        int numero = 7;
-        int factor;
+        int numero = 7, factor;
         StringBuilder tabla = new StringBuilder();
 
         for (factor = 1; factor <= 10; factor++) {

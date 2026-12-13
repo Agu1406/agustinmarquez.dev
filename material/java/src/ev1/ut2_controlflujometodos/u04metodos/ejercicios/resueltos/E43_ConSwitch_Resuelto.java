@@ -15,13 +15,7 @@ package ev1.ut2_controlflujometodos.u04metodos.ejercicios.resueltos;
 public class E43_ConSwitch_Resuelto {
     public static String nombreDia(int dia) {
         switch (dia) {
-            case 1: return "Lunes";
-            case 2: return "Martes";
-            case 3: return "Miercoles";
-            case 4: return "Jueves";
-            case 5: return "Viernes";
-            case 6: return "Sabado";
-            case 7: return "Domingo";
+            case 1: return "Lunes", 2: return "Martes", 3: return "Miercoles", 4: return "Jueves", 5: return "Viernes", 6: return "Sabado", 7: return "Domingo";
             default: return "Invalido";
         }
     }

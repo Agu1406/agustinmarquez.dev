@@ -296,8 +296,7 @@ public class U01_RepasoUt8 {
 
     public static void main(String[] args) {
         ContenedorReflexivo contenedor;
-        ControladorProductos controlador;
-        ControladorProductos controladorDos;
+        ControladorProductos controlador, controladorDos;
         ServicioProductos servicio;
 
         contenedor = new ContenedorReflexivo();

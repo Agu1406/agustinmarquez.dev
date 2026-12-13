@@ -17,10 +17,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E42_DobleIgualContraEquals_Resuelto {
     public static void main(String[] args) {
-        String literal = "Java";
-        String dosLiterales = "Ja" + "va";
-        String parte = "Ja";
-        String conVariable = parte + "va";
+        String literal = "Java", dosLiterales = "Ja" + "va", parte = "Ja", conVariable = parte + "va";
 
         System.out.println("dosLiterales == literal: " + (dosLiterales == literal));
         System.out.println("conVariable == literal: " + (conVariable == literal));

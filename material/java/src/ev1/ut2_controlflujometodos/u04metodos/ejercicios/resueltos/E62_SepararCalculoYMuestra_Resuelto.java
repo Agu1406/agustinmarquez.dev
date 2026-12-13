@@ -33,9 +33,7 @@ public class E62_SepararCalculoYMuestra_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        double peso;
-        double altura;
-        double imc;
+        double peso, altura, imc;
         System.out.print("Peso (kg): ");
         peso = teclado.nextDouble();
         System.out.print("Altura (m): ");

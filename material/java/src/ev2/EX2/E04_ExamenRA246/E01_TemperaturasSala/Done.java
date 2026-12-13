@@ -17,13 +17,8 @@ public class Done {
         Scanner teclado = new Scanner(System.in);
         teclado.useLocale(Locale.US);
         double[][] sala = new double[3][7];
-        int sensor;
-        int dia;
-        double suma;
-        double maxima = -1000;
-        int sensorMax = 1;
-        int diaMax = 1;
-        int bajo18 = 0;
+        int sensor, dia, sensorMax = 1, diaMax = 1, bajo18 = 0;
+        double suma, maxima = -1000;
 
         sensor = 0;
         while (sensor < 3) {

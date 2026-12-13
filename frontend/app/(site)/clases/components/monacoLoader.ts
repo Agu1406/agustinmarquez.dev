@@ -3,18 +3,26 @@ import { loader } from "@monaco-editor/react";
 let listo: Promise<void> | null = null;
 
 /**
- * Configura Monaco desde npm solo en el navegador (evita window en SSR / CDN bloqueado por CSP).
+ * Configura Monaco desde /monaco/vs (mismo origen; sync-monaco-vs.mjs).
+ * Evita CDN (CSP) e import de workers rotos con Turbopack.
  *
  * @author Agu1406
  * @since 12/12/2026
- * @version 1.0.1
+ * @version 1.0.2
  */
 export function ensureMonacoLoader(): Promise<void> {
-  if (typeof window === "undefined") return Promise.resolve();
+  if (typeof window === "undefined") {
+    return Promise.reject(new Error("Monaco solo en el navegador"));
+  }
   if (!listo) {
-    listo = import("monaco-editor").then((monaco) => {
-      loader.config({ monaco });
-    });
+    loader.config({ paths: { vs: "/monaco/vs" } });
+    listo = loader
+      .init()
+      .then(() => undefined)
+      .catch((err: unknown) => {
+        listo = null;
+        throw err;
+      });
   }
   return listo;
 }

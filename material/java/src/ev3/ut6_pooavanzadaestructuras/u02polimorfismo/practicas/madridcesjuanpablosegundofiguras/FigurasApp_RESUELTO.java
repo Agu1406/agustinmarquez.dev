@@ -18,7 +18,8 @@ class CirculoR extends FiguraR {
     }
 }
 class RectanguloR extends FiguraR {
-    double base, altura;
+    double base;
+    double altura;
     RectanguloR(double base, double altura) { this.base = base; this.altura = altura; }
     double calcularPerimetro() { return 2 * (base + altura); }
     double calcularArea() { return base * altura; }
@@ -29,7 +30,8 @@ class RectanguloR extends FiguraR {
     }
 }
 class TrianguloR extends FiguraR {
-    double base, altura;
+    double base;
+    double altura;
     TrianguloR(double base, double altura) { this.base = base; this.altura = altura; }
     double calcularArea() { return (base * altura) / 2; }
     void mostrarDatos() {

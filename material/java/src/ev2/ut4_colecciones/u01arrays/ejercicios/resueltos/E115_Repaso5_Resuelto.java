@@ -13,8 +13,7 @@ package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
  */
 public class E115_Repaso5_Resuelto {
     public static void main(String[] args) {
-        int[] a = { 1, 2, 3 };
-        int[] b = { 4, 5, 6 };
+        int[] a = { 1, 2, 3 }, b = { 4, 5, 6 };
         int suma = 0;
         for (int valor : a) suma += valor;
         for (int valor : b) suma += valor;

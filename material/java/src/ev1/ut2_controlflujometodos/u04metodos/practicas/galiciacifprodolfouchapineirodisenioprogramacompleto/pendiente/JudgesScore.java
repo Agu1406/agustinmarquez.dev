@@ -112,8 +112,7 @@ public class JudgesScore {
      * @param scores notas, al menos dos
      */
     public static void printScores(int[] scores) {
-        int low = firstMinIndex(scores);
-        int high = lastMaxIndex(scores);
+        int low = firstMinIndex(scores), high = lastMaxIndex(scores);
         System.out.printf("%4s %4s%n", "Juez", "Nota");
         for (int indice = 0; indice < scores.length; i++) {
             System.out.printf("%4d %4d", i + 1, scores[i]);
@@ -173,7 +172,8 @@ public class JudgesScore {
         Scanner teclado = new Scanner(System.in);
         int judges = readInt(teclado, "Numero de jueces: ",
                 MIN_JUDGES, MAX_JUDGES);
-        int[] scores = readScores(teclado, judges);        System.out.println();
+        int[] scores = readScores(teclado, judges);
+        System.out.println();
         printScores(scores);
         System.out.printf("Nota del ejercicio: %.2f%n",
                 finalScore(scores));

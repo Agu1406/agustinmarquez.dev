@@ -18,10 +18,8 @@ public class Examen3EvBibliotecaMain_SIN_RESOLVER {
         LibroDAO_SIN_RESOLVER libroDao = new LibroDAO_SIN_RESOLVER();
 
         // TODO 1: insertar 2 bibliotecas y 2 autores con los DAO
-        Biblioteca bibliotecaUno = null;
-        Biblioteca bibliotecaDos = null;
-        Autor autorUno = null;
-        Autor autorDos = null;
+        Biblioteca bibliotecaUno = null, bibliotecaDos = null;
+        Autor autorUno = null, autorDos = null;
 
         // TODO 2: insertar autor con DNI duplicado y capturar el error
         // TODO 3: buscar autores por id, insertar libros; capturar ISBN duplicado

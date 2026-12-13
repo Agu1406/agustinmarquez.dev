@@ -19,9 +19,7 @@ public class E39_LetraCalificacionExpresion_Resuelto {
 
         nota = 6;
         letra = switch (nota) {
-            case 10, 9 -> 'A';
-            case 8, 7 -> 'B';
-            case 6, 5 -> 'C';
+            case 10, 9 -> 'A', 8, 7 -> 'B', 6, 5 -> 'C';
             default -> 'D';
         };
         System.out.println(letra);

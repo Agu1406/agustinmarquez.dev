@@ -19,8 +19,7 @@ public class U02_LinkedList {
 
     public static void main(String[] args) {
         LinkedList<String> vagones;
-        String primero;
-        String ultimo;
+        String primero, ultimo;
 
         vagones = new LinkedList<>();
         vagones.add("Mercancias");

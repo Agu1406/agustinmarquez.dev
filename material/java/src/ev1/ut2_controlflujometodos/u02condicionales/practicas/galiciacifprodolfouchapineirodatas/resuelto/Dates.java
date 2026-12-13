@@ -37,9 +37,7 @@ public class Dates {
      */
     public static int daysInMonth(int month, int year) {
         return switch (month) {
-            case 1, 3, 5, 7, 8, 10, 12 -> 31;
-            case 4, 6, 9, 11 -> 30;
-            case 2 -> isLeapYear(year) ? 29 : 28;
+            case 1, 3, 5, 7, 8, 10, 12 -> 31, 4, 6, 9, 11 -> 30, 2 -> isLeapYear(year) ? 29 : 28;
             default -> -1;
         };
     }
@@ -73,18 +71,7 @@ public class Dates {
             return "Data non válida";
         }
         name = switch (month) {
-            case 1 -> "xaneiro";
-            case 2 -> "febreiro";
-            case 3 -> "marzo";
-            case 4 -> "abril";
-            case 5 -> "maio";
-            case 6 -> "xuño";
-            case 7 -> "xullo";
-            case 8 -> "agosto";
-            case 9 -> "setembro";
-            case 10 -> "outubro";
-            case 11 -> "novembro";
-            case 12 -> "decembro";
+            case 1 -> "xaneiro", 2 -> "febreiro", 3 -> "marzo", 4 -> "abril", 5 -> "maio", 6 -> "xuño", 7 -> "xullo", 8 -> "agosto", 9 -> "setembro", 10 -> "outubro", 11 -> "novembro", 12 -> "decembro";
             default -> "";
         };
         return day + " de " + name + " de " + year;
@@ -99,8 +86,7 @@ public class Dates {
      * @param expected texto que deberia devolver dateText
      */
     public static void checkDate(int day, int month, int year, String expected) {
-        String result = dateText(day, month, year);
-        String verdict = result.equals(expected) ? "OK" : "ERRO";
+        String result = dateText(day, month, year), verdict = result.equals(expected) ? "OK" : "ERRO";
         System.out.println(day + "/" + month + "/" + year + " -> "
                 + result + " [" + verdict + "]");
     }

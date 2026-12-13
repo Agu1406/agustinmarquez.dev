@@ -23,8 +23,7 @@ public class E32_ParseDoubleConComa_Resuelto {
         double numero;
 
         System.out.print("Introduce un numero (usa . o ,) --> ");
-        cadena = teclado.nextLine();
-        cadena = cadena.trim().replace(',', '.');
+        cadena = teclado.nextLine(), = cadena.trim().replace(',', '.');
         numero = Double.parseDouble(cadena);
         System.out.println("Numero: " + numero);
         System.out.println("Doble: " + (numero * 2));

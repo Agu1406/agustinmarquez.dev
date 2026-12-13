@@ -27,14 +27,10 @@ package ev1.ut3_stringsyenvolventes.teoria;
 public class U06_Repaso {
 
     public static void main(String[] args) {
-        String lineaNotas = "  7, 5, abc, 9 ,10  ";
+        String lineaNotas = "  7, 5, abc, 9, 10  ", textoLimpio;
         String[] partes;
         StringBuilder resumen = new StringBuilder();
-        String textoLimpio;
-        int nota;
-        int suma = 0;
-        int validas = 0;
-        int posicion;
+        int nota, suma = 0, validas = 0, posicion;
 
         // U01 y U02: trim devuelve un String nuevo; split separa por comas
         textoLimpio = lineaNotas.trim();

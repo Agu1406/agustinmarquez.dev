@@ -16,8 +16,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E46_TrigonometriaGrados_Resuelto {
     public static void main(String[] args) {
-        double grados = 60.0;
-        double radianes;
+        double grados = 60.0, radianes;
 
         radianes = Math.toRadians(grados);
         System.out.printf("sin(60) = %.3f%n", Math.sin(radianes));

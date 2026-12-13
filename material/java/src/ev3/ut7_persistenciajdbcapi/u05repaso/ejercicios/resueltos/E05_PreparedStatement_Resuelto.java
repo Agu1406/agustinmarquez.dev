@@ -15,9 +15,7 @@ package ev3.ut7_persistenciajdbcapi.u05repaso.ejercicios.resueltos;
 public class E05_PreparedStatement_Resuelto {
 
     public static void main(String[] args) {
-        String entrada;
-        String insegura;
-        String segura;
+        String entrada, insegura, segura;
         entrada = "Ana";
         insegura = "SELECT * FROM alumnos WHERE nombre = '" + entrada + "'";
         segura = "SELECT * FROM alumnos WHERE nombre = ?";

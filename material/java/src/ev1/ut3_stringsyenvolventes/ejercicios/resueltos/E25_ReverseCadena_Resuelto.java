@@ -15,9 +15,8 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E25_ReverseCadena_Resuelto {
     public static void main(String[] args) {
-        String palabra = "Java";
+        String palabra = "Java", invertida;
         StringBuilder constructor = new StringBuilder(palabra);
-        String invertida;
 
         invertida = constructor.reverse().toString();
         System.out.println("Original: " + palabra);

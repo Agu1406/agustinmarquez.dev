@@ -43,8 +43,7 @@ public class E40_CochesMediaPrecio_Resuelto {
                     stock.add(new Coche("Seat", 12000));
                     stock.add(new Coche("Toyota", 22000));
                     stock.add(new Coche("Renault", 11000));
-                    double suma;
-                    double media;
+                    double suma, media;
                     suma = 0;
                     for (Coche coche : stock) {
                         suma += coche.getPrecio();

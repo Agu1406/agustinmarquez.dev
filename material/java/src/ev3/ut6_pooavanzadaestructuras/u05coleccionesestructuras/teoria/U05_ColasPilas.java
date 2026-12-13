@@ -23,8 +23,7 @@ public class U05_ColasPilas {
     public static void main(String[] args) {
         Queue<String> cola;
         Deque<String> pila;
-        String atendido;
-        String deshecho;
+        String atendido, deshecho;
 
         cola = new LinkedList<>();
         cola.offer("Cliente 1");

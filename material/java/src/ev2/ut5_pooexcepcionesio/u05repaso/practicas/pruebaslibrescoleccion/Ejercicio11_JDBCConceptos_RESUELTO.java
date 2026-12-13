@@ -10,8 +10,7 @@ public class Ejercicio11_JDBCConceptos_RESUELTO {
         System.out.println("4) Si hay SELECT, se procesa ResultSet.");
         System.out.println("5) Se cierran recursos.");
 
-        String sqlSelect = "SELECT id, nombre FROM alumnos WHERE nota >= ?";
-        String sqlInsert = "INSERT INTO alumnos(nombre, nota) VALUES(?, ?)";
+        String sqlSelect = "SELECT id, nombre FROM alumnos WHERE nota >= ?", sqlInsert = "INSERT INTO alumnos(nombre, nota) VALUES(?, ?)";
         System.out.println("SQL SELECT ejemplo: " + sqlSelect);
         System.out.println("SQL INSERT ejemplo: " + sqlInsert);
     }

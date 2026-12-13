@@ -16,8 +16,7 @@ class BarcodesAndCalendar {
      *         control é correcto
      */
     public static boolean isValidEan(long code) {
-        int sum = 0;
-        int position = 0;
+        int sum = 0, position = 0;
         while (code > 0) {
             int digit = (int) (code % 10);
             if (position % 2 == 0) {
@@ -94,9 +93,7 @@ class BarcodesAndCalendar {
      */
     public static int daysInMonth(int month, int year) {
         return switch (month) {
-            case 1, 3, 5, 7, 8, 10, 12 -> 31;
-            case 4, 6, 9, 11 -> 30;
-            case 2 -> isLeapYear(year) ? 29 : 28;
+            case 1, 3, 5, 7, 8, 10, 12 -> 31, 4, 6, 9, 11 -> 30, 2 -> isLeapYear(year) ? 29 : 28;
             default -> -1;
         };
     }
@@ -112,8 +109,7 @@ class BarcodesAndCalendar {
         // Coma decimal en calquera computador (U2A3)
         Locale.setDefault(Locale.of("gl", "ES"));
         Scanner teclado = new Scanner(System.in);
-        int checked = 0;
-        int valid = 0;
+        int checked = 0, valid = 0;
         long code = readCode(scanner);
         while (code != 0) {
             checked++;

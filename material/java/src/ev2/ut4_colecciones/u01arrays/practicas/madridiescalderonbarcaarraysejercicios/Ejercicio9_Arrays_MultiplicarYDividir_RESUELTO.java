@@ -12,9 +12,7 @@ package ev2.ut4_colecciones.u01arrays.practicas.madridiescalderonbarcaarraysejer
  */
 public class Ejercicio9_Arrays_MultiplicarYDividir_RESUELTO {
     public static void main(String[] args) {
-        int[] array1 = {1, 3, 5, 7, 9};
-        int[] array2 = {6, 4, 2, 1, 3};
-        int[] resultado = new int[array1.length];
+        int[] array1 = {1, 3, 5, 7, 9}, array2 = {6, 4, 2, 1, 3}, resultado = new int[array1.length];
 
         // Bucle que recorre ambos arrays para multiplicar posicion a posicion y dividir entre 10
         for (int indice = 0; indice < array1.length; indice++) {

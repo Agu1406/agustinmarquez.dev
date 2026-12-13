@@ -15,29 +15,25 @@ public class Ejercicio20_EscaleraCadena_RESUELTO {
         // Pruebas de la funcion escaleraCadena
         System.out.println("=== Pruebas de escaleraCadena ===");
         
-        String texto1 = "Hola mundo";
-        String resultado1 = escaleraCadena(texto1);
+        String texto1 = "Hola mundo", resultado1 = escaleraCadena(texto1);
         System.out.println("Texto: \"" + texto1 + "\"");
         System.out.println("Resultado: \"" + resultado1 + "\"");
         System.out.println("Esperado: \"HoLa MuNdO\"");
         System.out.println();
         
-        String texto2 = "PROGRAMACION";
-        String resultado2 = escaleraCadena(texto2);
+        String texto2 = "PROGRAMACION", resultado2 = escaleraCadena(texto2);
         System.out.println("Texto: \"" + texto2 + "\"");
         System.out.println("Resultado: \"" + resultado2 + "\"");
         System.out.println("Esperado: \"PrOgRaMaCiOn\"");
         System.out.println();
         
-        String texto3 = "java";
-        String resultado3 = escaleraCadena(texto3);
+        String texto3 = "java", resultado3 = escaleraCadena(texto3);
         System.out.println("Texto: \"" + texto3 + "\"");
         System.out.println("Resultado: \"" + resultado3 + "\"");
         System.out.println("Esperado: \"JaVa\"");
         System.out.println();
         
-        String texto4 = "A";
-        String resultado4 = escaleraCadena(texto4);
+        String texto4 = "A", resultado4 = escaleraCadena(texto4);
         System.out.println("Texto: \"" + texto4 + "\"");
         System.out.println("Resultado: \"" + resultado4 + "\"");
         System.out.println("Esperado: \"A\"");

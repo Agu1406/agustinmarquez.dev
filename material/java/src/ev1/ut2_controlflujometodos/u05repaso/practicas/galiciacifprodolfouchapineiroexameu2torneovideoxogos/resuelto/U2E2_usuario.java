@@ -18,8 +18,7 @@ class TournamentRounds {
      * @return cantas roldas fan falta para que quede un xogador
      */
     public static int rounds(int players) {
-        int roldas;
-        int jugadoresRestantes;
+        int roldas, jugadoresRestantes;
 
         roldas = 0;
         jugadoresRestantes = players;

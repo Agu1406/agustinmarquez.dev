@@ -40,8 +40,7 @@ public class U06_Transacciones {
     }
 
     private static void transferirStock(int idOrigen, int idDestino, int cantidad) {
-        String sqlRestar;
-        String sqlSumar;
+        String sqlRestar, sqlSumar;
         boolean autoCommitAnterior;
         int filasRestadas;
 

@@ -16,8 +16,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E04_MasIgualCreaNuevo_Resuelto {
     public static void main(String[] args) {
-        String nombre = "Daniel";
-        String antiguo = nombre;
+        String nombre = "Daniel", antiguo = nombre;
 
         nombre += " Masso";
         System.out.println("nombre: " + nombre);

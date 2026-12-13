@@ -53,10 +53,8 @@ public class E04_PuntoToStringEquals_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        Punto puntoUno;
-        Punto puntoDos;
-        int coordenadaX;
-        int coordenadaY;
+        Punto puntoUno, puntoDos;
+        int coordenadaX, coordenadaY;
 
         System.out.print("X del primer punto: ");
         coordenadaX = Integer.parseInt(teclado.nextLine());

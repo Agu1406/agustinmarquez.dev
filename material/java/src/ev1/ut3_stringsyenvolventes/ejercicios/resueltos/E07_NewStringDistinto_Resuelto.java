@@ -15,8 +15,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E07_NewStringDistinto_Resuelto {
     public static void main(String[] args) {
-        String literal = "Ana";
-        String conNew = new String("Ana");
+        String literal = "Ana", conNew = new String("Ana");
 
         System.out.println("literal == conNew: " + (literal == conNew));
         System.out.println("literal.equals(conNew): " + literal.equals(conNew));

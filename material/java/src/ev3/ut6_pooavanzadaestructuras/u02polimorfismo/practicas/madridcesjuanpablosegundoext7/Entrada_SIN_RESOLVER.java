@@ -7,11 +7,9 @@ public class Entrada_SIN_RESOLVER {
         Almacen_SIN_RESOLVER almacen = new Almacen_SIN_RESOLVER(4);
         Tienda_SIN_RESOLVER tienda = new Tienda_SIN_RESOLVER(almacen);
 
-        BicicletaMTB_SIN_RESOLVER bici1 = new BicicletaMTB_SIN_RESOLVER(21, 27, 15, "M", true, 500, "MTB");
-        BicicletaPaseo_SIN_RESOLVER bici2 = new BicicletaPaseo_SIN_RESOLVER(3, 26, 12, "S", true, 300, "paseo");
+        BicicletaMTB_SIN_RESOLVER bici1 = new BicicletaMTB_SIN_RESOLVER(21, 27, 15, "M", true, 500, "MTB"), bici4 = new BicicletaMTB_SIN_RESOLVER(18, 26, 14, "S", true, 450, "MTB");
+        BicicletaPaseo_SIN_RESOLVER bici2 = new BicicletaPaseo_SIN_RESOLVER(3, 26, 12, "S", true, 300, "paseo"), bici5 = new BicicletaPaseo_SIN_RESOLVER(5, 24, 11, "M", true, 320, "paseo");
         BicicletaCarretera_SIN_RESOLVER bici3 = new BicicletaCarretera_SIN_RESOLVER(10, 28, 9, "L", true, 700, "carretera");
-        BicicletaMTB_SIN_RESOLVER bici4 = new BicicletaMTB_SIN_RESOLVER(18, 26, 14, "S", true, 450, "MTB");
-        BicicletaPaseo_SIN_RESOLVER bici5 = new BicicletaPaseo_SIN_RESOLVER(5, 24, 11, "M", true, 320, "paseo");
 
         try {
             tienda.agregarBici(bici1);

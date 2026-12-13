@@ -15,8 +15,8 @@ public class E13_ConstructorThisAtributos_Pendiente {
 
     static class Alumno {
         String nombre;
-        int edad;
         String curso;
+        int edad;
 
         Alumno(String nombre, int edad, String curso) {
             // TODO: usar this.atributo = parametro en los tres.

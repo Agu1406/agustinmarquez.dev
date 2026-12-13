@@ -13,8 +13,7 @@ public class Ejercicio03_HerenciaYExcepciones_RESUELTO {
     public static String salidaExcepcionNegativa() {
         StringBuilder sb = new StringBuilder();
         try {
-            TestExcepcionesR e1 = new TestExcepcionesR(1);
-            TestExcepcionesR e2 = new TestExcepcionesR(-2);
+            TestExcepcionesR e1 = new TestExcepcionesR(1), e2 = new TestExcepcionesR(-2);
             sb.append(e1.getNumeroPositivo());
             sb.append(e2.getNumeroPositivo());
         } catch (ExcepcionNegativaR e) {

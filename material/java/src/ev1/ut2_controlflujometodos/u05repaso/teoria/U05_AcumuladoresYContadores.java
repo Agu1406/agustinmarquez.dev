@@ -27,11 +27,7 @@ package ev1.ut2_controlflujometodos.u05repaso.teoria;
 public class U05_AcumuladoresYContadores {
 
     public static void main(String[] args) {
-        int indice;
-        int limite;
-        int contadorPares;
-        int acumuladoPares;
-        int maximo;
+        int indice, limite, contadorPares, acumuladoPares, maximo;
 
         limite = 20;
         contadorPares = 0;

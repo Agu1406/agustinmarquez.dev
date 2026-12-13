@@ -21,8 +21,7 @@ public class Done {
 
     public static void main(String[] args) {
         Random random;
-        int tirada;
-        int posicion;
+        int tirada, posicion;
         boolean valido;
 
         random = new Random(1);

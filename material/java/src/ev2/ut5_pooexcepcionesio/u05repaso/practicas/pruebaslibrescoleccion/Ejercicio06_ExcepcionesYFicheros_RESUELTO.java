@@ -11,8 +11,7 @@ public class Ejercicio06_ExcepcionesYFicheros_RESUELTO {
         int codigo = leerArchivoSeguro("Data.txt");
         System.out.println("Codigo de retorno: " + codigo);
 
-        float x = 10f;
-        float y = 0f;
+        float x = 10f, y = 0f;
         System.out.println("10f / 0f = " + (x / y));
     }
 

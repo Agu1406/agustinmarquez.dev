@@ -82,12 +82,8 @@ public class BatallaNaval_RESUELTO {
     public static void jugarPartida() {
         System.out.println("¡Batalla naval a dos jugadores!");
 
-        boolean[][] flotaJ1 = new boolean[TAMANO][TAMANO];
-        boolean[][] flotaJ2 = new boolean[TAMANO][TAMANO];
-        char[][] propioJ1 = crearTableroChar();
-        char[][] propioJ2 = crearTableroChar();
-        char[][] ataqueJ1 = crearTableroChar();
-        char[][] ataqueJ2 = crearTableroChar();
+        boolean[][] flotaJ1 = new boolean[TAMANO][TAMANO], flotaJ2 = new boolean[TAMANO][TAMANO];
+        char[][] propioJ1 = crearTableroChar(), propioJ2 = crearTableroChar(), ataqueJ1 = crearTableroChar(), ataqueJ2 = crearTableroChar();
 
         colocarBarcos(flotaJ1, propioJ1);
         colocarBarcos(flotaJ2, propioJ2);
@@ -188,13 +184,11 @@ public class BatallaNaval_RESUELTO {
         boolean colocado = false;
         while (!colocado) {
             boolean horizontal = generador.nextBoolean();
-            int fila = generador.nextInt(TAMANO);
-            int col = generador.nextInt(TAMANO);
+            int fila = generador.nextInt(TAMANO), col = generador.nextInt(TAMANO);
 
             if (cabeBarco(flota, fila, col, longitud, horizontal)) {
                 for (int indice = 0; indice < longitud; i++) {
-                    int f = fila;
-                    int c = col;
+                    int f = fila, c = col;
                     if (horizontal) {
                         c = col + i;
                     } else {
@@ -210,8 +204,7 @@ public class BatallaNaval_RESUELTO {
 
     public static boolean cabeBarco(boolean[][] flota, int fila, int col, int longitud, boolean horizontal) {
         for (int indice = 0; indice < longitud; i++) {
-            int f = fila;
-            int c = col;
+            int f = fila, c = col;
             if (horizontal) {
                 c = col + i;
             } else {
@@ -265,8 +258,7 @@ public class BatallaNaval_RESUELTO {
             System.out.println("Casilla no válida. Ejemplo: A7");
             return DISPARO_REINTENTAR;
         }
-        int fila = coords[0];
-        int col = coords[1];
+        int fila = coords[0], col = coords[1];
 
         if (ataque[fila][col] != VACIO) {
             System.out.println("Ya disparaste ahí.");
@@ -294,9 +286,7 @@ public class BatallaNaval_RESUELTO {
         if (texto == null || texto.length() != 2) {
             return null;
         }
-        char letra = Character.toUpperCase(texto.charAt(0));
-        char cifra = texto.charAt(1);
-        char ultimaLetra = (char) ('A' + TAMANO - 1);
+        char letra = Character.toUpperCase(texto.charAt(0)), cifra = texto.charAt(1), ultimaLetra = (char) ('A' + TAMANO - 1);
 
         if (letra < 'A' || letra > ultimaLetra) {
             return null;
@@ -305,8 +295,7 @@ public class BatallaNaval_RESUELTO {
             return null;
         }
 
-        int col = letra - 'A';
-        int fila = cifra - '0';
+        int col = letra - 'A', fila = cifra - '0';
         if (!esPosicionValida(fila, col)) {
             return null;
         }

@@ -15,29 +15,25 @@ public class Ejercicio19_AcortaCadena_RESUELTO {
         // Pruebas de la funcion acortaCadena
         System.out.println("=== Pruebas de acortaCadena ===");
         
-        String texto1 = "Hola mundo";
-        String resultado1 = acortaCadena(texto1);
+        String texto1 = "Hola mundo", resultado1 = acortaCadena(texto1);
         System.out.println("Texto: \"" + texto1 + "\"");
         System.out.println("Resultado: \"" + resultado1 + "\"");
         System.out.println("Esperado: \"Houm\" (posiciones 0, 3, 6, 9)");
         System.out.println();
         
-        String texto2 = "Programacion";
-        String resultado2 = acortaCadena(texto2);
+        String texto2 = "Programacion", resultado2 = acortaCadena(texto2);
         System.out.println("Texto: \"" + texto2 + "\"");
         System.out.println("Resultado: \"" + resultado2 + "\"");
         System.out.println("Esperado: \"Pgao\" (posiciones 0, 3, 6, 9)");
         System.out.println();
         
-        String texto3 = "Java";
-        String resultado3 = acortaCadena(texto3);
+        String texto3 = "Java", resultado3 = acortaCadena(texto3);
         System.out.println("Texto: \"" + texto3 + "\"");
         System.out.println("Resultado: \"" + resultado3 + "\"");
         System.out.println("Esperado: \"Jv\" (posiciones 0, 3)");
         System.out.println();
         
-        String texto4 = "AB";
-        String resultado4 = acortaCadena(texto4);
+        String texto4 = "AB", resultado4 = acortaCadena(texto4);
         System.out.println("Texto: \"" + texto4 + "\"");
         System.out.println("Resultado: \"" + resultado4 + "\"");
         System.out.println("Esperado: \"A\" (solo posicion 0, fraccion de 3)");

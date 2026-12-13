@@ -16,11 +16,7 @@ public class Done {
         Scanner teclado = new Scanner(System.in);
         boolean[][] parking = new boolean[5][4];
         String operacion;
-        int fila;
-        int columna;
-        int libres = 20;
-        int filaActual;
-        int columnaActual;
+        int fila, columna, libres = 20, filaActual, columnaActual;
 
         operacion = teclado.next();
         while (!operacion.equals("0")) {

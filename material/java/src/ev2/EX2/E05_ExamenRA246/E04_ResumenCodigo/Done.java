@@ -18,8 +18,7 @@ import java.util.Scanner;
 public class Done {
 
     public static int countVowels(String text) {
-        int total;
-        int posicion;
+        int total, posicion;
         char letra;
 
         if (text == null) {
@@ -56,9 +55,7 @@ public class Done {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        String linea;
-        String bruto;
-        String normalizado;
+        String linea, bruto, normalizado;
 
         linea = teclado.nextLine();
         System.out.println("Vocales: " + countVowels(linea));

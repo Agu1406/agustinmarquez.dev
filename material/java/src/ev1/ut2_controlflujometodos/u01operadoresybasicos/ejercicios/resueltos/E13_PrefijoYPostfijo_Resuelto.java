@@ -17,8 +17,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E13_PrefijoYPostfijo_Resuelto {
     public static void main(String[] args) {
-        int x = 10;
-        int y;
+        int x = 10, y;
 
         y = x++;
         System.out.println("x=" + x + " y=" + y);

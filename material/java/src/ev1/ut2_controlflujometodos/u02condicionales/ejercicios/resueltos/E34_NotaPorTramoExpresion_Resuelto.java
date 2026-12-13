@@ -19,9 +19,7 @@ public class E34_NotaPorTramoExpresion_Resuelto {
 
         nota = 8;
         calificacion = switch (nota) {
-            case 10, 9 -> "Sobresaliente";
-            case 8, 7 -> "Notable";
-            case 6, 5 -> "Aprobado";
+            case 10, 9 -> "Sobresaliente", 8, 7 -> "Notable", 6, 5 -> "Aprobado";
             default -> "Suspenso";
         };
         System.out.println(calificacion);

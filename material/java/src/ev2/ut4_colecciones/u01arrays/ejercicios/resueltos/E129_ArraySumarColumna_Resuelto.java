@@ -36,8 +36,7 @@ public class E129_ArraySumarColumna_Resuelto {
     }
     
     public static void main(String[] args) {
-        int numeroDeColumnas;
-        int suma;
+        int numeroDeColumnas, suma;
         int[][] matriz = {
             {1, 2, 3, 4},
             {5, 6, 7, 8},

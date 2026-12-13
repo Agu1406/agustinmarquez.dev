@@ -55,9 +55,7 @@ public class E01_CuentaBancariaEncapsulada_Resuelto {
         Scanner teclado = new Scanner(System.in);
         CuentaBancaria cuenta;
         String titular;
-        double saldoInicial;
-        double ingreso;
-        double retirada;
+        double saldoInicial, ingreso, retirada;
         boolean retirado;
 
         System.out.print("Titular: ");

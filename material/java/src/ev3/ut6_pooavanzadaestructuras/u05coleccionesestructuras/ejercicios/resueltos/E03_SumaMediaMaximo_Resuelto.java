@@ -21,9 +21,8 @@ public class E03_SumaMediaMaximo_Resuelto {
 
     public static void main(String[] args) {
         List<Integer> notas;
-        int suma;
+        int suma, maxima;
         double media;
-        int maxima;
 
         notas = new ArrayList<>(List.of(7, 4, 9, 6, 10));
         suma = 0;

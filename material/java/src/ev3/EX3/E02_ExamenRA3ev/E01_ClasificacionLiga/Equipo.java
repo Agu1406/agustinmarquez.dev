@@ -10,7 +10,11 @@ package ev3.EX3.E02_ExamenRA3ev.E01_ClasificacionLiga;
  */
 public class Equipo implements Comparable<Equipo> {
     private String nombre;
-    private int ganados, empatados, perdidos, favor, contra;
+    private int ganados;
+    private empatados;
+    private perdidos;
+    private favor;
+    private contra;
     public Equipo(String nombre, int g, int e, int p, int f, int c) {
         this.nombre = nombre; ganados = g; empatados = e; perdidos = p; favor = f; contra = c;
     }

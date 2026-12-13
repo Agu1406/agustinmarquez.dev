@@ -25,8 +25,7 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.practicas.madriduaxsistem
 public class Main_RESUELTO {
     public static void main(String[] args) throws SaldoInsufienteException_RESUELTO {
         // Creamos las dos cuentas de banco, una con saldo "0", otra con saldo "-1".
-        CuentaBancaria_RESUELTO cuentaBancariaSaldo0 = new CuentaBancaria_RESUELTO("ES0100000000000000000001");
-        CuentaBancaria_RESUELTO cuentaBancariaSaldoN = new CuentaBancaria_RESUELTO("ES0100000000000000000002", -1);
+        CuentaBancaria_RESUELTO cuentaBancariaSaldo0 = new CuentaBancaria_RESUELTO("ES0100000000000000000001"), cuentaBancariaSaldoN = new CuentaBancaria_RESUELTO("ES0100000000000000000002", -1);
 
         // PRIMERA PARTE - EJERCICIOS CON LA CUENTA CON SALDO "0" //
 

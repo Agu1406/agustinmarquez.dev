@@ -25,13 +25,10 @@ public class Done {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int cantidad = teclado.nextInt();
+        int cantidad = teclado.nextInt(), indice = 0, prestados = 0;
         Libro[] catalogo = new Libro[cantidad];
-        int indice = 0;
-        String operacion;
-        String isbn;
+        String operacion, isbn;
         Libro encontrado;
-        int prestados = 0;
 
         while (indice < cantidad) {
             catalogo[indice] = new Libro(teclado.next(), teclado.next());

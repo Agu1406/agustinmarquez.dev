@@ -35,8 +35,7 @@ class MinTemperatures {
         if (temps.length == 0) {
             return 0;
         }
-        int min = temps[0];
-        int day = 1;
+        int min = temps[0], day = 1;
         for (int indice = 1; indice < temps.length; i++) {
             if (temps[i] < min) {
                 min = temps[i];
@@ -86,8 +85,7 @@ class MinTemperatures {
      *         debaixo de 0, ou 0 se non hai ningún día de xeada
      */
     public static int longestFrostSpell(int[] temps) {
-        int longest = 0;
-        int current = 0;
+        int longest = 0, current = 0;
         for (int t : temps) {
             if (t < 0) {
                 current++;
@@ -271,7 +269,8 @@ class MinTemperatures {
             String prompt = "Día " + (i + 1) + ": ";
             temps[i] = readInt(scanner, prompt, -50, 50);
         }
-        int offset = readInt(scanner, "Desvío do sensor: ", -5, 5);        calibrate(temps, offset);
+        int offset = readInt(scanner, "Desvío do sensor: ", -5, 5);
+        calibrate(temps, offset);
         printSummary(temps);
     }
 }

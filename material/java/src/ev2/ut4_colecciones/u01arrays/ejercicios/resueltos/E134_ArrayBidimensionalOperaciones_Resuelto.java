@@ -33,8 +33,7 @@ public class E134_ArrayBidimensionalOperaciones_Resuelto {
      * @return Nueva matriz transpuesta
      */
     public static int[][] transpuesta(int[][] matriz) {
-        int filas = matriz.length;
-        int columnas = matriz[0].length;
+        int filas = matriz.length, columnas = matriz[0].length;
         int[][] resultado = new int[columnas][filas];
         
         for (int fila = 0; fila < filas; fila++) {
@@ -67,8 +66,7 @@ public class E134_ArrayBidimensionalOperaciones_Resuelto {
      * @return Nueva matriz con la suma de ambas
      */
     public static int[][] sumarMatrices(int[][] matrizA, int[][] matrizB) {
-        int filas = matrizA.length;
-        int columnas = matrizA[0].length;
+        int filas = matrizA.length, columnas = matrizA[0].length;
         int[][] resultado = new int[filas][columnas];
         
         for (int fila = 0; fila < filas; fila++) {

@@ -179,17 +179,11 @@ public class U01_Spring {
 
     public static void main(String[] args) {
         NotificadorAcoplado acoplado;
-        Notificador manualEmail;
-        Notificador manualSms;
+        Notificador manualEmail, manualSms, pruebaConFalso, notificadorPrototypeUno, notificadorPrototypeDos;
         MensajeroFalso falso;
-        Notificador pruebaConFalso;
         ContenedorSimple contenedor;
-        ServicioPedidos servicioUno;
-        ServicioPedidos servicioDos;
-        Mensajero mensajeroUno;
-        Mensajero mensajeroDos;
-        Notificador notificadorPrototypeUno;
-        Notificador notificadorPrototypeDos;
+        ServicioPedidos servicioUno, servicioDos;
+        Mensajero mensajeroUno, mensajeroDos;
 
         System.out.println("1) Clase acoplada (new dentro de la clase)");
         acoplado = new NotificadorAcoplado();

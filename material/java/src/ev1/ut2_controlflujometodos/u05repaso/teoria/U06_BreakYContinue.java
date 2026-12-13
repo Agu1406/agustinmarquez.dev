@@ -25,9 +25,7 @@ package ev1.ut2_controlflujometodos.u05repaso.teoria;
 public class U06_BreakYContinue {
 
     public static void main(String[] args) {
-        int candidato;
-        int divisor;
-        int limite;
+        int candidato, divisor, limite;
         boolean esPrimo;
 
         limite = 30;

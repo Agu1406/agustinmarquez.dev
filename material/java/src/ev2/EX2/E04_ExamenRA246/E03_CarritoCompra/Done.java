@@ -27,12 +27,9 @@ public class Done {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         teclado.useLocale(Locale.US);
-        int cantidad = teclado.nextInt();
+        int cantidad = teclado.nextInt(), indice = 0, unidades;
         Articulo[] carrito = new Articulo[cantidad];
-        int indice = 0;
-        String operacion;
-        String codigo;
-        int unidades;
+        String operacion, codigo;
         Articulo encontrado;
         double ticket = 0;
 

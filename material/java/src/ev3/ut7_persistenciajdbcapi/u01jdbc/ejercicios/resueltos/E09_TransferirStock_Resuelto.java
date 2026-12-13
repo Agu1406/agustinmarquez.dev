@@ -22,10 +22,8 @@ import java.sql.SQLException;
 public class E09_TransferirStock_Resuelto {
 
     public static void main(String[] args) {
-        String sqlRestar;
-        String sqlSumar;
-        int cantidad;
-        int filasRestadas;
+        String sqlRestar, sqlSumar;
+        int cantidad, filasRestadas;
 
         sqlRestar = "UPDATE libros SET stock = stock - ? WHERE id = ? AND stock >= ?";
         sqlSumar = "UPDATE libros SET stock = stock + ? WHERE id = ?";

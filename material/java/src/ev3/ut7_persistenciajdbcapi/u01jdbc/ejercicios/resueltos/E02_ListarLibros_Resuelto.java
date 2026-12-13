@@ -22,9 +22,8 @@ import java.sql.Statement;
 public class E02_ListarLibros_Resuelto {
 
     public static void main(String[] args) {
-        String sql;
+        String sql, titulo;
         int id;
-        String titulo;
 
         sql = "SELECT id, titulo FROM libros ORDER BY id";
 

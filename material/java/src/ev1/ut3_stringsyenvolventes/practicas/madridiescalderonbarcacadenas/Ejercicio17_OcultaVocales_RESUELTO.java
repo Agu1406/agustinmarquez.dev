@@ -15,22 +15,19 @@ public class Ejercicio17_OcultaVocales_RESUELTO {
         // Pruebas de la funcion ocultaVocales
         System.out.println("=== Pruebas de ocultaVocales ===");
         
-        String texto1 = "Hola mundo";
-        String resultado1 = ocultaVocales(texto1);
+        String texto1 = "Hola mundo", resultado1 = ocultaVocales(texto1);
         System.out.println("Texto: \"" + texto1 + "\"");
         System.out.println("Resultado: \"" + resultado1 + "\"");
         System.out.println("Esperado: \"HXlX mXndX\"");
         System.out.println();
         
-        String texto2 = "PROGRAMACION";
-        String resultado2 = ocultaVocales(texto2);
+        String texto2 = "PROGRAMACION", resultado2 = ocultaVocales(texto2);
         System.out.println("Texto: \"" + texto2 + "\"");
         System.out.println("Resultado: \"" + resultado2 + "\"");
         System.out.println("Esperado: \"PRXGRXMXCXON\" (solo vocales sin acentuar)");
         System.out.println();
         
-        String texto3 = "xyz";
-        String resultado3 = ocultaVocales(texto3);
+        String texto3 = "xyz", resultado3 = ocultaVocales(texto3);
         System.out.println("Texto: \"" + texto3 + "\"");
         System.out.println("Resultado: \"" + resultado3 + "\"");
         System.out.println("Esperado: \"xyz\" (sin cambios)");

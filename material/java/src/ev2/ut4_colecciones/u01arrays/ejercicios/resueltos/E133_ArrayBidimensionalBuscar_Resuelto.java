@@ -64,11 +64,8 @@ public class E133_ArrayBidimensionalBuscar_Resuelto {
             {1, 9, 3, 6}
         };
         
-        int buscado = 6;
-        int[] posicion;
-        int ocurrencias;
-        int inexistente = 99;
-        int[] posicionInexistente;
+        int buscado = 6, ocurrencias, inexistente = 99;
+        int[] posicion, posicionInexistente;
 
         posicion = buscarPosicion(matriz, buscado);
         ocurrencias = contarOcurrencias(matriz, buscado);

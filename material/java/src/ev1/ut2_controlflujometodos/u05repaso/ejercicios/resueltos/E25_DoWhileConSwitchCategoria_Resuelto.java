@@ -19,9 +19,7 @@ public class E25_DoWhileConSwitchCategoria_Resuelto {
         categoria = 1;
         do {
             switch (categoria) {
-                case 1 -> System.out.println("Categoria 1: Alimentacion");
-                case 2 -> System.out.println("Categoria 2: Electronica");
-                case 3 -> System.out.println("Categoria 3: Hogar");
+                case 1 -> System.out.println("Categoria 1: Alimentacion"), 2 -> System.out.println("Categoria 2: Electronica"), 3 -> System.out.println("Categoria 3: Hogar");
                 default -> System.out.println("Categoria desconocida");
             }
             categoria++;

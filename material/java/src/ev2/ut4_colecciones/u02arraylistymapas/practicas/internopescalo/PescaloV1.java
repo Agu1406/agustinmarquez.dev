@@ -219,9 +219,8 @@ public class PescaloV1 {
         String[] numeros = { "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K" };
         char[] palos = { 'P', 'C', 'T', 'D' };
         Random generador = new Random();
-        String numeroAleatorio;
+        String numeroAleatorio, cartaSolicitada = "";
         char paloAleatorio;
-        String cartaSolicitada = "";
         boolean continuar = true;
 
         while (continuar) {

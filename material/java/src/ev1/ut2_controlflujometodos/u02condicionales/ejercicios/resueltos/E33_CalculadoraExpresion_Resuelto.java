@@ -14,8 +14,7 @@ package ev1.ut2_controlflujometodos.u02condicionales.ejercicios.resueltos;
  */
 public class E33_CalculadoraExpresion_Resuelto {
     public static void main(String[] args) {
-        int a;
-        int b;
+        int a, b;
         char op;
         String resultado;
 
@@ -23,10 +22,7 @@ public class E33_CalculadoraExpresion_Resuelto {
         b = 4;
         op = '*';
         resultado = switch (op) {
-            case '+' -> "Suma: " + (a + b);
-            case '-' -> "Resta: " + (a - b);
-            case '*' -> "Producto: " + (a * b);
-            case '/' -> "Division: " + ((double) a / b);
+            case '+' -> "Suma: " + (a + b), '-' -> "Resta: " + (a - b), '*' -> "Producto: " + (a * b), '/' -> "Division: " + ((double) a / b);
             default -> "Operador invalido";
         };
         System.out.println(resultado);

@@ -15,8 +15,7 @@ import ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U10_Inventario.Inventario;
 public class Main {
 
     public static void main(String[] args) {
-        Jugador jugador1 = new Jugador("Diego", 19);
-        Jugador jugador2 = new Jugador("Lucia", 21);
+        Jugador jugador1 = new Jugador("Diego", 19), jugador2 = new Jugador("Lucia", 21);
         Partida partida = new Partida("Bosque Sombrio", 10, true);
         Inventario inventario = new Inventario("Pocion", 3, 1.2);
 

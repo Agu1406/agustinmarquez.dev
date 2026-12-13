@@ -20,8 +20,7 @@ public class E08_HilosContarPares_Resuelto {
     public static void main(String[] args) throws InterruptedException {
         int[] datos;
         AtomicInteger pares;
-        Thread primeraMitad;
-        Thread segundaMitad;
+        Thread primeraMitad, segundaMitad;
         int indice;
 
         datos = new int[20];

@@ -21,8 +21,7 @@ public class E26_RetornaDoubleConversion_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        double celsius;
-        double fahrenheit;
+        double celsius, fahrenheit;
         System.out.print("Grados Celsius: ");
         celsius = teclado.nextDouble();
         fahrenheit = celsiusAFahrenheit(celsius);

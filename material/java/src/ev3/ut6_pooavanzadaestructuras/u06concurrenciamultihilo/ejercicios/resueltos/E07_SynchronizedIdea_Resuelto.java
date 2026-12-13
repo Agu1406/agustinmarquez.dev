@@ -18,8 +18,7 @@ public class E07_SynchronizedIdea_Resuelto {
 
     public static void main(String[] args) throws InterruptedException {
         Runnable tarea;
-        Thread a;
-        Thread b;
+        Thread a, b;
 
         tarea = () -> {
             int paso;

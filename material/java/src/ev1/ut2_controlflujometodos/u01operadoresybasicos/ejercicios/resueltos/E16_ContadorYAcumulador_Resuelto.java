@@ -17,8 +17,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E16_ContadorYAcumulador_Resuelto {
     public static void main(String[] args) {
-        int contador = 0;
-        int suma = 0;
+        int contador = 0, suma = 0;
 
         contador++;
         suma += 4;

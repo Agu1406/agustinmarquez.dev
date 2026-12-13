@@ -13,9 +13,7 @@ package ev2.ut4_colecciones.u01arrays.practicas.madridiescalderonbarcaarraysejer
  */
 public class Ejercicio2_Arrays_SumarPosicionesImpares_RESUELTO {
     public static void main(String[] args) {
-        int[] array1 = {1, 3, 5, 7, 8};
-        int[] array2 = {1, 2, 3, 4, 5};
-        int[] resultado = new int[array1.length];
+        int[] array1 = {1, 3, 5, 7, 8}, array2 = {1, 2, 3, 4, 5}, resultado = new int[array1.length];
 
         // Bucle que recorre todas las posiciones de los arrays
         for (int indice = 0; indice < array1.length; indice++) {

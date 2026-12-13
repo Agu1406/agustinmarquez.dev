@@ -47,12 +47,10 @@ public class Main_RESUELTO {
         // Variables que se usaran en el metodo main
         TallerMecanico_RESUELTO taller;
         Mecanico_RESUELTO mecanico;
-        Thread hiloMecanico;
+        Thread hiloMecanico, hiloCoche;
         Thread[] hilosCoches;
-        int tiempoEspera;
-        int idCoche;
+        int tiempoEspera, idCoche;
         Coche_RESUELTO coche;
-        Thread hiloCoche;
         
         System.out.println("=== Taller Mecanico_RESUELTO - Simulacion Multihilo ===");
         System.out.println();

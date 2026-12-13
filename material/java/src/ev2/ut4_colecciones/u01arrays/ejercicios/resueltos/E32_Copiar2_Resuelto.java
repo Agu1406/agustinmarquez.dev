@@ -13,8 +13,7 @@ package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
  */
 public class E32_Copiar2_Resuelto {
     public static void main(String[] args) {
-        int[] origen = { 1, 2, 3, 4 };
-        int[] destino = new int[origen.length];
+        int[] origen = { 1, 2, 3, 4 }, destino = new int[origen.length];
         for (int indice = 0; indice < origen.length; indice++) {
             destino[indice] = origen[indice];
         }

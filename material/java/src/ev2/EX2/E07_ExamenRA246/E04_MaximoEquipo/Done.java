@@ -14,8 +14,7 @@ package ev2.EX2.E07_ExamenRA246.E04_MaximoEquipo;
 public class Done {
 
     public static int indiceMaximo(JugadorHecho[] equipo) {
-        int posicion;
-        int indiceMaximo;
+        int posicion, indiceMaximo;
 
         if (equipo == null || equipo.length == 0) {
             return -1;

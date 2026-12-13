@@ -16,8 +16,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E40_MultiplicarPorDiez_Resuelto {
     public static void main(String[] args) {
-        int x = 7;
-        int resultado;
+        int x = 7, resultado;
 
         resultado = (x << 3) + (x << 1);
         System.out.println(resultado);

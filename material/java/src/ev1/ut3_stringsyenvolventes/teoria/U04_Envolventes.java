@@ -30,17 +30,10 @@ import java.util.Scanner;
 public class U04_Envolventes {
 
     public static void main(String[] args) {
-        String textoEntero = "42";
-        String textoDecimal = "3.14";
-        String cadena;
-        int entero;
-        int parteEntera;
-        int primitivo = 10;
-        double decimal;
-        double leido;
-        Integer envolvente;
-        Integer otro;
-        Integer caja;
+        String textoEntero = "42", textoDecimal = "3.14", cadena;
+        int entero, parteEntera, primitivo = 10;
+        double decimal, leido;
+        Integer envolvente, otro, caja;
         Scanner teclado = new Scanner(System.in);
 
         entero = Integer.parseInt(textoEntero);
@@ -75,8 +68,7 @@ public class U04_Envolventes {
 
         // Entrada por teclado: limpiar antes de parsear
         System.out.print("Introduce un numero (usa . o ,) --> ");
-        cadena = teclado.nextLine();
-        cadena = cadena.replace(',', '.').trim();
+        cadena = teclado.nextLine(), = cadena.replace(',', '.').trim();
         leido = Double.parseDouble(cadena);
         parteEntera = (int) leido;
         System.out.println("Double.parseDouble: " + leido);

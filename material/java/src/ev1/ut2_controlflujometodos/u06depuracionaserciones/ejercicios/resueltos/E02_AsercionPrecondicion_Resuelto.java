@@ -23,8 +23,7 @@ public class E02_AsercionPrecondicion_Resuelto {
     }
 
     public static void main(String[] args) {
-        int sumaNotas = 24;
-        int numeroNotas = 3;
+        int sumaNotas = 24, numeroNotas = 3;
         double media;
 
         media = calcularMedia(sumaNotas, numeroNotas);

@@ -14,11 +14,8 @@ import java.util.Scanner;
 public class Practica1_FigurasGeometricas_RESUELTO {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int opcionMenu = 0;
+        int opcionMenu = 0, baseRectangulo = 0, alturaRectangulo = 0, baseTriangulo = 0, ladoRombo = 0;
         boolean mostrarMenu = true, entradaValida = false;
-        int baseRectangulo = 0, alturaRectangulo = 0;
-        int baseTriangulo = 0;
-        int ladoRombo = 0;
 
         while (mostrarMenu) {
             System.out.println("Figuras disponibles: ");

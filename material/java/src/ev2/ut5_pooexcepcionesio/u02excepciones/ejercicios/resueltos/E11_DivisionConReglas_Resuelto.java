@@ -34,8 +34,7 @@ public class E11_DivisionConReglas_Resuelto {
     }
 
     public static void main(String[] args) {
-        int primerNumero;
-        int segundoNumero;
+        int primerNumero, segundoNumero;
         double resultado;
 
         primerNumero = 150;

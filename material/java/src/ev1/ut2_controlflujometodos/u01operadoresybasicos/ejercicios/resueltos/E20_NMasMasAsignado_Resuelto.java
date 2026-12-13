@@ -20,8 +20,7 @@ public class E20_NMasMasAsignado_Resuelto {
 
         n = n++;
         System.out.println(n);
-        n = 10;
-        n = ++n;
+        n = 10, = ++n;
         System.out.println(n);
     }
 }

@@ -20,8 +20,7 @@ public class Mecanico_SIN_RESOLVER implements Runnable {
     @Override
     public void run() {
         // Variables que se usaran en el metodo run
-        int idCoche;
-        int tiempoReparacion;
+        int idCoche, tiempoReparacion;
         
         // Try-catch para manejar si el hilo es interrumpido
         try {

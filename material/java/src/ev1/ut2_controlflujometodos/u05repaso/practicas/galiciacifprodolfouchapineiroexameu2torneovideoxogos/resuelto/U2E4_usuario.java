@@ -44,9 +44,7 @@ class MatchSheet {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int jugadores;
-        int total;
-        int posicion;
+        int jugadores, total, posicion;
         int[] puntos;
         String marca;
 

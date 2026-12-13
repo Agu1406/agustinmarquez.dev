@@ -22,9 +22,7 @@ public class E08_SetSinDuplicados_Resuelto {
         Scanner teclado = new Scanner(System.in);
         HashSet<Integer> conjunto = new HashSet<>();
         TreeSet<Integer> ordenados;
-        int numero;
-        int repetidos = 0;
-        int contador;
+        int numero, repetidos = 0, contador;
 
         for (contador = 1; contador <= 6; contador++) {
             System.out.print("Numero " + contador + ": ");

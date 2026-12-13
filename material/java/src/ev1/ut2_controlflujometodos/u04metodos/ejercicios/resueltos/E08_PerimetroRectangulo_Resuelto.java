@@ -22,9 +22,7 @@ public class E08_PerimetroRectangulo_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        double base;
-        double altura;
-        double perimetro;
+        double base, altura, perimetro;
         System.out.print("Base: ");
         base = teclado.nextDouble();
         System.out.print("Altura: ");

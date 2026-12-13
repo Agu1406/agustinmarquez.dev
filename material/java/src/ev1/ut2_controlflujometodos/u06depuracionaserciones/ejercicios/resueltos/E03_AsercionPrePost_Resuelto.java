@@ -20,17 +20,14 @@ public class E03_AsercionPrePost_Resuelto {
     public static double aplicarDescuento(double precio, int porcentaje) {
         double precioFinal;
 
-        assert precio > 0 : "El precio debe ser mayor que cero";
-        assert porcentaje >= 0 && porcentaje <= 100 : "El porcentaje debe estar entre 0 y 100";
+        assert precio > 0 : "El precio debe ser mayor que cero", porcentaje >= 0 && porcentaje <= 100 : "El porcentaje debe estar entre 0 y 100", precioFinal >= 0 && precioFinal <= precio : "El precio final no tiene sentido";
         precioFinal = precio - precio * porcentaje / 100;
-        assert precioFinal >= 0 && precioFinal <= precio : "El precio final no tiene sentido";
         return precioFinal;
     }
 
     public static void main(String[] args) {
-        double precioOriginal = 80.0;
+        double precioOriginal = 80.0, precioFinal;
         int porcentajeDescuento = 25;
-        double precioFinal;
 
         precioFinal = aplicarDescuento(precioOriginal, porcentajeDescuento);
         System.out.println("Precio final = " + precioFinal);

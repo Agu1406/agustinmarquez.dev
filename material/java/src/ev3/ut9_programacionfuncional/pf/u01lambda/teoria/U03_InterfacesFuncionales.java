@@ -54,10 +54,7 @@ public class U03_InterfacesFuncionales {
         CalculadoraSuma calculadoraSuma;
         CalculadoraResta calculadoraResta;
         CalculadoraDivide calculadoraDivide;
-        int resultadoSuma;
-        int numero1;
-        int numero2;
-        int resultadoTradicional;
+        int resultadoSuma, numero1, numero2, resultadoTradicional;
 
         // Se instancia la interfaz con una lambda: se definen las reglas de la operacion.
         // Desde aqui se puede llamar a sumar, resta y dividir como a un objeto util.

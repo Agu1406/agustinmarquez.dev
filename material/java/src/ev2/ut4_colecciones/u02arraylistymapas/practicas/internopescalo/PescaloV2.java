@@ -22,11 +22,7 @@ public class PescaloV2 {
         ArrayList<String> manoJugador1 = new ArrayList<>();
         ArrayList<String> manoJugador2 = new ArrayList<>();
         Random generador = new Random();
-        int puntosJugador1;
-        int puntosJugador2;
-        int cantidadReparto = 6;
-        int turno;
-        int opcion;
+        int puntosJugador1, puntosJugador2, cantidadReparto = 6, turno, opcion;
         Scanner teclado = new Scanner(System.in);
 
         do {
@@ -35,8 +31,7 @@ public class PescaloV2 {
 
             switch (opcion) {
                 case 1:
-                    barajaCartas = crearBaraja();
-                    barajaCartas = mezclarBaraja(barajaCartas);
+                    barajaCartas = crearBaraja(), = mezclarBaraja(barajaCartas);
                     puntosJugador1 = 0;
                     puntosJugador2 = 0;
                     manoJugador1.clear();
@@ -63,14 +58,14 @@ public class PescaloV2 {
                 default:
                     System.out.println("¡Error! Opcion no valida.");
             }
-        } while (opcion != 2);    }
+        } while (opcion != 2);
+    }
 
     public static ArrayList<String> mezclarBaraja(ArrayList<String> baraja) {
         Random generador = new Random();
         for (int posicionInicial = baraja.size() - 1; posicionInicial > 0; posicionInicial--) {
-            String carta1 = baraja.get(posicionInicial);
+            String carta1 = baraja.get(posicionInicial), carta2 = baraja.get(posicionRandom);
             int posicionRandom = generador.nextInt(posicionInicial + 1);
-            String carta2 = baraja.get(posicionRandom);
             baraja.set(posicionInicial, carta2);
             baraja.set(posicionRandom, carta1);
         }

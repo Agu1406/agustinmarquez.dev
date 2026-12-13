@@ -25,9 +25,7 @@ public class Done {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         Random random;
-        int cantidad;
-        int posicion;
-        int total;
+        int cantidad, posicion, total;
 
         cantidad = teclado.nextInt();
         if (cantidad < 1 || cantidad > 10) {

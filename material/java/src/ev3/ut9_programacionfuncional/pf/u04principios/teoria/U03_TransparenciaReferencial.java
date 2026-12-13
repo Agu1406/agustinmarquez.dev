@@ -33,10 +33,7 @@ public class U03_TransparenciaReferencial {
     }
 
     public static void main(String[] args) {
-        int sumandoA;
-        int sumandoB;
-        int resultadoLlamada;
-        int resultadoEsperado;
+        int sumandoA, sumandoB, resultadoLlamada, resultadoEsperado;
 
         sumandoA = 3;
         sumandoB = 4;

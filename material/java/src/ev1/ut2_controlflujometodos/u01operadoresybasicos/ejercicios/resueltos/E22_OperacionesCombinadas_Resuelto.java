@@ -16,11 +16,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E22_OperacionesCombinadas_Resuelto {
     public static void main(String[] args) {
-        int a = 4;
-        int b = 2;
-        int c = 3;
-        int d = 2;
-        int resultado;
+        int a = 4, b = 2, c = 3, d = 2, resultado;
 
         resultado = (a + b) * c / d;
         System.out.println(resultado);

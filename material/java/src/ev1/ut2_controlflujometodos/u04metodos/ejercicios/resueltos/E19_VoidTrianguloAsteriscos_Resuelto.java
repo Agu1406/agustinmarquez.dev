@@ -17,8 +17,7 @@ import java.util.Scanner;
  */
 public class E19_VoidTrianguloAsteriscos_Resuelto {
     public static void dibujarTriangulo(int altura) {
-        int fila;
-        int columna;
+        int fila, columna;
         for (fila = 1; fila <= altura; fila++) {
             for (columna = 1; columna <= fila; columna++) {
                 System.out.print("*");

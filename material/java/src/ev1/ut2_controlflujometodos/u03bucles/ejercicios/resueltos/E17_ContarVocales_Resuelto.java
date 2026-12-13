@@ -16,8 +16,7 @@ package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 public class E17_ContarVocales_Resuelto {
     public static void main(String[] args) {
         String palabra = "desarrollo";
-        int posicion = 0;
-        int vocales = 0;
+        int posicion = 0, vocales = 0;
         char letra;
         do {
             letra = Character.toLowerCase(palabra.charAt(posicion));

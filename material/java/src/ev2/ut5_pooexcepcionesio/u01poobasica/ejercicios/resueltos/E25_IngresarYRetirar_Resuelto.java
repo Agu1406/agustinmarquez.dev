@@ -41,8 +41,7 @@ public class E25_IngresarYRetirar_Resuelto {
 
     public static void main(String[] args) {
         Cuenta cuenta = new Cuenta();
-        boolean primeraRetirada;
-        boolean segundaRetirada;
+        boolean primeraRetirada, segundaRetirada;
 
         cuenta.ingresar(100);
         primeraRetirada = cuenta.retirar(30);

@@ -58,7 +58,8 @@ public class Practica3_GeneradorContrasenas_RESUELTO {
                     System.out.println();
                     break;
             }
-        } while (opcion != 3);    }
+        } while (opcion != 3);
+    }
     
     /**
      * Muestra el menu del programa
@@ -81,8 +82,7 @@ public class Practica3_GeneradorContrasenas_RESUELTO {
      */
     private static String generarContrasenaDebil(char[] letras, char[] numeros) {
         String contrasena = "";
-        int letrasAgregadas = 0;
-        int numerosAgregados = 0;
+        int letrasAgregadas = 0, numerosAgregados = 0;
         
         // Generamos 8 caracteres en total (5 letras + 3 numeros)
         while (letrasAgregadas < 5 || numerosAgregados < 3) {
@@ -120,9 +120,7 @@ public class Practica3_GeneradorContrasenas_RESUELTO {
      */
     private static String generarContrasenaFuerte(char[] letras, char[] numeros, char[] caracteresEspeciales) {
         String contrasena = "";
-        int letrasAgregadas = 0;
-        int numerosAgregados = 0;
-        int especialesAgregados = 0;
+        int letrasAgregadas = 0, numerosAgregados = 0, especialesAgregados = 0;
         boolean primeraLetra = true; // Para controlar que la primera letra sea mayuscula
         
         // Primera posicion debe ser un caracter especial

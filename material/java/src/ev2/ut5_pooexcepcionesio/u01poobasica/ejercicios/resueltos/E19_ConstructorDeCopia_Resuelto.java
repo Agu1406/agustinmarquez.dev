@@ -33,8 +33,7 @@ public class E19_ConstructorDeCopia_Resuelto {
     }
 
     public static void main(String[] args) {
-        Punto original = new Punto(3, 4);
-        Punto copia = new Punto(original);
+        Punto original = new Punto(3, 4), copia = new Punto(original);
 
         copia.x = 10;
 

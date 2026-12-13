@@ -23,8 +23,7 @@ public class E10_PuntuacionesTreeMap_Resuelto {
         int[] puntos;
         Map<String, Integer> totales;
         String mejorJugador;
-        int mejorPuntuacion;
-        int indice;
+        int mejorPuntuacion, indice;
 
         jugadores = new String[]{"Ana", "Luis", "Ana", "Marta", "Luis", "Ana"};
         puntos = new int[]{10, 25, 30, 15, 5, 20};

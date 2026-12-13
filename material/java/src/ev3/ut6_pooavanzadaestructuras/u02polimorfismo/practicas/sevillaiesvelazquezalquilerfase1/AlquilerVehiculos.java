@@ -183,10 +183,7 @@ public class AlquilerVehiculos {
                 if (!Utilidades.validarDni(dni)) {
                     System.out.println("DNI no valido");
                 } else {
-                    String nombre = ES.leerCadena("Nombre: ");
-                    String direccion = ES.leerCadena("Direccion: ");
-                    String localidad = ES.leerCadena("Localidad: ");
-                    String cp = ES.leerCadena("Codigo postal: ");
+                    String nombre = ES.leerCadena("Nombre: "), direccion = ES.leerCadena("Direccion: "), localidad = ES.leerCadena("Localidad: "), cp = ES.leerCadena("Codigo postal: ");
                     if (!Utilidades.validarCodigoPostal(cp)) {
                         System.out.println("Codigo postal no valido");
                     } else {
@@ -204,8 +201,7 @@ public class AlquilerVehiculos {
                 if (!Utilidades.validarMatricula(matricula)) {
                     System.out.println("Matricula no valida");
                 } else {
-                    String marca = ES.leerCadena("Marca: ");
-                    String modelo = ES.leerCadena("Modelo: ");
+                    String marca = ES.leerCadena("Marca: "), modelo = ES.leerCadena("Modelo: ");
                     int cilindrada = ES.leerEntero("Cilindrada: ", 0);
                     Vehiculo vehiculo = new Vehiculo(matricula, marca, modelo, cilindrada);
                     app.anadirVehiculo(vehiculo);

@@ -28,9 +28,8 @@ public class Done {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         teclado.useLocale(Locale.US);
-        int cantidad = teclado.nextInt();
+        int cantidad = teclado.nextInt(), indice = 0;
         Producto[] lista = new Producto[cantidad];
-        int indice = 0;
         String linea;
         String[] partes;
         Producto encontrado;

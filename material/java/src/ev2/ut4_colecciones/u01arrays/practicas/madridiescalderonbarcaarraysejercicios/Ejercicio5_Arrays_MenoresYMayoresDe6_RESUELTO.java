@@ -15,8 +15,7 @@ public class Ejercicio5_Arrays_MenoresYMayoresDe6_RESUELTO {
         int[] array = {2, 3, 4, 7, 8, 10, 11};
         
         // Contar cuantos elementos son menores y mayores de 6
-        int menores = 0;
-        int mayores = 0;
+        int menores = 0, mayores = 0;
         
         // Bucle que recorre el array para contar cuantos elementos son menores y mayores de 6
         for (int indice = 0; indice < array.length; indice++) {
@@ -30,11 +29,9 @@ public class Ejercicio5_Arrays_MenoresYMayoresDe6_RESUELTO {
         }
 
         // Crear los nuevos arrays con el tamano correcto
-        int[] menoresDe6 = new int[menores];
-        int[] mayoresDe6 = new int[mayores];
+        int[] menoresDe6 = new int[menores], mayoresDe6 = new int[mayores];
         
-        int indiceMenores = 0;
-        int indiceMayores = 0;
+        int indiceMenores = 0, indiceMayores = 0;
         
         // Bucle que recorre el array original para llenar los nuevos arrays
         for (int indice = 0; indice < array.length; indice++) {

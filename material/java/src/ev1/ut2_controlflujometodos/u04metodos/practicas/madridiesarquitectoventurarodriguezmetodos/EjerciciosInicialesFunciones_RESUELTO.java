@@ -40,22 +40,14 @@ public class EjerciciosInicialesFunciones_RESUELTO {
     }
 
     public static void mostrarTiempoDesdeSegundos(int segundosTotales) {
-        int segundosRestantes;
-        int dias;
-        int horas;
-        int minutos;
-        int segundos;
-        final int segundosPorMinuto;
-        final int segundosPorHora;
-        final int segundosPorDia;
+        int segundosRestantes, dias, horas, minutos, segundos;
+        final int segundosPorMinuto, int segundosPorHora, int segundosPorDia;
         segundosPorMinuto = 60;
         segundosPorHora = 3600;
         segundosPorDia = 86400;
-        segundosRestantes = segundosTotales;
+        segundosRestantes = segundosTotales, = segundosRestantes % segundosPorDia, = segundosRestantes % segundosPorHora;
         dias = segundosRestantes / segundosPorDia;
-        segundosRestantes = segundosRestantes % segundosPorDia;
         horas = segundosRestantes / segundosPorHora;
-        segundosRestantes = segundosRestantes % segundosPorHora;
         minutos = segundosRestantes / segundosPorMinuto;
         segundos = segundosRestantes % segundosPorMinuto;
         System.out.println(dias + " dias, " + horas + " horas, " + minutos + " minutos y " + segundos + " segundos");
@@ -105,11 +97,8 @@ public class EjerciciosInicialesFunciones_RESUELTO {
     }
 
     public static void calculadoraAvanzada(Scanner teclado) {
-        int opcion;
-        double operandoUno;
-        double operandoDos;
-        int enteroUno;
-        int enteroDos;
+        int opcion, enteroUno, enteroDos;
+        double operandoUno, operandoDos;
         float resultadoDivision;
         do {
             System.out.println();
@@ -214,9 +203,7 @@ public class EjerciciosInicialesFunciones_RESUELTO {
     }
 
     private static int diasDesdeInicio(int dia, int mes, int año) {
-        int total;
-        int mesActual;
-        int añoActual;
+        int total, mesActual, añoActual;
         total = 0;
         for (añoActual = 1; añoActual < año; añoActual++) {
             if (esBisiesto(añoActual)) {
@@ -249,8 +236,7 @@ public class EjerciciosInicialesFunciones_RESUELTO {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int contador;
-        int valorAleatorio;
+        int contador, valorAleatorio;
 
         System.out.println("=== UT3 Ejercicios iniciales con funciones ===\n");
 

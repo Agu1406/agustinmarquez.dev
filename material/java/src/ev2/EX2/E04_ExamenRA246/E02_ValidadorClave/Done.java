@@ -17,12 +17,7 @@ public class Done {
         String clave = teclado.nextLine();
         int indice = 0;
         char letra;
-        boolean corta = clave.length() < 10;
-        boolean faltaDigito = true;
-        boolean faltaSimbolo = true;
-        boolean tieneVocal = false;
-        boolean tieneEspacio = false;
-        boolean valida;
+        boolean corta = clave.length() < 10, faltaDigito = true, faltaSimbolo = true, tieneVocal = false, tieneEspacio = false, valida;
 
         while (indice < clave.length()) {
             letra = clave.charAt(indice);

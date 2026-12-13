@@ -17,8 +17,7 @@ public class E27_ArrayListMedia_Resuelto {
 
     public static void main(String[] args) {
             ArrayList<Integer> notas = new ArrayList<>();
-                    int posicion;
-                    int suma;
+                    int posicion, suma;
                     double media;
                     notas.add(6);
                     notas.add(8);

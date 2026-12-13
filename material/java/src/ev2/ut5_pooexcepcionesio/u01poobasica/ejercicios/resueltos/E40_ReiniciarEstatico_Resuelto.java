@@ -35,9 +35,7 @@ public class E40_ReiniciarEstatico_Resuelto {
     }
 
     public static void main(String[] args) {
-        Sesion sesion1 = new Sesion();
-        Sesion sesion2 = new Sesion();
-        Sesion sesion3 = new Sesion();
+        Sesion sesion1 = new Sesion(), sesion2 = new Sesion(), sesion3 = new Sesion();
 
         sesion1.cerrar();
         System.out.println("Sesiones activas: " + Sesion.activas);

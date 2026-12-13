@@ -24,9 +24,8 @@ package ev1.ut3_stringsyenvolventes.teoria;
 public class U03_StringBuilder {
 
     public static void main(String[] args) {
-        StringBuilder constructor = new StringBuilder();
-        StringBuilder editable = new StringBuilder("Hola mundo");
-        StringBuilder enBucle = new StringBuilder();
+        StringBuilder constructor = new StringBuilder(), editable = new StringBuilder("Hola mundo"),
+                enBucle = new StringBuilder();
         String conMas = "";
         int numero;
 

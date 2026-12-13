@@ -16,16 +16,13 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E19_IntercambioSinAuxiliar_Resuelto {
     public static void main(String[] args) {
-        int a = 6;
-        int b = 11;
+        int a = 6, b = 11;
 
-        a = a + b;
+        a = a + b, = a - b;
         b = a - b;
-        a = a - b;
         System.out.println(a + " " + b);
-        a ^= b;
+        a ^= b, ^= b;
         b ^= a;
-        a ^= b;
         System.out.println(a + " " + b);
     }
 }

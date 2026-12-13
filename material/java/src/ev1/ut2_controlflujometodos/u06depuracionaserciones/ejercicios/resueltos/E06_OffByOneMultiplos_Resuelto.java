@@ -17,9 +17,7 @@ package ev1.ut2_controlflujometodos.u06depuracionaserciones.ejercicios.resueltos
  */
 public class E06_OffByOneMultiplos_Resuelto {
     public static void main(String[] args) {
-        int limite = 30;
-        int contadorMultiplos = 0;
-        int numero;
+        int limite = 30, contadorMultiplos = 0, numero;
 
         for (numero = 1; numero <= limite; numero++) {
             if (numero % 3 == 0) {

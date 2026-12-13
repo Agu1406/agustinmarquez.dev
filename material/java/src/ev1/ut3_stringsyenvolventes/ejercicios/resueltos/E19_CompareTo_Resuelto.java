@@ -17,12 +17,8 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E19_CompareTo_Resuelto {
     public static void main(String[] args) {
-        String primera = "casa";
-        String segunda = "caso";
-        String mayuscula = "Java";
-        String minuscula = "java";
-        int orden;
-        int ordenSinMayusculas;
+        String primera = "casa", segunda = "caso", mayuscula = "Java", minuscula = "java";
+        int orden, ordenSinMayusculas;
 
         orden = primera.compareTo(segunda);
         System.out.println("compareTo: " + orden);

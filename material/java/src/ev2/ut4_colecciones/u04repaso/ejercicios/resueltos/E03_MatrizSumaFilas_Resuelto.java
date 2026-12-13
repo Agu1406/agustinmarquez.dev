@@ -19,10 +19,7 @@ public class E03_MatrizSumaFilas_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         int[][] matriz = new int[2][3];
-        int fila;
-        int columna;
-        int sumaFila;
-        int sumaTotal = 0;
+        int fila, columna, sumaFila, sumaTotal = 0;
 
         for (fila = 0; fila < matriz.length; fila++) {
             for (columna = 0; columna < matriz[fila].length; columna++) {

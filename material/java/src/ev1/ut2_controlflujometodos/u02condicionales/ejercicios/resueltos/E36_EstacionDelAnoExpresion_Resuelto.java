@@ -19,10 +19,7 @@ public class E36_EstacionDelAnoExpresion_Resuelto {
 
         mes = 11;
         estacion = switch (mes) {
-            case 12, 1, 2 -> "Invierno";
-            case 3, 4, 5 -> "Primavera";
-            case 6, 7, 8 -> "Verano";
-            case 9, 10, 11 -> "Otono";
+            case 12, 1, 2 -> "Invierno", 3, 4, 5 -> "Primavera", 6, 7, 8 -> "Verano", 9, 10, 11 -> "Otono";
             default -> "Mes invalido";
         };
         System.out.println(estacion);

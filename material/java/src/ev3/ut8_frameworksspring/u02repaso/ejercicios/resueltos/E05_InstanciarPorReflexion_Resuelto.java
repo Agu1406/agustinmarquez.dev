@@ -39,8 +39,7 @@ public class E05_InstanciarPorReflexion_Resuelto {
     }
 
     public static void main(String[] args) {
-        Saludo espanol;
-        Saludo ingles;
+        Saludo espanol, ingles;
 
         espanol = crear(SaludoEspanol.class);
         ingles = crear(SaludoIngles.class);

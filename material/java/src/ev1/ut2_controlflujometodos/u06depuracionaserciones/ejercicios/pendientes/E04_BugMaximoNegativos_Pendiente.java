@@ -14,8 +14,7 @@ package ev1.ut2_controlflujometodos.u06depuracionaserciones.ejercicios.pendiente
 public class E04_BugMaximoNegativos_Pendiente {
     public static void main(String[] args) {
         int[] valores = {-5, -2, -9};
-        int maximo = 0;
-        int indice;
+        int maximo = 0, indice;
 
         for (indice = 0; indice < valores.length; indice++) {
             if (valores[indice] > maximo) {

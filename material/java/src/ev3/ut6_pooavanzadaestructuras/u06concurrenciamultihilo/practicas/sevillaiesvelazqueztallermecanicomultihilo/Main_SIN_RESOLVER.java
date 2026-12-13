@@ -45,12 +45,10 @@ public class Main_SIN_RESOLVER {
         // Variables que se usaran en el metodo main
         TallerMecanico_SIN_RESOLVER taller;
         Mecanico_SIN_RESOLVER mecanico;
-        Thread hiloMecanico;
+        Thread hiloMecanico, hiloCoche;
         Thread[] hilosCoches;
-        int tiempoEspera;
-        int idCoche;
+        int tiempoEspera, idCoche;
         Coche_SIN_RESOLVER coche;
-        Thread hiloCoche;
         
         System.out.println("=== Taller Mecanico_SIN_RESOLVER - Simulacion Multihilo ===");
         System.out.println();

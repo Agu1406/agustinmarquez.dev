@@ -7,11 +7,9 @@ public class Entrada_RESUELTO {
         Almacen_RESUELTO almacen = new Almacen_RESUELTO(4);
         Tienda_RESUELTO tienda = new Tienda_RESUELTO(almacen);
 
-        BicicletaMTB_RESUELTO bici1 = new BicicletaMTB_RESUELTO(21, 27, 15, "M", true, 500, "MTB");
-        BicicletaPaseo_RESUELTO bici2 = new BicicletaPaseo_RESUELTO(3, 26, 12, "S", true, 300, "paseo");
+        BicicletaMTB_RESUELTO bici1 = new BicicletaMTB_RESUELTO(21, 27, 15, "M", true, 500, "MTB"), bici4 = new BicicletaMTB_RESUELTO(18, 26, 14, "S", true, 450, "MTB");
+        BicicletaPaseo_RESUELTO bici2 = new BicicletaPaseo_RESUELTO(3, 26, 12, "S", true, 300, "paseo"), bici5 = new BicicletaPaseo_RESUELTO(5, 24, 11, "M", true, 320, "paseo");
         BicicletaCarretera_RESUELTO bici3 = new BicicletaCarretera_RESUELTO(10, 28, 9, "L", true, 700, "carretera");
-        BicicletaMTB_RESUELTO bici4 = new BicicletaMTB_RESUELTO(18, 26, 14, "S", true, 450, "MTB");
-        BicicletaPaseo_RESUELTO bici5 = new BicicletaPaseo_RESUELTO(5, 24, 11, "M", true, 320, "paseo");
 
         try {
             tienda.agregarBici(bici1);

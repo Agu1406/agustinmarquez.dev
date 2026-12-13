@@ -15,10 +15,8 @@ package ev3.ut7_persistenciajdbcapi.u05repaso.ejercicios.resueltos;
 public class E01_UrlYDriver_Resuelto {
 
     public static void main(String[] args) {
-        String host;
+        String host, base, url;
         int puerto;
-        String base;
-        String url;
         host = "localhost";
         puerto = 3306;
         base = "JdbcTeoria";

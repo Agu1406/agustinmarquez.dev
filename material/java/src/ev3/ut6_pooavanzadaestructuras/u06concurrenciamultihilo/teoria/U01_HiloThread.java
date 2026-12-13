@@ -35,8 +35,7 @@ public class U01_HiloThread {
     }
 
     public static void main(String[] args) throws InterruptedException {
-        HiloSaludo hiloUno;
-        HiloSaludo hiloDos;
+        HiloSaludo hiloUno, hiloDos;
 
         hiloUno = new HiloSaludo("Hilo-A", "hola");
         hiloDos = new HiloSaludo("Hilo-B", "adios");

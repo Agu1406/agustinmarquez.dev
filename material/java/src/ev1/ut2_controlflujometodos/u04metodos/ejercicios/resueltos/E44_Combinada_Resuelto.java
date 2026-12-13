@@ -16,8 +16,7 @@ package ev1.ut2_controlflujometodos.u04metodos.ejercicios.resueltos;
 public class E44_Combinada_Resuelto {
     public static String resumenNumero(int n) {
         String paridad;
-        int suma;
-        int numero;
+        int suma, numero;
         paridad = (n % 2 == 0) ? "par" : "impar";
         suma = 0;
         for (numero = 1; numero <= n; numero++) {

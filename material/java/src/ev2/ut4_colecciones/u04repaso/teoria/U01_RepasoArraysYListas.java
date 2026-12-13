@@ -30,8 +30,7 @@ public class U01_RepasoArraysYListas {
 
     private static void demoArray(Scanner teclado) {
         int[] notas = new int[3];
-        int indice;
-        int suma = 0;
+        int indice, suma = 0;
         double media;
 
         System.out.println("\nArray: tamano fijo");
@@ -46,9 +45,7 @@ public class U01_RepasoArraysYListas {
 
     private static void demoMatriz() {
         int[][] tabla = {{1, 2, 3}, {4, 5, 6}};
-        int fila;
-        int columna;
-        int sumaFila;
+        int fila, columna, sumaFila;
 
         System.out.println("\nMatriz: suma por filas");
         for (fila = 0; fila < tabla.length; fila++) {

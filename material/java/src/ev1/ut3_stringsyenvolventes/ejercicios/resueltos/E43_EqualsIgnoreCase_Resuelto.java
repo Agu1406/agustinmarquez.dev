@@ -14,9 +14,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E43_EqualsIgnoreCase_Resuelto {
     public static void main(String[] args) {
-        String normal = "Java";
-        String mayusculas = "JAVA";
-        String minusculas = "java";
+        String normal = "Java", mayusculas = "JAVA", minusculas = "java";
 
         System.out.println("equals con JAVA: " + normal.equals(mayusculas));
         System.out.println("equals con java: " + normal.equals(minusculas));

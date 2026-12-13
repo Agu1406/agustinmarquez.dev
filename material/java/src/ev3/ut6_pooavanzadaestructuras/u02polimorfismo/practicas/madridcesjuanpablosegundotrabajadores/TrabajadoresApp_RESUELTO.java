@@ -5,7 +5,9 @@ import java.util.Iterator;
 import java.util.Scanner;
 
 abstract class TrabajadorR {
-    String nombre, apellido, dni; double sueldo;
+    String nombre;
+    String apellido;
+    String dni; double sueldo;
     TrabajadorR(String nombre, String apellido, String dni, double sueldo) {
         this.nombre = nombre; this.apellido = apellido; this.dni = dni; this.sueldo = sueldo;
     }

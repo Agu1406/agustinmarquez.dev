@@ -15,8 +15,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E21_StringBuilder_Resuelto {
     public static void main(String[] args) {
-        StringBuilder saludo = new StringBuilder();
-        StringBuilder numeros = new StringBuilder();
+        StringBuilder saludo = new StringBuilder(), numeros = new StringBuilder();
         int numero;
 
         saludo.append("Hola");

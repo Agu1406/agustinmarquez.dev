@@ -23,8 +23,7 @@ public class Done {
      * @return numero de vocales
      */
     public static int countVowels(String text) {
-        int total;
-        int posicion;
+        int total, posicion;
         char letra;
 
         if (text == null) {
@@ -43,8 +42,7 @@ public class Done {
 
     public static void check(String text, int expected) {
         int result;
-        String verdict;
-        String shown;
+        String verdict, shown;
 
         result = countVowels(text);
         verdict = result == expected ? "OK" : "ERRO";

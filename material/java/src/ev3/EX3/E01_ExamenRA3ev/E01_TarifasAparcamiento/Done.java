@@ -18,9 +18,8 @@ public class Done {
         teclado.useLocale(Locale.US);
         int cantidad = teclado.nextInt();
         List<Cobrable> lista = new ArrayList<>();
-        int indice = 0;
+        int indice = 0, minutos;
         String tipo;
-        int minutos;
         double total = 0;
         Cobrable masCaro = null;
 

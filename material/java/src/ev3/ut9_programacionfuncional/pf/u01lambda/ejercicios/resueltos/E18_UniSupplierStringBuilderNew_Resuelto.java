@@ -25,8 +25,7 @@ public class E18_UniSupplierStringBuilderNew_Resuelto {
         // constructor ref
         java.util.function.Supplier<StringBuilder> ref = StringBuilder::new;
         // primer y segundo builder, creados con la referencia al constructor
-        StringBuilder primerBuilder = ref.get();
-        StringBuilder segundoBuilder = ref.get();
+        StringBuilder primerBuilder = ref.get(), segundoBuilder = ref.get();
         // cada builder recibe su propio texto
         primerBuilder.append("hola");
         segundoBuilder.append("mundo");

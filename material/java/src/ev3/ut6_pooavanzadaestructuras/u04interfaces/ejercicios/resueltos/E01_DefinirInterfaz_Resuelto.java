@@ -29,8 +29,7 @@ public class E01_DefinirInterfaz_Resuelto {
 
     public static void main(String[] args) {
         Impuesto iva;
-        double base;
-        double cuota;
+        double base, cuota;
 
         iva = new Iva21();
         base = 100.0;

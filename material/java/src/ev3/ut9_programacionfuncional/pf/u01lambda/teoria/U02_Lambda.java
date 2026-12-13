@@ -44,8 +44,7 @@ public class U02_Lambda {
      */
     private static void demostrarContarParesTradicionalVsFuncional() {
         List<Integer> listaNumeros;
-        int totalParesTradicional;
-        int posicion;
+        int totalParesTradicional, posicion;
         long totalParesFuncional;
 
         listaNumeros = List.of(1, 3, 5, 7, 9, 2, 4, 6, 8);
@@ -75,9 +74,7 @@ public class U02_Lambda {
     /** PDF diapos 4-5: sumar pares por diez con bucle frente a stream. */
     private static void demostrarSumaParesPorDiezTradicionalVsFuncional() {
         List<Integer> listaNumeros;
-        int resultadoImperativo;
-        int resultadoFuncional;
-        int posicion;
+        int resultadoImperativo, resultadoFuncional, posicion;
 
         listaNumeros = List.of(1, 2, 3, 4, 5, 6, 7, 8);
         resultadoImperativo = 0;

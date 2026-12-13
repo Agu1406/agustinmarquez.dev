@@ -17,8 +17,7 @@ public class E48_BuscarEnArray_Resuelto {
     public static void main(String[] args) {
         String[] nombres = {"Ana", "Luis", "Marta", "Pedro"};
         String buscado = "Marta";
-        int posicion = 0;
-        int posicionEncontrada = -1;
+        int posicion = 0, posicionEncontrada = -1;
 
         while (posicion < nombres.length && posicionEncontrada == -1) {
             if (nombres[posicion].equals(buscado)) {

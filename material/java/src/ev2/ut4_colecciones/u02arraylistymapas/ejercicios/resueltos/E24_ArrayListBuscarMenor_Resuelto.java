@@ -17,8 +17,7 @@ public class E24_ArrayListBuscarMenor_Resuelto {
 
     public static void main(String[] args) {
             ArrayList<Integer> valores = new ArrayList<>();
-                    int posicion;
-                    int menor;
+                    int posicion, menor;
                     valores.add(14);
                     valores.add(7);
                     valores.add(23);

@@ -20,10 +20,9 @@ public class Done {
     public static void main(String[] args) throws IOException {
         Scanner teclado = new Scanner(System.in);
         List<String> validas = new ArrayList<>();
-        int ultima = -1;
+        int ultima = -1, lectura;
         String linea = teclado.nextLine();
         String[] partes;
-        int lectura;
 
         while (!linea.equals("FIN")) {
             partes = linea.split(";");
@@ -69,8 +68,7 @@ public class Done {
             }
         }
 
-        int consumoTotal = 0;
-        int posicion = 1;
+        int consumoTotal = 0, posicion = 1;
         while (posicion < valores.size()) {
             int consumo = valores.get(posicion) - valores.get(posicion - 1);
             System.out.println(fechas.get(posicion) + ": " + consumo + " kWh");

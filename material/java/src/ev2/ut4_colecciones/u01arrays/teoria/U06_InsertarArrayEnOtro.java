@@ -15,10 +15,8 @@ package ev2.ut4_colecciones.u01arrays.teoria;
 public class U06_InsertarArrayEnOtro {
 
     public static void main(String[] args) {
-        int[] destino = {0, 0, 0, 0, 0, 0, 0, 0};
-        int[] origen = {7, 8, 9};
-        int inicio = 2;
-        int indice;
+        int[] destino = { 0, 0, 0, 0, 0, 0, 0, 0 }, origen = { 7, 8, 9 };
+        int inicio = 2, indice;
 
         /*
          * destino (antes) => [0][0][0][0][0][0][0][0]

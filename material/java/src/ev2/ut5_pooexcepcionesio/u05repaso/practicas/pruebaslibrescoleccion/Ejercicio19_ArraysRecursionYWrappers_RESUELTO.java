@@ -15,8 +15,7 @@ public class Ejercicio19_ArraysRecursionYWrappers_RESUELTO {
     }
 
     static int compararWrappers() {
-        Integer a = Integer.valueOf(1000);
-        Integer b = Integer.valueOf("1000");
+        Integer a = Integer.valueOf(1000), b = Integer.valueOf("1000");
         int resultado = 0;
         if (a.equals(b)) {
             resultado += 10;

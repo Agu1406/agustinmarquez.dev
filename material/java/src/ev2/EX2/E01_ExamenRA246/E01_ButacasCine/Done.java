@@ -14,11 +14,7 @@ public class Done {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         boolean[][] sala = new boolean[4][6];
-        int fila = teclado.nextInt();
-        int butaca = teclado.nextInt();
-        int libres = sala.length * sala[0].length;
-        int indiceFila;
-        int indiceButaca;
+        int fila = teclado.nextInt(), butaca = teclado.nextInt(), libres = sala.length * sala[0].length, indiceFila, indiceButaca;
 
         while (!(fila == 0 && butaca == 0)) {
             if (fila < 1 || fila > sala.length || butaca < 1 || butaca > sala[0].length) {

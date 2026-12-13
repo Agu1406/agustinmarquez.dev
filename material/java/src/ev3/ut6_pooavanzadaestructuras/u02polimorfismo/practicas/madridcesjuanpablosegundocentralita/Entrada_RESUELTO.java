@@ -30,9 +30,7 @@ public class Entrada_RESUELTO {
                     System.out.println("Franja"); int fr = Integer.parseInt(teclado.nextLine());
                     centralita.registrarLlamada(new LlamadaNacional_RESUELTO(o, d, dur, fr));
                 }
-                case 4 -> centralita.mostrarLlamadas();
-                case 5 -> centralita.mostrarCostesTotales();
-                case 6 -> System.out.println("Saliendo");
+                case 4 -> centralita.mostrarLlamadas(), 5 -> centralita.mostrarCostesTotales(), 6 -> System.out.println("Saliendo");
                 default -> System.out.println("Opcion no valida");
             }
         } while (opcion != 6);

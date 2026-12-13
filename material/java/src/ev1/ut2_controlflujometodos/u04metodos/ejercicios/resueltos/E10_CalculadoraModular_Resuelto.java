@@ -37,8 +37,7 @@ public class E10_CalculadoraModular_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int primero;
-        int segundo;
+        int primero, segundo;
         System.out.print("Primer numero: ");
         primero = teclado.nextInt();
         System.out.print("Segundo numero: ");

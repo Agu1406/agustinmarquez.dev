@@ -41,8 +41,7 @@ public class E27_ConstructorUsaSetter_Resuelto {
     }
 
     public static void main(String[] args) {
-        Producto cuaderno = new Producto("Cuaderno", 2.5);
-        Producto error = new Producto("Error", -3);
+        Producto cuaderno = new Producto("Cuaderno", 2.5), error = new Producto("Error", -3);
 
         System.out.println("Precio cuaderno: " + cuaderno.getPrecio());
         System.out.println("Precio error: " + error.getPrecio());

@@ -15,8 +15,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E08_ReasignarVariable_Resuelto {
     public static void main(String[] args) {
-        String dia = "Lunes";
-        String copia = dia;
+        String dia = "Lunes", copia = dia;
 
         dia = "Martes";
         // Cambia la referencia de dia; el objeto Lunes no se modifica

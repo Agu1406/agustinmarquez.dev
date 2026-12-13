@@ -1138,27 +1138,9 @@ public class E09_ScannerTeclado_Resuelto {
           codigo: `public class U01_OperadoresBasicos {
 
     public static void main(String[] args) {
-        int a;
-        int b;
-        int total;
-        int personas;
+        int a, b, total, personas, unidades, minutos, horas, minutosRestantes, numero, nota, x, y, mayor, menor, p, q, izquierda, derecha;
         double precio;
-        int unidades;
-        int minutos;
-        int horas;
-        int minutosRestantes;
-        int numero;
-        int nota;
-        boolean mayorDeEdad;
-        boolean tieneEntrada;
-        int x;
-        int y;
-        int mayor;
-        int menor;
-        int p;
-        int q;
-        int izquierda;
-        int derecha;
+        boolean mayorDeEdad, tieneEntrada;
 
         /*
         PRIMERA PARTE - Operadores aritmeticos con enteros.
@@ -1317,20 +1299,8 @@ public class E09_ScannerTeclado_Resuelto {
           codigo: `public class U02_AsignacionEIncremento {
 
     public static void main(String[] args) {
-        int valor;
+        int valor, segundos, contador, x, y, copia, n, doble, pares, sumaPares, numero, vidas, suma;
         double saldo;
-        int segundos;
-        int contador;
-        int x;
-        int y;
-        int copia;
-        int n;
-        int doble;
-        int pares;
-        int sumaPares;
-        int numero;
-        int vidas;
-        int suma;
 
         /*
         PRIMERA PARTE - Asignacion compuesta.
@@ -1352,12 +1322,10 @@ public class E09_ScannerTeclado_Resuelto {
         valor %= 4;
         System.out.println("valor %= 4  -> " + valor);
 
-        saldo = 1000.0;
-        saldo *= 1.05;
+        saldo = 1000.0, *= 1.05;
         System.out.println("saldo con un 5% de interes: " + saldo);
 
-        segundos = 125;
-        segundos %= 60;
+        segundos = 125, %= 60;
         System.out.println("125 segundos, resto al pasar a minutos: " + segundos);
         System.out.println();
 
@@ -1405,12 +1373,10 @@ public class E09_ScannerTeclado_Resuelto {
         */
         System.out.println("\\nCUARTA PARTE: Evitar mezclar\\n");
 
-        n = 10;
-        n = n++;
+        n = 10, = n++;
         System.out.println("n = n++ deja n en " + n);
 
-        n = 10;
-        n = ++n;
+        n = 10, = ++n;
         System.out.println("n = ++n deja n en " + n);
 
         n = 10;
@@ -1478,21 +1444,8 @@ public class E09_ScannerTeclado_Resuelto {
           codigo: `public class U03_ExpresionesYPrecedencia {
 
     public static void main(String[] args) {
-        int a;
-        int b;
-        int c;
-        int media;
-        boolean p;
-        boolean q;
-        boolean r;
-        int flags;
-        boolean encendido;
-        int fahrenheit;
-        int celsius;
-        int malCelsius;
-        int horasTotales;
-        int dias;
-        int horasSobrantes;
+        int a, b, c, media, flags, fahrenheit, celsius, malCelsius, horasTotales, dias, horasSobrantes;
+        boolean p, q, r, encendido;
 
         /*
         PRIMERA PARTE - * y / van antes que + y -.
@@ -1614,17 +1567,8 @@ public class E09_ScannerTeclado_Resuelto {
     private static final int PERMISO_EJECUTAR = 1 << 2;
 
     public static void main(String[] args) {
-        int numero;
-        int otro;
-        int izq;
-        int der;
-        int x;
-        int v;
-        int w;
-        int permisos;
+        int numero, otro, izq, der, x, v, w, permisos, bit, valorBits;
         String bits;
-        int bit;
-        int valorBits;
 
         /*
         PRIMERA PARTE - Ocho bits, el mas significativo a la izquierda.
@@ -1777,8 +1721,7 @@ public class E09_ScannerTeclado_Resuelto {
         System.out.println("puede leer?     " + ((permisos & PERMISO_LEER) != 0 ? "si" : "no"));
         System.out.println("puede ejecutar? " + ((permisos & PERMISO_EJECUTAR) != 0 ? "si" : "no"));
 
-        permisos |= PERMISO_EJECUTAR;
-        permisos &= ~PERMISO_ESCRIBIR;
+        permisos |= PERMISO_EJECUTAR, &= ~PERMISO_ESCRIBIR;
         System.out.println("tras cambios: leer=" + ((permisos & PERMISO_LEER) != 0 ? "si" : "no")
                 + " escribir=" + ((permisos & PERMISO_ESCRIBIR) != 0 ? "si" : "no")
                 + " ejecutar=" + ((permisos & PERMISO_EJECUTAR) != 0 ? "si" : "no"));
@@ -1813,21 +1756,9 @@ public class E09_ScannerTeclado_Resuelto {
 public class U05_BibliotecaMath {
 
     public static void main(String[] args) {
-        double precio;
-        double aDosDecimales;
-        double grados;
-        double radianes;
-        Random fijo;
-        Random variable;
-        int dado1;
-        int dado2;
-        int dado3;
-        int dado;
-        double x1;
-        double y1;
-        double x2;
-        double y2;
-        double distancia;
+        double precio, aDosDecimales, grados, radianes, x1, y1, x2, y2, distancia;
+        Random fijo, variable;
+        int dado1, dado2, dado3, dado;
 
         /*
         PRIMERA PARTE - Raiz y potencia.
@@ -1934,8 +1865,7 @@ public class U05_BibliotecaMath {
           enunciado: "OBJETIVO: Crea dos enteros, asígnales valores y muestra su suma.",
           solucion: `public class E01_SumarNumeros_Resuelto {
     public static void main(String[] args) {
-        int a = 8;
-        int b = 5;
+        int a = 8, b = 5;
 
         System.out.println(a + b);
     }
@@ -1948,8 +1878,7 @@ public class U05_BibliotecaMath {
           enunciado: "OBJETIVO: Crea dos enteros, asígnales valores y muestra su resta.",
           solucion: `public class E02_RestarNumeros_Resuelto {
     public static void main(String[] args) {
-        int a = 12;
-        int b = 7;
+        int a = 12, b = 7;
 
         System.out.println(a - b);
     }
@@ -1962,8 +1891,7 @@ public class U05_BibliotecaMath {
           enunciado: "OBJETIVO: Crea dos enteros, asígnales valores y muestra su producto.",
           solucion: `public class E03_MultiplicarNumeros_Resuelto {
     public static void main(String[] args) {
-        int a = 6;
-        int b = 4;
+        int a = 6, b = 4;
 
         System.out.println(a * b);
     }
@@ -1976,8 +1904,7 @@ public class U05_BibliotecaMath {
           enunciado: "OBJETIVO: Crea dos enteros y muestra la división entera y la división real.",
           solucion: `public class E04_DividirNumeros_Resuelto {
     public static void main(String[] args) {
-        int a = 17;
-        int b = 5;
+        int a = 17, b = 5;
 
         System.out.println(a / b);
         System.out.println(a / (double) b);
@@ -1991,8 +1918,7 @@ public class U05_BibliotecaMath {
           enunciado: "OBJETIVO: Crea dos enteros y muestra el resto de la división.",
           solucion: `public class E05_Modulo_Resuelto {
     public static void main(String[] args) {
-        int a = 17;
-        int b = 5;
+        int a = 17, b = 5;
 
         System.out.println(a % b);
     }
@@ -2005,8 +1931,7 @@ public class U05_BibliotecaMath {
           enunciado: "OBJETIVO: Crea dos enteros y muestra su suma, resta, producto,\ncociente entero y resto.",
           solucion: `public class E06_OperacionesConVariables_Resuelto {
     public static void main(String[] args) {
-        int a = 17;
-        int b = 5;
+        int a = 17, b = 5;
 
         System.out.println(a + b);
         System.out.println(a - b);
@@ -2023,8 +1948,7 @@ public class U05_BibliotecaMath {
           enunciado: "OBJETIVO: Con a = 12 y b = 20, muestra el resultado de ==,\n!=, <, >, <= y >=.",
           solucion: `public class E07_Comparaciones_Resuelto {
     public static void main(String[] args) {
-        int a = 12;
-        int b = 20;
+        int a = 12, b = 20;
 
         System.out.println("a == b -> " + (a == b));
         System.out.println("a != b -> " + (a != b));
@@ -2042,9 +1966,7 @@ public class U05_BibliotecaMath {
           enunciado: "OBJETIVO: Con mayorDeEdad = true, tieneEntrada = false y\nesSocio = true, muestra mayorDeEdad && tieneEntrada,\nmayorDeEdad || tieneEntrada, !tieneEntrada y\ntieneEntrada || esSocio.",
           solucion: `public class E08_OperadoresLogicos_Resuelto {
     public static void main(String[] args) {
-        boolean mayorDeEdad = true;
-        boolean tieneEntrada = false;
-        boolean esSocio = true;
+        boolean mayorDeEdad = true, tieneEntrada = false, esSocio = true;
 
         System.out.println("mayorDeEdad && tieneEntrada -> " + (mayorDeEdad && tieneEntrada));
         System.out.println("mayorDeEdad || tieneEntrada -> " + (mayorDeEdad || tieneEntrada));
@@ -2060,16 +1982,10 @@ public class U05_BibliotecaMath {
           enunciado: "OBJETIVO: Con los enteros 8, 15 y 3, muestra el mayor y el menor\nusando solo el operador ternario.",
           solucion: `public class E09_MayorDeTresTernario_Resuelto {
     public static void main(String[] args) {
-        int a = 8;
-        int b = 15;
-        int c = 3;
-        int mayor;
-        int menor;
+        int a = 8, b = 15, c = 3, mayor, menor;
 
-        mayor = a > b ? a : b;
-        mayor = mayor > c ? mayor : c;
-        menor = a < b ? a : b;
-        menor = menor < c ? menor : c;
+        mayor = a > b ? a : b, = mayor > c ? mayor : c;
+        menor = a < b ? a : b, = menor < c ? menor : c;
         System.out.println(mayor);
         System.out.println(menor);
     }
@@ -2225,9 +2141,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
           codigo: `public class U04_SwitchExpresion {
 
     public static void main(String[] args) {
-        int mes;
-        int diasClasico;
-        int diasExpresion;
+        int mes, diasClasico, diasExpresion;
         String tipoMes;
 
         mes = 2;
@@ -2254,9 +2168,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
          * Expresion: cada rama devuelve un valor; no hay caida entre cases.
          */
         diasExpresion = switch (mes) {
-            case 1, 3, 5, 7, 8, 10, 12 -> 31;
-            case 4, 6, 9, 11 -> 30;
-            case 2 -> 28;
+            case 1, 3, 5, 7, 8, 10, 12 -> 31, 4, 6, 9, 11 -> 30, 2 -> 28;
             default -> -1;
         };
 
@@ -2297,31 +2209,10 @@ public class E10_AprobadoOSuspenso_Resuelto {
           codigo: `public class U05_Repaso {
 
     public static void main(String[] args) {
-        double peso;
-        double altura;
-        double imc;
-        String categoria;
-        int mes;
-        int anio;
-        boolean bisiesto;
-        int dias;
-        int opcion;
-        int x;
-        boolean activo;
-        double suma;
-        String usuario;
-        String escrito;
-        int z;
-        int temperatura;
-        String aviso;
-        int edad;
-        String acceso;
-        double media;
-        int asistencia;
-        boolean promociona;
-        int gramos;
-        boolean urgente;
-        double tarifa;
+        double peso, altura, imc, suma, media, tarifa;
+        String categoria, usuario, escrito, aviso, acceso;
+        int mes, anio, dias, opcion, x, z, temperatura, edad, asistencia, gramos;
+        boolean bisiesto, activo, promociona, urgente;
 
         /*
         PRIMERA PARTE - Varias franjas con else if.
@@ -2647,9 +2538,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
           codigo: `public class U01_While {
 
     public static void main(String[] args) {
-        int numero;
-        int suma;
-        int contador;
+        int numero, suma, contador;
 
         System.out.println("\\nwhile: del 1 al 5");
         numero = 1;
@@ -2695,9 +2584,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
           codigo: `public class U02_DoWhile {
 
     public static void main(String[] args) {
-        int numero;
-        int opcion;
-        int intentos;
+        int numero, opcion, intentos;
 
         System.out.println("\\ndo-while: del 1 al 5");
         numero = 1;
@@ -2897,8 +2784,7 @@ public class U05_ValidarEntradaScanner {
           enunciado: "OBJETIVO: Usa un while para sumar los numeros del 1 al 100 y muestra Suma: con el resultado.",
           solucion: `public class E04_Suma1A100_Resuelto {
     public static void main(String[] args) {
-        int numero = 1;
-        int suma = 0;
+        int numero = 1, suma = 0;
         while (numero <= 100) {
             suma += numero;
             numero++;
@@ -2944,8 +2830,7 @@ public class U05_ValidarEntradaScanner {
           enunciado: "OBJETIVO: Usa un while para contar los digitos de 98765 y muestra Digitos: con el total.",
           solucion: `public class E07_ContarDigitos_Resuelto {
     public static void main(String[] args) {
-        int numero = 98765;
-        int digitos = 0;
+        int numero = 98765, digitos = 0;
         while (numero > 0) {
             numero /= 10;
             digitos++;
@@ -2961,9 +2846,7 @@ public class U05_ValidarEntradaScanner {
           enunciado: "OBJETIVO: Usa un while para invertir el numero 1234 y muestra Invertido: con el resultado.",
           solucion: `public class E08_InvertirNumero_Resuelto {
     public static void main(String[] args) {
-        int numero = 1234;
-        int invertido = 0;
-        int resto;
+        int numero = 1234, invertido = 0, resto;
         while (numero > 0) {
             resto = numero % 10;
             invertido = invertido * 10 + resto;
@@ -2980,8 +2863,7 @@ public class U05_ValidarEntradaScanner {
           enunciado: "OBJETIVO: Usa un while para mostrar los divisores de 30, uno por linea.",
           solucion: `public class E09_DivisoresDe30_Resuelto {
     public static void main(String[] args) {
-        int limite = 30;
-        int numero = 1;
+        int limite = 30, numero = 1;
         while (numero <= limite) {
             if (limite % numero == 0) {
                 System.out.println(numero);
@@ -2998,8 +2880,7 @@ public class U05_ValidarEntradaScanner {
           enunciado: "OBJETIVO: Usa un while para sumar 1, 2, 3... hasta que la suma supere 100. Muestra Suma final: con el resultado.",
           solucion: `public class E10_SumaHasta100_Resuelto {
     public static void main(String[] args) {
-        int suma = 0;
-        int contador = 1;
+        int suma = 0, contador = 1;
         while (suma <= 100) {
             suma += contador;
             contador++;
@@ -3057,9 +2938,7 @@ public class U01_Metodos {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int primero;
-        int segundo;
-        int resultado;
+        int primero, segundo, resultado;
         mostrarBienvenida();
         System.out.print("Primer numero: ");
         primero = teclado.nextInt();
@@ -3212,8 +3091,7 @@ public class U02_MetodosVoid {
           codigo: `public class U04_MetodosParametros {
 
     public static double calcularMedia(double notaUno, double notaDos, double notaTres) {
-        double suma;
-        double media;
+        double suma, media;
         suma = notaUno + notaDos + notaTres;
         media = suma / 3.0;
         return media;
@@ -3274,8 +3152,7 @@ public class U02_MetodosVoid {
     }
 
     public static int sumarDelUnoAlN(int limite) {
-        int suma;
-        int numero;
+        int suma, numero;
         suma = 0;
         for (numero = 1; numero <= limite; numero++) {
             suma += numero;
@@ -3544,9 +3421,7 @@ public class E04_SumarDosEnteros_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int primero;
-        int segundo;
-        int resultado;
+        int primero, segundo, resultado;
         System.out.print("Primer numero: ");
         primero = teclado.nextInt();
         System.out.print("Segundo numero: ");
@@ -3591,8 +3466,7 @@ public class E06_CuadradoGuardado_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int numero;
-        int resultado;
+        int numero, resultado;
         System.out.print("Numero: ");
         numero = teclado.nextInt();
         resultado = cuadrado(numero);
@@ -3640,9 +3514,7 @@ public class E08_PerimetroRectangulo_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        double base;
-        double altura;
-        double perimetro;
+        double base, altura, perimetro;
         System.out.print("Base: ");
         base = teclado.nextDouble();
         System.out.print("Altura: ");
@@ -3709,8 +3581,7 @@ public class E10_CalculadoraModular_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int primero;
-        int segundo;
+        int primero, segundo;
         System.out.print("Primer numero: ");
         primero = teclado.nextInt();
         System.out.print("Segundo numero: ");
@@ -3757,10 +3628,7 @@ public class E10_CalculadoraModular_Resuelto {
           codigo: `public class U01_RepasoMixto {
 
     public static void main(String[] args) {
-        int numero;
-        int limite;
-        int contadorMultiplosTres;
-        int sumaMultiplosCinco;
+        int numero, limite, contadorMultiplosTres, sumaMultiplosCinco;
 
         limite = 20;
         contadorMultiplosTres = 0;
@@ -4016,11 +3884,7 @@ public class E10_CalculadoraModular_Resuelto {
           codigo: `public class U05_AcumuladoresYContadores {
 
     public static void main(String[] args) {
-        int indice;
-        int limite;
-        int contadorPares;
-        int acumuladoPares;
-        int maximo;
+        int indice, limite, contadorPares, acumuladoPares, maximo;
 
         limite = 20;
         contadorPares = 0;
@@ -4069,9 +3933,7 @@ public class E10_CalculadoraModular_Resuelto {
           codigo: `public class U06_BreakYContinue {
 
     public static void main(String[] args) {
-        int candidato;
-        int divisor;
-        int limite;
+        int candidato, divisor, limite;
         boolean esPrimo;
 
         limite = 30;
@@ -4324,8 +4186,7 @@ public class U10_Repaso {
      * T1: if/else con rangos de edad (sin String todavia).
      */
     public static void repasoIfElseYTarifas() {
-        int edad;
-        int precio;
+        int edad, precio;
 
         System.out.println("\\n1. If/else tarifas");
         edad = 20;
@@ -4349,10 +4210,7 @@ public class U10_Repaso {
      * U2A1 / T1: == vs equals / equalsIgnoreCase; toUpperCase / toLowerCase.
      */
     public static void repasoStringEqualsYCase() {
-        String literal;
-        String leido;
-        String minusculas;
-        String mayusculas;
+        String literal, leido, minusculas, mayusculas;
 
         System.out.println("\\n2. String equals y case");
         literal = "XOVE";
@@ -4374,10 +4232,8 @@ public class U10_Repaso {
      * T1: parkingFee en centimos.
      */
     public static void repasoParkingCentimos() {
-        int minutos;
+        int minutos, fee, extraHours;
         boolean residente;
-        int fee;
-        int extraHours;
 
         System.out.println("\\n3. Parking centimos");
         minutos = 61;
@@ -4409,10 +4265,7 @@ public class U10_Repaso {
      * T2: switch clasico vs expresion; bisiesto.
      */
     public static void repasoSwitchYBisiesto() {
-        int mes;
-        int anio;
-        int diasClasico;
-        int diasExpresion;
+        int mes, anio, diasClasico, diasExpresion;
         boolean bisiesto;
 
         System.out.println("\\n4. Switch y bisiesto");
@@ -4440,9 +4293,7 @@ public class U10_Repaso {
         }
 
         diasExpresion = switch (mes) {
-            case 1, 3, 5, 7, 8, 10, 12 -> 31;
-            case 4, 6, 9, 11 -> 30;
-            case 2 -> bisiesto ? 29 : 28;
+            case 1, 3, 5, 7, 8, 10, 12 -> 31, 4, 6, 9, 11 -> 30, 2 -> bisiesto ? 29 : 28;
             default -> -1;
         };
 
@@ -4456,8 +4307,7 @@ public class U10_Repaso {
      * U2A4 / U2A5: while, do-while y for.
      */
     public static void repasoTresBucles() {
-        int posicion;
-        int vueltas;
+        int posicion, vueltas;
 
         System.out.println("\\n5. Tres bucles");
 
@@ -4554,11 +4404,8 @@ public class U10_Repaso {
      * T4: digitos con % 10 y / 10.
      */
     public static void repasoDigitosWhile() {
-        long codigo;
-        long resto;
-        int suma;
-        int posicion;
-        int digito;
+        long codigo, resto;
+        int suma, posicion, digito;
 
         System.out.println("\\n9. Digitos con while");
         codigo = 185L;
@@ -4619,11 +4466,7 @@ public class U10_Repaso {
      */
     public static void repasoArraysHeladas() {
         int[] temps;
-        int desvio;
-        int heladas;
-        int diaFrio;
-        int minimo;
-        int posicion;
+        int desvio, heladas, diaFrio, minimo, posicion;
 
         System.out.println("\\n11. Arrays heladas");
         temps = new int[] {2, -1, 0, -3};
@@ -4710,13 +4553,7 @@ public class U10_Repaso {
 
         for (dia = 1; dia <= 7; dia++) {
             switch (dia) {
-                case 1 -> System.out.println("Lunes");
-                case 2 -> System.out.println("Martes");
-                case 3 -> System.out.println("Miercoles");
-                case 4 -> System.out.println("Jueves");
-                case 5 -> System.out.println("Viernes");
-                case 6 -> System.out.println("Sabado");
-                case 7 -> System.out.println("Domingo");
+                case 1 -> System.out.println("Lunes"), 2 -> System.out.println("Martes"), 3 -> System.out.println("Miercoles"), 4 -> System.out.println("Jueves"), 5 -> System.out.println("Viernes"), 6 -> System.out.println("Sabado"), 7 -> System.out.println("Domingo");
                 default -> System.out.println("Dia invalido");
             }
         }
@@ -4776,18 +4613,7 @@ public class U10_Repaso {
         mes = 1;
         while (mes <= 12) {
             switch (mes) {
-                case 1 -> System.out.println("Enero");
-                case 2 -> System.out.println("Febrero");
-                case 3 -> System.out.println("Marzo");
-                case 4 -> System.out.println("Abril");
-                case 5 -> System.out.println("Mayo");
-                case 6 -> System.out.println("Junio");
-                case 7 -> System.out.println("Julio");
-                case 8 -> System.out.println("Agosto");
-                case 9 -> System.out.println("Septiembre");
-                case 10 -> System.out.println("Octubre");
-                case 11 -> System.out.println("Noviembre");
-                case 12 -> System.out.println("Diciembre");
+                case 1 -> System.out.println("Enero"), 2 -> System.out.println("Febrero"), 3 -> System.out.println("Marzo"), 4 -> System.out.println("Abril"), 5 -> System.out.println("Mayo"), 6 -> System.out.println("Junio"), 7 -> System.out.println("Julio"), 8 -> System.out.println("Agosto"), 9 -> System.out.println("Septiembre"), 10 -> System.out.println("Octubre"), 11 -> System.out.println("Noviembre"), 12 -> System.out.println("Diciembre");
                 default -> System.out.println("Mes invalido");
             }
             mes++;
@@ -4803,8 +4629,7 @@ public class U10_Repaso {
           solucion: `public class E07_DoWhileConIfElse_Resuelto {
 
     public static void main(String[] args) {
-        int numero;
-        int nota;
+        int numero, nota;
 
         numero = 1;
         do {
@@ -4828,8 +4653,7 @@ public class U10_Repaso {
 
     public static void main(String[] args) {
         String texto;
-        int vocales;
-        int posicion;
+        int vocales, posicion;
         char letra;
 
         texto = "programacion";
@@ -4881,10 +4705,7 @@ public class U10_Repaso {
         opcion = 1;
         do {
             switch (opcion) {
-                case 1 -> System.out.println("Alta");
-                case 2 -> System.out.println("Baja");
-                case 3 -> System.out.println("Consulta");
-                case 4 -> System.out.println("Salir");
+                case 1 -> System.out.println("Alta"), 2 -> System.out.println("Baja"), 3 -> System.out.println("Consulta"), 4 -> System.out.println("Salir");
                 default -> System.out.println("Opcion invalida");
             }
             opcion++;
@@ -4951,9 +4772,8 @@ public class U10_Repaso {
     public static int areaRectangulo(int base, int altura) {
         int area;
 
-        assert base > 0 && altura > 0 : "Base y altura deben ser positivas";
+        assert base > 0 && altura > 0 : "Base y altura deben ser positivas", area > 0 : "El area debe ser positiva";
         area = base * altura;
-        assert area > 0 : "El area debe ser positiva";
         return area;
     }
 
@@ -5042,8 +4862,7 @@ public class U10_Repaso {
      */
     public static void demoOffByOne() {
         int[] notas = {7, 5, 9};
-        int suma = 0;
-        int indice;
+        int suma = 0, indice;
 
         for (indice = 0; indice < notas.length; indice++) {
             suma += notas[indice];
@@ -5075,8 +4894,7 @@ public class U10_Repaso {
      * Entero entre entero da entero. Para decimales, al menos un operando debe ser double.
      */
     public static void demoDivisionEntera() {
-        int dividendo = 7;
-        int divisor = 2;
+        int dividendo = 7, divisor = 2;
 
         System.out.println("7 / 2 = " + (dividendo / divisor));
         System.out.println("7 / 2.0 = " + ((double) dividendo / divisor));
@@ -5086,8 +4904,7 @@ public class U10_Repaso {
      * Al pasarse del maximo, el int da la vuelta y se vuelve negativo, sin avisar.
      */
     public static void demoDesbordamiento() {
-        int maximo = Integer.MAX_VALUE;
-        int siguiente;
+        int maximo = Integer.MAX_VALUE, siguiente;
 
         siguiente = maximo + 1;
         System.out.println("MAX_VALUE = " + maximo);
@@ -5098,9 +4915,7 @@ public class U10_Repaso {
      * Traza: imprimir variables clave en cada vuelta para ver que pasa realmente.
      */
     public static void demoTrazaPrintln() {
-        int limite = 4;
-        int acumulado = 0;
-        int numero;
+        int limite = 4, acumulado = 0, numero;
 
         for (numero = 1; numero <= limite; numero++) {
             acumulado += numero;
@@ -5137,8 +4952,7 @@ public class U10_Repaso {
     }
 
     public static void main(String[] args) {
-        int sumaNotas = 24;
-        int numeroNotas = 3;
+        int sumaNotas = 24, numeroNotas = 3;
         double media;
 
         media = calcularMedia(sumaNotas, numeroNotas);
@@ -5156,17 +4970,14 @@ public class U10_Repaso {
     public static double aplicarDescuento(double precio, int porcentaje) {
         double precioFinal;
 
-        assert precio > 0 : "El precio debe ser mayor que cero";
-        assert porcentaje >= 0 && porcentaje <= 100 : "El porcentaje debe estar entre 0 y 100";
+        assert precio > 0 : "El precio debe ser mayor que cero", porcentaje >= 0 && porcentaje <= 100 : "El porcentaje debe estar entre 0 y 100", precioFinal >= 0 && precioFinal <= precio : "El precio final no tiene sentido";
         precioFinal = precio - precio * porcentaje / 100;
-        assert precioFinal >= 0 && precioFinal <= precio : "El precio final no tiene sentido";
         return precioFinal;
     }
 
     public static void main(String[] args) {
-        double precioOriginal = 80.0;
+        double precioOriginal = 80.0, precioFinal;
         int porcentajeDescuento = 25;
-        double precioFinal;
 
         precioFinal = aplicarDescuento(precioOriginal, porcentajeDescuento);
         System.out.println("Precio final = " + precioFinal);
@@ -5181,8 +4992,7 @@ public class U10_Repaso {
           solucion: `public class E04_BugMaximoNegativos_Resuelto {
     public static void main(String[] args) {
         int[] valores = {-5, -2, -9};
-        int maximo = valores[0];
-        int indice;
+        int maximo = valores[0], indice;
 
         for (indice = 1; indice < valores.length; indice++) {
             if (valores[indice] > maximo) {
@@ -5202,8 +5012,7 @@ public class U10_Repaso {
           solucion: `public class E05_OffByOneSuma_Resuelto {
     public static void main(String[] args) {
         int[] numeros = {3, 6, 9, 12};
-        int suma = 0;
-        int indice;
+        int suma = 0, indice;
 
         for (indice = 0; indice < numeros.length; indice++) {
             suma += numeros[indice];
@@ -5219,9 +5028,7 @@ public class U10_Repaso {
           enunciado: "OBJETIVO: Este programa debería contar los múltiplos de 3 entre 1 y 30, ambos incluidos\n(son 10), pero cuenta uno menos. Encuentra el off-by-one y corrígelo. Después añade una\naserción que compruebe que el total es 10.",
           solucion: `public class E06_OffByOneMultiplos_Resuelto {
     public static void main(String[] args) {
-        int limite = 30;
-        int contadorMultiplos = 0;
-        int numero;
+        int limite = 30, contadorMultiplos = 0, numero;
 
         for (numero = 1; numero <= limite; numero++) {
             if (numero % 3 == 0) {
@@ -5240,9 +5047,7 @@ public class U10_Repaso {
           enunciado: "OBJETIVO: Este programa suma los números pares del 1 al 10 (resultado 30). Añade dentro\ndel bucle una traza con System.out.println que muestre, en cada vuelta, el valor de\nnumero y de acumulado, con el prefijo [TRAZA]. Fíjate en qué vueltas cambia acumulado.",
           solucion: `public class E07_TrazaSumaPares_Resuelto {
     public static void main(String[] args) {
-        int limite = 10;
-        int acumulado = 0;
-        int numero;
+        int limite = 10, acumulado = 0, numero;
 
         for (numero = 1; numero <= limite; numero++) {
             if (numero % 2 == 0) {
@@ -5262,9 +5067,7 @@ public class U10_Repaso {
           enunciado: "OBJETIVO: Este programa debería calcular el factorial de 5 (120), pero imprime otro\nvalor. Añade una traza con System.out.println dentro del bucle (contador y acumulado),\núsala para descubrir el bug y corrígelo. Cuando funcione, borra la traza.",
           solucion: `public class E08_TrazaFactorial_Resuelto {
     public static void main(String[] args) {
-        int numero = 5;
-        int acumulado = 1;
-        int contador;
+        int numero = 5, acumulado = 1, contador;
 
         for (contador = 1; contador <= numero; contador++) {
             acumulado *= contador;
@@ -5300,8 +5103,7 @@ public class U10_Repaso {
           enunciado: "OBJETIVO: La media de 7 y 8 debería ser 7.5, pero el programa imprime 7.0. Encuentra el\nbug lógico (división entera) y corrígelo. Después añade una aserción que compruebe que\nla media está entre el valor mínimo y el máximo de las dos notas.",
           solucion: `public class E10_BugDivisionEntera_Resuelto {
     public static void main(String[] args) {
-        int notaUno = 7;
-        int notaDos = 8;
+        int notaUno = 7, notaDos = 8;
         double media;
 
         media = (notaUno + notaDos) / 2.0;
@@ -5340,15 +5142,7 @@ public class U10_Repaso {
           codigo: `public class U01_StringInmutabilidad {
 
     public static void main(String[] args) {
-        String original = "Hola";
-        String referenciaMisma = original;
-        String concatenado;
-        String conMas;
-        String nombre1 = "Daniel";
-        String nombre2 = "Agustin";
-        String literalA = "Ana";
-        String literalB = "Ana";
-        String conNew = new String("Ana");
+        String original = "Hola", referenciaMisma = original, concatenado, conMas, nombre1 = "Daniel", nombre2 = "Agustin", literalA = "Ana", literalB = "Ana", conNew = new String("Ana");
 
         // concat y + no modifican original: crean otro String
         concatenado = original.concat(" mundo");
@@ -5409,20 +5203,9 @@ public class U02_MetodosString {
          * Valores    => [D][a][n][i][e][l][ ][M][a][s][s][o]
          * length     => 12
          */
-        String nombreCompleto = "Daniel Masso";
-        String nombre;
-        String apellido;
-        String texto = "Programacion";
-        String sucio = "   Programacion en Java   ";
-        String lenguajes = "Java Python C++";
+        String nombreCompleto = "Daniel Masso", nombre, apellido, texto = "Programacion", sucio = "   Programacion en Java   ", lenguajes = "Java Python C++", x = "casa", y = "caso", a = "Java", b = "java", leido;
         String[] partes;
-        String x = "casa";
-        String y = "caso";
-        String a = "Java";
-        String b = "java";
-        String leido;
-        int orden;
-        int posicion;
+        int orden, posicion;
         Scanner teclado = new Scanner(System.in);
 
         System.out.println("length: " + nombreCompleto.length());
@@ -5498,9 +5281,7 @@ public class U02_MetodosString {
           codigo: `public class U03_StringBuilder {
 
     public static void main(String[] args) {
-        StringBuilder constructor = new StringBuilder();
-        StringBuilder editable = new StringBuilder("Hola mundo");
-        StringBuilder enBucle = new StringBuilder();
+        StringBuilder constructor = new StringBuilder(), editable = new StringBuilder("Hola mundo"), enBucle = new StringBuilder();
         String conMas = "";
         int numero;
 
@@ -5568,17 +5349,10 @@ public class U02_MetodosString {
 public class U04_Envolventes {
 
     public static void main(String[] args) {
-        String textoEntero = "42";
-        String textoDecimal = "3.14";
-        String cadena;
-        int entero;
-        int parteEntera;
-        int primitivo = 10;
-        double decimal;
-        double leido;
-        Integer envolvente;
-        Integer otro;
-        Integer caja;
+        String textoEntero = "42", textoDecimal = "3.14", cadena;
+        int entero, parteEntera, primitivo = 10;
+        double decimal, leido;
+        Integer envolvente, otro, caja;
         Scanner teclado = new Scanner(System.in);
 
         entero = Integer.parseInt(textoEntero);
@@ -5613,8 +5387,7 @@ public class U04_Envolventes {
 
         // Entrada por teclado: limpiar antes de parsear
         System.out.print("Introduce un numero (usa . o ,) --> ");
-        cadena = teclado.nextLine();
-        cadena = cadena.replace(',', '.').trim();
+        cadena = teclado.nextLine(), = cadena.replace(',', '.').trim();
         leido = Double.parseDouble(cadena);
         parteEntera = (int) leido;
         System.out.println("Double.parseDouble: " + leido);
@@ -5640,10 +5413,7 @@ public class U04_Envolventes {
           codigo: `public class U05_CompararStringsEquals {
 
     public static void main(String[] args) {
-        String literal = "XOVE";
-        String otroLiteral = "XOVE";
-        String desdeTeclado;
-        String vacio = null;
+        String literal = "XOVE", otroLiteral = "XOVE", desdeTeclado, vacio = null;
 
         /*
          * MAL para contenido: == pregunta si son EL MISMO objeto en memoria.
@@ -5685,14 +5455,10 @@ public class U04_Envolventes {
           codigo: `public class U06_Repaso {
 
     public static void main(String[] args) {
-        String lineaNotas = "  7, 5, abc, 9 ,10  ";
+        String lineaNotas = "  7, 5, abc, 9, 10  ", textoLimpio;
         String[] partes;
         StringBuilder resumen = new StringBuilder();
-        String textoLimpio;
-        int nota;
-        int suma = 0;
-        int validas = 0;
-        int posicion;
+        int nota, suma = 0, validas = 0, posicion;
 
         // U01 y U02: trim devuelve un String nuevo; split separa por comas
         textoLimpio = lineaNotas.trim();
@@ -5730,9 +5496,7 @@ public class U04_Envolventes {
           enunciado: "OBJETIVO: Crea dos String, Juan y Perez, concatenalos con un espacio y muestra Nombre\ncompleto: y Hola, con el resultado.",
           solucion: `public class E01_CrearYConcatenarStrings_Resuelto {
     public static void main(String[] args) {
-        String nombre = "Juan";
-        String apellido = "Perez";
-        String nombreCompleto;
+        String nombre = "Juan", apellido = "Perez", nombreCompleto;
 
         nombreCompleto = nombre + " " + apellido;
         System.out.println("Nombre completo: " + nombreCompleto);
@@ -5747,8 +5511,7 @@ public class U04_Envolventes {
           enunciado: "OBJETIVO: Crea el String Hola y otro con concat(\" mundo\") sin tocar el original. Muestra los\ndos y comprueba con equals que el original sigue siendo Hola.",
           solucion: `public class E02_ConcatNoModifica_Resuelto {
     public static void main(String[] args) {
-        String original = "Hola";
-        String ampliado;
+        String original = "Hola", ampliado;
         boolean sigueIgual;
 
         ampliado = original.concat(" mundo");
@@ -5782,8 +5545,7 @@ public class U04_Envolventes {
           enunciado: "OBJETIVO: Parte de Daniel, guarda una copia de la referencia y usa += para anadir un espacio\ny Masso. Muestra la variable y la copia para comprobar que el texto original no se ha\nmodificado.",
           solucion: `public class E04_MasIgualCreaNuevo_Resuelto {
     public static void main(String[] args) {
-        String nombre = "Daniel";
-        String antiguo = nombre;
+        String nombre = "Daniel", antiguo = nombre;
 
         nombre += " Masso";
         System.out.println("nombre: " + nombre);
@@ -5799,8 +5561,7 @@ public class U04_Envolventes {
           enunciado: "OBJETIVO: Guarda Java en una variable y copia la referencia en otra. Comprueba con == que\napuntan al mismo objeto, modifica la primera con + y comprueba que la segunda no cambia.",
           solucion: `public class E05_ReferenciaMisma_Resuelto {
     public static void main(String[] args) {
-        String a = "Java";
-        String b = a;
+        String a = "Java", b = a;
 
         System.out.println("a == b antes: " + (a == b));
         a = a + " 17";
@@ -5817,8 +5578,7 @@ public class U04_Envolventes {
           enunciado: "OBJETIVO: Crea dos variables con el literal Ana y compara con == y con equals. Explica en un\ncomentario por que == suele dar true con literales.",
           solucion: `public class E06_LiteralesPool_Resuelto {
     public static void main(String[] args) {
-        String literalA = "Ana";
-        String literalB = "Ana";
+        String literalA = "Ana", literalB = "Ana";
 
         // Los literales iguales comparten objeto en el pool de Strings
         System.out.println("literalA == literalB: " + (literalA == literalB));
@@ -5833,8 +5593,7 @@ public class U04_Envolventes {
           enunciado: "OBJETIVO: Crea Ana como literal y otro String con new String(\"Ana\"). Muestra el resultado de\n== y de equals y observa la diferencia.",
           solucion: `public class E07_NewStringDistinto_Resuelto {
     public static void main(String[] args) {
-        String literal = "Ana";
-        String conNew = new String("Ana");
+        String literal = "Ana", conNew = new String("Ana");
 
         System.out.println("literal == conNew: " + (literal == conNew));
         System.out.println("literal.equals(conNew): " + literal.equals(conNew));
@@ -5848,8 +5607,7 @@ public class U04_Envolventes {
           enunciado: "OBJETIVO: Declara un String con Lunes, copia la referencia, reasigna la variable original a\nMartes y muestra las dos. Aclara en un comentario que cambia la referencia, no el objeto.",
           solucion: `public class E08_ReasignarVariable_Resuelto {
     public static void main(String[] args) {
-        String dia = "Lunes";
-        String copia = dia;
+        String dia = "Lunes", copia = dia;
 
         dia = "Martes";
         // Cambia la referencia de dia; el objeto Lunes no se modifica
@@ -5865,9 +5623,7 @@ public class U04_Envolventes {
           enunciado: "OBJETIVO: Aplica toUpperCase y trim a '  hola  ' sin guardar el resultado y muestra que el\noriginal no cambia. Repite guardando el resultado en otra variable.",
           solucion: `public class E09_MetodosNoMutan_Resuelto {
     public static void main(String[] args) {
-        String texto = "  hola  ";
-        String mayusculas;
-        String limpio;
+        String texto = "  hola  ", mayusculas, limpio;
 
         texto.toUpperCase();
         texto.trim();
@@ -6086,9 +5842,7 @@ public class U02_ArraysBucles {
           codigo: `public class U04_CopiarArrays {
 
     public static void main(String[] args) {
-        int[] origen = {10, 20, 30, 40};
-        int[] malCopia;
-        int[] buenaCopia;
+        int[] origen = {10, 20, 30, 40}, malCopia, buenaCopia;
         int indice;
 
         /*
@@ -6148,9 +5902,7 @@ public class U02_ArraysBucles {
           codigo: `public class U05_SumarArrays {
 
     public static void main(String[] args) {
-        int[] arrayA = {1, 2, 3, 4, 5};
-        int[] arrayB = {10, 20, 30, 40, 50};
-        int[] suma;
+        int[] arrayA = {1, 2, 3, 4, 5}, arrayB = {10, 20, 30, 40, 50}, suma;
         int indice;
 
         /*
@@ -6192,10 +5944,8 @@ public class U02_ArraysBucles {
           codigo: `public class U06_InsertarArrayEnOtro {
 
     public static void main(String[] args) {
-        int[] destino = {0, 0, 0, 0, 0, 0, 0, 0};
-        int[] origen = {7, 8, 9};
-        int inicio = 2;
-        int indice;
+        int[] destino = {0, 0, 0, 0, 0, 0, 0, 0}, origen = {7, 8, 9};
+        int inicio = 2, indice;
 
         /*
          * destino (antes) => [0][0][0][0][0][0][0][0]
@@ -6242,10 +5992,7 @@ public class U02_ArraysBucles {
 
     public static void main(String[] args) {
         int[] notas = {8, 6, 9, 7, 10};
-        int indiceMin;
-        int indiceMax;
-        int indice;
-        int total;
+        int indiceMin, indiceMax, indice, total;
         double media;
 
         /*
@@ -6477,10 +6224,7 @@ public class U10_ArrayBurbuja {
 
     public static void main(String[] args) {
         int[] datos = {3, 7, 3, 9, 3, 1};
-        int buscado;
-        int primera;
-        int cuenta;
-        int posicion;
+        int buscado, primera, cuenta, posicion;
 
         buscado = 3;
         primera = -1;
@@ -6515,8 +6259,7 @@ public class U10_ArrayBurbuja {
 
     public static void main(String[] args) {
         int[] notas = { 4, 7, 9, 6 };
-        int suma = 0;
-        int maximo = notas[0];
+        int suma = 0, maximo = notas[0];
         for (int indice = 0; indice < notas.length; indice++) {
             suma += notas[indice];
             if (notas[indice] > maximo) {
@@ -7997,8 +7740,7 @@ public class U02_PatternMatcher {
     private static void demoFlagsReemplazoYSplit() {
         Pattern patronJava = Pattern.compile("java", Pattern.CASE_INSENSITIVE);
         Matcher buscador;
-        String frase = "Java, JAVA y java";
-        String sinEspacios = "uno   dos    tres";
+        String frase = "Java, JAVA y java", sinEspacios = "uno   dos    tres";
         String[] partes;
         int posicion;
 
@@ -8210,10 +7952,8 @@ public class E05_MetodoGenericoMayor_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int numeroUno;
-        int numeroDos;
-        String palabraUno;
-        String palabraDos;
+        int numeroUno, numeroDos;
+        String palabraUno, palabraDos;
 
         System.out.print("Primer entero: ");
         numeroUno = Integer.parseInt(teclado.nextLine());
@@ -8243,8 +7983,7 @@ public class E06_HashMapGenerico_Resuelto {
         Scanner teclado = new Scanner(System.in);
         HashMap<String, Integer> stock = new HashMap<>();
         String producto;
-        int unidades;
-        int contador;
+        int unidades, contador;
 
         for (contador = 1; contador <= 3; contador++) {
             System.out.print("Producto " + contador + ": ");
@@ -8280,8 +8019,7 @@ public class E07_IntercambiarGenerico_Resuelto {
         Scanner teclado = new Scanner(System.in);
         Integer[] numeros = {10, 20, 30, 40};
         String[] letras = {"A", "B", "C", "D"};
-        int posicionA;
-        int posicionB;
+        int posicionA, posicionB;
 
         System.out.print("Posicion A (0-3): ");
         posicionA = Integer.parseInt(teclado.nextLine());
@@ -8457,8 +8195,7 @@ public class U01_RepasoArraysYListas {
 
     private static void demoArray(Scanner teclado) {
         int[] notas = new int[3];
-        int indice;
-        int suma = 0;
+        int indice, suma = 0;
         double media;
 
         System.out.println("\\nArray: tamano fijo");
@@ -8473,9 +8210,7 @@ public class U01_RepasoArraysYListas {
 
     private static void demoMatriz() {
         int[][] tabla = {{1, 2, 3}, {4, 5, 6}};
-        int fila;
-        int columna;
-        int sumaFila;
+        int fila, columna, sumaFila;
 
         System.out.println("\\nMatriz: suma por filas");
         for (fila = 0; fila < tabla.length; fila++) {
@@ -8620,8 +8355,7 @@ public class U02_RepasoMapasSetsYRegex {
         HashSet<Integer> conjunto = new HashSet<>();
         TreeSet<Integer> ordenado;
         int[] datos = {5, 3, 5, 1, 3, 9};
-        int indice;
-        int repetidos = 0;
+        int indice, repetidos = 0;
 
         System.out.println("\\nSet: sin duplicados");
         for (indice = 0; indice < datos.length; indice++) {
@@ -8669,10 +8403,7 @@ public class E01_ArrayEstadisticas_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         int[] numeros = new int[5];
-        int indice;
-        int suma = 0;
-        int maximo;
-        int minimo;
+        int indice, suma = 0, maximo, minimo;
         double media;
 
         for (indice = 0; indice < numeros.length; indice++) {
@@ -8736,10 +8467,7 @@ public class E03_MatrizSumaFilas_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         int[][] matriz = new int[2][3];
-        int fila;
-        int columna;
-        int sumaFila;
-        int sumaTotal = 0;
+        int fila, columna, sumaFila, sumaTotal = 0;
 
         for (fila = 0; fila < matriz.length; fila++) {
             for (columna = 0; columna < matriz[fila].length; columna++) {
@@ -8863,9 +8591,7 @@ public class E07_MapaAgendaTelefonos_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         HashMap<String, String> agenda = new HashMap<>();
-        String nombre;
-        String telefono;
-        String buscado;
+        String nombre, telefono, buscado;
         int contador;
 
         for (contador = 1; contador <= 3; contador++) {
@@ -8901,9 +8627,7 @@ public class E08_SetSinDuplicados_Resuelto {
         Scanner teclado = new Scanner(System.in);
         HashSet<Integer> conjunto = new HashSet<>();
         TreeSet<Integer> ordenados;
-        int numero;
-        int repetidos = 0;
-        int contador;
+        int numero, repetidos = 0, contador;
 
         for (contador = 1; contador <= 6; contador++) {
             System.out.print("Numero " + contador + ": ");
@@ -8969,8 +8693,7 @@ public class E10_EmailsValidosLista_Resuelto {
         Pattern patron = Pattern.compile("[\\\\w.]+@\\\\w+(\\\\.\\\\w+)+");
         ArrayList<String> validos = new ArrayList<>();
         String email;
-        int descartados = 0;
-        int contador;
+        int descartados = 0, contador;
 
         for (contador = 1; contador <= 3; contador++) {
             System.out.print("Email " + contador + ": ");
@@ -9063,8 +8786,7 @@ public class E10_EmailsValidosLista_Resuelto {
           archivo: "U02_Constructores/Main.java",
           codigo: `public class Main {
     public static void main(String[] args) {
-        Libro libro1 = new Libro("Don Quijote de la Mancha", "Miguel de Cervantes", 863);
-        Libro libro2 = new Libro("La granja animal", "George Orwell");
+        Libro libro1 = new Libro("Don Quijote de la Mancha", "Miguel de Cervantes", 863), libro2 = new Libro("La granja animal", "George Orwell");
         System.out.println(libro1.titulo + " / " + libro1.autor + " / " + libro1.paginas);
         System.out.println(libro2.titulo + " / " + libro2.autor + " / " + libro2.paginas);
     }
@@ -9114,9 +8836,7 @@ public class E10_EmailsValidosLista_Resuelto {
           archivo: "U03_Encapsulamiento/Main.java",
           codigo: `public class Main {
     public static void main(String[] args) {
-        Cuenta cuenta1 = new Cuenta("Daniel", 123456.99);
-        Cuenta cuenta2 = new Cuenta("Agustin", 2000.56);
-        Cuenta cuenta3 = new Cuenta("Ejemplo", 0);
+        Cuenta cuenta1 = new Cuenta("Daniel", 123456.99), cuenta2 = new Cuenta("Agustin", 2000.56), cuenta3 = new Cuenta("Ejemplo", 0);
 
         /*
          * No se puede: cuenta1.titular = "...";  (private)
@@ -9173,9 +8893,7 @@ public class E10_EmailsValidosLista_Resuelto {
           archivo: "U04_Estatico/Main.java",
           codigo: `public class Main {
     public static void main(String[] args) {
-        Usuario usuario1 = new Usuario();
-        Usuario usuario2 = new Usuario();
-        Usuario usuario3 = new Usuario();
+        Usuario usuario1 = new Usuario(), usuario2 = new Usuario(), usuario3 = new Usuario();
 
         System.out.println("Usuarios creados: " + Usuario.getContador());
         System.out.println(usuario1.id + ", " + usuario2.id + ", " + usuario3.id);
@@ -9241,10 +8959,8 @@ public class E10_EmailsValidosLista_Resuelto {
           archivo: "U05_Instancias/Main.java",
           codigo: `public class Main {
     public static void main(String[] args) {
-        Contador contador1;
-        Contador contador2;
-        Coche coche1;
-        Coche coche2;
+        Contador contador1, contador2;
+        Coche coche1, coche2;
 
         // 1) Estado propio: dos contadores sueltos.
         contador1 = new Contador();
@@ -9303,8 +9019,7 @@ public class E10_EmailsValidosLista_Resuelto {
           archivo: "U06_Metodos/Main.java",
           codigo: `public class Main {
     public static void main(String[] args) {
-        Rectangulo figura1 = new Rectangulo(10, 10);
-        Rectangulo figura2 = new Rectangulo(15, 20);
+        Rectangulo figura1 = new Rectangulo(10, 10), figura2 = new Rectangulo(15, 20);
 
         System.out.println("Area figura 1 --> " + figura1.calcularArea());
         System.out.println("Area figura 2 --> " + figura2.calcularArea());
@@ -9338,8 +9053,7 @@ public class E10_EmailsValidosLista_Resuelto {
           archivo: "U07_Objetos/Main.java",
           codigo: `public class Main {
     public static void main(String[] args) {
-        Persona ana = new Persona();
-        Persona luis = new Persona();
+        Persona ana = new Persona(), luis = new Persona();
 
         ana.nombre = "Ana";
         ana.edad = 20;
@@ -9445,8 +9159,7 @@ import ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U10_Inventario.Inventario;
 public class Main {
 
     public static void main(String[] args) {
-        Jugador jugador1 = new Jugador("Diego", 19);
-        Jugador jugador2 = new Jugador("Lucia", 21);
+        Jugador jugador1 = new Jugador("Diego", 19), jugador2 = new Jugador("Lucia", 21);
         Partida partida = new Partida("Bosque Sombrio", 10, true);
         Inventario inventario = new Inventario("Pocion", 3, 1.2);
 
@@ -9567,8 +9280,7 @@ public class Main {
           archivo: "U13_RepasoMoto/Main.java",
           codigo: `public class Main {
     public static void main(String[] args) {
-        Moto moto001 = new Moto("ABC123", "Kawazaki", "Daniel", 180);
-        Moto moto002 = new Moto("DF5432", "Yamaha", "Agustin", 120);
+        Moto moto001 = new Moto("ABC123", "Kawazaki", "Daniel", 180), moto002 = new Moto("DF5432", "Yamaha", "Agustin", 120);
 
         System.out.println(moto001);
         System.out.println(moto002);
@@ -9614,8 +9326,7 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        Persona persona1 = new Persona();
-        Persona persona2 = new Persona();
+        Persona persona1 = new Persona(), persona2 = new Persona();
 
         persona1.nombre = "Ana";
         persona1.edad = 20;
@@ -9644,8 +9355,7 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        ContadorSimple contador1 = new ContadorSimple();
-        ContadorSimple contador2 = new ContadorSimple();
+        ContadorSimple contador1 = new ContadorSimple(), contador2 = new ContadorSimple();
 
         contador1.incrementar();
         contador1.incrementar();
@@ -9702,8 +9412,7 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        Mascota mascota1 = new Mascota();
-        Mascota mascota2 = new Mascota();
+        Mascota mascota1 = new Mascota(), mascota2 = new Mascota();
 
         mascota1.nombre = "Luna";
         mascota1.edad = 3;
@@ -9762,9 +9471,7 @@ public class E06_ObjetoAlumnoTeclado_Resuelto {
     }
 
     public static void main(String[] args) {
-        Persona original = new Persona();
-        Persona alias = original;
-        Persona otra = new Persona();
+        Persona original = new Persona(), alias = original, otra = new Persona();
 
         original.nombre = "Ana";
         original.edad = 20;
@@ -9936,8 +9643,7 @@ public class E06_ObjetoAlumnoTeclado_Resuelto {
           codigo: `public class U02_ExcepcionesConceptos {
 
     public static void main(String[] args) {
-        int dividendo;
-        int resultado;
+        int dividendo, resultado;
         String texto;
         int[] numeros;
 
@@ -10052,9 +9758,7 @@ public class U03_TryCatchFinally {
     }
 
     private static void ejemploMultiplesCatch(String textoNumero, String textoDivisor) {
-        int numero;
-        int divisor;
-        int resultado;
+        int numero, divisor, resultado;
 
         System.out.println("2) VARIOS CATCH con entradas: " + textoNumero + " y " + textoDivisor);
         /*
@@ -10463,8 +10167,7 @@ public class Main {
      */
     public static void repasoVariosCatch() {
         String[] entradas;
-        int numero;
-        int indice;
+        int numero, indice;
 
         System.out.println("\\n2. Varios catch");
         entradas = new String[] {"5", "0", "x"};
@@ -10620,9 +10323,7 @@ public class Main {
           solucion: `public class E02_Aritmetica_Resuelto {
 
     public static void main(String[] args) {
-        int dividendo;
-        int divisor;
-        int resultado;
+        int dividendo, divisor, resultado;
 
         dividendo = 10;
         divisor = 0;
@@ -10663,8 +10364,7 @@ public class Main {
 
     public static void main(String[] args) {
         String texto;
-        int numero;
-        int resultado;
+        int numero, resultado;
 
         texto = "0";
         try {
@@ -10799,8 +10499,7 @@ public class Main {
     }
 
     private static void calcular(String texto) {
-        int numero;
-        int resultado;
+        int numero, resultado;
 
         System.out.println("\\nEntrada: " + texto);
         try {
@@ -11783,8 +11482,7 @@ public class E10_ReporteTrasCopiar_Resuelto {
             "src/ev2/ut5_pooexcepcionesio/u03ficherosio/ejercicios/datos_demo";
 
     public static void main(String[] args) {
-        File origen;
-        File copia;
+        File origen, copia;
         byte[] buffer;
         int bytesLeidos;
 
@@ -12337,8 +12035,7 @@ public class U02_RepasoFicherosIO {
     private static void demoFicheroTexto(Scanner teclado) {
         File fichero = null;
         String linea;
-        int contador;
-        int lineasLeidas = 0;
+        int contador, lineasLeidas = 0;
 
         System.out.println("\\nFichero de texto: escribir y leer");
         try {
@@ -12372,8 +12069,7 @@ public class U02_RepasoFicherosIO {
 
     private static void demoSerializacion() {
         File fichero = null;
-        Alumno original = new Alumno("Pablo", 19);
-        Alumno copia;
+        Alumno original = new Alumno("Pablo", 19), copia;
 
         System.out.println("\\nObjetos: serializar y deserializar");
         try {
@@ -12465,9 +12161,7 @@ public class E01_CuentaBancariaEncapsulada_Resuelto {
         Scanner teclado = new Scanner(System.in);
         CuentaBancaria cuenta;
         String titular;
-        double saldoInicial;
-        double ingreso;
-        double retirada;
+        double saldoInicial, ingreso, retirada;
         boolean retirado;
 
         System.out.print("Titular: ");
@@ -12585,8 +12279,7 @@ public class E03_HerenciaYPolimorfismoAnimales_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         ArrayList<Animal> animales = new ArrayList<>();
-        String nombrePerro;
-        String nombreGato;
+        String nombrePerro, nombreGato;
 
         System.out.print("Nombre del perro: ");
         nombrePerro = teclado.nextLine();
@@ -12645,10 +12338,8 @@ public class E04_PuntoToStringEquals_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        Punto puntoUno;
-        Punto puntoDos;
-        int coordenadaX;
-        int coordenadaY;
+        Punto puntoUno, puntoDos;
+        int coordenadaX, coordenadaY;
 
         System.out.print("X del primer punto: ");
         coordenadaX = Integer.parseInt(teclado.nextLine());
@@ -12678,11 +12369,8 @@ public class E04_PuntoToStringEquals_Resuelto {
 public class E05_TryCatchDivision_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        String textoDividendo;
-        String textoDivisor;
-        int dividendo;
-        int divisor;
-        int cociente;
+        String textoDividendo, textoDivisor;
+        int dividendo, divisor, cociente;
 
         System.out.print("Dividendo: ");
         textoDividendo = teclado.nextLine();
@@ -12738,8 +12426,7 @@ public class E06_ExcepcionPropiaSaldo_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         Monedero monedero;
-        double saldoInicial;
-        double retirada;
+        double saldoInicial, retirada;
 
         System.out.print("Saldo inicial: ");
         saldoInicial = Double.parseDouble(teclado.nextLine());
@@ -12854,10 +12541,8 @@ public class E09_ContarLineasYFicheroInexistente_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         File fichero = null;
-        String linea;
-        String ruta;
-        int lineas = 0;
-        int palabras = 0;
+        String linea, ruta;
+        int lineas = 0, palabras = 0;
 
         try {
             fichero = File.createTempFile("repaso_u05", ".txt");
@@ -12926,8 +12611,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         File fichero = null;
-        Alumno original;
-        Alumno copia;
+        Alumno original, copia;
         String nombre;
         int edad;
 
@@ -13728,8 +13412,7 @@ public class E01_ListaBase_Resuelto {
     }
 
     public static void main(String[] args) {
-        Cuenta corriente;
-        Cuenta ahorro;
+        Cuenta corriente, ahorro;
 
         corriente = new CuentaCorriente("Luis", 200);
         ahorro = new CuentaAhorro("Marta", 100);
@@ -13794,8 +13477,7 @@ public class E01_ListaBase_Resuelto {
     }
 
     public static void main(String[] args) {
-        Cuenta corriente;
-        Cuenta ahorro;
+        Cuenta corriente, ahorro;
 
         corriente = new CuentaCorriente("Luis", 200);
         ahorro = new CuentaAhorro("Marta", 100);
@@ -13860,8 +13542,7 @@ public class E01_ListaBase_Resuelto {
     }
 
     public static void main(String[] args) {
-        Cuenta corriente;
-        Cuenta ahorro;
+        Cuenta corriente, ahorro;
 
         corriente = new CuentaCorriente("Luis", 200);
         ahorro = new CuentaAhorro("Marta", 100);
@@ -13926,8 +13607,7 @@ public class E01_ListaBase_Resuelto {
     }
 
     public static void main(String[] args) {
-        Cuenta corriente;
-        Cuenta ahorro;
+        Cuenta corriente, ahorro;
 
         corriente = new CuentaCorriente("Luis", 200);
         ahorro = new CuentaAhorro("Marta", 100);
@@ -13992,8 +13672,7 @@ public class E01_ListaBase_Resuelto {
     }
 
     public static void main(String[] args) {
-        Cuenta corriente;
-        Cuenta ahorro;
+        Cuenta corriente, ahorro;
 
         corriente = new CuentaCorriente("Luis", 200);
         ahorro = new CuentaAhorro("Marta", 100);
@@ -14156,8 +13835,7 @@ public class E01_ListaBase_Resuelto {
     }
 
     public static void main(String[] args) {
-        Cuenta corriente;
-        Cuenta ahorro;
+        Cuenta corriente, ahorro;
 
         corriente = new CuentaCorriente("Luis", 200);
         ahorro = new CuentaAhorro("Marta", 100);
@@ -14222,8 +13900,7 @@ public class E01_ListaBase_Resuelto {
     }
 
     public static void main(String[] args) {
-        Cuenta corriente;
-        Cuenta ahorro;
+        Cuenta corriente, ahorro;
 
         corriente = new CuentaCorriente("Luis", 200);
         ahorro = new CuentaAhorro("Marta", 100);
@@ -14288,8 +13965,7 @@ public class E01_ListaBase_Resuelto {
     }
 
     public static void main(String[] args) {
-        Cuenta corriente;
-        Cuenta ahorro;
+        Cuenta corriente, ahorro;
 
         corriente = new CuentaCorriente("Luis", 200);
         ahorro = new CuentaAhorro("Marta", 100);
@@ -14361,8 +14037,7 @@ public class E01_ListaBase_Resuelto {
 
     public static void main(String[] args) {
         Impuesto iva;
-        double base;
-        double cuota;
+        double base, cuota;
 
         iva = new Iva21();
         base = 100.0;
@@ -14557,8 +14232,7 @@ public class E07_ComparableIdea_Resuelto {
     }
     public static void main(String[] args) {
         Impuesto[] impuestos = { new Iva(), new Igic() };
-        double base = 100;
-        double suma = 0;
+        double base = 100, suma = 0;
         int indice;
         for (indice = 0; indice < impuestos.length; indice++) {
             suma += impuestos[indice].aplicar(base);
@@ -14602,8 +14276,7 @@ public class U01_ArrayList {
     public static void main(String[] args) {
         List<String> modulos;
         List<Integer> notas;
-        int indice;
-        int suma;
+        int indice, suma;
         boolean existe;
 
         modulos = new ArrayList<>();
@@ -14676,8 +14349,7 @@ public class U02_LinkedList {
 
     public static void main(String[] args) {
         LinkedList<String> vagones;
-        String primero;
-        String ultimo;
+        String primero, ultimo;
 
         vagones = new LinkedList<>();
         vagones.add("Mercancias");
@@ -14839,8 +14511,7 @@ public class U05_ColasPilas {
     public static void main(String[] args) {
         Queue<String> cola;
         Deque<String> pila;
-        String atendido;
-        String deshecho;
+        String atendido, deshecho;
 
         cola = new LinkedList<>();
         cola.offer("Cliente 1");
@@ -15055,9 +14726,8 @@ public class E03_SumaMediaMaximo_Resuelto {
 
     public static void main(String[] args) {
         List<Integer> notas;
-        int suma;
+        int suma, maxima;
         double media;
-        int maxima;
 
         notas = new ArrayList<>(List.of(7, 4, 9, 6, 10));
         suma = 0;
@@ -15242,8 +14912,7 @@ public class E05_UnionInterseccion_Resuelto {
     }
 
     public static void main(String[] args) throws InterruptedException {
-        HiloSaludo hiloUno;
-        HiloSaludo hiloDos;
+        HiloSaludo hiloUno, hiloDos;
 
         hiloUno = new HiloSaludo("Hilo-A", "hola");
         hiloDos = new HiloSaludo("Hilo-B", "adios");
@@ -15292,8 +14961,7 @@ public class E05_UnionInterseccion_Resuelto {
     }
 
     public static void main(String[] args) throws InterruptedException {
-        Thread hiloTabla;
-        Thread hiloLambda;
+        Thread hiloTabla, hiloLambda;
         Runnable tareaLambda;
 
         hiloTabla = new Thread(new TablaMultiplicar(7), "Tabla-7");
@@ -15473,8 +15141,7 @@ public class U06_ProductorConsumidor {
 
     public static void main(String[] args) throws InterruptedException {
         BlockingQueue<Integer> cola;
-        Thread productor;
-        Thread consumidor;
+        Thread productor, consumidor;
         int[] suma;
 
         cola = new ArrayBlockingQueue<>(2);
@@ -15529,8 +15196,7 @@ public class U06_ProductorConsumidor {
 
     public static void main(String[] args) throws InterruptedException {
         Runnable tarea;
-        Thread hiloUno;
-        Thread hiloDos;
+        Thread hiloUno, hiloDos;
 
         tarea = () -> {
             int paso;
@@ -15630,8 +15296,7 @@ public class U06_ProductorConsumidor {
     }
 
     public static void main(String[] args) throws InterruptedException {
-        Thread hiloDos;
-        Thread hiloCinco;
+        Thread hiloDos, hiloCinco;
 
         hiloDos = new Thread(new TablaMultiplicar(2), "Tabla-2");
         hiloCinco = new Thread(new TablaMultiplicar(5), "Tabla-5");
@@ -15712,10 +15377,8 @@ public class U06_ProductorConsumidor {
 
     public static void main(String[] args) throws InterruptedException {
         int[] datos;
-        SumaRango primeraMitad;
-        SumaRango segundaMitad;
-        Thread hiloUno;
-        Thread hiloDos;
+        SumaRango primeraMitad, segundaMitad;
+        Thread hiloUno, hiloDos;
         int indice;
 
         datos = new int[100];
@@ -15981,8 +15644,7 @@ public class U02_RepasoColecciones {
     public static void main(String[] args) throws InterruptedException {
         Cuenta cuenta;
         Runnable tarea;
-        Thread hiloUno;
-        Thread hiloDos;
+        Thread hiloUno, hiloDos;
 
         cuenta = new Cuenta();
         tarea = () -> {
@@ -16368,9 +16030,8 @@ public class E05_MapFrecuencias_Resuelto {
     public static void main(String[] args) {
         Map<String, Integer> freq;
         String[] palabras;
-        int indice;
+        int indice, cuenta;
         String palabra;
-        int cuenta;
 
         freq = new HashMap<>();
         palabras = new String[] { "sol", "sol", "mar", "sol" };
@@ -16421,12 +16082,9 @@ public class E05_MapFrecuencias_Resuelto {
           codigo: `public class U01_EntornoXampp {
 
     public static void main(String[] args) {
-        String host;
-        int puerto;
-        String baseDatos;
-        String url;
+        String host, baseDatos, url;
+        int puerto, paso;
         String[] pasos;
-        int paso;
 
         host = "localhost";
         puerto = 3306;
@@ -16639,12 +16297,9 @@ public class U04_StatementSelect {
     }
 
     private static void listarTodos() {
-        String sql;
-        int id;
-        String titulo;
-        String autor;
+        String sql, titulo, autor;
+        int id, stock;
         double precio;
-        int stock;
 
         sql = "SELECT id, titulo, autor, precio, stock FROM libros ORDER BY id";
 
@@ -16737,8 +16392,7 @@ public class U05_PreparedStatementCrud {
 
     public static void main(String[] args) {
         int idNuevo;
-        boolean actualizado;
-        boolean borrado;
+        boolean actualizado, borrado;
 
         idNuevo = insertarLibro("Patrones de diseno", "GoF", 42.00, 3);
         System.out.println("Insertado id: " + idNuevo);
@@ -16886,8 +16540,7 @@ public class U06_Transacciones {
     }
 
     private static void transferirStock(int idOrigen, int idDestino, int cantidad) {
-        String sqlRestar;
-        String sqlSumar;
+        String sqlRestar, sqlSumar;
         boolean autoCommitAnterior;
         int filasRestadas;
 
@@ -17102,9 +16755,8 @@ import java.sql.Statement;
 public class E02_ListarLibros_Resuelto {
 
     public static void main(String[] args) {
-        String sql;
+        String sql, titulo;
         int id;
-        String titulo;
 
         sql = "SELECT id, titulo FROM libros ORDER BY id";
 
@@ -17338,10 +16990,8 @@ import java.sql.SQLException;
 public class E09_TransferirStock_Resuelto {
 
     public static void main(String[] args) {
-        String sqlRestar;
-        String sqlSumar;
-        int cantidad;
-        int filasRestadas;
+        String sqlRestar, sqlSumar;
+        int cantidad, filasRestadas;
 
         sqlRestar = "UPDATE libros SET stock = stock - ? WHERE id = ? AND stock >= ?";
         sqlSumar = "UPDATE libros SET stock = stock + ? WHERE id = ?";
@@ -17386,9 +17036,7 @@ public class E09_TransferirStock_Resuelto {
           solucion: `public class E10_InyeccionSql_Resuelto {
 
     public static void main(String[] args) {
-        String entrada;
-        String consultaConcatenada;
-        String consultaSegura;
+        String entrada, consultaConcatenada, consultaSegura;
 
         entrada = "' OR '1'='1";
         consultaConcatenada = "SELECT * FROM libros WHERE titulo = '" + entrada + "'";
@@ -17455,8 +17103,8 @@ public class U01_ModeloRelacional {
 
     static class Alumno {
         int id;
-        String nombre;
         int idCurso;
+        String nombre;
 
         Alumno(int id, String nombre, int idCurso) {
             this.id = id;
@@ -17587,8 +17235,7 @@ public class U03_Normalizacion {
     public static void main(String[] args) {
         String[][] matriculas;
         Map<String, String> profesorPorCurso;
-        int fila;
-        int repeticiones;
+        int fila, repeticiones;
 
         matriculas = new String[][] {
                 {"Ana", "DAM", "Sr. Lopez"},
@@ -17742,8 +17389,7 @@ public class U04_CapasYDao {
           codigo: `public class U05_ProyectosConBd {
 
     public static void main(String[] args) {
-        String[] capas;
-        String[] acciones;
+        String[] capas, acciones;
         int paso;
 
         capas = new String[] {"Cliente", "Controlador", "Servicio", "DAO", "Base de datos"};
@@ -17768,7 +17414,7 @@ public class U04_CapasYDao {
           kind: "ejercicio",
           titulo: "E01 Tabla en Memoria",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Con la clase Alumno y la lista tabla ya creada, imprime una cabecera id | nombre |\r\ncurso y despues una linea por alumno.",
+          enunciado: "OBJETIVO: Con la clase Alumno y la lista tabla ya creada, imprime una cabecera id | nombre |\ncurso y despues una linea por alumno.",
           solucion: `import java.util.ArrayList;
 import java.util.List;
 
@@ -17776,8 +17422,8 @@ public class E01_TablaEnMemoria_Resuelto {
 
     static class Alumno {
         int id;
-        String nombre;
         int idCurso;
+        String nombre;
         boolean activo;
 
         Alumno(int id, String nombre, int idCurso) {
@@ -17808,7 +17454,7 @@ public class E01_TablaEnMemoria_Resuelto {
           kind: "ejercicio",
           titulo: "E02 Buscar Por Id",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Completa buscarPorId para que devuelva el alumno con la clave primaria indicada o null\r\nsi no existe (equivale a SELECT ... WHERE id = ?). Imprime el resultado para el id 3 y para el\r\nid 9.",
+          enunciado: "OBJETIVO: Completa buscarPorId para que devuelva el alumno con la clave primaria indicada o null\nsi no existe (equivale a SELECT ... WHERE id = ?). Imprime el resultado para el id 3 y para el\nid 9.",
           solucion: `import java.util.ArrayList;
 import java.util.List;
 
@@ -17816,8 +17462,8 @@ public class E02_BuscarPorId_Resuelto {
 
     static class Alumno {
         int id;
-        String nombre;
         int idCurso;
+        String nombre;
         boolean activo;
 
         Alumno(int id, String nombre, int idCurso) {
@@ -17858,7 +17504,7 @@ public class E02_BuscarPorId_Resuelto {
           kind: "ejercicio",
           titulo: "E03 Filtrar Por Curso",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Completa filtrarPorCurso para que devuelva una lista nueva con los alumnos del curso\r\nindicado (equivale a WHERE id_curso = ?). Imprime los nombres del curso 1.",
+          enunciado: "OBJETIVO: Completa filtrarPorCurso para que devuelva una lista nueva con los alumnos del curso\nindicado (equivale a WHERE id_curso = ?). Imprime los nombres del curso 1.",
           solucion: `import java.util.ArrayList;
 import java.util.List;
 
@@ -17866,8 +17512,8 @@ public class E03_FiltrarPorCurso_Resuelto {
 
     static class Alumno {
         int id;
-        String nombre;
         int idCurso;
+        String nombre;
         boolean activo;
 
         Alumno(int id, String nombre, int idCurso) {
@@ -17939,7 +17585,7 @@ public class E04_ClavePrimariaUnica_Resuelto {
           kind: "ejercicio",
           titulo: "E05 Actualizar Fila",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Completa actualizarNombre para cambiar el nombre del alumno con el id indicado\r\n(equivale a UPDATE ... WHERE id = ?). Devuelve true si encontro la fila y false si no. Imprime\r\nla tabla despues de actualizar el id 2.",
+          enunciado: "OBJETIVO: Completa actualizarNombre para cambiar el nombre del alumno con el id indicado\n(equivale a UPDATE ... WHERE id = ?). Devuelve true si encontro la fila y false si no. Imprime\nla tabla despues de actualizar el id 2.",
           solucion: `import java.util.ArrayList;
 import java.util.List;
 
@@ -17947,8 +17593,8 @@ public class E05_ActualizarFila_Resuelto {
 
     static class Alumno {
         int id;
-        String nombre;
         int idCurso;
+        String nombre;
         boolean activo;
 
         Alumno(int id, String nombre, int idCurso) {
@@ -17991,7 +17637,7 @@ public class E05_ActualizarFila_Resuelto {
           kind: "ejercicio",
           titulo: "E06 Baja Logica",
           dificultad: "Medio",
-          enunciado: "OBJETIVO: Completa darDeBaja para marcar activo = false en el alumno con ese id sin quitarlo de\r\nla lista (la D de CRUD inactiva, no borra). Despues cuenta e imprime cuantos alumnos siguen\r\nactivos.",
+          enunciado: "OBJETIVO: Completa darDeBaja para marcar activo = false en el alumno con ese id sin quitarlo de\nla lista (la D de CRUD inactiva, no borra). Despues cuenta e imprime cuantos alumnos siguen\nactivos.",
           solucion: `import java.util.ArrayList;
 import java.util.List;
 
@@ -17999,8 +17645,8 @@ public class E06_BajaLogica_Resuelto {
 
     static class Alumno {
         int id;
-        String nombre;
         int idCurso;
+        String nombre;
         boolean activo;
 
         Alumno(int id, String nombre, int idCurso) {
@@ -18441,11 +18087,8 @@ public class E04_ServicioUsaDao_Resuelto {
           solucion: `public class E05_TransaccionIdea_Resuelto {
     static class Cuenta { int saldo; Cuenta(int s) { saldo = s; } }
     public static void main(String[] args) {
-        Cuenta origen;
-        Cuenta destino;
-        int importe;
-        int antesO;
-        int antesD;
+        Cuenta origen, destino;
+        int importe, antesO, antesD;
         boolean ok;
         origen = new Cuenta(50);
         destino = new Cuenta(10);
@@ -18791,8 +18434,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
         }
     }
     public static void main(String[] args) {
-        Etiqueta una;
-        Etiqueta otra;
+        Etiqueta una, otra;
         java.util.Map<Integer, Etiqueta> mapa;
         mapa = new java.util.HashMap<>();
         una = new Etiqueta("A");
@@ -18954,10 +18596,8 @@ public class E10_RepasoPooAvanzado_Resuelto {
           solucion: `public class E01_UrlYDriver_Resuelto {
 
     public static void main(String[] args) {
-        String host;
+        String host, base, url;
         int puerto;
-        String base;
-        String url;
         host = "localhost";
         puerto = 3306;
         base = "JdbcTeoria";
@@ -19042,9 +18682,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
           solucion: `public class E05_PreparedStatement_Resuelto {
 
     public static void main(String[] args) {
-        String entrada;
-        String insegura;
-        String segura;
+        String entrada, insegura, segura;
         entrada = "Ana";
         insegura = "SELECT * FROM alumnos WHERE nombre = '" + entrada + "'";
         segura = "SELECT * FROM alumnos WHERE nombre = ?";
@@ -19121,11 +18759,7 @@ public class E10_RepasoPooAvanzado_Resuelto {
           solucion: `public class E08_Transaccion_Resuelto {
 
     public static void main(String[] args) {
-        int cuentaA;
-        int cuentaB;
-        int antesA;
-        int antesB;
-        int movimiento;
+        int cuentaA, cuentaB, antesA, antesB, movimiento;
         cuentaA = 100;
         cuentaB = 0;
         movimiento = 40;
@@ -19343,17 +18977,11 @@ public class U01_Spring {
 
     public static void main(String[] args) {
         NotificadorAcoplado acoplado;
-        Notificador manualEmail;
-        Notificador manualSms;
+        Notificador manualEmail, manualSms, pruebaConFalso, notificadorPrototypeUno, notificadorPrototypeDos;
         MensajeroFalso falso;
-        Notificador pruebaConFalso;
         ContenedorSimple contenedor;
-        ServicioPedidos servicioUno;
-        ServicioPedidos servicioDos;
-        Mensajero mensajeroUno;
-        Mensajero mensajeroDos;
-        Notificador notificadorPrototypeUno;
-        Notificador notificadorPrototypeDos;
+        ServicioPedidos servicioUno, servicioDos;
+        Mensajero mensajeroUno, mensajeroDos;
 
         System.out.println("1) Clase acoplada (new dentro de la clase)");
         acoplado = new NotificadorAcoplado();
@@ -19457,8 +19085,7 @@ public class U01_Spring {
     }
 
     public static void main(String[] args) {
-        Recepcion recepcionFormal;
-        Recepcion recepcionInformal;
+        Recepcion recepcionFormal, recepcionInformal;
 
         recepcionFormal = new Recepcion(new SaludoFormal());
         recepcionInformal = new Recepcion(new SaludoInformal());
@@ -19515,8 +19142,7 @@ public class U01_Spring {
     public static void main(String[] args) {
         double base;
         PrecioAcoplado acoplado;
-        PrecioInyectado conGeneral;
-        PrecioInyectado conReducido;
+        PrecioInyectado conGeneral, conReducido;
 
         base = 100;
         acoplado = new PrecioAcoplado();
@@ -19570,8 +19196,7 @@ public class U01_Spring {
         java.util.Map<String, Object> contenedor = new java.util.HashMap<>();
         Object bean = new Object();
         contenedor.put("servicio", bean);
-        Object primero = contenedor.get("servicio");
-        Object segundo = contenedor.get("servicio");
+        Object primero = contenedor.get("servicio"), segundo = contenedor.get("servicio");
         System.out.println(primero == segundo);
     }
 }`,
@@ -19719,9 +19344,7 @@ public class E05_BeanSingleton_Resuelto {
 
     public static void main(String[] args) {
         ContenedorSingleton contenedor;
-        Conexion primera;
-        Conexion segunda;
-        Conexion tercera;
+        Conexion primera, segunda, tercera;
 
         contenedor = new ContenedorSingleton(Conexion::new);
         primera = contenedor.obtener();
@@ -20056,8 +19679,7 @@ public class U01_RepasoUt8 {
 
     public static void main(String[] args) {
         ContenedorReflexivo contenedor;
-        ControladorProductos controlador;
-        ControladorProductos controladorDos;
+        ControladorProductos controlador, controladorDos;
         ServicioProductos servicio;
 
         contenedor = new ContenedorReflexivo();
@@ -20459,8 +20081,7 @@ public class E04_LeerAnotacion_Resuelto {
     }
 
     public static void main(String[] args) {
-        Saludo espanol;
-        Saludo ingles;
+        Saludo espanol, ingles;
 
         espanol = crear(SaludoEspanol.class);
         ingles = crear(SaludoIngles.class);
@@ -20572,8 +20193,7 @@ public class U02_Lambda {
      */
     private static void demostrarContarParesTradicionalVsFuncional() {
         List<Integer> listaNumeros;
-        int totalParesTradicional;
-        int posicion;
+        int totalParesTradicional, posicion;
         long totalParesFuncional;
 
         listaNumeros = List.of(1, 3, 5, 7, 9, 2, 4, 6, 8);
@@ -20603,9 +20223,7 @@ public class U02_Lambda {
     /** PDF diapos 4-5: sumar pares por diez con bucle frente a stream. */
     private static void demostrarSumaParesPorDiezTradicionalVsFuncional() {
         List<Integer> listaNumeros;
-        int resultadoImperativo;
-        int resultadoFuncional;
-        int posicion;
+        int resultadoImperativo, resultadoFuncional, posicion;
 
         listaNumeros = List.of(1, 2, 3, 4, 5, 6, 7, 8);
         resultadoImperativo = 0;
@@ -20723,10 +20341,7 @@ public class U03_InterfacesFuncionales {
         CalculadoraSuma calculadoraSuma;
         CalculadoraResta calculadoraResta;
         CalculadoraDivide calculadoraDivide;
-        int resultadoSuma;
-        int numero1;
-        int numero2;
-        int resultadoTradicional;
+        int resultadoSuma, numero1, numero2, resultadoTradicional;
 
         // Se instancia la interfaz con una lambda: se definen las reglas de la operacion.
         // Desde aqui se puede llamar a sumar, resta y dividir como a un objeto util.
@@ -20833,8 +20448,7 @@ public class U04_ReferenciasMetodo {
         System.out.println("TIPO 1: metodo estatico (Integer::parseInt)");
 
         // Tradicional: se llama al metodo estatico parseInt y se usa el Integer resultante.
-        numeroTradicional = Integer.parseInt(numeroTexto);
-        numeroTradicional += 1406;
+        numeroTradicional = Integer.parseInt(numeroTexto), += 1406;
         System.out.println("Tradicional (parseInt + suma): " + numeroTradicional);
 
         // Tradicional con metodo propio: mismo parseInt, pero con nombre reutilizable.
@@ -21572,9 +21186,7 @@ public class U05_StreamsBusqueda {
         Random generador;
         List<Integer> muestra;
         Optional<Integer> primero;
-        boolean alguno;
-        boolean todosNegativos;
-        boolean ningunoNegativo;
+        boolean alguno, todosNegativos, ningunoNegativo;
 
         generador = new Random(0);
         muestra = Stream.generate(() -> generador.nextInt(10))
@@ -21628,8 +21240,7 @@ public class U06_StreamsReduce {
 
     public static void main(String[] args) {
         List<Integer> numeros;
-        int suma;
-        int sumaParesPorDiez;
+        int suma, sumaParesPorDiez;
         String unidos;
 
         numeros = List.of(1, 2, 3, 4, 5, 6, 7, 8);
@@ -21679,8 +21290,7 @@ public class U07_StreamsParalelos {
 
     public static void main(String[] args) {
         List<Integer> numeros;
-        int sumaSecuencial;
-        int sumaParalela;
+        int sumaSecuencial, sumaParalela;
 
         numeros = List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
 
@@ -22127,9 +21737,7 @@ public class U02_ComposicionFuncional {
         Function<Integer, Integer> duplicar;
         Function<Integer, Integer> incrementarDespuesDuplicar;
         Function<Integer, Integer> duplicarDespuesIncrementar;
-        Coche cocheBlancoBarato;
-        Coche cocheNegroCaro;
-        Coche cocheBlancoMedio;
+        Coche cocheBlancoBarato, cocheNegroCaro, cocheBlancoMedio;
         Comparator<Coche> porPrecioYHp;
         List<Coche> ordenados;
         Predicate<Coche> esBlanco;
@@ -22623,10 +22231,7 @@ public class U02_FuncionesPurasyInmutabilidad {
     }
 
     public static void main(String[] args) {
-        int sumandoA;
-        int sumandoB;
-        int resultadoLlamada;
-        int resultadoEsperado;
+        int sumandoA, sumandoB, resultadoLlamada, resultadoEsperado;
 
         sumandoA = 3;
         sumandoB = 4;

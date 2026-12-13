@@ -18,8 +18,7 @@ package ev1.ut2_controlflujometodos.u06depuracionaserciones.ejercicios.resueltos
 public class E05_OffByOneSuma_Resuelto {
     public static void main(String[] args) {
         int[] numeros = {3, 6, 9, 12};
-        int suma = 0;
-        int indice;
+        int suma = 0, indice;
 
         for (indice = 0; indice < numeros.length; indice++) {
             suma += numeros[indice];

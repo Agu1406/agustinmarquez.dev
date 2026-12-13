@@ -14,16 +14,9 @@ import java.util.Scanner;
 public class Done {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int desplazamiento;
-        String cadena;
-        String cadenaCifrada;
-        int cambiadas;
-        int posicion;
+        int desplazamiento, cambiadas, posicion, indice, nuevo;
+        String cadena, cadenaCifrada, minusculas, mayusculas;
         char caracter;
-        int indice;
-        int nuevo;
-        String minusculas;
-        String mayusculas;
 
         minusculas = "abcdefghijklmnopqrstuvwxyz";
         mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";

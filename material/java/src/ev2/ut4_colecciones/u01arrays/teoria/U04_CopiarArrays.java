@@ -15,9 +15,7 @@ package ev2.ut4_colecciones.u01arrays.teoria;
 public class U04_CopiarArrays {
 
     public static void main(String[] args) {
-        int[] origen = {10, 20, 30, 40};
-        int[] malCopia;
-        int[] buenaCopia;
+        int[] origen = { 10, 20, 30, 40 }, malCopia, buenaCopia;
         int indice;
 
         /*

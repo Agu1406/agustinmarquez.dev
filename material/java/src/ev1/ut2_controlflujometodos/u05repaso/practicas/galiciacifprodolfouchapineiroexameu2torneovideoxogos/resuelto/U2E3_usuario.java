@@ -21,8 +21,7 @@ class TopScorer {
      * @return a posición do máximo, a primeira se hai empate
      */
     public static int topScorer(int[] points) {
-        int posicionMaxima;
-        int posicion;
+        int posicionMaxima, posicion;
 
         posicionMaxima = 0;
         for (posicion = 1; posicion < points.length; posicion++) {

@@ -32,9 +32,7 @@ public class Done {
     }
 
     public static void main(String[] args) {
-        JugadorHecho[] origen;
-        JugadorHecho[] superficial;
-        JugadorHecho[] profunda;
+        JugadorHecho[] origen, superficial, profunda;
         String verdict;
 
         origen = new JugadorHecho[] {new JugadorHecho("Ana", 10)};

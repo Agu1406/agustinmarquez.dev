@@ -16,8 +16,7 @@ public class E03_BeanSingleton_Resuelto {
         java.util.Map<String, Object> contenedor = new java.util.HashMap<>();
         Object bean = new Object();
         contenedor.put("servicio", bean);
-        Object primero = contenedor.get("servicio");
-        Object segundo = contenedor.get("servicio");
+        Object primero = contenedor.get("servicio"), segundo = contenedor.get("servicio");
         System.out.println(primero == segundo);
     }
 }

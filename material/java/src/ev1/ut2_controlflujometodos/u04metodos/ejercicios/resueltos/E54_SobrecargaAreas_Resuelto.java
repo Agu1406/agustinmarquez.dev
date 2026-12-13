@@ -26,9 +26,7 @@ public class E54_SobrecargaAreas_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        double lado;
-        double base;
-        double altura;
+        double lado, base, altura;
         System.out.print("Lado del cuadrado: ");
         lado = teclado.nextDouble();
         System.out.print("Base del rectangulo: ");

@@ -102,8 +102,7 @@ public class U10_Repaso {
      * T1: if/else con rangos de edad (sin String todavia).
      */
     public static void repasoIfElseYTarifas() {
-        int edad;
-        int precio;
+        int edad, precio;
 
         System.out.println("\n1. If/else tarifas");
         edad = 20;
@@ -127,10 +126,7 @@ public class U10_Repaso {
      * U2A1 / T1: == vs equals / equalsIgnoreCase; toUpperCase / toLowerCase.
      */
     public static void repasoStringEqualsYCase() {
-        String literal;
-        String leido;
-        String minusculas;
-        String mayusculas;
+        String literal, leido, minusculas, mayusculas;
 
         System.out.println("\n2. String equals y case");
         literal = "XOVE";
@@ -152,10 +148,8 @@ public class U10_Repaso {
      * T1: parkingFee en centimos.
      */
     public static void repasoParkingCentimos() {
-        int minutos;
+        int minutos, fee, extraHours;
         boolean residente;
-        int fee;
-        int extraHours;
 
         System.out.println("\n3. Parking centimos");
         minutos = 61;
@@ -187,10 +181,7 @@ public class U10_Repaso {
      * T2: switch clasico vs expresion; bisiesto.
      */
     public static void repasoSwitchYBisiesto() {
-        int mes;
-        int anio;
-        int diasClasico;
-        int diasExpresion;
+        int mes, anio, diasClasico, diasExpresion;
         boolean bisiesto;
 
         System.out.println("\n4. Switch y bisiesto");
@@ -218,9 +209,7 @@ public class U10_Repaso {
         }
 
         diasExpresion = switch (mes) {
-            case 1, 3, 5, 7, 8, 10, 12 -> 31;
-            case 4, 6, 9, 11 -> 30;
-            case 2 -> bisiesto ? 29 : 28;
+            case 1, 3, 5, 7, 8, 10, 12 -> 31, 4, 6, 9, 11 -> 30, 2 -> bisiesto ? 29 : 28;
             default -> -1;
         };
 
@@ -234,8 +223,7 @@ public class U10_Repaso {
      * U2A4 / U2A5: while, do-while y for.
      */
     public static void repasoTresBucles() {
-        int posicion;
-        int vueltas;
+        int posicion, vueltas;
 
         System.out.println("\n5. Tres bucles");
 
@@ -332,11 +320,8 @@ public class U10_Repaso {
      * T4: digitos con % 10 y / 10.
      */
     public static void repasoDigitosWhile() {
-        long codigo;
-        long resto;
-        int suma;
-        int posicion;
-        int digito;
+        long codigo, resto;
+        int suma, posicion, digito;
 
         System.out.println("\n9. Digitos con while");
         codigo = 185L;
@@ -397,11 +382,7 @@ public class U10_Repaso {
      */
     public static void repasoArraysHeladas() {
         int[] temps;
-        int desvio;
-        int heladas;
-        int diaFrio;
-        int minimo;
-        int posicion;
+        int desvio, heladas, diaFrio, minimo, posicion;
 
         System.out.println("\n11. Arrays heladas");
         temps = new int[] {2, -1, 0, -3};

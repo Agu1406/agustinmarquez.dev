@@ -15,8 +15,7 @@ public class Ejercicio6_Arrays_ParesEImpares_RESUELTO {
         int[] array = {2, 3, 4, 7, 8, 10, 11};
         
         // Contar cuantos elementos son pares e impares
-        int pares = 0;
-        int impares = 0;
+        int pares = 0, impares = 0;
         
         // Bucle que recorre el array para contar cuantos elementos son pares e impares
         for (int indice = 0; indice < array.length; indice++) {
@@ -30,11 +29,9 @@ public class Ejercicio6_Arrays_ParesEImpares_RESUELTO {
         }
 
         // Crear los nuevos arrays con el tamano correcto
-        int[] arrayPares = new int[pares];
-        int[] arrayImpares = new int[impares];
+        int[] arrayPares = new int[pares], arrayImpares = new int[impares];
         
-        int indicePares = 0;
-        int indiceImpares = 0;
+        int indicePares = 0, indiceImpares = 0;
         
         // Bucle que recorre el array original para llenar los nuevos arrays
         for (int indice = 0; indice < array.length; indice++) {

@@ -28,8 +28,7 @@ public class E10_ReporteTrasCopiar_Resuelto {
             "src/ev2/ut5_pooexcepcionesio/u03ficherosio/ejercicios/datos_demo";
 
     public static void main(String[] args) {
-        File origen;
-        File copia;
+        File origen, copia;
         byte[] buffer;
         int bytesLeidos;
 

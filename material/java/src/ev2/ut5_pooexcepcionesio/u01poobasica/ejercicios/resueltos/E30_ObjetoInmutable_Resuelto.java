@@ -40,8 +40,7 @@ public class E30_ObjetoInmutable_Resuelto {
     }
 
     public static void main(String[] args) {
-        Punto original = new Punto(2, 3);
-        Punto trasladado = original.trasladar(4, 1);
+        Punto original = new Punto(2, 3), trasladado = original.trasladar(4, 1);
 
         System.out.println("Original: (" + original.getX() + ", " + original.getY() + ")");
         System.out.println("Trasladado: (" + trasladado.getX() + ", " + trasladado.getY() + ")");

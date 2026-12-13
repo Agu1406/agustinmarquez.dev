@@ -15,9 +15,8 @@ public class Done {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         teclado.useLocale(Locale.US);
-        String titular = teclado.nextLine();
+        String titular = teclado.nextLine(), linea = teclado.nextLine();
         Cuenta cuenta = new Cuenta(titular);
-        String linea = teclado.nextLine();
         String[] partes;
         char tipo;
         double cantidad;

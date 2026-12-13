@@ -15,8 +15,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E05_ReferenciaMisma_Resuelto {
     public static void main(String[] args) {
-        String a = "Java";
-        String b = a;
+        String a = "Java", b = a;
 
         System.out.println("a == b antes: " + (a == b));
         a = a + " 17";

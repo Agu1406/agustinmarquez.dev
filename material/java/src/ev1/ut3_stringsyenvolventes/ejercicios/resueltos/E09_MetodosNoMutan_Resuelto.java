@@ -15,9 +15,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E09_MetodosNoMutan_Resuelto {
     public static void main(String[] args) {
-        String texto = "  hola  ";
-        String mayusculas;
-        String limpio;
+        String texto = "  hola  ", mayusculas, limpio;
 
         texto.toUpperCase();
         texto.trim();

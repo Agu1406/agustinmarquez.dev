@@ -15,9 +15,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E23_AreaRectangulo_Resuelto {
     public static void main(String[] args) {
-        int base = 8;
-        int altura = 3;
-        int area;
+        int base = 8, altura = 3, area;
 
         area = base * altura;
         System.out.println(area);

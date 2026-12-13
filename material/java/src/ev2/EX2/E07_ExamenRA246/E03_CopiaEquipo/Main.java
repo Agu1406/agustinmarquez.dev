@@ -22,9 +22,7 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        Jugador[] origen;
-        Jugador[] superficial;
-        Jugador[] profunda;
+        Jugador[] origen, superficial, profunda;
         String verdict;
 
         origen = new Jugador[] {new Jugador("Ana", 10)};

@@ -43,9 +43,7 @@ public class E70_MiniProgramaConMenu_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int opcion;
-        int primero;
-        int segundo;
+        int opcion, primero, segundo;
         do {
             mostrarMenu();
             opcion = leerEntero(teclado, "Opcion: ");

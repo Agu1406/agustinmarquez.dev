@@ -17,8 +17,7 @@ public class E25_ArrayListContarPositivos_Resuelto {
 
     public static void main(String[] args) {
             ArrayList<Integer> nums = new ArrayList<>();
-                    int posicion;
-                    int contador;
+                    int posicion, contador;
                     nums.add(-2);
                     nums.add(4);
                     nums.add(0);

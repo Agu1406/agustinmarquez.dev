@@ -65,8 +65,7 @@ public class Tariffs {
         System.out.print("Carne (Intro se non tes): ");
         String card = teclado.nextLine();
         System.out.print("Idade: ");
-        int age = teclado.nextInt();
-        int price = ticketPrice(age, card);
+        int age = teclado.nextInt(), price = ticketPrice(age, card);
         System.out.println("Prezo: " + price + " euros");
     }
 }

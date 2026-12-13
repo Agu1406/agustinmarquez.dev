@@ -16,10 +16,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
 public class E50_ContarCoincidencias_Resuelto {
     public static void main(String[] args) {
         String[] respuestas = {"si", "SI", "no", "Si", "tal vez", "si"};
-        int cuentaSi = 0;
-        int cuentaNo = 0;
-        int cuentaOtras = 0;
-        int posicion;
+        int cuentaSi = 0, cuentaNo = 0, cuentaOtras = 0, posicion;
 
         for (posicion = 0; posicion < respuestas.length; posicion++) {
             if (respuestas[posicion].equalsIgnoreCase("si")) {

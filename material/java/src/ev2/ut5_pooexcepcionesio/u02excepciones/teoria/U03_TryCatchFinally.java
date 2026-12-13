@@ -55,9 +55,7 @@ public class U03_TryCatchFinally {
     }
 
     private static void ejemploMultiplesCatch(String textoNumero, String textoDivisor) {
-        int numero;
-        int divisor;
-        int resultado;
+        int numero, divisor, resultado;
 
         System.out.println("2) VARIOS CATCH con entradas: " + textoNumero + " y " + textoDivisor);
         /*

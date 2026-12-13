@@ -28,8 +28,7 @@ package ev3.ut7_persistenciajdbcapi.u02basesdatos.teoria;
 public class U05_ProyectosConBd {
 
     public static void main(String[] args) {
-        String[] capas;
-        String[] acciones;
+        String[] capas, acciones;
         int paso;
 
         capas = new String[] {"Cliente", "Controlador", "Servicio", "DAO", "Base de datos"};

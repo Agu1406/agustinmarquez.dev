@@ -15,8 +15,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E06_OperacionesConVariables_Resuelto {
     public static void main(String[] args) {
-        int a = 17;
-        int b = 5;
+        int a = 17, b = 5;
 
         System.out.println(a + b);
         System.out.println(a - b);

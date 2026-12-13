@@ -15,8 +15,7 @@ package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 
 public class E19_DivisoresDe18_Resuelto {
     public static void main(String[] args) {
-        int limite = 18;
-        int numero = 1;
+        int limite = 18, numero = 1;
         do {
             if (limite % numero == 0) {
                 System.out.println(numero);

@@ -166,8 +166,7 @@ public class ImageViewer
     {
         if(currentImage != null) {
             // create new image with double size
-            int width = currentImage.getWidth();
-            int height = currentImage.getHeight();
+            int width = currentImage.getWidth(), height = currentImage.getHeight();
             OFImage newImage = new OFImage(width * 2, height * 2);
 
             // copy pixel data into new image
@@ -195,8 +194,7 @@ public class ImageViewer
     {
         if(currentImage != null) {
             // create new image with double size
-            int width = currentImage.getWidth() / 2;
-            int height = currentImage.getHeight() / 2;
+            int width = currentImage.getWidth() / 2, height = currentImage.getHeight() / 2;
             OFImage newImage = new OFImage(width, height);
 
             // copy pixel data into new image

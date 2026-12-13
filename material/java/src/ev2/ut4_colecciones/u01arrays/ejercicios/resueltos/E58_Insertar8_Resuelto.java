@@ -13,10 +13,8 @@ package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
  */
 public class E58_Insertar8_Resuelto {
     public static void main(String[] args) {
-        int[] baseArr = { 1, 2, 4, 5 };
-        int[] resultado = new int[baseArr.length + 1];
-        int pos = 3;
-        int valorNuevo = 99;
+        int[] baseArr = { 1, 2, 4, 5 }, resultado = new int[baseArr.length + 1];
+        int pos = 3, valorNuevo = 99;
         for (int indice = 0, destino = 0; indice < baseArr.length; indice++) {
             if (destino == pos) {
                 resultado[destino++] = valorNuevo;

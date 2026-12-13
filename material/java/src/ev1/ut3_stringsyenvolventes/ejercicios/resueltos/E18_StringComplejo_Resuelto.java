@@ -15,10 +15,8 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E18_StringComplejo_Resuelto {
     public static void main(String[] args) {
-        String nombreCompleto = "Juan Perez Garcia";
+        String nombreCompleto = "Juan Perez Garcia", nombreMayusculas, apellidoMinusculas;
         String[] partes;
-        String nombreMayusculas;
-        String apellidoMinusculas;
 
         partes = nombreCompleto.split(" ");
         if (partes.length >= 2) {

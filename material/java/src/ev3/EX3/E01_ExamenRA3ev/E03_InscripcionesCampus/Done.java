@@ -19,11 +19,8 @@ public class Done {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         Map<String, List<String>> actividades = new TreeMap<>();
-        String linea = teclado.nextLine();
+        String linea = teclado.nextLine(), accion, nombre, actividad;
         String[] partes;
-        String accion;
-        String nombre;
-        String actividad;
         List<String> lista;
 
         while (!linea.equals("FIN")) {

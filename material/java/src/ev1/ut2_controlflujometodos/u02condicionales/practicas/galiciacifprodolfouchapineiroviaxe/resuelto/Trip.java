@@ -40,8 +40,7 @@ public class Trip {
      * @param expected texto que deberia devolver durationText
      */
     public static void checkDuration(int minutes, String expected) {
-        String result = durationText(minutes);
-        String verdict = result.equals(expected) ? "OK" : "ERRO";
+        String result = durationText(minutes), verdict = result.equals(expected) ? "OK" : "ERRO";
         System.out.println(minutes + " -> " + result
                 + " [" + verdict + "]");
     }

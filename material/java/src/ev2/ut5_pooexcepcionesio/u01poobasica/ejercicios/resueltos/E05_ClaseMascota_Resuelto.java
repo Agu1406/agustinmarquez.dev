@@ -23,8 +23,7 @@ public class E05_ClaseMascota_Resuelto {
     }
 
     public static void main(String[] args) {
-        Mascota mascota1 = new Mascota();
-        Mascota mascota2 = new Mascota();
+        Mascota mascota1 = new Mascota(), mascota2 = new Mascota();
 
         mascota1.nombre = "Luna";
         mascota1.edad = 3;

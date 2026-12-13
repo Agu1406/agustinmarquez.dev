@@ -15,12 +15,10 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E34_AutoboxingUnboxing_Resuelto {
     public static void main(String[] args) {
-        int primitivo = 10;
+        int primitivo = 10, sacado;
         Integer caja;
-        int sacado;
-        double precioPrimitivo = 9.5;
+        double precioPrimitivo = 9.5, precioSacado;
         Double precioCaja;
-        double precioSacado;
 
         caja = primitivo;
         sacado = caja;

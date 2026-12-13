@@ -19,8 +19,7 @@ package ev2.ut5_pooexcepcionesio.u02excepciones.teoria;
 public class U02_ExcepcionesConceptos {
 
     public static void main(String[] args) {
-        int dividendo;
-        int resultado;
+        int dividendo, resultado;
         String texto;
         int[] numeros;
 

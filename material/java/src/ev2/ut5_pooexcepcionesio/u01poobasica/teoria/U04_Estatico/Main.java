@@ -18,9 +18,7 @@ package ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U04_Estatico;
  */
 public class Main {
     public static void main(String[] args) {
-        Usuario usuario1 = new Usuario();
-        Usuario usuario2 = new Usuario();
-        Usuario usuario3 = new Usuario();
+        Usuario usuario1 = new Usuario(), usuario2 = new Usuario(), usuario3 = new Usuario();
 
         System.out.println("Usuarios creados: " + Usuario.getContador());
         System.out.println(usuario1.id + ", " + usuario2.id + ", " + usuario3.id);

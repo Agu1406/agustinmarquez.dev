@@ -30,10 +30,7 @@ package ev1.ut2_controlflujometodos.u05repaso.teoria;
 public class U01_RepasoMixto {
 
     public static void main(String[] args) {
-        int numero;
-        int limite;
-        int contadorMultiplosTres;
-        int sumaMultiplosCinco;
+        int numero, limite, contadorMultiplosTres, sumaMultiplosCinco;
 
         limite = 20;
         contadorMultiplosTres = 0;

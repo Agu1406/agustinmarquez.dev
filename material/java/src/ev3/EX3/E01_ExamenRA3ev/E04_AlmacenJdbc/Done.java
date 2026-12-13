@@ -24,8 +24,7 @@ public class Done {
             try (Statement st = con.createStatement()) {
                 st.execute("CREATE TABLE producto (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(40) NOT NULL, stock INT NOT NULL, precio DECIMAL(8,2) NOT NULL)");
             }
-            int cantidad = teclado.nextInt();
-            int indice = 0;
+            int cantidad = teclado.nextInt(), indice = 0;
             try (PreparedStatement insert = con.prepareStatement("INSERT INTO producto(nombre, stock, precio) VALUES (?,?,?)")) {
                 while (indice < cantidad) {
                     insert.setString(1, teclado.next());
@@ -40,8 +39,7 @@ public class Done {
             while (!linea.equals("FIN")) {
                 String[] partes = linea.split(" ");
                 if (partes[0].equals("VENTA")) {
-                    int id = Integer.parseInt(partes[1]);
-                    int unidades = Integer.parseInt(partes[2]);
+                    int id = Integer.parseInt(partes[1]), unidades = Integer.parseInt(partes[2]);
                     try (PreparedStatement sel = con.prepareStatement("SELECT nombre, stock FROM producto WHERE id=?")) {
                         sel.setInt(1, id);
                         try (ResultSet rs = sel.executeQuery()) {
@@ -64,8 +62,7 @@ public class Done {
                         }
                     }
                 } else if (partes[0].equals("REPONER")) {
-                    int id = Integer.parseInt(partes[1]);
-                    int unidades = Integer.parseInt(partes[2]);
+                    int id = Integer.parseInt(partes[1]), unidades = Integer.parseInt(partes[2]);
                     try (PreparedStatement upd = con.prepareStatement("UPDATE producto SET stock=stock+? WHERE id=?")) {
                         upd.setInt(1, unidades);
                         upd.setInt(2, id);

@@ -22,9 +22,7 @@ public class E30_WhileConSwitchSemaforo_Resuelto {
 
         while (posicion < colores.length) {
             switch (colores[posicion]) {
-                case "rojo" -> System.out.println("Detenerse");
-                case "amarillo" -> System.out.println("Precaucion");
-                case "verde" -> System.out.println("Avanzar");
+                case "rojo" -> System.out.println("Detenerse"), "amarillo" -> System.out.println("Precaucion"), "verde" -> System.out.println("Avanzar");
                 default -> System.out.println("Color desconocido");
             }
             posicion++;

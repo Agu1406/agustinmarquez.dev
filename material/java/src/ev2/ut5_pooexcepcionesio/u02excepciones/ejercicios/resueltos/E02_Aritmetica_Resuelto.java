@@ -16,9 +16,7 @@ package ev2.ut5_pooexcepcionesio.u02excepciones.ejercicios.resueltos;
 public class E02_Aritmetica_Resuelto {
 
     public static void main(String[] args) {
-        int dividendo;
-        int divisor;
-        int resultado;
+        int dividendo, divisor, resultado;
 
         dividendo = 10;
         divisor = 0;

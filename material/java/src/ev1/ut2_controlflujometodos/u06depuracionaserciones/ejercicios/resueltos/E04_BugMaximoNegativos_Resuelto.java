@@ -18,8 +18,7 @@ package ev1.ut2_controlflujometodos.u06depuracionaserciones.ejercicios.resueltos
 public class E04_BugMaximoNegativos_Resuelto {
     public static void main(String[] args) {
         int[] valores = {-5, -2, -9};
-        int maximo = valores[0];
-        int indice;
+        int maximo = valores[0], indice;
 
         for (indice = 1; indice < valores.length; indice++) {
             if (valores[indice] > maximo) {

@@ -14,8 +14,7 @@ package ev1.ut2_controlflujometodos.u05repaso.ejercicios.resueltos;
 public class E20_ForConIfPrimos_Resuelto {
 
     public static void main(String[] args) {
-        int candidato;
-        int divisor;
+        int candidato, divisor;
         boolean esPrimo;
 
         for (candidato = 2; candidato <= 50; candidato++) {

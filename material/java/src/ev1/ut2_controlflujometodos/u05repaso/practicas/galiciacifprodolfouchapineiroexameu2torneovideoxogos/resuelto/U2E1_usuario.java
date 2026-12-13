@@ -21,8 +21,7 @@ class MatchReward {
      *         son válidos
      */
     public static int reward(int points, String level) {
-        int base;
-        int extra;
+        int base, extra;
 
         if (points < 0 || points > 999) {
             return -1;

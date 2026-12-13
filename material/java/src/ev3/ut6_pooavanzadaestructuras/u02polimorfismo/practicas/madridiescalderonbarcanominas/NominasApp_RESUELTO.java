@@ -27,11 +27,7 @@ public class NominasApp_RESUELTO {
             mostrarMenu();
             opcion = leerEntero("Elige una opcion: ");
             switch (opcion) {
-                case 1 -> altaEmpleado();
-                case 2 -> bajaEmpleado();
-                case 3 -> listarSueldos();
-                case 4 -> mostrarIndemnizaciones();
-                case 0 -> System.out.println("Saliendo de la aplicacion de nominas (version resuelta)...");
+                case 1 -> altaEmpleado(), 2 -> bajaEmpleado(), 3 -> listarSueldos(), 4 -> mostrarIndemnizaciones(), 0 -> System.out.println("Saliendo de la aplicacion de nominas (version resuelta)...");
                 default -> System.out.println("Opcion no valida.");
             }
         } while (opcion != 0);
@@ -71,11 +67,7 @@ public class NominasApp_RESUELTO {
         int antiguedadDias = leerEntero("Antiguedad en dias: ");
 
         Empleado_RESUELTO nuevo = switch (tipo) {
-            case 1 -> new MozoAlmacen_RESUELTO(nombre, apellido1, apellido2, dni, antiguedadDias);
-            case 2 -> new JefeSeccion_RESUELTO(nombre, apellido1, apellido2, dni, antiguedadDias);
-            case 3 -> new JefePlanta_RESUELTO(nombre, apellido1, apellido2, dni, antiguedadDias);
-            case 4 -> new Administrativo_RESUELTO(nombre, apellido1, apellido2, dni, antiguedadDias);
-            case 5 -> new Directivo_RESUELTO(nombre, apellido1, apellido2, dni, antiguedadDias);
+            case 1 -> new MozoAlmacen_RESUELTO(nombre, apellido1, apellido2, dni, antiguedadDias), 2 -> new JefeSeccion_RESUELTO(nombre, apellido1, apellido2, dni, antiguedadDias), 3 -> new JefePlanta_RESUELTO(nombre, apellido1, apellido2, dni, antiguedadDias), 4 -> new Administrativo_RESUELTO(nombre, apellido1, apellido2, dni, antiguedadDias), 5 -> new Directivo_RESUELTO(nombre, apellido1, apellido2, dni, antiguedadDias);
             default -> null;
         };
 
@@ -219,8 +211,7 @@ public class NominasApp_RESUELTO {
          * Salario neto mensual sin extras (solo revalorizacion + retencion).
          */
         protected double calcularSueldoNetoBaseSinExtras() {
-            double bruto = calcularSalarioBrutoActualizado();
-            double retencion = bruto * porcentajeRetencion;
+            double bruto = calcularSalarioBrutoActualizado(), retencion = bruto * porcentajeRetencion;
             return bruto - retencion;
         }
 
@@ -234,8 +225,7 @@ public class NominasApp_RESUELTO {
                 return 0.0; // menos de un ano, sin indemnizacion
             }
 
-            double bruto = calcularSalarioBrutoActualizado();
-            double salarioDiario = bruto / 30.0;
+            double bruto = calcularSalarioBrutoActualizado(), salarioDiario = bruto / 30.0;
             double indemnizacionPorAnio = salarioDiario * 20.0; // 20 dias por ano
 
             // Maximo un sueldo bruto por ano (aqui 20 dias < 30, asi que no se supera).
@@ -317,8 +307,7 @@ public class NominasApp_RESUELTO {
 
         @Override
         public double sueldo() {
-            double netoBase = calcularSueldoNetoBaseSinExtras();
-            double ventas = generarVentasAleatorias();
+            double netoBase = calcularSueldoNetoBaseSinExtras(), ventas = generarVentasAleatorias();
             double comision = ventas * 0.06; // 6 %
             return netoBase + comision;
         }
@@ -364,8 +353,7 @@ public class NominasApp_RESUELTO {
 
         @Override
         public double sueldo() {
-            double brutoActualizado = calcularSalarioBrutoActualizado();
-            double netoBase = brutoActualizado - brutoActualizado * porcentajeRetencion;
+            double brutoActualizado = calcularSalarioBrutoActualizado(), netoBase = brutoActualizado - brutoActualizado * porcentajeRetencion;
 
             boolean cumpleObjetivos = RANDOM.nextBoolean(); // 50 %
             double plus = 0.0;

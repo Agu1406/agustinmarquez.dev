@@ -16,11 +16,8 @@ package ev2.ut4_colecciones.u01arrays.teoria;
 public class U07_IndicesExtremos {
 
     public static void main(String[] args) {
-        int[] notas = {8, 6, 9, 7, 10};
-        int indiceMin;
-        int indiceMax;
-        int indice;
-        int total;
+        int[] notas = { 8, 6, 9, 7, 10 };
+        int indiceMin, indiceMax, indice, total;
         double media;
 
         /*

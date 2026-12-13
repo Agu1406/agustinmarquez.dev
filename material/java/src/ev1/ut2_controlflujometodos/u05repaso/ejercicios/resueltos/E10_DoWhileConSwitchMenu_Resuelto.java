@@ -19,10 +19,7 @@ public class E10_DoWhileConSwitchMenu_Resuelto {
         opcion = 1;
         do {
             switch (opcion) {
-                case 1 -> System.out.println("Alta");
-                case 2 -> System.out.println("Baja");
-                case 3 -> System.out.println("Consulta");
-                case 4 -> System.out.println("Salir");
+                case 1 -> System.out.println("Alta"), 2 -> System.out.println("Baja"), 3 -> System.out.println("Consulta"), 4 -> System.out.println("Salir");
                 default -> System.out.println("Opcion invalida");
             }
             opcion++;

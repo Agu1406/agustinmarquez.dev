@@ -8,17 +8,13 @@ public class Ejercicio02_StringsWrappers_RESUELTO {
     }
 
     public static String igualdadStrings() {
-        String str1 = "java";
-        String str2 = new String("java");
+        String str1 = "java", str2 = new String("java");
         return "==:" + (str1 == str2) + ", equals:" + str1.equals(str2);
     }
 
     public static int resultadoWrappers() {
         int result = 0;
-        Integer a = Integer.valueOf(100);
-        Integer b = Integer.valueOf("100");
-        Integer c = Integer.valueOf("100");
-        Integer d = 100;
+        Integer a = Integer.valueOf(100), b = Integer.valueOf("100"), c = Integer.valueOf("100"), d = 100;
         if (a == b) {
             result = 1;
         }

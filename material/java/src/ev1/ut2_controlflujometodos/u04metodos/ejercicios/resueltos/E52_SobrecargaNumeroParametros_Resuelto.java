@@ -26,9 +26,7 @@ public class E52_SobrecargaNumeroParametros_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int primero;
-        int segundo;
-        int tercero;
+        int primero, segundo, tercero;
         System.out.print("Primer numero: ");
         primero = teclado.nextInt();
         System.out.print("Segundo numero: ");

@@ -18,9 +18,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E08_OperadoresLogicos_Resuelto {
     public static void main(String[] args) {
-        boolean mayorDeEdad = true;
-        boolean tieneEntrada = false;
-        boolean esSocio = true;
+        boolean mayorDeEdad = true, tieneEntrada = false, esSocio = true;
 
         System.out.println("mayorDeEdad && tieneEntrada -> " + (mayorDeEdad && tieneEntrada));
         System.out.println("mayorDeEdad || tieneEntrada -> " + (mayorDeEdad || tieneEntrada));

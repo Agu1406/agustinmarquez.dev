@@ -19,18 +19,7 @@ public class E32_MesPorNumeroExpresion_Resuelto {
 
         mes = 8;
         nombre = switch (mes) {
-            case 1 -> "Enero";
-            case 2 -> "Febrero";
-            case 3 -> "Marzo";
-            case 4 -> "Abril";
-            case 5 -> "Mayo";
-            case 6 -> "Junio";
-            case 7 -> "Julio";
-            case 8 -> "Agosto";
-            case 9 -> "Septiembre";
-            case 10 -> "Octubre";
-            case 11 -> "Noviembre";
-            case 12 -> "Diciembre";
+            case 1 -> "Enero", 2 -> "Febrero", 3 -> "Marzo", 4 -> "Abril", 5 -> "Mayo", 6 -> "Junio", 7 -> "Julio", 8 -> "Agosto", 9 -> "Septiembre", 10 -> "Octubre", 11 -> "Noviembre", 12 -> "Diciembre";
             default -> "Mes invalido";
         };
         System.out.println(nombre);

@@ -14,8 +14,7 @@ package ev2.EX2.E07_ExamenRA246.E01_AliasContador;
 public class Done {
 
     public static int trasAlias() {
-        ContadorHecho primero;
-        ContadorHecho alias;
+        ContadorHecho primero, alias;
 
         primero = new ContadorHecho();
         alias = primero;

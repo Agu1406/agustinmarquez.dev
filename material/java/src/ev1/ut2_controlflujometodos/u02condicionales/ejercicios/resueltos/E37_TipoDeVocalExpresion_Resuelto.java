@@ -19,8 +19,7 @@ public class E37_TipoDeVocalExpresion_Resuelto {
 
         letra = 'e';
         tipo = switch (letra) {
-            case 'a', 'e', 'o' -> "Vocal abierta";
-            case 'i', 'u' -> "Vocal cerrada";
+            case 'a', 'e', 'o' -> "Vocal abierta", 'i', 'u' -> "Vocal cerrada";
             default -> "No es vocal";
         };
         System.out.println(tipo);

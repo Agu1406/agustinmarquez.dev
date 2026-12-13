@@ -40,9 +40,7 @@ public class E05_BeanSingleton_Resuelto {
 
     public static void main(String[] args) {
         ContenedorSingleton contenedor;
-        Conexion primera;
-        Conexion segunda;
-        Conexion tercera;
+        Conexion primera, segunda, tercera;
 
         contenedor = new ContenedorSingleton(Conexion::new);
         primera = contenedor.obtener();

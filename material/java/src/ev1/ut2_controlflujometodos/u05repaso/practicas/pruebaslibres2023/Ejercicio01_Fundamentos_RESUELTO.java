@@ -17,9 +17,8 @@ public class Ejercicio01_Fundamentos_RESUELTO {
     }
 
     public static String trazaIncremento() {
-        int i, j;
+        int i, j, n = 7 * ++i;
         i = j = 3 % 1;
-        int n = 7 * ++i;
         return i + " " + j + " " + n;
     }
 

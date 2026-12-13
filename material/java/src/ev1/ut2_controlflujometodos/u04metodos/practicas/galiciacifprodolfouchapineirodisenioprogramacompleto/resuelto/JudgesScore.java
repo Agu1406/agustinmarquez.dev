@@ -70,9 +70,7 @@ public class JudgesScore {
      */
     public static double finalScore(int[] scores) {
         // se descarta una nota de cada extremo, aunque se repita
-        int low = firstMinIndex(scores);
-        int high = lastMaxIndex(scores);
-        int total = 0;
+        int low = firstMinIndex(scores), high = lastMaxIndex(scores), total = 0;
         for (int posicion = 0; posicion < scores.length; posicion++) {
             if (posicion != low && posicion != high) {
                 total += scores[posicion];
@@ -133,8 +131,7 @@ public class JudgesScore {
      * @param scores notas, al menos dos
      */
     public static void printScores(int[] scores) {
-        int low = firstMinIndex(scores);
-        int high = lastMaxIndex(scores);
+        int low = firstMinIndex(scores), high = lastMaxIndex(scores);
         System.out.printf("%4s %4s%n", "Juez", "Nota");
         for (int posicion = 0; posicion < scores.length; posicion++) {
             System.out.printf("%4d %4d", posicion + 1, scores[posicion]);
@@ -194,7 +191,8 @@ public class JudgesScore {
         Scanner teclado = new Scanner(System.in);
         int judges = readInt(teclado, "Numero de jueces: ",
                 MIN_JUDGES, MAX_JUDGES);
-        int[] scores = readScores(teclado, judges);        System.out.println();
+        int[] scores = readScores(teclado, judges);
+        System.out.println();
         printScores(scores);
         System.out.printf("Nota del ejercicio: %.2f%n",
                 finalScore(scores));

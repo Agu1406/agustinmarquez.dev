@@ -19,8 +19,7 @@ public class E18_SaldoConInteres_Resuelto {
     public static void main(String[] args) {
         double saldo = 1000.0;
 
-        saldo *= 1.05;
-        saldo -= 12.5;
+        saldo *= 1.05, -= 12.5;
         System.out.printf("Saldo final: %.2f%n", saldo);
     }
 }

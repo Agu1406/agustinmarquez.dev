@@ -8,14 +8,10 @@ public class SistemaBiblioteca_RESUELTO {
         Biblioteca_RESUELTO biblioteca1 = new Biblioteca_RESUELTO("Angulo", 5, 5);
         
         // Crear tres libros fisicos
-        LibroFisico_RESUELTO libroFisico1 = new LibroFisico_RESUELTO("Don Quijote", "Miguel de Cervantes", "Bueno");
-        LibroFisico_RESUELTO libroFisico2 = new LibroFisico_RESUELTO("Cien anos de soledad", "Gabriel Garcia Marquez", "Excelente");
-        LibroFisico_RESUELTO libroFisico3 = new LibroFisico_RESUELTO("La Casa de los Espiritus", "Isabel Allende", "Regular");
+        LibroFisico_RESUELTO libroFisico1 = new LibroFisico_RESUELTO("Don Quijote", "Miguel de Cervantes", "Bueno"), libroFisico2 = new LibroFisico_RESUELTO("Cien anos de soledad", "Gabriel Garcia Marquez", "Excelente"), libroFisico3 = new LibroFisico_RESUELTO("La Casa de los Espiritus", "Isabel Allende", "Regular");
 
         // Crear tres libros digitales
-        LibroDigital_RESUELTO libroDigital1 = new LibroDigital_RESUELTO("El Principito", "Antoine de Saint-Exupery", "PDF");
-        LibroDigital_RESUELTO libroDigital2 = new LibroDigital_RESUELTO("1984", "George Orwell", "EPUB");
-        LibroDigital_RESUELTO libroDigital3 = new LibroDigital_RESUELTO("Fahrenheit 451", "Ray Bradbury", "MOBI");
+        LibroDigital_RESUELTO libroDigital1 = new LibroDigital_RESUELTO("El Principito", "Antoine de Saint-Exupery", "PDF"), libroDigital2 = new LibroDigital_RESUELTO("1984", "George Orwell", "EPUB"), libroDigital3 = new LibroDigital_RESUELTO("Fahrenheit 451", "Ray Bradbury", "MOBI");
 
         // Anadir todos los libros al catalogo
         biblioteca1.agregarLibro(libroFisico1);
@@ -26,9 +22,7 @@ public class SistemaBiblioteca_RESUELTO {
         biblioteca1.agregarLibro(libroDigital3);
 
         // Registrar varios usuarios
-        Usuario_RESUELTO usuario1 = new Usuario_RESUELTO("Juan Perez");
-        Usuario_RESUELTO usuario2 = new Usuario_RESUELTO("Maria Garcia");
-        Usuario_RESUELTO usuario3 = new Usuario_RESUELTO("Carlos Lopez");
+        Usuario_RESUELTO usuario1 = new Usuario_RESUELTO("Juan Perez"), usuario2 = new Usuario_RESUELTO("Maria Garcia"), usuario3 = new Usuario_RESUELTO("Carlos Lopez");
 
         biblioteca1.agregarUsuario(usuario1);
         biblioteca1.agregarUsuario(usuario2);
@@ -36,12 +30,7 @@ public class SistemaBiblioteca_RESUELTO {
 
         try {
             // Fechas para las reservas
-            Date fecha1Inicio = java.sql.Date.valueOf("2023-12-21");
-            Date fecha1Fin = java.sql.Date.valueOf("2023-12-24");
-            Date fecha2Inicio = java.sql.Date.valueOf("2012-11-26");
-            Date fecha2Fin = java.sql.Date.valueOf("2012-11-30");
-            Date fecha3Inicio = java.sql.Date.valueOf("2013-01-02");
-            Date fecha3Fin = java.sql.Date.valueOf("2013-01-04");
+            Date fecha1Inicio = java.sql.Date.valueOf("2023-12-21"), fecha1Fin = java.sql.Date.valueOf("2023-12-24"), fecha2Inicio = java.sql.Date.valueOf("2012-11-26"), fecha2Fin = java.sql.Date.valueOf("2012-11-30"), fecha3Inicio = java.sql.Date.valueOf("2013-01-02"), fecha3Fin = java.sql.Date.valueOf("2013-01-04");
 
             // Reservar libro fisico del 21/12/2023 hasta el 24/12/2023
             biblioteca1.reservarLibro(usuario1, libroFisico1, fecha1Inicio, fecha1Fin);

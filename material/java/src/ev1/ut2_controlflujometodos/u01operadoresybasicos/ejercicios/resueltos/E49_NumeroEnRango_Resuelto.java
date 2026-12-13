@@ -21,9 +21,7 @@ public class E49_NumeroEnRango_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         Random aleatorio = new Random();
-        int minimo;
-        int maximo;
-        int resultado;
+        int minimo, maximo, resultado;
 
         System.out.print("Minimo: ");
         minimo = teclado.nextInt();

@@ -21,8 +21,8 @@ public class E06_BajaLogica_Resuelto {
 
     static class Alumno {
         int id;
-        String nombre;
         int idCurso;
+        String nombre;
         boolean activo;
 
         Alumno(int id, String nombre, int idCurso) {

@@ -12,8 +12,7 @@ package ev2.EX2.E07_ExamenRA246.E02_IgualdadFicha;
 public class Main {
 
     public static void main(String[] args) {
-        Ficha una;
-        Ficha otra;
+        Ficha una, otra;
         String verdict;
 
         una = new Ficha("A1");

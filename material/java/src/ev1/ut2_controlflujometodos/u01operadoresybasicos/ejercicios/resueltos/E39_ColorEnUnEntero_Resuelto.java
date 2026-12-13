@@ -16,11 +16,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E39_ColorEnUnEntero_Resuelto {
     public static void main(String[] args) {
-        int rojo = 200;
-        int verde = 100;
-        int azul = 50;
-        int color;
-        int verdeExtraido;
+        int rojo = 200, verde = 100, azul = 50, color, verdeExtraido;
 
         color = (rojo << 16) | (verde << 8) | azul;
         verdeExtraido = (color >> 8) & 0xFF;

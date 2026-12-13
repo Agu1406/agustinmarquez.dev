@@ -30,10 +30,8 @@ public class E05_MetodoGenericoMayor_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int numeroUno;
-        int numeroDos;
-        String palabraUno;
-        String palabraDos;
+        int numeroUno, numeroDos;
+        String palabraUno, palabraDos;
 
         System.out.print("Primer entero: ");
         numeroUno = Integer.parseInt(teclado.nextLine());

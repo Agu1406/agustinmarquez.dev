@@ -52,8 +52,7 @@ public class ColegioDemo {
         System.out.println("Actualizado? " + actualizado);
 
         // Ejemplo transaccional (intenta insertar dos a la vez)
-        Alumno t1 = new Alumno(null, "Trans A", "trans.a@example.com", "611111111");
-        Alumno t2 = new Alumno(null, "Trans B", "trans.b@example.com", "622222222");
+        Alumno t1 = new Alumno(null, "Trans A", "trans.a@example.com", "611111111"), t2 = new Alumno(null, "Trans B", "trans.b@example.com", "622222222");
         try {
             dao.insertarDosAlumnosEnTransaccion(t1, t2);
             System.out.println("Transaccion OK: ids " + t1.getIdAlumno() + ", " + t2.getIdAlumno());

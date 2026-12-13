@@ -21,8 +21,7 @@ public class E05_IdentidadObjeto_Resuelto {
         }
     }
     public static void main(String[] args) {
-        Etiqueta una;
-        Etiqueta otra;
+        Etiqueta una, otra;
         java.util.Map<Integer, Etiqueta> mapa;
         mapa = new java.util.HashMap<>();
         una = new Etiqueta("A");

@@ -17,8 +17,7 @@ public class E06_RaceConditionIdea_Resuelto {
 
     public static void main(String[] args) throws InterruptedException {
         Runnable tarea;
-        Thread a;
-        Thread b;
+        Thread a, b;
         int paso;
 
         tarea = () -> {

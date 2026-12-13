@@ -15,9 +15,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E13_MayusculasYMinusculas_Resuelto {
     public static void main(String[] args) {
-        String texto = "Programacion en Java";
-        String mayusculas;
-        String minusculas;
+        String texto = "Programacion en Java", mayusculas, minusculas;
 
         mayusculas = texto.toUpperCase();
         minusculas = texto.toLowerCase();

@@ -8,8 +8,7 @@ public class EjercicioRR01_FundamentosYControl_RESUELTO {
             return;
         }
 
-        int a = Integer.parseInt(args[0]);
-        int b = Integer.parseInt(args[1]);
+        int a = Integer.parseInt(args[0]), b = Integer.parseInt(args[1]);
         if (b == 0) {
             System.out.println("No se puede dividir entre cero.");
             return;

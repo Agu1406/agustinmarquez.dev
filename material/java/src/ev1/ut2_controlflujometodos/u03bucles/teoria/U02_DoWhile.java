@@ -30,9 +30,7 @@ package ev1.ut2_controlflujometodos.u03bucles.teoria;
 public class U02_DoWhile {
 
     public static void main(String[] args) {
-        int numero;
-        int opcion;
-        int intentos;
+        int numero, opcion, intentos;
 
         System.out.println("\ndo-while: del 1 al 5");
         numero = 1;

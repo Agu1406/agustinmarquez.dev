@@ -22,8 +22,7 @@ public class E06_CuadradoGuardado_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int numero;
-        int resultado;
+        int numero, resultado;
         System.out.print("Numero: ");
         numero = teclado.nextInt();
         resultado = cuadrado(numero);

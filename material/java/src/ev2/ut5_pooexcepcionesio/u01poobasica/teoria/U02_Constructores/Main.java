@@ -11,8 +11,7 @@ package ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U02_Constructores;
  */
 public class Main {
     public static void main(String[] args) {
-        Libro libro1 = new Libro("Don Quijote de la Mancha", "Miguel de Cervantes", 863);
-        Libro libro2 = new Libro("La granja animal", "George Orwell");
+        Libro libro1 = new Libro("Don Quijote de la Mancha", "Miguel de Cervantes", 863), libro2 = new Libro("La granja animal", "George Orwell");
         System.out.println(libro1.titulo + " / " + libro1.autor + " / " + libro1.paginas);
         System.out.println(libro2.titulo + " / " + libro2.autor + " / " + libro2.paginas);
     }

@@ -15,8 +15,7 @@ package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 
 public class E18_FactorialDe5_Resuelto {
     public static void main(String[] args) {
-        int numero = 1;
-        int factorial = 1;
+        int numero = 1, factorial = 1;
         do {
             factorial *= numero;
             numero++;

@@ -14,8 +14,7 @@ package ev1.ut2_controlflujometodos.u04metodos.ejercicios.resueltos;
  */
 public class E42_ConBucleFor_Resuelto {
     public static int sumarDel1AlN(int n) {
-        int suma;
-        int numero;
+        int suma, numero;
         suma = 0;
         for (numero = 1; numero <= n; numero++) {
             suma += numero;

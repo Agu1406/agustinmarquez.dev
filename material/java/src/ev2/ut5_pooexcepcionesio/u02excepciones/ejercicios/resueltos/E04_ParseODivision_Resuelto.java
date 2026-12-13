@@ -19,8 +19,7 @@ public class E04_ParseODivision_Resuelto {
 
     public static void main(String[] args) {
         String texto;
-        int numero;
-        int resultado;
+        int numero, resultado;
 
         texto = "0";
         try {

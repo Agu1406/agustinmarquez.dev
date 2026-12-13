@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# Monaco vs (copia de node_modules; sync-monaco-vs.mjs)
+/public/monaco/
+
 # production
 /build
 

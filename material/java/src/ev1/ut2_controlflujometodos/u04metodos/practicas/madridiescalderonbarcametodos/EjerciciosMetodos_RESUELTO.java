@@ -51,8 +51,7 @@ public class EjerciciosMetodos_RESUELTO {
      */
     public static boolean estaIncluido(int limite1, float numero, int limite2) {
         // Determinar cual es el minimo y cual el maximo
-        int min = Math.min(limite1, limite2);
-        int max = Math.max(limite1, limite2);
+        int min = Math.min(limite1, limite2), max = Math.max(limite1, limite2);
         return numero >= min && numero <= max;
     }
     
@@ -114,8 +113,7 @@ public class EjerciciosMetodos_RESUELTO {
      * pasados no necesariamente han de ser de la misma longitud.
      */
     public static int diferenciaSumaArrays(int[] array1, int[] array2) {
-        int suma1 = 0;
-        int suma2 = 0;
+        int suma1 = 0, suma2 = 0;
         
         for (int num : array1) {
             suma1 += num;
@@ -294,8 +292,7 @@ public class EjerciciosMetodos_RESUELTO {
         
         // Prueba 10: diferenciaSumaArrays
         System.out.println("10. Prueba de diferenciaSumaArrays:");
-        int[] arr1 = {1, 2, 3};
-        int[] arr2 = {4, 5, 6, 7};
+        int[] arr1 = {1, 2, 3}, arr2 = {4, 5, 6, 7};
         System.out.println("   diferenciaSumaArrays([1,2,3], [4,5,6,7]) = " + diferenciaSumaArrays(arr1, arr2));
         System.out.println();
         
@@ -326,8 +323,7 @@ public class EjerciciosMetodos_RESUELTO {
         
         // Prueba 15: extraeMenoresEn
         System.out.println("15. Prueba de extraeMenoresEn:");
-        int[] arrayPrueba = {1, 5, 3, 8, 2, 9};
-        int[] menores = extraeMenoresEn(arrayPrueba, 5);
+        int[] arrayPrueba = {1, 5, 3, 8, 2, 9}, menores = extraeMenoresEn(arrayPrueba, 5);
         System.out.print("   extraeMenoresEn([1,5,3,8,2,9], 5) = [");
         for (int indice = 0; indice < menores.length; i++) {
             System.out.print(menores[i]);
@@ -350,6 +346,7 @@ public class EjerciciosMetodos_RESUELTO {
         System.out.println("   cuantoPorcentajeEsDe(50, 100) = " + cuantoPorcentajeEsDe(50, 100));
         System.out.println();
         
-        System.out.println("=== FIN DE LAS PRUEBAS ===");    }
+        System.out.println("=== FIN DE LAS PRUEBAS ===");
+    }
 }
 

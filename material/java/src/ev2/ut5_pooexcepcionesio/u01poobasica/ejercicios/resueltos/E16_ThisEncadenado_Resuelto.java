@@ -35,8 +35,7 @@ public class E16_ThisEncadenado_Resuelto {
     }
 
     public static void main(String[] args) {
-        Producto cuaderno = new Producto("Cuaderno", 2.5, 40);
-        Producto boligrafo = new Producto("Boligrafo");
+        Producto cuaderno = new Producto("Cuaderno", 2.5, 40), boligrafo = new Producto("Boligrafo");
 
         System.out.println(cuaderno.nombre + " | " + cuaderno.precio + " | " + cuaderno.stock);
         System.out.println(boligrafo.nombre + " | " + boligrafo.precio + " | " + boligrafo.stock);

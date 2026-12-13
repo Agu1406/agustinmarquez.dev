@@ -15,8 +15,7 @@ public class E14_ForConIfElseMayorMenor_Resuelto {
 
     public static void main(String[] args) {
         int[] datos;
-        int umbral;
-        int posicion;
+        int umbral, posicion;
 
         datos = new int[] {2, 9, 5, 11, 4};
         umbral = 6;

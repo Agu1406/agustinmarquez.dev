@@ -44,9 +44,7 @@ public class Tienda_RESUELTO {
             Bicicleta_SIN_RESOLVER bici = iterator.next();
             bici.mostrarDatos();
             double costeReparacion = bici.reparar();
-            int minimo = 50;
-            int maximo = 100;
-            int cantidadExtra = (int) (Math.random() * (maximo - minimo + 1)) + minimo;
+            int minimo = 50, maximo = 100, cantidadExtra = (int) (Math.random() * (maximo - minimo + 1)) + minimo;
             caja = caja + costeReparacion + cantidadExtra;
             iterator.remove();
         }

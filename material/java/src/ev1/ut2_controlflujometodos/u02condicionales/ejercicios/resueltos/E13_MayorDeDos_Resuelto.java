@@ -14,8 +14,7 @@ package ev1.ut2_controlflujometodos.u02condicionales.ejercicios.resueltos;
  */
 public class E13_MayorDeDos_Resuelto {
     public static void main(String[] args) {
-        int a = 7;
-        int b = 11;
+        int a = 7, b = 11;
         if (a > b) {
             System.out.println("a es mayor");
         } else {

@@ -20,8 +20,7 @@ public class E10_ProductorConsumidorCola_Resuelto {
 
     public static void main(String[] args) throws InterruptedException {
         BlockingQueue<Integer> cola;
-        Thread productor;
-        Thread consumidor;
+        Thread productor, consumidor;
         int[] suma;
 
         cola = new ArrayBlockingQueue<>(2);

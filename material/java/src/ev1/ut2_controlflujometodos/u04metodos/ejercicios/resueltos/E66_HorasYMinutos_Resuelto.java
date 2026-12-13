@@ -22,8 +22,7 @@ public class E66_HorasYMinutos_Resuelto {
     }
 
     public static void mostrarDuracion(int minutosTotales) {
-        int horas;
-        int minutos;
+        int horas, minutos;
         horas = minutosTotales / 60;
         minutos = minutosTotales % 60;
         System.out.println(horas + " h " + minutos + " min");
@@ -31,9 +30,7 @@ public class E66_HorasYMinutos_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int horas;
-        int minutos;
-        int total;
+        int horas, minutos, total;
         System.out.print("Horas: ");
         horas = teclado.nextInt();
         System.out.print("Minutos: ");

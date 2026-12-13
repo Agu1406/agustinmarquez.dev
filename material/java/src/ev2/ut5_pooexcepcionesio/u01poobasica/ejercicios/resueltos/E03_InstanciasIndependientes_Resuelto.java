@@ -26,8 +26,7 @@ public class E03_InstanciasIndependientes_Resuelto {
     }
 
     public static void main(String[] args) {
-        ContadorSimple contador1 = new ContadorSimple();
-        ContadorSimple contador2 = new ContadorSimple();
+        ContadorSimple contador1 = new ContadorSimple(), contador2 = new ContadorSimple();
 
         contador1.incrementar();
         contador1.incrementar();

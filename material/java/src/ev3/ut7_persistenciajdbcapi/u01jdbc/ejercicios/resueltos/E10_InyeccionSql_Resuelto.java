@@ -17,9 +17,7 @@ package ev3.ut7_persistenciajdbcapi.u01jdbc.ejercicios.resueltos;
 public class E10_InyeccionSql_Resuelto {
 
     public static void main(String[] args) {
-        String entrada;
-        String consultaConcatenada;
-        String consultaSegura;
+        String entrada, consultaConcatenada, consultaSegura;
 
         entrada = "' OR '1'='1";
         consultaConcatenada = "SELECT * FROM libros WHERE titulo = '" + entrada + "'";

@@ -14,9 +14,7 @@ package ev2.ut5_pooexcepcionesio.u01poobasica.practicas.madridiesrosachacelobjet
 public class EnunciadoPersona_RESUELTO {
 
     public static void main(String[] args) {
-        Persona pepe;
-        Persona ana;
-        Persona auxiliar;
+        Persona pepe, ana, auxiliar;
 
         pepe = new Persona();
         pepe.saludar("Marta");

@@ -15,8 +15,7 @@ public class E11_ForConSwitchNotas_Resuelto {
 
     public static void main(String[] args) {
         int[] notas;
-        int posicion;
-        int nota;
+        int posicion, nota;
 
         notas = new int[] {9, 7, 6, 4, 8};
 

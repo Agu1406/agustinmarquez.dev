@@ -22,10 +22,7 @@ package ev1.ut3_stringsyenvolventes.teoria;
 public class U05_CompararStringsEquals {
 
     public static void main(String[] args) {
-        String literal = "XOVE";
-        String otroLiteral = "XOVE";
-        String desdeTeclado;
-        String vacio = null;
+        String literal = "XOVE", otroLiteral = "XOVE", desdeTeclado, vacio = null;
 
         /*
          * MAL para contenido: == pregunta si son EL MISMO objeto en memoria.

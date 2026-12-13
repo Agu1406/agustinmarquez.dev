@@ -33,8 +33,7 @@ public class U05_MetodosEstructuras {
     }
 
     public static int sumarDelUnoAlN(int limite) {
-        int suma;
-        int numero;
+        int suma, numero;
         suma = 0;
         for (numero = 1; numero <= limite; numero++) {
             suma += numero;

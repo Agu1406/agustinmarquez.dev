@@ -39,8 +39,8 @@ public class U01_ModeloRelacional {
 
     static class Alumno {
         int id;
-        String nombre;
         int idCurso;
+        String nombre;
 
         Alumno(int id, String nombre, int idCurso) {
             this.id = id;

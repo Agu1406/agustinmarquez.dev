@@ -53,8 +53,7 @@ public class E02_AcopladoVsInyectado_Resuelto {
     public static void main(String[] args) {
         double base;
         PrecioAcoplado acoplado;
-        PrecioInyectado conGeneral;
-        PrecioInyectado conReducido;
+        PrecioInyectado conGeneral, conReducido;
 
         base = 100;
         acoplado = new PrecioAcoplado();

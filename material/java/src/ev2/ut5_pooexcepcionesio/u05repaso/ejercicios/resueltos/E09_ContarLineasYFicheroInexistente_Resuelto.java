@@ -28,10 +28,8 @@ public class E09_ContarLineasYFicheroInexistente_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         File fichero = null;
-        String linea;
-        String ruta;
-        int lineas = 0;
-        int palabras = 0;
+        String linea, ruta;
+        int lineas = 0, palabras = 0;
 
         try {
             fichero = File.createTempFile("repaso_u05", ".txt");

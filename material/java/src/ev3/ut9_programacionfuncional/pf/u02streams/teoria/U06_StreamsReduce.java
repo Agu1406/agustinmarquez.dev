@@ -33,8 +33,7 @@ public class U06_StreamsReduce {
 
     public static void main(String[] args) {
         List<Integer> numeros;
-        int suma;
-        int sumaParesPorDiez;
+        int suma, sumaParesPorDiez;
         String unidos;
 
         numeros = List.of(1, 2, 3, 4, 5, 6, 7, 8);

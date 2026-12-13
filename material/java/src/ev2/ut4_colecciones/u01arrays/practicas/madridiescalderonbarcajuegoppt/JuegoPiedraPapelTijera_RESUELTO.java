@@ -24,13 +24,8 @@ public class JuegoPiedraPapelTijera_RESUELTO {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
 
-        int opcionElegidaUsuario;
-        int opcionElegidaMaquina;
-        Elemento elementoUsuario = null;
-        Elemento elementoMaquina = null;
-        int contadorVictoriasJugador = 0;
-        int contadorVictoriasMaquina = 0;
-        int contadorEmpatesPartidas = 0;
+        int opcionElegidaUsuario, opcionElegidaMaquina, contadorVictoriasJugador = 0, contadorVictoriasMaquina = 0, contadorEmpatesPartidas = 0;
+        Elemento elementoUsuario = null, elementoMaquina = null;
 
         System.out.println("!Bienvenido a PIEDRA, PAPEL o TIJERA!");
         System.out.println("!Vamos a jugar un total de " + NUMERO_PARTIDAS + " veces.");

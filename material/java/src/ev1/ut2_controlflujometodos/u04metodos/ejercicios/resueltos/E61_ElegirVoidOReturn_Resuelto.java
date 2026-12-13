@@ -27,8 +27,7 @@ public class E61_ElegirVoidOReturn_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        double precio;
-        double precioFinal;
+        double precio, precioFinal;
         System.out.print("Precio sin IVA: ");
         precio = teclado.nextDouble();
         precioFinal = calcularPrecioConIva(precio);

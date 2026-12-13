@@ -18,8 +18,7 @@ import java.util.Scanner;
 public class E44_EqualsConScanner_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        String usuario;
-        String clave;
+        String usuario, clave;
 
         System.out.print("Usuario --> ");
         usuario = teclado.nextLine();

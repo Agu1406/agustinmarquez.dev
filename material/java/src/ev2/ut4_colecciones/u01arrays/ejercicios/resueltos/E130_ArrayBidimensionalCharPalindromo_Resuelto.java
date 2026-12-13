@@ -37,8 +37,7 @@ public class E130_ArrayBidimensionalCharPalindromo_Resuelto {
      * @return true si es palindromo, false en caso contrario
      */
     public static boolean esPalindromo(char[] letras) {
-        int inicio = 0;
-        int fin = letras.length - 1;
+        int inicio = 0, fin = letras.length - 1;
         
         while (inicio < fin) {
             if (letras[inicio] != letras[fin]) {

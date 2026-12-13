@@ -25,21 +25,9 @@ import java.util.Random;
 public class U05_BibliotecaMath {
 
     public static void main(String[] args) {
-        double precio;
-        double aDosDecimales;
-        double grados;
-        double radianes;
-        Random fijo;
-        Random variable;
-        int dado1;
-        int dado2;
-        int dado3;
-        int dado;
-        double x1;
-        double y1;
-        double x2;
-        double y2;
-        double distancia;
+        double precio, aDosDecimales, grados, radianes, x1, y1, x2, y2, distancia;
+        Random fijo, variable;
+        int dado1, dado2, dado3, dado;
 
         /*
         PRIMERA PARTE - Raiz y potencia.

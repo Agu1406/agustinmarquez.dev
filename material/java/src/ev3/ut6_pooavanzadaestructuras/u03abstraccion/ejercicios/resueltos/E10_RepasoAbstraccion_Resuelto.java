@@ -61,8 +61,7 @@ public class E10_RepasoAbstraccion_Resuelto {
     }
 
     public static void main(String[] args) {
-        Cuenta corriente;
-        Cuenta ahorro;
+        Cuenta corriente, ahorro;
 
         corriente = new CuentaCorriente("Luis", 200);
         ahorro = new CuentaAhorro("Marta", 100);

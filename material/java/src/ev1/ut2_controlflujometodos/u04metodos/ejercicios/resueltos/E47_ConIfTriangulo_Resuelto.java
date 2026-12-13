@@ -28,9 +28,7 @@ public class E47_ConIfTriangulo_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int ladoUno;
-        int ladoDos;
-        int ladoTres;
+        int ladoUno, ladoDos, ladoTres;
         System.out.print("Lado 1: ");
         ladoUno = teclado.nextInt();
         System.out.print("Lado 2: ");

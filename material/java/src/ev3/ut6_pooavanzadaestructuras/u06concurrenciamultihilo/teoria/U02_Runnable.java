@@ -33,8 +33,7 @@ public class U02_Runnable {
     }
 
     public static void main(String[] args) throws InterruptedException {
-        Thread hiloTabla;
-        Thread hiloLambda;
+        Thread hiloTabla, hiloLambda;
         Runnable tareaLambda;
 
         hiloTabla = new Thread(new TablaMultiplicar(7), "Tabla-7");

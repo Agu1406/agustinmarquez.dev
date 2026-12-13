@@ -33,10 +33,8 @@ public class Examen3EvBibliotecaMain_RESUELTO {
         AutorDAO_RESUELTO autorDao = new AutorDAO_RESUELTO();
         LibroDAO_RESUELTO libroDao = new LibroDAO_RESUELTO();
 
-        Biblioteca bibliotecaMadrid = new Biblioteca("Calle Mayor 12", "Madrid", "Madrid");
-        Biblioteca bibliotecaBurgos = new Biblioteca("Av. Constitucion 45", "Burgos", "Burgos");
-        Autor autorAna = new Autor("Ana", "Garcia", "12345678A");
-        Autor autorCarlos = new Autor("Carlos", "Lopez", "87654321B");
+        Biblioteca bibliotecaMadrid = new Biblioteca("Calle Mayor 12", "Madrid", "Madrid"), bibliotecaBurgos = new Biblioteca("Av. Constitucion 45", "Burgos", "Burgos");
+        Autor autorAna = new Autor("Ana", "Garcia", "12345678A"), autorCarlos = new Autor("Carlos", "Lopez", "87654321B");
 
         bibliotecaDao.insertar(bibliotecaMadrid);
         bibliotecaDao.insertar(bibliotecaBurgos);

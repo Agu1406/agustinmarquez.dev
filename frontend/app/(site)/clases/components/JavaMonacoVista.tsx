@@ -147,7 +147,7 @@ function IconoRestaurar() {
  *
  * @author Agu1406
  * @since 06/12/2026
- * @version 1.0.1
+ * @version 1.0.2
  */
 export function JavaMonacoVista({
   nombre,
@@ -170,22 +170,49 @@ export function JavaMonacoVista({
   );
   const [codigoBaseVisto, setCodigoBaseVisto] = useState(codigo);
   const [codigoAltVisto, setCodigoAltVisto] = useState(alternativa?.codigo);
+  const [enViewport, setEnViewport] = useState(false);
   const [monacoListo, setMonacoListo] = useState(false);
+  const [monacoError, setMonacoError] = useState(false);
   const editorRef = useRef<MonacoStandalone | null>(null);
+  const marcoRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setFontSize(leerFontSize());
   }, []);
 
   useEffect(() => {
+    const nodo = marcoRef.current;
+    if (!nodo) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setEnViewport(true);
+          io.disconnect();
+        }
+      },
+      { root: null, rootMargin: "200px 0px", threshold: 0.01 },
+    );
+    io.observe(nodo);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!enViewport) return;
     let vivo = true;
-    ensureMonacoLoader().then(() => {
-      if (vivo) setMonacoListo(true);
-    });
+    ensureMonacoLoader()
+      .then(() => {
+        if (vivo) {
+          setMonacoListo(true);
+          setMonacoError(false);
+        }
+      })
+      .catch(() => {
+        if (vivo) setMonacoError(true);
+      });
     return () => {
       vivo = false;
     };
-  }, []);
+  }, [enViewport]);
 
   const codigoAlt = alternativa?.codigo;
 
@@ -358,10 +385,18 @@ export function JavaMonacoVista({
           </span>
         </div>
         <div
+          ref={marcoRef}
           className="s-monaco-vista-frame"
           style={{ minHeight: alturaCss }}
         >
-          {monacoListo ? (
+          {monacoError ? (
+            <pre
+              className="s-code s-monaco-vista-fallback"
+              style={{ minHeight: alturaCss, margin: 0 }}
+            >
+              <code>{texto}</code>
+            </pre>
+          ) : monacoListo && enViewport ? (
             <Editor
               height={alturaCss}
               defaultLanguage={language}
@@ -465,6 +500,11 @@ export function JavaMonacoVista({
           ) : null}
         </div>
       </div>
+      {monacoError ? (
+        <p className="s-monaco-vista-status" role="status">
+          Editor no disponible; código en texto. Puedes copiar o descargar.
+        </p>
+      ) : null}
       {estadoCopia === "ok" ? (
         <p className="s-monaco-vista-status" role="status">
           Copiado al portapapeles.

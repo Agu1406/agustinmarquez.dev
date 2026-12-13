@@ -14,9 +14,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E41_CompararStrings_Resuelto {
     public static void main(String[] args) {
-        String texto1 = "Hola";
-        String texto2 = "Hola";
-        String texto3 = "Adios";
+        String texto1 = "Hola", texto2 = "Hola", texto3 = "Adios";
 
         System.out.println(texto1 + " y " + texto2 + ": " + texto1.equals(texto2));
         System.out.println(texto1 + " y " + texto3 + ": " + texto1.equals(texto3));

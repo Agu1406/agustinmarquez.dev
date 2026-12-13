@@ -24,20 +24,8 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.teoria;
 public class U02_AsignacionEIncremento {
 
     public static void main(String[] args) {
-        int valor;
+        int valor, segundos, contador, x, y, copia, n, doble, pares, sumaPares, numero, vidas, suma;
         double saldo;
-        int segundos;
-        int contador;
-        int x;
-        int y;
-        int copia;
-        int n;
-        int doble;
-        int pares;
-        int sumaPares;
-        int numero;
-        int vidas;
-        int suma;
 
         /*
         PRIMERA PARTE - Asignacion compuesta.
@@ -59,12 +47,10 @@ public class U02_AsignacionEIncremento {
         valor %= 4;
         System.out.println("valor %= 4  -> " + valor);
 
-        saldo = 1000.0;
-        saldo *= 1.05;
+        saldo = 1000.0, *= 1.05;
         System.out.println("saldo con un 5% de interes: " + saldo);
 
-        segundos = 125;
-        segundos %= 60;
+        segundos = 125, %= 60;
         System.out.println("125 segundos, resto al pasar a minutos: " + segundos);
         System.out.println();
 
@@ -112,12 +98,10 @@ public class U02_AsignacionEIncremento {
         */
         System.out.println("\nCUARTA PARTE: Evitar mezclar\n");
 
-        n = 10;
-        n = n++;
+        n = 10, = n++;
         System.out.println("n = n++ deja n en " + n);
 
-        n = 10;
-        n = ++n;
+        n = 10, = ++n;
         System.out.println("n = ++n deja n en " + n);
 
         n = 10;

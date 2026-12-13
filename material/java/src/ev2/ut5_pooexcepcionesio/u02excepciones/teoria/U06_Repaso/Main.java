@@ -120,8 +120,7 @@ public class Main {
      */
     public static void repasoVariosCatch() {
         String[] entradas;
-        int numero;
-        int indice;
+        int numero, indice;
 
         System.out.println("\n2. Varios catch");
         entradas = new String[] {"5", "0", "x"};

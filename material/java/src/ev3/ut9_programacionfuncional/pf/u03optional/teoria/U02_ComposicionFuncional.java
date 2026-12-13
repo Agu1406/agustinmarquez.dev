@@ -69,9 +69,7 @@ public class U02_ComposicionFuncional {
         Function<Integer, Integer> duplicar;
         Function<Integer, Integer> incrementarDespuesDuplicar;
         Function<Integer, Integer> duplicarDespuesIncrementar;
-        Coche cocheBlancoBarato;
-        Coche cocheNegroCaro;
-        Coche cocheBlancoMedio;
+        Coche cocheBlancoBarato, cocheNegroCaro, cocheBlancoMedio;
         Comparator<Coche> porPrecioYHp;
         List<Coche> ordenados;
         Predicate<Coche> esBlanco;

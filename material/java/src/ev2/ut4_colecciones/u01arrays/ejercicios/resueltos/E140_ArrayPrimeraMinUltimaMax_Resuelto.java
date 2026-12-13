@@ -23,8 +23,7 @@ public class E140_ArrayPrimeraMinUltimaMax_Resuelto {
      * @return indice de la primera minima
      */
     public static int primeraMinima(int[] valores) {
-        int indiceMin;
-        int indice;
+        int indiceMin, indice;
 
         indiceMin = 0;
         for (indice = 1; indice < valores.length; indice++) {
@@ -42,8 +41,7 @@ public class E140_ArrayPrimeraMinUltimaMax_Resuelto {
      * @return indice de la ultima maxima
      */
     public static int ultimaMaxima(int[] valores) {
-        int indiceMax;
-        int indice;
+        int indiceMax, indice;
 
         indiceMax = 0;
         for (indice = 1; indice < valores.length; indice++) {
@@ -61,10 +59,7 @@ public class E140_ArrayPrimeraMinUltimaMax_Resuelto {
      * @return media de las notas que quedan
      */
     public static double mediaSinExtremos(int[] valores) {
-        int indiceMin;
-        int indiceMax;
-        int total;
-        int indice;
+        int indiceMin, indiceMax, total, indice;
 
         indiceMin = primeraMinima(valores);
         indiceMax = ultimaMaxima(valores);
@@ -81,8 +76,7 @@ public class E140_ArrayPrimeraMinUltimaMax_Resuelto {
 
     public static void main(String[] args) {
         int[] notas = {8, 6, 9, 7, 10};
-        int indiceMin;
-        int indiceMax;
+        int indiceMin, indiceMax;
         double media;
 
         indiceMin = primeraMinima(notas);

@@ -30,20 +30,11 @@ public class U02_MetodosString {
          * Valores    => [D][a][n][i][e][l][ ][M][a][s][s][o]
          * length     => 12
          */
-        String nombreCompleto = "Daniel Masso";
-        String nombre;
-        String apellido;
-        String texto = "Programacion";
-        String sucio = "   Programacion en Java   ";
-        String lenguajes = "Java Python C++";
+        String nombreCompleto = "Daniel Masso", nombre, apellido, texto = "Programacion",
+                sucio = "   Programacion en Java   ", lenguajes = "Java Python C++", x = "casa", y = "caso", a = "Java",
+                b = "java", leido;
         String[] partes;
-        String x = "casa";
-        String y = "caso";
-        String a = "Java";
-        String b = "java";
-        String leido;
-        int orden;
-        int posicion;
+        int orden, posicion;
         Scanner teclado = new Scanner(System.in);
 
         System.out.println("length: " + nombreCompleto.length());

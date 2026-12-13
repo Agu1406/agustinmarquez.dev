@@ -42,21 +42,8 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.teoria;
 public class U03_ExpresionesYPrecedencia {
 
     public static void main(String[] args) {
-        int a;
-        int b;
-        int c;
-        int media;
-        boolean p;
-        boolean q;
-        boolean r;
-        int flags;
-        boolean encendido;
-        int fahrenheit;
-        int celsius;
-        int malCelsius;
-        int horasTotales;
-        int dias;
-        int horasSobrantes;
+        int a, b, c, media, flags, fahrenheit, celsius, malCelsius, horasTotales, dias, horasSobrantes;
+        boolean p, q, r, encendido;
 
         /*
         PRIMERA PARTE - * y / van antes que + y -.

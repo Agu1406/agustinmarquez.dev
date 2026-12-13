@@ -15,8 +15,7 @@ package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 
 public class E07_ContarDigitos_Resuelto {
     public static void main(String[] args) {
-        int numero = 98765;
-        int digitos = 0;
+        int numero = 98765, digitos = 0;
         while (numero > 0) {
             numero /= 10;
             digitos++;

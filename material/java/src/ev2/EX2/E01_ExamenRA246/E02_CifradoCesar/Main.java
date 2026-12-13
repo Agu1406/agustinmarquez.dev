@@ -14,15 +14,8 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        String minusculas = "abcdefghijklmnopqrstuvwxyz";
-        String mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-        String cadena;
-        String cadenaCifrada;
-        int desplazamiento;
-        int cambiadas;
-        int posicion;
-        int indice;
-        int nuevo;
+        String minusculas = "abcdefghijklmnopqrstuvwxyz", mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", cadena, cadenaCifrada;
+        int desplazamiento, cambiadas, posicion, indice, nuevo;
         char caracter;
 
         System.out.println("Introduce el desplazamiento (numeros -26 o 26 no recomendados): ");

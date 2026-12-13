@@ -24,9 +24,7 @@ public class E07_ReferenciasDeObjetos_Resuelto {
     }
 
     public static void main(String[] args) {
-        Persona original = new Persona();
-        Persona alias = original;
-        Persona otra = new Persona();
+        Persona original = new Persona(), alias = original, otra = new Persona();
 
         original.nombre = "Ana";
         original.edad = 20;

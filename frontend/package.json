@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/sync-monaco-vs.mjs",
+    "prebuild": "node scripts/sync-monaco-vs.mjs",
+    "sync-monaco": "node scripts/sync-monaco-vs.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

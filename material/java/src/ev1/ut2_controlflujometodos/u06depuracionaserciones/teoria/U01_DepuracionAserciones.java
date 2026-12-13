@@ -78,9 +78,8 @@ public class U01_DepuracionAserciones {
     public static int areaRectangulo(int base, int altura) {
         int area;
 
-        assert base > 0 && altura > 0 : "Base y altura deben ser positivas";
+        assert base > 0 && altura > 0 : "Base y altura deben ser positivas", area > 0 : "El area debe ser positiva";
         area = base * altura;
-        assert area > 0 : "El area debe ser positiva";
         return area;
     }
 
@@ -169,8 +168,7 @@ public class U01_DepuracionAserciones {
      */
     public static void demoOffByOne() {
         int[] notas = {7, 5, 9};
-        int suma = 0;
-        int indice;
+        int suma = 0, indice;
 
         for (indice = 0; indice < notas.length; indice++) {
             suma += notas[indice];
@@ -202,8 +200,7 @@ public class U01_DepuracionAserciones {
      * Entero entre entero da entero. Para decimales, al menos un operando debe ser double.
      */
     public static void demoDivisionEntera() {
-        int dividendo = 7;
-        int divisor = 2;
+        int dividendo = 7, divisor = 2;
 
         System.out.println("7 / 2 = " + (dividendo / divisor));
         System.out.println("7 / 2.0 = " + ((double) dividendo / divisor));
@@ -213,8 +210,7 @@ public class U01_DepuracionAserciones {
      * Al pasarse del maximo, el int da la vuelta y se vuelve negativo, sin avisar.
      */
     public static void demoDesbordamiento() {
-        int maximo = Integer.MAX_VALUE;
-        int siguiente;
+        int maximo = Integer.MAX_VALUE, siguiente;
 
         siguiente = maximo + 1;
         System.out.println("MAX_VALUE = " + maximo);
@@ -225,9 +221,7 @@ public class U01_DepuracionAserciones {
      * Traza: imprimir variables clave en cada vuelta para ver que pasa realmente.
      */
     public static void demoTrazaPrintln() {
-        int limite = 4;
-        int acumulado = 0;
-        int numero;
+        int limite = 4, acumulado = 0, numero;
 
         for (numero = 1; numero <= limite; numero++) {
             acumulado += numero;

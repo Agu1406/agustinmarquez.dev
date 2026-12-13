@@ -146,8 +146,7 @@ public class TresEnRaya_RESUELTO {
             pintarTablero(tablero);
             System.out.println("Turno del jugador " + turno + " (" + fichaDelTurno(turno) + ").");
 
-            int fila = pedirIndice("Introduce una fila => ");
-            int col = pedirIndice("Introduce una columna => ");
+            int fila = pedirIndice("Introduce una fila => "), col = pedirIndice("Introduce una columna => ");
 
             if (fila < 0 || fila >= LADO || col < 0 || col >= LADO) {
                 System.out.println("Índice fuera de rango.");

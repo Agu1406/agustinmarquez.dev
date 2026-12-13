@@ -22,8 +22,7 @@ public class E10_RepasoInterfaces_Resuelto {
     }
     public static void main(String[] args) {
         Impuesto[] impuestos = { new Iva(), new Igic() };
-        double base = 100;
-        double suma = 0;
+        double base = 100, suma = 0;
         int indice;
         for (indice = 0; indice < impuestos.length; indice++) {
             suma += impuestos[indice].aplicar(base);

@@ -14,8 +14,7 @@ public class Ejercicio19_ArraysRecursionYWrappers_SIN_RESOLVER {
     }
 
     static int compararWrappers() {
-        Integer a = Integer.valueOf(1000);
-        Integer b = Integer.valueOf("1000");
+        Integer a = Integer.valueOf(1000), b = Integer.valueOf("1000");
         // TODO: sumar 10 si a.equals(b), sumar 100 si a == b.
         return 0;
     }

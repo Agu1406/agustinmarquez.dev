@@ -20,8 +20,7 @@ public class E01_ContadorHilos_Resuelto {
 
     public static void main(String[] args) throws InterruptedException {
         Runnable tarea;
-        Thread hiloUno;
-        Thread hiloDos;
+        Thread hiloUno, hiloDos;
 
         tarea = () -> {
             int paso;

@@ -16,15 +16,10 @@ public class Done {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         teclado.useLocale(Locale.US);
-        int cantidad = teclado.nextInt();
+        int cantidad = teclado.nextInt(), indice = 0;
         Empleado[] plantilla = new Empleado[cantidad];
-        int indice = 0;
-        String tipo;
-        String nombre;
-        double total = 0;
-        String mayorNombre = "";
-        double mayorSalario = -1;
-        double salarioActual;
+        String tipo, nombre, mayorNombre = "";
+        double total = 0, mayorSalario = -1, salarioActual;
 
         while (indice < cantidad) {
             tipo = teclado.next();

@@ -15,8 +15,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E02_ConcatNoModifica_Resuelto {
     public static void main(String[] args) {
-        String original = "Hola";
-        String ampliado;
+        String original = "Hola", ampliado;
         boolean sigueIgual;
 
         ampliado = original.concat(" mundo");

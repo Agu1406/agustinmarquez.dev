@@ -64,8 +64,7 @@ public class PartidaAjedrez {
         }
 
         String[] partes = movimiento.split("-");
-        String origen = partes[0];
-        String destino = partes[1];
+        String origen = partes[0], destino = partes[1];
 
         Pieza pieza = obtenerPiezaEnPosicion(origen);
         if (pieza == null) {

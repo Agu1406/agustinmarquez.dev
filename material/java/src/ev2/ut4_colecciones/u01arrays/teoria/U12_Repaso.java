@@ -13,8 +13,7 @@ public class U12_Repaso {
 
     public static void main(String[] args) {
         int[] notas = { 4, 7, 9, 6 };
-        int suma = 0;
-        int maximo = notas[0];
+        int suma = 0, maximo = notas[0];
         for (int indice = 0; indice < notas.length; indice++) {
             suma += notas[indice];
             if (notas[indice] > maximo) {

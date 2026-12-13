@@ -16,8 +16,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E47_CifrasConLog10_Resuelto {
     public static void main(String[] args) {
-        int numero = 98765;
-        int cifras;
+        int numero = 98765, cifras;
 
         cifras = (int) Math.log10(numero) + 1;
         System.out.println(numero + " tiene " + cifras + " cifras");

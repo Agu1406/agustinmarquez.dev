@@ -50,8 +50,7 @@ public class E132_ArrayBidimensionalCharVocalesConsonantes_Resuelto {
      * @param tablaLetras Array bidimensional de caracteres
      */
     public static void contarVocalesYConsonantes(char[][] tablaLetras) {
-        int contadorVocales = 0;
-        int contadorConsonantes = 0;
+        int contadorVocales = 0, contadorConsonantes = 0;
         char letra;
         
         for (int fila = 0; fila < tablaLetras.length; fila++) {

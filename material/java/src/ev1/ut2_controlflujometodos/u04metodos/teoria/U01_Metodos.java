@@ -13,11 +13,11 @@ import java.util.Scanner;
  *
  * Partes de un metodo:
  *
- *   - modificador: en este curso usamos {@code public static} para llamar desde {@code main}.
- *   - tipo de retorno: {@code void} si no devuelve nada, o {@code int}, {@code double}, {@code String}, etc.
- *   - nombre: en camelCase y descriptivo ({@code calcularMedia}, {@code mostrarMenu}).
- *   - parametros: datos que recibe entre parentesis (puede no tener ninguno).
- *   - cuerpo: instrucciones entre llaves.
+ * - modificador: en este curso usamos {@code public static} para llamar desde {@code main}.
+ * - tipo de retorno: {@code void} si no devuelve nada, o {@code int}, {@code double}, {@code String}, etc.
+ * - nombre: en camelCase y descriptivo ({@code calcularMedia}, {@code mostrarMenu}).
+ * - parametros: datos que recibe entre parentesis (puede no tener ninguno).
+ * - cuerpo: instrucciones entre llaves.
  *
  * Llamada a un metodo: se escribe el nombre seguido de parentesis. Si devuelve un valor, puedes
  * guardarlo en una variable o usarlo directamente dentro de un {@code println}.
@@ -46,9 +46,7 @@ public class U01_Metodos {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int primero;
-        int segundo;
-        int resultado;
+        int primero, segundo, resultado;
         mostrarBienvenida();
         System.out.print("Primer numero: ");
         primero = teclado.nextInt();

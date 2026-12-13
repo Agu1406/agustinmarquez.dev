@@ -29,10 +29,7 @@ public class Done {
     public static void main(String[] args) throws IOException {
         Scanner teclado = new Scanner(System.in);
         teclado.useLocale(Locale.US);
-        int cantidad = teclado.nextInt();
-        int validas = 0;
-        int indice = 0;
-        int hora;
+        int cantidad = teclado.nextInt(), validas = 0, indice = 0, hora;
         double temperatura;
 
         try (DataOutputStream salida = new DataOutputStream(new FileOutputStream("medidas.dat"))) {
@@ -56,12 +53,8 @@ public class Done {
             return;
         }
 
-        int medidas = 0;
-        double suma = 0;
-        double maxima = Double.NEGATIVE_INFINITY;
-        double minima = Double.POSITIVE_INFINITY;
-        int horaMax = 0;
-        int horaMin = 0;
+        int medidas = 0, horaMax = 0, horaMin = 0;
+        double suma = 0, maxima = Double.NEGATIVE_INFINITY, minima = Double.POSITIVE_INFINITY;
         try (DataInputStream entrada = new DataInputStream(new FileInputStream("medidas.dat"))) {
             while (true) {
                 try {

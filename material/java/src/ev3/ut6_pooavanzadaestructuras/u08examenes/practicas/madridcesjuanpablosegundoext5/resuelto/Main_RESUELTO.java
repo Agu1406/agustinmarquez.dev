@@ -11,9 +11,7 @@ public class Main_RESUELTO {
         Restaurante_RESUELTO restaurante = new Restaurante_RESUELTO("Restaurante_RESUELTO El Buen Sabor", "B12345678");
 
         // Crear tres clientes con datos metidos a mano
-        Cliente_RESUELTO cliente1 = new Cliente_RESUELTO("12345678A", "Juan Perez");
-        Cliente_RESUELTO cliente2 = new Cliente_RESUELTO("87654321B", "Maria Garcia");
-        Cliente_RESUELTO cliente3 = new Cliente_RESUELTO("11223344C", "Carlos Lopez");
+        Cliente_RESUELTO cliente1 = new Cliente_RESUELTO("12345678A", "Juan Perez"), cliente2 = new Cliente_RESUELTO("87654321B", "Maria Garcia"), cliente3 = new Cliente_RESUELTO("11223344C", "Carlos Lopez");
 
         // Crear un pedido por cada uno de los tres clientes con productos
         Pedido_RESUELTO pedido1 = new Pedido_RESUELTO(cliente1);

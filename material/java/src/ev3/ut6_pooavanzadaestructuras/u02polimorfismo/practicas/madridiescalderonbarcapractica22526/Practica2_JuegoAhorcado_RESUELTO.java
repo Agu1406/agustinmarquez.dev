@@ -14,11 +14,8 @@ import java.util.Scanner;
 public class Practica2_JuegoAhorcado_RESUELTO {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int cantidadPalabras = 3;
-        String palabraAleatoria;
-        String palabraOculta;
-        int intentosHechos = 0;
-        int fallosRestantes = 5;
+        int cantidadPalabras = 3, intentosHechos = 0, fallosRestantes = 5;
+        String palabraAleatoria, palabraOculta;
         char letraUsuario;
 
         String palabras = "alvaro alvaro alvaro";
@@ -103,9 +100,7 @@ public class Practica2_JuegoAhorcado_RESUELTO {
     }
 
     public static String seleccionarPalabraAleatoria(String palabras, int cantidadPalabras) {
-        int numeroAleatorio = (int) (Math.random() * cantidadPalabras);
-        int contadorPalabras = 0;
-        int inicioCorte = 0;
+        int numeroAleatorio = (int) (Math.random() * cantidadPalabras), contadorPalabras = 0, inicioCorte = 0;
         String palabraExtraida = "";
 
         for (int posicion = 0; posicion < palabras.length(); posicion++) {

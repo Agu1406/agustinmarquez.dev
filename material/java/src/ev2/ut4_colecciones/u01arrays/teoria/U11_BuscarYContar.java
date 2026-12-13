@@ -13,11 +13,8 @@ package ev2.ut4_colecciones.u01arrays.teoria;
 public class U11_BuscarYContar {
 
     public static void main(String[] args) {
-        int[] datos = {3, 7, 3, 9, 3, 1};
-        int buscado;
-        int primera;
-        int cuenta;
-        int posicion;
+        int[] datos = { 3, 7, 3, 9, 3, 1 };
+        int buscado, primera, cuenta, posicion;
 
         buscado = 3;
         primera = -1;

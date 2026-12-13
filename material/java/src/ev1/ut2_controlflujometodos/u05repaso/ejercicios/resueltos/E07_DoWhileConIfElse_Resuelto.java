@@ -14,8 +14,7 @@ package ev1.ut2_controlflujometodos.u05repaso.ejercicios.resueltos;
 public class E07_DoWhileConIfElse_Resuelto {
 
     public static void main(String[] args) {
-        int numero;
-        int nota;
+        int numero, nota;
 
         numero = 1;
         do {

@@ -24,8 +24,7 @@ public class E40_MenuConYield_Resuelto {
                 System.out.println("Abriendo selector");
                 yield "Abrir archivo";
             }
-            case 3 -> "Guardar";
-            case 4 -> "Salir";
+            case 3 -> "Guardar", 4 -> "Salir";
             default -> "Opcion invalida";
         };
         System.out.println(texto);

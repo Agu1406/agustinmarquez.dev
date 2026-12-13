@@ -14,9 +14,7 @@ package ev1.ut2_controlflujometodos.u05repaso.ejercicios.resueltos;
 public class E18_WhileConSwitchOperacion_Resuelto {
 
     public static void main(String[] args) {
-        int operando1;
-        int operando2;
-        int codigo;
+        int operando1, operando2, codigo;
 
         operando1 = 10;
         operando2 = 3;
@@ -24,10 +22,7 @@ public class E18_WhileConSwitchOperacion_Resuelto {
 
         while (codigo <= 4) {
             switch (codigo) {
-                case 1 -> System.out.println(operando1 + " + " + operando2 + " = " + (operando1 + operando2));
-                case 2 -> System.out.println(operando1 + " - " + operando2 + " = " + (operando1 - operando2));
-                case 3 -> System.out.println(operando1 + " * " + operando2 + " = " + (operando1 * operando2));
-                case 4 -> System.out.println(operando1 + " / " + operando2 + " = " + (operando1 / operando2));
+                case 1 -> System.out.println(operando1 + " + " + operando2 + " = " + (operando1 + operando2)), 2 -> System.out.println(operando1 + " - " + operando2 + " = " + (operando1 - operando2)), 3 -> System.out.println(operando1 + " * " + operando2 + " = " + (operando1 * operando2)), 4 -> System.out.println(operando1 + " / " + operando2 + " = " + (operando1 / operando2));
                 default -> System.out.println("Operacion invalida");
             }
             codigo++;

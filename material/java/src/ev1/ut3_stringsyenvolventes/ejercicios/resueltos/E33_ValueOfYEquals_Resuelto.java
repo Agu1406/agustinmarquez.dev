@@ -15,10 +15,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E33_ValueOfYEquals_Resuelto {
     public static void main(String[] args) {
-        Integer cienDesdeTexto = Integer.valueOf("100");
-        Integer cienLiteral = 100;
-        Integer milA = Integer.valueOf(1000);
-        Integer milB = Integer.valueOf(1000);
+        Integer cienDesdeTexto = Integer.valueOf("100"), cienLiteral = 100, milA = Integer.valueOf(1000), milB = Integer.valueOf(1000);
 
         System.out.println("100: == -> " + (cienDesdeTexto == cienLiteral));
         System.out.println("100: equals -> " + cienDesdeTexto.equals(cienLiteral));

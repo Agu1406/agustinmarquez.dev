@@ -52,8 +52,7 @@ public class E139_ArrayInsertarEnDestino_Resuelto {
     }
 
     public static void main(String[] args) {
-        int[] destino = {0, 0, 0, 0, 0, 0, 0, 0};
-        int[] origen = {7, 8, 9};
+        int[] destino = {0, 0, 0, 0, 0, 0, 0, 0}, origen = {7, 8, 9};
 
         insertar(destino, origen, 2);
 

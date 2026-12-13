@@ -16,13 +16,8 @@ public class Done {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         teclado.useLocale(Locale.US);
-        int cantidad = teclado.nextInt();
-        int indice;
-        int suma = 0;
-        int maxima;
-        int minima;
+        int cantidad = teclado.nextInt(), indice, suma = 0, maxima, minima, porEncima = 0;
         double media;
-        int porEncima = 0;
         int[] notas;
 
         if (cantidad == 0) {

@@ -55,8 +55,7 @@ public class E03_HerenciaYPolimorfismoAnimales_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         ArrayList<Animal> animales = new ArrayList<>();
-        String nombrePerro;
-        String nombreGato;
+        String nombrePerro, nombreGato;
 
         System.out.print("Nombre del perro: ");
         nombrePerro = teclado.nextLine();

@@ -8,14 +8,10 @@ public class Main_SIN_RESOLVER {
         Biblioteca_SIN_RESOLVER biblioteca = new Biblioteca_SIN_RESOLVER("sistema_gestion_biblioteca.Biblioteca_SIN_RESOLVER Central", 10, 5);
 
         // Crear libros fisicos
-        LibroFisico_SIN_RESOLVER libroFisico1 = new LibroFisico_SIN_RESOLVER("Don Quijote", "Miguel de Cervantes", "Bueno");
-        LibroFisico_SIN_RESOLVER libroFisico2 = new LibroFisico_SIN_RESOLVER("Cien anos de soledad", "Gabriel Garcia Marquez", "Excelente");
-        LibroFisico_SIN_RESOLVER libroFisico3 = new LibroFisico_SIN_RESOLVER("La Casa de los Espiritus", "Isabel Allende", "Regular");
+        LibroFisico_SIN_RESOLVER libroFisico1 = new LibroFisico_SIN_RESOLVER("Don Quijote", "Miguel de Cervantes", "Bueno"), libroFisico2 = new LibroFisico_SIN_RESOLVER("Cien anos de soledad", "Gabriel Garcia Marquez", "Excelente"), libroFisico3 = new LibroFisico_SIN_RESOLVER("La Casa de los Espiritus", "Isabel Allende", "Regular");
 
         // Crear libros digitales
-        LibroDigital_SIN_RESOLVER libroDigital1 = new LibroDigital_SIN_RESOLVER("El Principito", "Antoine de Saint-Exupery", "PDF");
-        LibroDigital_SIN_RESOLVER libroDigital2 = new LibroDigital_SIN_RESOLVER("1984", "George Orwell", "EPUB");
-        LibroDigital_SIN_RESOLVER libroDigital3 = new LibroDigital_SIN_RESOLVER("Fahrenheit 451", "Ray Bradbury", "MOBI");
+        LibroDigital_SIN_RESOLVER libroDigital1 = new LibroDigital_SIN_RESOLVER("El Principito", "Antoine de Saint-Exupery", "PDF"), libroDigital2 = new LibroDigital_SIN_RESOLVER("1984", "George Orwell", "EPUB"), libroDigital3 = new LibroDigital_SIN_RESOLVER("Fahrenheit 451", "Ray Bradbury", "MOBI");
 
         // Agregar libros a la biblioteca
         biblioteca.agregarLibro(libroFisico1);
@@ -26,9 +22,7 @@ public class Main_SIN_RESOLVER {
         biblioteca.agregarLibro(libroDigital3);
 
         // Crear usuarios
-        Usuario_SIN_RESOLVER usuario1 = new Usuario_SIN_RESOLVER("Juan Perez");
-        Usuario_SIN_RESOLVER usuario2 = new Usuario_SIN_RESOLVER("Maria Garcia");
-        Usuario_SIN_RESOLVER usuario3 = new Usuario_SIN_RESOLVER("Carlos Lopez");
+        Usuario_SIN_RESOLVER usuario1 = new Usuario_SIN_RESOLVER("Juan Perez"), usuario2 = new Usuario_SIN_RESOLVER("Maria Garcia"), usuario3 = new Usuario_SIN_RESOLVER("Carlos Lopez");
 
         // Registrar usuarios
         biblioteca.agregarUsuario(usuario1);
@@ -37,12 +31,7 @@ public class Main_SIN_RESOLVER {
 
         try {
             // Crear fechas para las reservas
-            Date fecha1Inicio = java.sql.Date.valueOf("2023-12-21");
-            Date fecha1Fin = java.sql.Date.valueOf("2023-12-24");
-            Date fecha2Inicio = java.sql.Date.valueOf("2012-11-26");
-            Date fecha2Fin = java.sql.Date.valueOf("2012-11-30");
-            Date fecha3Inicio = java.sql.Date.valueOf("2013-01-02");
-            Date fecha3Fin = java.sql.Date.valueOf("2013-01-04");
+            Date fecha1Inicio = java.sql.Date.valueOf("2023-12-21"), fecha1Fin = java.sql.Date.valueOf("2023-12-24"), fecha2Inicio = java.sql.Date.valueOf("2012-11-26"), fecha2Fin = java.sql.Date.valueOf("2012-11-30"), fecha3Inicio = java.sql.Date.valueOf("2013-01-02"), fecha3Fin = java.sql.Date.valueOf("2013-01-04");
 
             // Reservar libro fisico
             biblioteca.reservarLibro(usuario1, libroFisico1, fecha1Inicio, fecha1Fin);

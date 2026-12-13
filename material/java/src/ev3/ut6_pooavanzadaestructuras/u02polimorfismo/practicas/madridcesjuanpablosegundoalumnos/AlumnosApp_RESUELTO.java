@@ -4,7 +4,10 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 class AlumnoR {
-    int id; String nombre, apellido, telefono, correo;
+    int id; String nombre;
+    int apellido;
+    int telefono;
+    int correo;
     double calificacion; boolean matriculado = true;
     AlumnoR(int id, String nombre, String apellido, String telefono, String correo) {
         this.id = id; this.nombre = nombre; this.apellido = apellido;

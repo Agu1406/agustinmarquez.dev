@@ -15,9 +15,7 @@ package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 
 public class E08_InvertirNumero_Resuelto {
     public static void main(String[] args) {
-        int numero = 1234;
-        int invertido = 0;
-        int resto;
+        int numero = 1234, invertido = 0, resto;
         while (numero > 0) {
             resto = numero % 10;
             invertido = invertido * 10 + resto;

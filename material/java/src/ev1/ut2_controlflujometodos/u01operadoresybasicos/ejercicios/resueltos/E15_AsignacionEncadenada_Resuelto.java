@@ -16,9 +16,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E15_AsignacionEncadenada_Resuelto {
     public static void main(String[] args) {
-        int a;
-        int b;
-        int c;
+        int a, b, c;
 
         a = b = c = 9;
         System.out.println(a + " " + b + " " + c);

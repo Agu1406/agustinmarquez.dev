@@ -15,8 +15,7 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E24_PerimetroCuadrado_Resuelto {
     public static void main(String[] args) {
-        int lado = 5;
-        int perimetro;
+        int lado = 5, perimetro;
 
         perimetro = 4 * lado;
         System.out.println(perimetro);

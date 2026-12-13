@@ -19,9 +19,7 @@ import java.util.Scanner;
 public class E28_HorasEnDias_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        int horasTotales;
-        int dias;
-        int horasSobrantes;
+        int horasTotales, dias, horasSobrantes;
 
         System.out.print("Horas: ");
         horasTotales = teclado.nextInt();

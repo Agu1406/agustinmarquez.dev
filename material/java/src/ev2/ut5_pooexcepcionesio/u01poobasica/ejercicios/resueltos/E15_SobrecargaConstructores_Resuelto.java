@@ -37,8 +37,7 @@ public class E15_SobrecargaConstructores_Resuelto {
     }
 
     public static void main(String[] args) {
-        Rectangulo rectangulo = new Rectangulo(4, 6);
-        Rectangulo cuadrado = new Rectangulo(5);
+        Rectangulo rectangulo = new Rectangulo(4, 6), cuadrado = new Rectangulo(5);
 
         System.out.println("Area del rectangulo: " + rectangulo.calcularArea());
         System.out.println("Area del cuadrado: " + cuadrado.calcularArea());

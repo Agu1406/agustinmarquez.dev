@@ -126,8 +126,7 @@ public class ControlHabitantesEdificio_RESUELTO {
      * Opcion A: Obtener el numero maximo y minimo de habitantes
      */
     private static void opcionA_MaximoMinimo() {
-        int maximo = habitantes[0][0];
-        int minimo = habitantes[0][0];
+        int maximo = habitantes[0][0], minimo = habitantes[0][0];
         
         // Encontrar maximo y minimo
         for (int piso = 0; piso < NUM_PISOS; piso++) {

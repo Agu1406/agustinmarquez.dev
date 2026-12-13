@@ -15,10 +15,8 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E16_Split_Resuelto {
     public static void main(String[] args) {
-        String lenguajes = "Java Python C++ JavaScript";
-        String frutas = "Manzana,Platano,Naranja,Uva";
-        String[] partesLenguajes;
-        String[] partesFrutas;
+        String lenguajes = "Java Python C++ JavaScript", frutas = "Manzana, Platano, Naranja, Uva";
+        String[] partesLenguajes, partesFrutas;
         int posicion;
 
         partesLenguajes = lenguajes.split(" ");

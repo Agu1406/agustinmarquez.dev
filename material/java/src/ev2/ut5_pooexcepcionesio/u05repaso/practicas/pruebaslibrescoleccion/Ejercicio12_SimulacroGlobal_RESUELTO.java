@@ -6,9 +6,7 @@ import java.util.Set;
 public class Ejercicio12_SimulacroGlobal_RESUELTO {
 
     public static void main(String[] args) {
-        int x = 2;
-        int y = 2;
-        int z = x++ + y;
+        int x = 2, y = 2, z = x++ + y;
         System.out.println("x++ + y = " + z);
 
         Set<String> set = new HashSet<>();
@@ -25,11 +23,8 @@ public class Ejercicio12_SimulacroGlobal_RESUELTO {
             System.out.println("Finally siempre ejecuta");
         }
 
-        Integer a = 100;
-        Integer b = Integer.valueOf("100");
-        Integer c = Integer.valueOf(100);
-        String s1 = "java";
-        String s2 = new String("java");
+        Integer a = 100, b = Integer.valueOf("100"), c = Integer.valueOf(100);
+        String s1 = "java", s2 = new String("java");
         System.out.println("a==b: " + (a == b));
         System.out.println("a==c: " + (a == c));
         System.out.println("a.equals(c): " + a.equals(c));

@@ -14,8 +14,7 @@ package ev1.ut2_controlflujometodos.u06depuracionaserciones.ejercicios.pendiente
 public class E05_OffByOneSuma_Pendiente {
     public static void main(String[] args) {
         int[] numeros = {3, 6, 9, 12};
-        int suma = 0;
-        int indice;
+        int suma = 0, indice;
 
         for (indice = 0; indice <= numeros.length; indice++) {
             suma += numeros[indice];

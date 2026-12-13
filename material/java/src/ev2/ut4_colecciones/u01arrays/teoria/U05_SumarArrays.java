@@ -15,9 +15,7 @@ package ev2.ut4_colecciones.u01arrays.teoria;
 public class U05_SumarArrays {
 
     public static void main(String[] args) {
-        int[] arrayA = {1, 2, 3, 4, 5};
-        int[] arrayB = {10, 20, 30, 40, 50};
-        int[] suma;
+        int[] arrayA = {1, 2, 3, 4, 5}, arrayB = {10, 20, 30, 40, 50}, suma;
         int indice;
 
         /*

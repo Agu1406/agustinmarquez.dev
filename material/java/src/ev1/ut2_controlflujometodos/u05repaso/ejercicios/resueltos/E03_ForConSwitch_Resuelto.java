@@ -18,13 +18,7 @@ public class E03_ForConSwitch_Resuelto {
 
         for (dia = 1; dia <= 7; dia++) {
             switch (dia) {
-                case 1 -> System.out.println("Lunes");
-                case 2 -> System.out.println("Martes");
-                case 3 -> System.out.println("Miercoles");
-                case 4 -> System.out.println("Jueves");
-                case 5 -> System.out.println("Viernes");
-                case 6 -> System.out.println("Sabado");
-                case 7 -> System.out.println("Domingo");
+                case 1 -> System.out.println("Lunes"), 2 -> System.out.println("Martes"), 3 -> System.out.println("Miercoles"), 4 -> System.out.println("Jueves"), 5 -> System.out.println("Viernes"), 6 -> System.out.println("Sabado"), 7 -> System.out.println("Domingo");
                 default -> System.out.println("Dia invalido");
             }
         }

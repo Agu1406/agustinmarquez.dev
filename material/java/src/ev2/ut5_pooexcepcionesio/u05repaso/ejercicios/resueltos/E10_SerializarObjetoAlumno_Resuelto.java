@@ -44,8 +44,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         File fichero = null;
-        Alumno original;
-        Alumno copia;
+        Alumno original, copia;
         String nombre;
         int edad;
 

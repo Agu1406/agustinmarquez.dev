@@ -23,8 +23,7 @@ public class E09_FinallyParseDivision_Resuelto {
     }
 
     private static void calcular(String texto) {
-        int numero;
-        int resultado;
+        int numero, resultado;
 
         System.out.println("\nEntrada: " + texto);
         try {

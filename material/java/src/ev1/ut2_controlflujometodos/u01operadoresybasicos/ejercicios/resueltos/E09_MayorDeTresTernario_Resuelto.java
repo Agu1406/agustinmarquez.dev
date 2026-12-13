@@ -16,16 +16,10 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.ejercicios.resueltos;
  */
 public class E09_MayorDeTresTernario_Resuelto {
     public static void main(String[] args) {
-        int a = 8;
-        int b = 15;
-        int c = 3;
-        int mayor;
-        int menor;
+        int a = 8, b = 15, c = 3, mayor, menor;
 
-        mayor = a > b ? a : b;
-        mayor = mayor > c ? mayor : c;
-        menor = a < b ? a : b;
-        menor = menor < c ? menor : c;
+        mayor = a > b ? a : b, = mayor > c ? mayor : c;
+        menor = a < b ? a : b, = menor < c ? menor : c;
         System.out.println(mayor);
         System.out.println(menor);
     }

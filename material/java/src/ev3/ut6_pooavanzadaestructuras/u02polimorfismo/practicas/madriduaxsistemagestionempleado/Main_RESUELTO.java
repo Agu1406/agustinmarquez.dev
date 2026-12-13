@@ -3,8 +3,7 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.practicas.madriduaxsistem
 public class Main_RESUELTO {
     public static void main(String[] args) {
         // Crear fabricas
-        EmpleadoFactory_SIN_RESOLVER asalariadoFactory = new EmpleadoAsalariadoFactory_RESUELTO();
-        EmpleadoFactory_SIN_RESOLVER porHorasFactory = new EmpleadoPorHorasFactory_RESUELTO();
+        EmpleadoFactory_SIN_RESOLVER asalariadoFactory = new EmpleadoAsalariadoFactory_RESUELTO(), porHorasFactory = new EmpleadoPorHorasFactory_RESUELTO();
 
         // Crear empresa
         Empresa_RESUELTO empresa = new Empresa_RESUELTO();

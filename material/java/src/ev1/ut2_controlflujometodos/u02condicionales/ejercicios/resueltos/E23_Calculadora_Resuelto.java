@@ -14,8 +14,7 @@ package ev1.ut2_controlflujometodos.u02condicionales.ejercicios.resueltos;
  */
 public class E23_Calculadora_Resuelto {
     public static void main(String[] args) {
-        int a = 12;
-        int b = 4;
+        int a = 12, b = 4;
         char op = '*';
         switch (op) {
             case '+':

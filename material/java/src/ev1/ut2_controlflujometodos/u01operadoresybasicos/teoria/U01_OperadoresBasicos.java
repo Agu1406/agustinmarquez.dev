@@ -25,27 +25,9 @@ package ev1.ut2_controlflujometodos.u01operadoresybasicos.teoria;
 public class U01_OperadoresBasicos {
 
     public static void main(String[] args) {
-        int a;
-        int b;
-        int total;
-        int personas;
+        int a, b, total, personas, unidades, minutos, horas, minutosRestantes, numero, nota, x, y, mayor, menor, p, q, izquierda, derecha;
         double precio;
-        int unidades;
-        int minutos;
-        int horas;
-        int minutosRestantes;
-        int numero;
-        int nota;
-        boolean mayorDeEdad;
-        boolean tieneEntrada;
-        int x;
-        int y;
-        int mayor;
-        int menor;
-        int p;
-        int q;
-        int izquierda;
-        int derecha;
+        boolean mayorDeEdad, tieneEntrada;
 
         /*
         PRIMERA PARTE - Operadores aritmeticos con enteros.

@@ -14,11 +14,7 @@ public class Done {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
         String clave = teclado.nextLine();
-        boolean corta = clave.length() < 8;
-        boolean faltaMay = true;
-        boolean faltaMin = true;
-        boolean faltaNum = true;
-        boolean tieneEspacio = false;
+        boolean corta = clave.length() < 8, faltaMay = true, faltaMin = true, faltaNum = true, tieneEspacio = false;
         int posicion = 0;
         char letra;
 

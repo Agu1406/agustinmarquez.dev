@@ -15,8 +15,7 @@ package ev1.ut2_controlflujometodos.u03bucles.ejercicios.resueltos;
 
 public class E20_SumaHasta50_Resuelto {
     public static void main(String[] args) {
-        int suma = 0;
-        int contador = 1;
+        int suma = 0, contador = 1;
         do {
             suma += contador;
             contador++;

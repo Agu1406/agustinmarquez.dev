@@ -22,8 +22,7 @@ public class U01_ArrayList {
     public static void main(String[] args) {
         List<String> modulos;
         List<Integer> notas;
-        int indice;
-        int suma;
+        int indice, suma;
         boolean existe;
 
         modulos = new ArrayList<>();

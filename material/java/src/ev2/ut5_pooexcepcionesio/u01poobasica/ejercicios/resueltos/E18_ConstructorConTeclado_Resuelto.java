@@ -30,12 +30,9 @@ public class E18_ConstructorConTeclado_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        String nombre1;
-        int edad1;
-        String nombre2;
-        int edad2;
-        Persona persona1;
-        Persona persona2;
+        String nombre1, nombre2;
+        int edad1, edad2;
+        Persona persona1, persona2;
 
         System.out.print("Nombre de la primera persona: ");
         nombre1 = teclado.nextLine();

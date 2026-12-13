@@ -23,10 +23,8 @@ package ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U05_Instancias;
  */
 public class Main {
     public static void main(String[] args) {
-        Contador contador1;
-        Contador contador2;
-        Coche coche1;
-        Coche coche2;
+        Contador contador1, contador2;
+        Coche coche1, coche2;
 
         // 1) Estado propio: dos contadores sueltos.
         contador1 = new Contador();

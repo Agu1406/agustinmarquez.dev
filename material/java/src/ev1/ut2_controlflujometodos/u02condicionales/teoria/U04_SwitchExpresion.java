@@ -18,9 +18,7 @@ package ev1.ut2_controlflujometodos.u02condicionales.teoria;
 public class U04_SwitchExpresion {
 
     public static void main(String[] args) {
-        int mes;
-        int diasClasico;
-        int diasExpresion;
+        int mes, diasClasico, diasExpresion;
         String tipoMes;
 
         mes = 2;
@@ -47,9 +45,7 @@ public class U04_SwitchExpresion {
          * Expresion: cada rama devuelve un valor; no hay caida entre cases.
          */
         diasExpresion = switch (mes) {
-            case 1, 3, 5, 7, 8, 10, 12 -> 31;
-            case 4, 6, 9, 11 -> 30;
-            case 2 -> 28;
+            case 1, 3, 5, 7, 8, 10, 12 -> 31, 4, 6, 9, 11 -> 30, 2 -> 28;
             default -> -1;
         };
 

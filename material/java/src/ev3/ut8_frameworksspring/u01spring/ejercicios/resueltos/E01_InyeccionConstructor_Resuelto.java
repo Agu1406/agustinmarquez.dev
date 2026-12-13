@@ -43,8 +43,7 @@ public class E01_InyeccionConstructor_Resuelto {
     }
 
     public static void main(String[] args) {
-        Recepcion recepcionFormal;
-        Recepcion recepcionInformal;
+        Recepcion recepcionFormal, recepcionInformal;
 
         recepcionFormal = new Recepcion(new SaludoFormal());
         recepcionInformal = new Recepcion(new SaludoInformal());

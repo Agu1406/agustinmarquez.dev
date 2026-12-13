@@ -66,9 +66,7 @@ public class Entrada_RESUELTO {
                     empresa.registrarTrabajador(new Jefe_RESUELTO(nombre, apellido, dni, sueldo, acciones, beneficio));
                     break;
                 }
-                case 4: empresa.listarTodos(); break;
-                case 5: empresa.listarAsalariados(); break;
-                case 6: empresa.listarAutonomos(); break;
+                case 4: empresa.listarTodos(); break, 5: empresa.listarAsalariados(); break, 6: empresa.listarAutonomos(); break;
                 case 7:
                     System.out.println("DNI");
                     empresa.mostrarPorDni(teclado.nextLine());
@@ -84,5 +82,6 @@ public class Entrada_RESUELTO {
                 case 9: System.out.println("Saliendo"); break;
                 default: System.out.println("Opcion no valida");
             }
-        } while (opcion != 9);    }
+        } while (opcion != 9);
+    }
 }

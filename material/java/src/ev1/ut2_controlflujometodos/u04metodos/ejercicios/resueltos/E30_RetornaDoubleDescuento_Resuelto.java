@@ -22,9 +22,7 @@ public class E30_RetornaDoubleDescuento_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        double precio;
-        double porcentaje;
-        double precioFinal;
+        double precio, porcentaje, precioFinal;
         System.out.print("Precio: ");
         precio = teclado.nextDouble();
         System.out.print("Descuento (%): ");

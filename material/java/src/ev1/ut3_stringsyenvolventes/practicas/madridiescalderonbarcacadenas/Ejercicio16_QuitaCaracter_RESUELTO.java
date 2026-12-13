@@ -16,27 +16,24 @@ public class Ejercicio16_QuitaCaracter_RESUELTO {
         // Pruebas de la funcion quitaCaracter
         System.out.println("=== Pruebas de quitaCaracter ===");
         
-        String texto1 = "Hola mundo";
+        String texto1 = "Hola mundo", resultado1 = quitaCaracter(texto1, caracter1);
         char caracter1 = 'o';
-        String resultado1 = quitaCaracter(texto1, caracter1);
         System.out.println("Texto: \"" + texto1 + "\"");
         System.out.println("Caracter a quitar: '" + caracter1 + "'");
         System.out.println("Resultado: \"" + resultado1 + "\"");
         System.out.println("Esperado: \"Hla mund\"");
         System.out.println();
         
-        String texto2 = "programacion";
+        String texto2 = "programacion", resultado2 = quitaCaracter(texto2, caracter2);
         char caracter2 = 'a';
-        String resultado2 = quitaCaracter(texto2, caracter2);
         System.out.println("Texto: \"" + texto2 + "\"");
         System.out.println("Caracter a quitar: '" + caracter2 + "'");
         System.out.println("Resultado: \"" + resultado2 + "\"");
         System.out.println("Esperado: \"progrmcion\"");
         System.out.println();
         
-        String texto3 = "Java";
+        String texto3 = "Java", resultado3 = quitaCaracter(texto3, caracter3);
         char caracter3 = 'x';
-        String resultado3 = quitaCaracter(texto3, caracter3);
         System.out.println("Texto: \"" + texto3 + "\"");
         System.out.println("Caracter a quitar: '" + caracter3 + "'");
         System.out.println("Resultado: \"" + resultado3 + "\"");

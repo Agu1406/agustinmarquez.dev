@@ -16,7 +16,8 @@ import javax.swing.*;
 public class ImagePanel extends JComponent
 {
     // The current width and height of this panel
-    private int width, height;
+    private int width;
+    private height;
 
     // An internal image buffer that is used for painting. For
     // actual display, this image buffer is then copied to screen.

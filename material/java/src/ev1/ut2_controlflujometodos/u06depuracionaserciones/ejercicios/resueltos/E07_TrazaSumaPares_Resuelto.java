@@ -17,9 +17,7 @@ package ev1.ut2_controlflujometodos.u06depuracionaserciones.ejercicios.resueltos
  */
 public class E07_TrazaSumaPares_Resuelto {
     public static void main(String[] args) {
-        int limite = 10;
-        int acumulado = 0;
-        int numero;
+        int limite = 10, acumulado = 0, numero;
 
         for (numero = 1; numero <= limite; numero++) {
             if (numero % 2 == 0) {

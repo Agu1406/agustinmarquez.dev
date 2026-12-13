@@ -14,14 +14,11 @@ package ev1.ut2_controlflujometodos.u02condicionales.ejercicios.resueltos;
  */
 public class E35_DiasDelMesExpresion_Resuelto {
     public static void main(String[] args) {
-        int mes;
-        int dias;
+        int mes, dias;
 
         mes = 2;
         dias = switch (mes) {
-            case 1, 3, 5, 7, 8, 10, 12 -> 31;
-            case 4, 6, 9, 11 -> 30;
-            case 2 -> 28;
+            case 1, 3, 5, 7, 8, 10, 12 -> 31, 4, 6, 9, 11 -> 30, 2 -> 28;
             default -> -1;
         };
         System.out.println("Dias: " + dias);

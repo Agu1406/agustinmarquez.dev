@@ -15,9 +15,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E01_CrearYConcatenarStrings_Resuelto {
     public static void main(String[] args) {
-        String nombre = "Juan";
-        String apellido = "Perez";
-        String nombreCompleto;
+        String nombre = "Juan", apellido = "Perez", nombreCompleto;
 
         nombreCompleto = nombre + " " + apellido;
         System.out.println("Nombre completo: " + nombreCompleto);

@@ -15,8 +15,7 @@ package ev1.ut3_stringsyenvolventes.ejercicios.resueltos;
  */
 public class E20_StartsWithYEndsWith_Resuelto {
     public static void main(String[] args) {
-        String archivo = "informe_2026.pdf";
-        String vacio = "";
+        String archivo = "informe_2026.pdf", vacio = "";
 
         System.out.println("Empieza por informe: " + archivo.startsWith("informe"));
         System.out.println("Termina en .pdf: " + archivo.endsWith(".pdf"));

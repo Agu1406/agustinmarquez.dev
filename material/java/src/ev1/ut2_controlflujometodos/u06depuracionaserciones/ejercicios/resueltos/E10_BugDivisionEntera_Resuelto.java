@@ -17,8 +17,7 @@ package ev1.ut2_controlflujometodos.u06depuracionaserciones.ejercicios.resueltos
  */
 public class E10_BugDivisionEntera_Resuelto {
     public static void main(String[] args) {
-        int notaUno = 7;
-        int notaDos = 8;
+        int notaUno = 7, notaDos = 8;
         double media;
 
         media = (notaUno + notaDos) / 2.0;

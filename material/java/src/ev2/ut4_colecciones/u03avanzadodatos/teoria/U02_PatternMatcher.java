@@ -11,17 +11,17 @@ import java.util.regex.Pattern;
  * un patron en lugar de recorrerlo caracter a caracter.
  *
  * Ideas clave:
- *   - {@code Pattern.compile(regex)} crea el patron; {@code patron.matcher(texto)} crea el Matcher.
- *   - {@code matches()} exige que TODO el texto cumpla el patron.
- *   - {@code find()} busca la siguiente coincidencia dentro del texto.
- *   - {@code group()} devuelve lo encontrado; {@code group(n)} un grupo entre parentesis.
- *   - En un String de Java la barra se duplica: la regex \d se escribe {@code "\\d"}.
+ * - {@code Pattern.compile(regex)} crea el patron; {@code patron.matcher(texto)} crea el Matcher.
+ * - {@code matches()} exige que TODO el texto cumpla el patron.
+ * - {@code find()} busca la siguiente coincidencia dentro del texto.
+ * - {@code group()} devuelve lo encontrado; {@code group(n)} un grupo entre parentesis.
+ * - En un String de Java la barra se duplica: la regex \d se escribe {@code "\\d"}.
  *
  * Piezas basicas del patron:
- *   - {@code \d} digito, {@code \w} letra, digito o guion bajo, {@code \s} espacio en blanco.
- *   - {@code [abc]} una de esas letras, {@code [a-z]} un rango, {@code [^abc]} cualquiera menos esas.
- *   - {@code *} cero o mas, {@code +} una o mas, {@code ?} opcional, {@code {n}} exactamente n.
- *   - {@code ( )} agrupa y captura, {@code |} alternativa, {@code \b} limite de palabra.
+ * - {@code \d} digito, {@code \w} letra, digito o guion bajo, {@code \s} espacio en blanco.
+ * - {@code [abc]} una de esas letras, {@code [a-z]} un rango, {@code [^abc]} cualquiera menos esas.
+ * - {@code *} cero o mas, {@code +} una o mas, {@code ?} opcional, {@code {n}} exactamente n.
+ * - {@code ( )} agrupa y captura, {@code |} alternativa, {@code \b} limite de palabra.
  *
  * Practica en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}, del E11 al E20.
  * Antes: {@link U01_Genericos}.
@@ -37,7 +37,7 @@ public class U02_PatternMatcher {
     private static void demoMatches() {
         Pattern patronCodigo = Pattern.compile("\\d{5}");
         Matcher comprobador;
-        String[] codigos = {"28013", "2801", "28O13"};
+        String[] codigos = { "28013", "2801", "28O13" };
         int posicion;
 
         System.out.println("\nmatches(): el texto completo cumple el patron");
@@ -87,8 +87,7 @@ public class U02_PatternMatcher {
     private static void demoFlagsReemplazoYSplit() {
         Pattern patronJava = Pattern.compile("java", Pattern.CASE_INSENSITIVE);
         Matcher buscador;
-        String frase = "Java, JAVA y java";
-        String sinEspacios = "uno   dos    tres";
+        String frase = "Java, JAVA y java", sinEspacios = "uno   dos    tres";
         String[] partes;
         int posicion;
 

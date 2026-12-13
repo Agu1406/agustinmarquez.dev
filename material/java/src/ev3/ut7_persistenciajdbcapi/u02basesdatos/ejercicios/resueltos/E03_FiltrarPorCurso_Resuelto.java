@@ -20,8 +20,8 @@ public class E03_FiltrarPorCurso_Resuelto {
 
     static class Alumno {
         int id;
-        String nombre;
         int idCurso;
+        String nombre;
         boolean activo;
 
         Alumno(int id, String nombre, int idCurso) {

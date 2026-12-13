@@ -22,8 +22,7 @@ public class E39_InteresSimple_Resuelto {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        double capital;
-        double tasa;
+        double capital, tasa;
         int anios;
         System.out.print("Capital: ");
         capital = teclado.nextDouble();

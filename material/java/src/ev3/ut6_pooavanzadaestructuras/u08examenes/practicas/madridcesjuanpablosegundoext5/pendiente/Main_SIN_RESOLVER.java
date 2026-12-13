@@ -9,9 +9,7 @@ public class Main_SIN_RESOLVER {
         Restaurante_SIN_RESOLVER restaurante = new Restaurante_SIN_RESOLVER("Restaurante_SIN_RESOLVER El Buen Sabor", "B12345678");
 
         // Crear tres clientes con datos metidos a mano
-        Cliente_SIN_RESOLVER cliente1 = new Cliente_SIN_RESOLVER("12345678A", "Juan Perez");
-        Cliente_SIN_RESOLVER cliente2 = new Cliente_SIN_RESOLVER("87654321B", "Maria Garcia");
-        Cliente_SIN_RESOLVER cliente3 = new Cliente_SIN_RESOLVER("11223344C", "Carlos Lopez");
+        Cliente_SIN_RESOLVER cliente1 = new Cliente_SIN_RESOLVER("12345678A", "Juan Perez"), cliente2 = new Cliente_SIN_RESOLVER("87654321B", "Maria Garcia"), cliente3 = new Cliente_SIN_RESOLVER("11223344C", "Carlos Lopez");
 
         // Crear un pedido por cada uno de los tres clientes con productos
         Pedido_SIN_RESOLVER pedido1 = new Pedido_SIN_RESOLVER(cliente1);
