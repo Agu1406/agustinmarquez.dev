@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{TITLE}}</title>
+    <style>
+      :root {
+        --s-bg: #f3efe6;
+        --s-text: #1a1a1c;
+        --s-accent: #b8382b;
+        --s-header-bg: #18181a;
+        --s-header-fg: #f3efe6;
+        --s-line: #d4cfc4;
+      }
+      @page {
+        size: A4;
+        margin: 18mm 16mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, "Segoe UI", sans-serif;
+        font-size: 11pt;
+        line-height: 1.45;
+        color: var(--s-text);
+        background: var(--s-bg);
+      }
+      .pdf-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.85rem 1rem;
+        margin-bottom: 1.25rem;
+        background: var(--s-header-bg);
+        color: var(--s-header-fg);
+        border-radius: 4px;
+      }
+      .pdf-mark {
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        font-size: 10pt;
+      }
+      .pdf-mark span {
+        color: var(--s-accent);
+      }
+      .pdf-meta {
+        text-align: right;
+        font-size: 9pt;
+        opacity: 0.9;
+      }
+      h1 {
+        margin: 0 0 0.75rem;
+        font-size: 16pt;
+        line-height: 1.25;
+        color: var(--s-header-bg);
+        border-bottom: 3px solid var(--s-accent);
+        padding-bottom: 0.35rem;
+      }
+      .pdf-lead {
+        margin: 0 0 1.25rem;
+        font-size: 10.5pt;
+      }
+      .pdf-body {
+        white-space: pre-wrap;
+        font-size: 10.5pt;
+      }
+      .pdf-footer {
+        margin-top: 2rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--s-line);
+        font-size: 8.5pt;
+        color: #4a4844;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="pdf-header">
+      <p class="pdf-mark">
+        <span>{{DOMAIN}}</span> · clases de programación
+      </p>
+      <p class="pdf-meta">{{SUBTITLE}}</p>
+    </header>
+    <main>
+      <h1>{{HEADING}}</h1>
+      <p class="pdf-lead">{{LEAD}}</p>
+      <div class="pdf-body">{{BODY}}</div>
+    </main>
+    <footer class="pdf-footer">{{FOOTER}}</footer>
+  </body>
+</html>
