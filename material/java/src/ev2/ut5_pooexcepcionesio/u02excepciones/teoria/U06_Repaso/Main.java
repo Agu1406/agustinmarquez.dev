@@ -20,7 +20,7 @@ import java.util.Scanner;
  * @see U01_Excepciones
  * @see U05_ExcepcionesYPooDemo
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Main {

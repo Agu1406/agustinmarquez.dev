@@ -8,14 +8,17 @@ import java.util.Scanner;
  * @author Agustin. A. Marquez. Pina
  * @since 05/12/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Done {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        String clave = teclado.nextLine();
-        int indice = 0;
+        Scanner teclado;
+        String clave;
+        int indice;
+        teclado = new Scanner(System.in);
+        clave = teclado.nextLine();
+        indice = 0;
         char letra;
         boolean corta = clave.length() < 10, faltaDigito = true, faltaSimbolo = true, tieneVocal = false, tieneEspacio = false, valida;
 

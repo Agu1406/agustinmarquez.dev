@@ -12,14 +12,14 @@ import java.util.List;
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E14_UniArraysStreamYListaStream_Pendiente {
     public static void main(String[] args) {
-        int[] datos = {1, 2, 3, 4, 5};
-        List<String> nombres = List.of("Ana", "Luis", "Bea");
-        // TODO: Arrays.stream forEach
-        // TODO: nombres.stream forEach
+        int[] datos;
+        List<String> nombres;
+        datos = {1, 2, 3, 4, 5};
+        nombres = List.of("Ana", "Luis", "Bea");
     }
 }

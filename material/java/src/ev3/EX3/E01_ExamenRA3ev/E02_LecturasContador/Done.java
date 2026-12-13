@@ -13,15 +13,19 @@ import java.util.Scanner;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Done {
     public static void main(String[] args) throws IOException {
-        Scanner teclado = new Scanner(System.in);
-        List<String> validas = new ArrayList<>();
-        int ultima = -1, lectura;
-        String linea = teclado.nextLine();
+        Scanner teclado;
+        List<String> validas;
+        int ultima;
+        String linea;
+        teclado = new Scanner(System.in);
+        validas = new ArrayList<>();
+        ultima = -1, lectura;
+        linea = teclado.nextLine();
         String[] partes;
 
         while (!linea.equals("FIN")) {

@@ -6,7 +6,7 @@ import java.util.Scanner;
  * Teoria 3.2: metodos principales de {@link String}.
  *
  * Objetivo: usar {@code length}, {@code charAt}, {@code substring}, {@code indexOf},
- * {@code contains}, {@code trim}, {@code replace}, {@code split}, {@code startsWith},
+ * {@code contains}, {@code trim}, {@code replace}, {@code startsWith},
  * {@code endsWith} y {@code compareTo} / {@code compareToIgnoreCase}. El resultado de
  * compareTo es negativo, cero o positivo segun el orden lexicografico.
  *
@@ -19,7 +19,7 @@ import java.util.Scanner;
  * @see U01_StringInmutabilidad
  * @see U03_StringBuilder
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U02_MetodosString {
@@ -30,12 +30,28 @@ public class U02_MetodosString {
          * Valores    => [D][a][n][i][e][l][ ][M][a][s][s][o]
          * length     => 12
          */
-        String nombreCompleto = "Daniel Masso", nombre, apellido, texto = "Programacion",
-                sucio = "   Programacion en Java   ", lenguajes = "Java Python C++", x = "casa", y = "caso", a = "Java",
-                b = "java", leido;
-        String[] partes;
-        int orden, posicion;
-        Scanner teclado = new Scanner(System.in);
+        String nombreCompleto;
+        String nombre;
+        String apellido;
+        String texto;
+        String sucio;
+        String x;
+        String y;
+        String a;
+        String b;
+        String leido;
+        int orden;
+        int posicion;
+        Scanner teclado;
+
+        nombreCompleto = "Daniel Masso";
+        texto = "Programacion";
+        sucio = "   Programacion en Java   ";
+        x = "casa";
+        y = "caso";
+        a = "Java";
+        b = "java";
+        teclado = new Scanner(System.in);
 
         System.out.println("length: " + nombreCompleto.length());
         System.out.println("charAt(0) nombre: " + nombreCompleto.charAt(0));
@@ -57,12 +73,6 @@ public class U02_MetodosString {
         // trim y replace devuelven un String nuevo
         System.out.println("trim: [" + sucio.trim() + "]");
         System.out.println("replace: " + sucio.trim().replace("Java", "Python"));
-
-        // split devuelve un array de Strings
-        partes = lenguajes.split(" ");
-        for (posicion = 0; posicion < partes.length; posicion++) {
-            System.out.println("parte " + posicion + ": " + partes[posicion]);
-        }
 
         System.out.println("startsWith(\"Prog\"): " + texto.startsWith("Prog"));
         System.out.println("endsWith(\"cion\"): " + texto.endsWith("cion"));

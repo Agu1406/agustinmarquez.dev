@@ -1,62 +1,99 @@
 package ev1.ut3_stringsyenvolventes.teoria;
 
+import java.util.Scanner;
+
 /**
- * Teoria 3.6: repaso de Strings y envolventes.
- *
- * Objetivo: juntar en un solo programa lo visto en los cinco bloques anteriores. Inmutabilidad
- * (U01), metodos de {@code String} (U02), {@code StringBuilder} (U03), conversion con envolventes
- * (U04) y comparacion con {@code equals} (U05).
- *
- * Ejemplo: se parte una lista de notas en texto, se convierten a numeros, se acumula un resumen
- * y se comprueba el resultado con equals.
- *
- * Bloque anterior: {@link U05_CompararStringsEquals}. Los ejercicios del E01 al E50 cubren cada
- * bloque en {@code ejercicios/pendientes} y {@code ejercicios/resueltos}.
+ * Repaso strings y envolventes con menu.
  *
  * @author Agustin. A. Marquez. Pina
- * @since 30/11/2026
- * @see U01_StringInmutabilidad
- * @see U02_MetodosString
- * @see U03_StringBuilder
- * @see U04_Envolventes
- * @see U05_CompararStringsEquals
+ * @since 13/12/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U06_Repaso {
 
+    public static void demoInmutabilidad() {
+        String base;
+        String otra;
+
+        base = "Hola";
+        otra = base.concat(" mundo");
+        System.out.println("base intacta: " + base + " otra: " + otra);
+    }
+
+    public static void demoMetodosString() {
+        String texto;
+
+        texto = "Programacion";
+        System.out.println("length: " + texto.length());
+        System.out.println("substring(0,7): " + texto.substring(0, 7));
+        System.out.println("contains("gram"): " + texto.contains("gram"));
+    }
+
+    public static void demoStringBuilder() {
+        StringBuilder buffer;
+
+        buffer = new StringBuilder();
+        buffer.append("a").append("b").append("c");
+        System.out.println(buffer.toString());
+    }
+
+    public static void demoEnvolventes() {
+        int valor;
+
+        valor = Integer.parseInt("25");
+        System.out.println("parseInt: " + valor);
+    }
+
+    public static void demoEquals() {
+        String a;
+        String b;
+
+        a = "Java";
+        b = new String("Java");
+        System.out.println("equals: " + a.equals(b));
+        System.out.println("==: " + (a == b));
+    }
+
     public static void main(String[] args) {
-        String lineaNotas = "  7, 5, abc, 9, 10  ", textoLimpio;
-        String[] partes;
-        StringBuilder resumen = new StringBuilder();
-        int nota, suma = 0, validas = 0, posicion;
+        Scanner teclado;
+        int opcion;
 
-        // U01 y U02: trim devuelve un String nuevo; split separa por comas
-        textoLimpio = lineaNotas.trim();
-        partes = textoLimpio.split(",");
-
-        // U03: un StringBuilder acumula el resumen sin crear Strings intermedios
-        resumen.append("Notas validas:");
-        for (posicion = 0; posicion < partes.length; posicion++) {
-            try {
-                // U04: parseInt convierte el texto; trim quita espacios de cada parte
-                nota = Integer.parseInt(partes[posicion].trim());
-                suma += nota;
-                validas++;
-                resumen.append(' ').append(nota);
-            } catch (NumberFormatException excepcion) {
-                System.out.println("Se ignora: " + partes[posicion].trim());
+        teclado = new Scanner(System.in);
+        do {
+            System.out.println("\n¡Opciones del menu!\n"
+                    + "[1] - Inmutabilidad\n"
+                    + "[2] - Metodos String\n"
+                    + "[3] - StringBuilder\n"
+                    + "[4] - Envolventes parseInt\n"
+                    + "[5] - equals\n"
+                    + "[0] - Salir");
+            System.out.print("Opcion: ");
+            opcion = teclado.nextInt();
+            switch (opcion) {
+            case 1:
+                demoInmutabilidad();
+                break;
+            case 2:
+                demoMetodosString();
+                break;
+            case 3:
+                demoStringBuilder();
+                break;
+            case 4:
+                demoEnvolventes();
+                break;
+            case 5:
+                demoEquals();
+                break;
+            case 0:
+                System.out.println("Hasta luego");
+                break;
+            default:
+                System.out.println("Opcion no valida");
+                break;
             }
-        }
-        System.out.println(resumen);
-        System.out.println("Validas: " + validas + ", suma: " + suma);
-
-        // U05: comparar contenido con equals, nunca con ==
-        if ("Notas validas: 7 5 9 10".equals(resumen.toString())) {
-            System.out.println("El resumen coincide");
-        } else {
-            System.out.println("El resumen es distinto");
-        }
+        } while (opcion != 0);
     }
 }

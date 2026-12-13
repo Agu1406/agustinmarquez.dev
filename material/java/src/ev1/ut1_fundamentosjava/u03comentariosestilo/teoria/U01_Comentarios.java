@@ -14,7 +14,7 @@ package ev1.ut1_fundamentosjava.u03comentariosestilo.teoria;
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U01_Comentarios {
@@ -22,7 +22,7 @@ public class U01_Comentarios {
         /*
         El otro tipo de comentario es el de bloque. Empieza con barra inclinada "/"
         seguida de un asterisco.
-
+        
         Termina con un asterisco seguido de una barra inclinada "/". Siendo este
         comentario el ejemplo, entre el inicio y el final puedo escribir todas
         las lineas que quiera, con menos peso documental que el JavaDoc.

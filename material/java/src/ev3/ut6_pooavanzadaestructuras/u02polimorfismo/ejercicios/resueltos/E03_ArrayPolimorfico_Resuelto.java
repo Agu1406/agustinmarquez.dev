@@ -8,7 +8,7 @@ package ev3.ut6_pooavanzadaestructuras.u02polimorfismo.ejercicios.resueltos;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
 
  */
@@ -29,8 +29,10 @@ public class E03_ArrayPolimorfico_Resuelto {
     }
 
     public static void main(String[] args) {
-        Figura[] figs = { new Cuadrado(2), new Circulo(1) };
-        double suma = 0;
+        Figura[] figs;
+        double suma;
+        figs = { new Cuadrado(2), new Circulo(1) };
+        suma = 0;
         int indice;
         for (indice = 0; indice < figs.length; indice++) {
             suma += figs[indice].area();

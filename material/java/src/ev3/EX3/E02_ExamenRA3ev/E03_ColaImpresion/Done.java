@@ -11,15 +11,19 @@ import java.util.TreeMap;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Done {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        Queue<Trabajo> cola = new ArrayDeque<>();
-        Map<String, Integer> impresas = new TreeMap<>();
-        String linea = teclado.nextLine();
+        Scanner teclado;
+        Queue<Trabajo> cola;
+        Map<String, Integer> impresas;
+        String linea;
+        teclado = new Scanner(System.in);
+        cola = new ArrayDeque<>();
+        impresas = new TreeMap<>();
+        linea = teclado.nextLine();
         String[] partes;
 
         while (!linea.equals("FIN")) {

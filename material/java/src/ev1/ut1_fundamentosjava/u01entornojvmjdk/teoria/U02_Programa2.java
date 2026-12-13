@@ -1,4 +1,5 @@
 package ev1.ut1_fundamentosjava.u01entornojvmjdk.teoria;
+
 /**
  * OBJETIVO: Reconocer las líneas mínimas de un programa Java ({@code public class}
  * y {@code public static void main}) aunque aún no dominemos cada palabra.
@@ -13,7 +14,7 @@ package ev1.ut1_fundamentosjava.u01entornojvmjdk.teoria;
  *
  * @author Agustin. A. Marquez. Pina
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  * @since 03/06/2026
  */

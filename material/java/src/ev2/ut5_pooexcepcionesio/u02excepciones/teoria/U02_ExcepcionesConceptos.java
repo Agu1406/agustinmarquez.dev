@@ -13,7 +13,7 @@ package ev2.ut5_pooexcepcionesio.u02excepciones.teoria;
  * @since 06/09/2026
  * @see U03_TryCatchFinally
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U02_ExcepcionesConceptos {

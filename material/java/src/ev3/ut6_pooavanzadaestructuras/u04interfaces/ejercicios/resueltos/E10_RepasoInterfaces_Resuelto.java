@@ -8,7 +8,7 @@ package ev3.ut6_pooavanzadaestructuras.u04interfaces.ejercicios.resueltos;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
 
  */
@@ -21,8 +21,10 @@ public class E10_RepasoInterfaces_Resuelto {
         public double aplicar(double base) { return base * 0.07; }
     }
     public static void main(String[] args) {
-        Impuesto[] impuestos = { new Iva(), new Igic() };
-        double base = 100, suma = 0;
+        Impuesto[] impuestos;
+        double base;
+        impuestos = { new Iva(), new Igic() };
+        base = 100, suma = 0;
         int indice;
         for (indice = 0; indice < impuestos.length; indice++) {
             suma += impuestos[indice].aplicar(base);

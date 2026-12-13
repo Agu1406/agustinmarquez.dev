@@ -43,7 +43,7 @@ import java.util.Set;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U01_RepasoUt8 {
@@ -248,9 +248,12 @@ public class U01_RepasoUt8 {
      * singletons. Detecta clases sin marcar y dependencias circulares.
      */
     static class ContenedorReflexivo {
-        private final Map<Class<?>, Class<?>> implementaciones = new HashMap<>();
-        private final Map<Class<?>, Object> singletons = new HashMap<>();
-        private final Set<Class<?>> enCreacion = new HashSet<>();
+        private final Map<Class<?>, Class<?>> implementaciones;
+        private final Map<Class<?>, Object> singletons;
+        private final Set<Class<?>> enCreacion;
+        implementaciones = new HashMap<>();
+        singletons = new HashMap<>();
+        enCreacion = new HashSet<>();
 
         void registrar(Class<?> contrato, Class<?> implementacion) {
             implementaciones.put(contrato, implementacion);

@@ -8,14 +8,17 @@ package ev3.ut6_pooavanzadaestructuras.u05coleccionesestructuras.ejercicios.resu
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E10_RepasoEstructuras_Resuelto {
     public static void main(String[] args) {
-        String[] entrada = { "uno", "dos", "uno" };
-        java.util.Set<String> unicos = new java.util.HashSet<>();
-        java.util.Map<String, Integer> frec = new java.util.HashMap<>();
+        String[] entrada;
+        java.util.Set<String> unicos;
+        java.util.Map<String, Integer> frec;
+        entrada = { "uno", "dos", "uno" };
+        unicos = new java.util.HashSet<>();
+        frec = new java.util.HashMap<>();
         for (String valor : entrada) {
             unicos.add(valor);
             frec.put(valor, frec.getOrDefault(valor, 0) + 1);

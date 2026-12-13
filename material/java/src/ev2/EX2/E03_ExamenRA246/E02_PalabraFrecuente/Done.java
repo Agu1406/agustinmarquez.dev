@@ -9,13 +9,15 @@ import java.util.Scanner;
  * @author Agustin. A. Marquez. Pina
  * @since 05/12/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Done {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        int cantidad = teclado.nextInt(), indice, indiceComparacion, veces, maxVeces, numDistintas, indiceDistinta;
+        Scanner teclado;
+        int cantidad;
+        teclado = new Scanner(System.in);
+        cantidad = teclado.nextInt(), indice, indiceComparacion, veces, maxVeces, numDistintas, indiceDistinta;
         String[] palabras, distintas, ordenadas;
         String masFrecuente;
         boolean yaVista;

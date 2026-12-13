@@ -8,7 +8,7 @@ package ev3.ut6_pooavanzadaestructuras.u01herencia.ejercicios.resueltos;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class E06_ProtectedVsPrivate_Resuelto {
@@ -18,8 +18,10 @@ public class E06_ProtectedVsPrivate_Resuelto {
     }
 
     static class Padre {
-        protected String visible = "ok";
-        private String oculto = "secret";
+        protected String visible;
+        private String oculto;
+        visible = "ok";
+        oculto = "secret";
         String getOculto() { return oculto; }
     }
 

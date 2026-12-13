@@ -1,4 +1,5 @@
 package ev1.ut1_fundamentosjava.u01entornojvmjdk.teoria;
+
 /**
  * OBJETIVO: Distinguir JVM y JDK al instalar Java, y comprobar el entorno con un
  * primer {@code System.out.println}.
@@ -12,7 +13,7 @@ package ev1.ut1_fundamentosjava.u01entornojvmjdk.teoria;
  *
  * @author Agustin. A. Marquez. Pina
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  * @since 03/06/2026
  */

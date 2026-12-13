@@ -46,7 +46,7 @@ import java.util.function.Function;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U01_Spring {
@@ -142,9 +142,12 @@ public class U01_Spring {
      * pedir las dependencias, igual que un metodo {@code @Bean} recibe otros beans.
      */
     static class ContenedorSimple {
-        private final Map<String, Function<ContenedorSimple, Object>> fabricas = new HashMap<>();
-        private final Map<String, Boolean> esSingleton = new HashMap<>();
-        private final Map<String, Object> instancias = new HashMap<>();
+        private final Map<String, Function<ContenedorSimple, Object>> fabricas;
+        private final Map<String, Boolean> esSingleton;
+        private final Map<String, Object> instancias;
+        fabricas = new HashMap<>();
+        esSingleton = new HashMap<>();
+        instancias = new HashMap<>();
 
         void registrarSingleton(String nombre, Function<ContenedorSimple, Object> fabrica) {
             fabricas.put(nombre, fabrica);

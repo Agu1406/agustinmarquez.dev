@@ -8,13 +8,15 @@ package ev3.ut6_pooavanzadaestructuras.u01herencia.teoria.U01_Herencia;
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class Main {
     public static void main(String[] args) {
-        Animal generico = new Animal("criatura");
-        Perro rex = new Perro("Rex");
+        Animal generico;
+        Perro rex;
+        generico = new Animal("criatura");
+        rex = new Perro("Rex");
         System.out.println(generico.describir());
         System.out.println(rex.describir());
     }
