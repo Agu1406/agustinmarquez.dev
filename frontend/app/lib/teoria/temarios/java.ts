@@ -23,7 +23,7 @@ export const temarioJava: TeoriaTemario = {
       orden: 1,
       titulo: "Entorno, JVM y JDK",
       resumen: "Distinguir JVM y JDK al instalar Java, y comprobar el entorno con un\nprimer System.out.println.",
-      lecturaMin: 15,
+      lecturaMin: 16,
       bloques: [
         {
           kind: "h3",
@@ -123,7 +123,7 @@ export const temarioJava: TeoriaTemario = {
         },
         {
           kind: "p",
-          texto: "'javac' no se reconoce como un comando: JDK sin instalar o fuera del",
+          texto: "CONTENIDO: Un .java es texto. La JVM no lo ejecuta directamente: primero se compila a bytecode (.class) y después se lanza.",
         },
         {
           kind: "code",
@@ -306,8 +306,6 @@ export const temarioJava: TeoriaTemario = {
           archivo: "U01_DatosPrimitivos.java",
           codigo: `public class U01_DatosPrimitivos {
     public static void main(String[] args) {
-        // --- Enteros (de menor a mayor tamaño) ---
-
         // byte: de -128 a 127
         byte byteMin = -128;
         byte byteMax = 127;
@@ -324,8 +322,6 @@ export const temarioJava: TeoriaTemario = {
         long longMin = -9223372036854775808L;
         long longMax = 9223372036854775807L;
 
-        // --- Decimales ---
-
         // float: decimal de precision sencilla (lleva una f al final)
         float floatMin = -3.4028235E38f;
         float floatMax = 3.4028235E38f;
@@ -334,20 +330,17 @@ export const temarioJava: TeoriaTemario = {
         double doubleMin = -1.7976931348623157E308;
         double doubleMax = 1.7976931348623157E308;
 
-        // --- Caracter ---
-
         // char: un solo simbolo (letra, numero, signo...); rango Unicode 0 a 65535
         char charMin = 0;
         char charMax = 65535;
         char unChar = 'A';
-
-        // --- Logico ---
 
         // boolean: solo puede ser true (verdadero) o false (falso)
         boolean verdadero = true;
         boolean falso = false;
 
         System.out.print("" +
+                "\\n¡Variables para números enteros!\\n" +
                 "byte min: " + byteMin + "\\n" +
                 "byte max: " + byteMax + "\\n" +
                 "short min: " + shortMin + "\\n" +
@@ -356,13 +349,16 @@ export const temarioJava: TeoriaTemario = {
                 "int max: " + intMax + "\\n" +
                 "long min: " + longMin + "\\n" +
                 "long max: " + longMax + "\\n" +
+                "\\n¡Variables para números decimales!\\n" +
                 "float min: " + floatMin + "\\n" +
                 "float max: " + floatMax + "\\n" +
                 "double min: " + doubleMin + "\\n" +
                 "double max: " + doubleMax + "\\n" +
+                "\\n¡Variables para caracteres/letras!\\n" +
                 "char min: " + (int) charMin + "\\n" +
                 "char max: " + (int) charMax + "\\n" +
                 "char ejemplo: " + unChar + "\\n" +
+                "\\n¡Variables logicas (verdadero o falso)!\\n" +
                 "boolean true: " + verdadero + "\\n" +
                 "boolean false: " + falso + "\\n" +
                 "");
@@ -436,98 +432,98 @@ export const temarioJava: TeoriaTemario = {
           kind: "code",
           archivo: "U03_CasteoPrimitivos.java",
           codigo: `public class U03_CasteoPrimitivos {
-    public static void main(String[] args) {
-        int edadProfesorEntero = 26;
-        int alturaProfesorEntera;
-        int letraEntera;
-        int numeroGrande = 300;
-        double alturaProfesorDecimal = 1.76;
-        double edadProfesorDecimal;
-        double letraDecimal;
-        char letraCaracter = 'A';
-        char siguienteLetra;
-        byte numeroGrandeEnByte;
-        byte edadProfesorByte;
-        float alturaProfesorFloat;
-        boolean esHumano = true;
+        public static void main(String[] args) {
+                int edadProfesorEntero = 26;
+                int alturaProfesorEntera;
+                int letraEntera;
+                int numeroGrande = 300;
+                double alturaProfesorDecimal = 1.76;
+                double edadProfesorDecimal;
+                double letraDecimal;
+                char letraCaracter = 'A';
+                char siguienteLetra;
+                byte numeroGrandeEnByte;
+                byte edadProfesorByte;
+                float alturaProfesorFloat;
+                boolean esHumano = true;
 
-        /*
-         * Se lee de derecha a izquierda:
-         * "Transforma edadProfesorEntero a double y guarda el resultado en
-         * edadProfesorDecimal".
-         */
-        edadProfesorDecimal = (double) edadProfesorEntero;
-        System.out.print("" +
-                "\\nConversion de INT a DOUBLE\\n" +
-                "- Edad profesor (int): " + edadProfesorEntero + "\\n" +
-                "- Edad profesor (double): " + edadProfesorDecimal + "\\n" +
-                "");
+                /*
+                * Se lee de derecha a izquierda:
+                * "Transforma edadProfesorEntero a double y guarda el resultado en
+                * edadProfesorDecimal".
+                */
+                edadProfesorDecimal = (double) edadProfesorEntero;
+                System.out.print("" +
+                                "\\nConversion de INT a DOUBLE\\n" +
+                                "- Edad profesor (int): " + edadProfesorEntero + "\\n" +
+                                "- Edad profesor (double): " + edadProfesorDecimal + "\\n" +
+                                "");
 
-        /*
-         * Cuando Java convierte un decimal en un entero NO redondea: ignora los
-         * decimales y se queda solo con la parte entera.
-         */
-        alturaProfesorEntera = (int) alturaProfesorDecimal;
-        System.out.print("" +
-                "\\nConversion de DOUBLE a INT\\n" +
-                "- Altura profesor (double): " + alturaProfesorDecimal + "\\n" +
-                "- Altura profesor (int): " + alturaProfesorEntera + "\\n" +
-                "");
+                /*
+                * Cuando Java convierte un decimal en un entero NO redondea: ignora los
+                * decimales y se queda solo con la parte entera.
+                */
+                alturaProfesorEntera = (int) alturaProfesorDecimal;
+                System.out.print("" +
+                                "\\nConversion de DOUBLE a INT\\n" +
+                                "- Altura profesor (double): " + alturaProfesorDecimal + "\\n" +
+                                "- Altura profesor (int): " + alturaProfesorEntera + "\\n" +
+                                "");
 
-        /*
-         * Cada char tiene un numero asociado (codigo ASCII/Unicode).
-         * https://elcodigoascii.com.ar
-         */
-        letraEntera = (int) letraCaracter;
-        System.out.print("" +
-                "\\nConversion de CHAR a INT\\n" +
-                "- Letra (char): " + letraCaracter + "\\n" +
-                "- Letra (int): " + letraEntera + "\\n" +
-                "");
+                /*
+                * Cada char tiene un numero asociado (codigo ASCII/Unicode).
+                * https://elcodigoascii.com.ar
+                */
+                letraEntera = (int) letraCaracter;
+                System.out.print("" +
+                                "\\nConversion de CHAR a INT\\n" +
+                                "- Letra (char): " + letraCaracter + "\\n" +
+                                "- Letra (int): " + letraEntera + "\\n" +
+                                "");
 
-        /*
-         * Al reves: un numero entero se convierte en el char de ese codigo.
-         * Si a 'A' le sumas 1, el resultado es un int; hay que castear a char.
-         */
-        siguienteLetra = (char) (letraCaracter + 1);
-        System.out.print("" +
-                "\\nConversion de INT a CHAR\\n" +
-                "- Letra (char): " + letraCaracter + "\\n" +
-                "- Siguiente letra (char): " + siguienteLetra + "\\n" +
-                "");
+                /*
+                * Al reves: un numero entero se convierte en el char de ese codigo.
+                * Si a 'A' le sumas 1, el resultado es un int; hay que castear a char.
+                */
+                siguienteLetra = (char) (letraCaracter + 1);
+                System.out.print("" +
+                                "\\nConversion de INT a CHAR\\n" +
+                                "- Letra (char): " + letraCaracter + "\\n" +
+                                "- Siguiente letra (char): " + siguienteLetra + "\\n" +
+                                "");
 
-        /*
-         * Letra a double: el mismo codigo, pero con .0 al final.
-         */
-        letraDecimal = (double) letraCaracter;
-        System.out.print("" +
-                "\\nConversion de CHAR a DOUBLE\\n" +
-                "- Letra (double): " + letraDecimal + "\\n" +
-                "");
+                /*
+                * Letra a double: el mismo codigo, pero con .0 al final.
+                */
+                letraDecimal = (double) letraCaracter;
+                System.out.print("" +
+                                "\\nConversion de CHAR a DOUBLE\\n" +
+                                "- Letra (double): " + letraDecimal + "\\n" +
+                                "");
 
-        /*
-         * Casteo a un tipo mas pequeno (byte, float...). Si el valor cabe, no pasa
-         * nada. Si no cabe (300 no entra en un byte: -128 a 127), el resultado se
-         * desborda y da un numero inesperado.
-         */
-        edadProfesorByte = (byte) edadProfesorEntero;
-        alturaProfesorFloat = (float) alturaProfesorDecimal;
-        numeroGrandeEnByte = (byte) numeroGrande;
-        System.out.print("" +
-                "\\nConversion a BYTE y a FLOAT\\n" +
-                "- Edad profesor (byte): " + edadProfesorByte + "\\n" +
-                "- Altura profesor (float): " + alturaProfesorFloat + "\\n" +
-                "- 300 (int) a byte: " + numeroGrandeEnByte + "\\n" +
-                "");
+                /*
+                * Casteo a un tipo mas pequeno (byte, float...). Si el valor cabe, no pasa
+                * nada. Si no cabe (300 no entra en un byte: -128 a 127), el resultado se
+                * desborda y da un numero inesperado.
+                */
+                edadProfesorByte = (byte) edadProfesorEntero;
+                alturaProfesorFloat = (float) alturaProfesorDecimal;
+                numeroGrandeEnByte = (byte) numeroGrande;
+                System.out.print("" +
+                                "\\nConversion a BYTE y a FLOAT\\n" +
+                                "- Edad profesor (byte): " + edadProfesorByte + "\\n" +
+                                "- Altura profesor (float): " + alturaProfesorFloat + "\\n" +
+                                "- 300 (int) a byte: " + numeroGrandeEnByte + "\\n" +
+                                "");
 
-        /*
-         * boolean NO se puede castear a numero ni a char (ni al reves).
-         */
-        System.out.print("" +
-                "\\nBoolean no admite casteo\\n" +
-                "- Es humano? (boolean): " + esHumano + "\\n" +
-                "");
-    }
+                /*
+                * boolean NO se puede castear a numero ni a char (ni al reves).
+                */
+                System.out.print("" +
+                                "\\nBoolean no admite casteo\\n" +
+                                "- Es humano? (boolean): " + esHumano + "\\n" +
+                                "");
+        }
 }`,
         },
         {
@@ -546,69 +542,69 @@ export const temarioJava: TeoriaTemario = {
           kind: "code",
           archivo: "U04_CasteoEnvolventes.java",
           codigo: `public class U04_CasteoEnvolventes {
-    public static void main(String[] args) {
-        int numeroPrimitivo = 25;
-        Integer numeroEnvuelto;
-        Integer numeroAutoboxing;
-        int numeroDesenvuelto;
-        int numeroDesdeMetodo;
-        double decimalDesdeMetodo;
-        Double alturaEnvuelta = 1.76;
-        String textoEntero = "123";
-        String textoDecimal = "3.14";
-        String textoLogico = "true";
-        int enteroParseado;
-        double decimalParseado;
-        boolean logicoParseado;
-        Integer enteroValueOf;
+        public static void main(String[] args) {
+                int numeroPrimitivo = 25;
+                Integer numeroEnvuelto;
+                Integer numeroAutoboxing;
+                int numeroDesenvuelto;
+                int numeroDesdeMetodo;
+                double decimalDesdeMetodo;
+                Double alturaEnvuelta = 1.76;
+                String textoEntero = "123";
+                String textoDecimal = "3.14";
+                String textoLogico = "true";
+                int enteroParseado;
+                double decimalParseado;
+                boolean logicoParseado;
+                Integer enteroValueOf;
 
-        /*
-         * valueOf crea la envolvente a partir de un primitivo.
-         */
-        numeroEnvuelto = Integer.valueOf(numeroPrimitivo);
+                /*
+                 * valueOf crea la envolvente a partir de un primitivo.
+                 */
+                numeroEnvuelto = Integer.valueOf(numeroPrimitivo);
 
-        /*
-         * Autoboxing: Java envuelve el primitivo solo, sin escribir valueOf.
-         * Unboxing: Java saca el primitivo de la envolvente, tambien solo.
-         */
-        numeroAutoboxing = numeroPrimitivo;
-        numeroDesenvuelto = numeroAutoboxing;
-        System.out.print("" +
-                "\\nPrimitivo <-> envolvente\\n" +
-                "- valueOf: " + numeroEnvuelto + "\\n" +
-                "- Autoboxing: " + numeroAutoboxing + "\\n" +
-                "- Unboxing: " + numeroDesenvuelto + "\\n" +
-                "");
+                /*
+                 * Autoboxing: Java envuelve el primitivo solo, sin escribir valueOf.
+                 * Unboxing: Java saca el primitivo de la envolvente, tambien solo.
+                 */
+                numeroAutoboxing = numeroPrimitivo;
+                numeroDesenvuelto = numeroAutoboxing;
+                System.out.print("" +
+                                "\\nPrimitivo <-> envolvente\\n" +
+                                "- valueOf: " + numeroEnvuelto + "\\n" +
+                                "- Autoboxing: " + numeroAutoboxing + "\\n" +
+                                "- Unboxing: " + numeroDesenvuelto + "\\n" +
+                                "");
 
-        /*
-         * intValue y doubleValue devuelven el valor primitivo de una envolvente.
-         * intValue sobre un Double trunca los decimales igual que (int).
-         */
-        numeroDesdeMetodo = alturaEnvuelta.intValue();
-        decimalDesdeMetodo = alturaEnvuelta.doubleValue();
-        System.out.print("" +
-                "\\nintValue y doubleValue\\n" +
-                "- Altura (Double): " + alturaEnvuelta + "\\n" +
-                "- intValue: " + numeroDesdeMetodo + "\\n" +
-                "- doubleValue: " + decimalDesdeMetodo + "\\n" +
-                "");
+                /*
+                 * intValue y doubleValue devuelven el valor primitivo de una envolvente.
+                 * intValue sobre un Double trunca los decimales igual que (int).
+                 */
+                numeroDesdeMetodo = alturaEnvuelta.intValue();
+                decimalDesdeMetodo = alturaEnvuelta.doubleValue();
+                System.out.print("" +
+                                "\\nintValue y doubleValue\\n" +
+                                "- Altura (Double): " + alturaEnvuelta + "\\n" +
+                                "- intValue: " + numeroDesdeMetodo + "\\n" +
+                                "- doubleValue: " + decimalDesdeMetodo + "\\n" +
+                                "");
 
-        /*
-         * parseInt, parseDouble y parseBoolean convierten un texto en primitivo.
-         * Un String no se castea con (int): hay que usar parse.
-         */
-        enteroParseado = Integer.parseInt(textoEntero);
-        decimalParseado = Double.parseDouble(textoDecimal);
-        logicoParseado = Boolean.parseBoolean(textoLogico);
-        enteroValueOf = Integer.valueOf(textoEntero);
-        System.out.print("" +
-                "\\nTexto a numero\\n" +
-                "- parseInt(\\"123\\"): " + enteroParseado + "\\n" +
-                "- parseDouble(\\"3.14\\"): " + decimalParseado + "\\n" +
-                "- parseBoolean(\\"true\\"): " + logicoParseado + "\\n" +
-                "- Integer.valueOf(\\"123\\"): " + enteroValueOf + "\\n" +
-                "");
-    }
+                /*
+                 * parseInt, parseDouble y parseBoolean convierten un texto en primitivo.
+                 * Un String no se castea con (int): hay que usar parse.
+                 */
+                enteroParseado = Integer.parseInt(textoEntero);
+                decimalParseado = Double.parseDouble(textoDecimal);
+                logicoParseado = Boolean.parseBoolean(textoLogico);
+                enteroValueOf = Integer.valueOf(textoEntero);
+                System.out.print("" +
+                                "\\nTexto a numero\\n" +
+                                "- parseInt(\\"123\\"): " + enteroParseado + "\\n" +
+                                "- parseDouble(\\"3.14\\"): " + decimalParseado + "\\n" +
+                                "- parseBoolean(\\"true\\"): " + logicoParseado + "\\n" +
+                                "- Integer.valueOf(\\"123\\"): " + enteroValueOf + "\\n" +
+                                "");
+        }
 }`,
         },
         {
@@ -893,7 +889,7 @@ export const temarioJava: TeoriaTemario = {
         /*
         El otro tipo de comentario es el de bloque. Empieza con barra inclinada "/"
         seguida de un asterisco.
-
+        
         Termina con un asterisco seguido de una barra inclinada "/". Siendo este
         comentario el ejemplo, entre el inicio y el final puedo escribir todas
         las lineas que quiera, con menos peso documental que el JavaDoc.
@@ -1110,7 +1106,7 @@ public class E09_ScannerTeclado_Resuelto {
       orden: 4,
       titulo: "Operadores y básicos",
       resumen: "recorrer los operadores que vas a usar antes de los\ncondicionales: aritméticos, comparación, lógicos y ternario.",
-      lecturaMin: 23,
+      lecturaMin: 22,
       bloques: [
         {
           kind: "h3",
@@ -1436,100 +1432,113 @@ public class E09_ScannerTeclado_Resuelto {
         },
         {
           kind: "p",
-          texto: "Con la misma precedencia, casi todos se agrupan de izquierda a derecha. La asignación y el ternario se agrupan de derecha a izquierda: a = b = 4 es a = (b = 4).",
+          texto: "Ejercicios de esta parte: E21 a E30 (precedencia).",
         },
         {
           kind: "code",
           archivo: "U03_ExpresionesYPrecedencia.java",
           codigo: `public class U03_ExpresionesYPrecedencia {
 
-    public static void main(String[] args) {
-        int a, b, c, media, flags, fahrenheit, celsius, malCelsius, horasTotales, dias, horasSobrantes;
-        boolean p, q, r, encendido;
+  public static void main(String[] args) {
+    int a;
+    int b;
+    int c;
+    int media;
+    boolean p;
+    boolean q;
+    boolean r;
+    int flags;
+    boolean encendido;
+    int fahrenheit;
+    int celsius;
+    int malCelsius;
+    int horasTotales;
+    int dias;
+    int horasSobrantes;
 
-        /*
-        PRIMERA PARTE - * y / van antes que + y -.
-          2 + 3 * 4  se lee  2 + (3 * 4)  = 14
-        */
-        System.out.println("\\nPRIMERA PARTE: Aritmetica\\n");
+    /*
+    PRIMERA PARTE - * y / van antes que + y -.
+      2 + 3 * 4  se lee  2 + (3 * 4)  = 14
+    */
+    System.out.println("\\nPRIMERA PARTE: Aritmetica\\n");
 
-        System.out.println("2 + 3 * 4     = " + (2 + 3 * 4));
-        System.out.println("(2 + 3) * 4   = " + ((2 + 3) * 4));
-        System.out.println("[10] - 6 / 2    = " + (10 - 6 / 2));
-        System.out.println("[10] - 4 - 3    = " + (10 - 4 - 3) + "  (izquierda a derecha)");
-        System.out.println("100 / 5 / 2   = " + (100 / 5 / 2));
-        System.out.println("-3 * 2        = " + (-3 * 2));
-        System.out.println("7 % 4 * 2     = " + (7 % 4 * 2) + "  (% y * empatan)");
-        System.out.println();
+    System.out.println("2 + 3 * 4     = " + (2 + 3 * 4));
+    System.out.println("(2 + 3) * 4   = " + ((2 + 3) * 4));
+    System.out.println("[10] - 6 / 2    = " + (10 - 6 / 2));
+    System.out.println("[10] - 4 - 3    = " + (10 - 4 - 3) + "  (izquierda a derecha)");
+    System.out.println("100 / 5 / 2   = " + (100 / 5 / 2));
+    System.out.println("-3 * 2        = " + (-3 * 2));
+    System.out.println("7 % 4 * 2     = " + (7 % 4 * 2) + "  (% y * empatan)");
+    System.out.println();
 
-        /*
-        SEGUNDA PARTE - Asociatividad.
-          a = b = c = 4  se lee de derecha a izquierda.
-        */
-        System.out.println("\\nSEGUNDA PARTE: Asociatividad\\n");
+    /*
+    SEGUNDA PARTE - Asociatividad.
+      a = b = c = 4  se lee de derecha a izquierda.
+    */
+    System.out.println("\\nSEGUNDA PARTE: Asociatividad\\n");
 
-        a = b = c = 4;
-        System.out.println("a = b = c = 4 -> a=" + a + " b=" + b + " c=" + c);
-        System.out.println("2 * 3 % 4 = " + (2 * 3 % 4) + "  ((2*3)%4)");
+    a = b = c = 4;
+    System.out.println("a = b = c = 4 -> a=" + a + " b=" + b + " c=" + c);
+    System.out.println("2 * 3 % 4 = " + (2 * 3 % 4) + "  ((2*3)%4)");
 
-        media = (8 + 6 + 10) / 3;
-        System.out.println("Media de 8, 6 y 10 = " + media);
-        System.out.println();
+    media = (8 + 6 + 10) / 3;
+    System.out.println("Media de 8, 6 y 10 = " + media);
+    System.out.println();
 
-        /*
-        TERCERA PARTE - Comparar y combinar.
-          La aritmetica se resuelve antes que la comparacion.
-          && se agrupa antes que ||:
-              p || q && r    equivale a    p || (q && r)
-          Escribe los parentesis para que quien lea no tenga que recordarlo.
-        */
-        System.out.println("\\nTERCERA PARTE: Logica\\n");
+    /*
+    TERCERA PARTE - Comparar y combinar.
+      La aritmetica se resuelve antes que la comparacion.
+      && se agrupa antes que ||:
+          p || q && r    equivale a    p || (q && r)
+      Escribe los parentesis para que quien lea no tenga que recordarlo.
+    */
+    System.out.println("\\nTERCERA PARTE: Logica\\n");
 
-        p = true;
-        q = false;
-        r = false;
-        System.out.println("p || (q && r) = " + (p || (q && r)));
-        System.out.println("(p || q) && r = " + ((p || q) && r));
-        System.out.println("!p || q       = " + (!p || q));
-        System.out.println("5 + 3 > 2 * 3 = " + (5 + 3 > 2 * 3));
-        System.out.println();
+    p = true;
+    q = false;
+    r = false;
+    System.out.println("p || (q && r) = " + (p || (q && r)));
+    System.out.println("(p || q) && r = " + ((p || q) && r));
+    System.out.println("!p || q       = " + (!p || q));
+    System.out.println("5 + 3 > 2 * 3 = " + (5 + 3 > 2 * 3));
+    System.out.println();
 
-        /*
-        CUARTA PARTE - Bits y comparacion.
-          & tiene menos precedencia que ==, pero en Java hay que parentizar
-          porque el tipo boolean no se mezcla con el int.
-        */
-        System.out.println("\\nCUARTA PARTE: & y ==\\n");
+    /*
+    CUARTA PARTE - Bits y comparacion.
+      & tiene menos precedencia que ==, pero en Java hay que parentizar
+      porque el tipo boolean no se mezcla con el int.
+    */
+    System.out.println("\\nCUARTA PARTE: & y ==\\n");
 
-        flags = 4;
-        encendido = (flags & 4) == 4;
-        System.out.println("(flags & 4) == 4 -> " + encendido);
-        System.out.println();
+    flags = 4;
+    encendido = (flags & 4) == 4;
+    System.out.println("(flags & 4) == 4 -> " + encendido);
+    System.out.println();
 
-        /*
-        QUINTA PARTE - El casteo llega cuando lo escribes.
-          (double) (7 / 2)  parte de la division entera 3 y luego la convierte.
-          (double) 7 / 2   convierte el 7 antes de dividir.
-        */
-        System.out.println("\\nQUINTA PARTE: Casteo dentro de la expresion\\n");
+    /*
+    QUINTA PARTE - El casteo llega cuando lo escribes.
+      (double) (7 / 2)  parte de la division entera 3 y luego la convierte.
+      (double) 7 / 2   convierte el 7 antes de dividir.
+    */
+    System.out.println("\\nQUINTA PARTE: Casteo dentro de la expresion\\n");
 
-        System.out.println("7 / 2           = " + (7 / 2));
-        System.out.println("7 / 2.0         = " + (7 / 2.0));
-        System.out.println("7.0 / 2         = " + (7.0 / 2));
-        System.out.println("(double) (7 / 2) = " + ((double) (7 / 2)));
-        System.out.println("(double) 7 / 2   = " + ((double) 7 / 2));
+    System.out.println("7 / 2           = " + (7 / 2));
+    System.out.println("7 / 2.0         = " + (7 / 2.0));
+    System.out.println("7.0 / 2         = " + (7.0 / 2));
+    System.out.println("(double) (7 / 2) = " + ((double) (7 / 2)));
+    System.out.println("(double) 7 / 2   = " + ((double) 7 / 2));
 
-        fahrenheit = 98;
-        celsius = (fahrenheit - 32) * 5 / 9;
-        malCelsius = fahrenheit - 32 * 5 / 9;
-        System.out.println("(98 - 32) * 5 / 9 = " + celsius);
-        System.out.println("[98] - 32 * 5 / 9   = " + malCelsius);
+    fahrenheit = 98;
+    celsius = (fahrenheit - 32) * 5 / 9;
+    malCelsius = fahrenheit - 32 * 5 / 9;
+    System.out.println("(98 - 32) * 5 / 9 = " + celsius);
+    System.out.println("[98] - 32 * 5 / 9   = " + malCelsius);
 
-        horasTotales = 47;
-        dias = horasTotales / 24;
-        horasSobrantes = horasTotales % 24;
-        System.out.println(horasTotales + " horas = " + dias + " dia y " + horasSobrantes + " horas");
-    }
+    horasTotales = 47;
+    dias = horasTotales / 24;
+    horasSobrantes = horasTotales % 24;
+    System.out.println(horasTotales + " horas = " + dias + " dia y " + horasSobrantes + " horas");
+  }
 }`,
         },
         {
@@ -1567,8 +1576,17 @@ public class E09_ScannerTeclado_Resuelto {
     private static final int PERMISO_EJECUTAR = 1 << 2;
 
     public static void main(String[] args) {
-        int numero, otro, izq, der, x, v, w, permisos, bit, valorBits;
+        int numero;
+        int otro;
+        int izq;
+        int der;
+        int x;
+        int v;
+        int w;
+        int permisos;
         String bits;
+        int bit;
+        int valorBits;
 
         /*
         PRIMERA PARTE - Ocho bits, el mas significativo a la izquierda.
@@ -1721,7 +1739,8 @@ public class E09_ScannerTeclado_Resuelto {
         System.out.println("puede leer?     " + ((permisos & PERMISO_LEER) != 0 ? "si" : "no"));
         System.out.println("puede ejecutar? " + ((permisos & PERMISO_EJECUTAR) != 0 ? "si" : "no"));
 
-        permisos |= PERMISO_EJECUTAR, &= ~PERMISO_ESCRIBIR;
+        permisos |= PERMISO_EJECUTAR;
+        permisos &= ~PERMISO_ESCRIBIR;
         System.out.println("tras cambios: leer=" + ((permisos & PERMISO_LEER) != 0 ? "si" : "no")
                 + " escribir=" + ((permisos & PERMISO_ESCRIBIR) != 0 ? "si" : "no")
                 + " ejecutar=" + ((permisos & PERMISO_EJECUTAR) != 0 ? "si" : "no"));
@@ -1755,107 +1774,119 @@ public class E09_ScannerTeclado_Resuelto {
 
 public class U05_BibliotecaMath {
 
-    public static void main(String[] args) {
-        double precio, aDosDecimales, grados, radianes, x1, y1, x2, y2, distancia;
-        Random fijo, variable;
-        int dado1, dado2, dado3, dado;
+  public static void main(String[] args) {
+    double precio;
+    double aDosDecimales;
+    double grados;
+    double radianes;
+    Random fijo;
+    Random variable;
+    int dado1;
+    int dado2;
+    int dado3;
+    int dado;
+    double x1;
+    double y1;
+    double x2;
+    double y2;
+    double distancia;
 
-        /*
-        PRIMERA PARTE - Raiz y potencia.
-          sqrt(x) raiz cuadrada     pow(x, y) x elevado a y
-          cbrt(x) raiz cubica       hypot(a, b) raiz(a*a + b*b)
-          Todas trabajan con double.
-        */
-        System.out.println("\\nPRIMERA PARTE: sqrt y pow\\n");
+    /*
+    PRIMERA PARTE - Raiz y potencia.
+      sqrt(x) raiz cuadrada     pow(x, y) x elevado a y
+      cbrt(x) raiz cubica       hypot(a, b) raiz(a*a + b*b)
+      Todas trabajan con double.
+    */
+    System.out.println("\\nPRIMERA PARTE: sqrt y pow\\n");
 
-        System.out.println("sqrt(144)   = " + Math.sqrt(144));
-        System.out.println("pow(2, 10)  = " + Math.pow(2, 10));
-        System.out.println("pow(9, 0.5) = " + Math.pow(9, 0.5));
-        System.out.println("cbrt(27)    = " + Math.cbrt(27));
-        System.out.println("hypot(3, 4) = " + Math.hypot(3, 4));
-        System.out.println();
+    System.out.println("sqrt(144)   = " + Math.sqrt(144));
+    System.out.println("pow(2, 10)  = " + Math.pow(2, 10));
+    System.out.println("pow(9, 0.5) = " + Math.pow(9, 0.5));
+    System.out.println("cbrt(27)    = " + Math.cbrt(27));
+    System.out.println("hypot(3, 4) = " + Math.hypot(3, 4));
+    System.out.println();
 
-        /*
-        SEGUNDA PARTE - Redondeos.
-          floor  hacia -infinito          
-          ceil   hacia +infinito
-          round  al entero mas cercano    (int)  quita los decimales (hacia 0)
-          Math.round(double) devuelve long.
-          Con .5, round(2.5) da 3 y round(-2.5) da -2: suma 0.5 y aplica floor.
-        */
-        System.out.println("\\nSEGUNDA PARTE: Redondeos\\n");
+    /*
+    SEGUNDA PARTE - Redondeos.
+      floor  hacia -infinito          
+      ceil   hacia +infinito
+      round  al entero mas cercano    (int)  quita los decimales (hacia 0)
+      Math.round(double) devuelve long.
+      Con .5, round(2.5) da 3 y round(-2.5) da -2: suma 0.5 y aplica floor.
+    */
+    System.out.println("\\nSEGUNDA PARTE: Redondeos\\n");
 
-        System.out.println("    x   floor   ceil  round  (int)");
-        System.out.printf("%5.1f %6.0f %6.0f %6d %6d%n",
-                -2.5, Math.floor(-2.5), Math.ceil(-2.5), Math.round(-2.5), (int) -2.5);
-        System.out.printf("%5.1f %6.0f %6.0f %6d %6d%n",
-                2.5, Math.floor(2.5), Math.ceil(2.5), Math.round(2.5), (int) 2.5);
-        System.out.printf("%5.1f %6.0f %6.0f %6d %6d%n",
-                2.4, Math.floor(2.4), Math.ceil(2.4), Math.round(2.4), (int) 2.4);
-        System.out.println("abs(-7.25) = " + Math.abs(-7.25) + " | abs(-7) = " + Math.abs(-7));
+    System.out.println("    x   floor   ceil  round  (int)");
+    System.out.printf("%5.1f %6.0f %6.0f %6d %6d%n",
+        -2.5, Math.floor(-2.5), Math.ceil(-2.5), Math.round(-2.5), (int) -2.5);
+    System.out.printf("%5.1f %6.0f %6.0f %6d %6d%n",
+        2.5, Math.floor(2.5), Math.ceil(2.5), Math.round(2.5), (int) 2.5);
+    System.out.printf("%5.1f %6.0f %6.0f %6d %6d%n",
+        2.4, Math.floor(2.4), Math.ceil(2.4), Math.round(2.4), (int) 2.4);
+    System.out.println("abs(-7.25) = " + Math.abs(-7.25) + " | abs(-7) = " + Math.abs(-7));
 
-        precio = 3.14159;
-        aDosDecimales = Math.round(precio * 100) / 100.0;
-        System.out.printf("%.5f redondeado a 2 decimales = %.2f%n", precio, aDosDecimales);
-        System.out.println();
+    precio = 3.14159;
+    aDosDecimales = Math.round(precio * 100) / 100.0;
+    System.out.printf("%.5f redondeado a 2 decimales = %.2f%n", precio, aDosDecimales);
+    System.out.println();
 
-        /*
-        TERCERA PARTE - Trigonometria en radianes.
-        */
-        System.out.println("\\nTERCERA PARTE: Trigonometria\\n");
+    /*
+    TERCERA PARTE - Trigonometria en radianes.
+    */
+    System.out.println("\\nTERCERA PARTE: Trigonometria\\n");
 
-        grados = 30.0;
-        radianes = Math.toRadians(grados);
-        System.out.printf("sin(%.0f grados) = %.3f%n", grados, Math.sin(radianes));
-        System.out.printf("cos(%.0f grados) = %.3f%n", grados, Math.cos(radianes));
-        System.out.printf("tan(45 grados)  = %.3f%n", Math.tan(Math.toRadians(45)));
-        System.out.printf("atan(1) en grados = %.1f%n", Math.toDegrees(Math.atan(1)));
-        System.out.println();
+    grados = 30.0;
+    radianes = Math.toRadians(grados);
+    System.out.printf("sin(%.0f grados) = %.3f%n", grados, Math.sin(radianes));
+    System.out.printf("cos(%.0f grados) = %.3f%n", grados, Math.cos(radianes));
+    System.out.printf("tan(45 grados)  = %.3f%n", Math.tan(Math.toRadians(45)));
+    System.out.printf("atan(1) en grados = %.1f%n", Math.toDegrees(Math.atan(1)));
+    System.out.println();
 
-        /*
-        CUARTA PARTE - Logaritmos y exponencial.
-          log     neperiano (base e)     log10  base 10     exp  e elevado a x
-          El numero de cifras de un entero positivo es floor(log10(n)) + 1.
-        */
-        System.out.println("\\nCUARTA PARTE: log y exp\\n");
+    /*
+    CUARTA PARTE - Logaritmos y exponencial.
+      log     neperiano (base e)     log10  base 10     exp  e elevado a x
+      El numero de cifras de un entero positivo es floor(log10(n)) + 1.
+    */
+    System.out.println("\\nCUARTA PARTE: log y exp\\n");
 
-        System.out.println("log10(1000) = " + Math.log10(1000));
-        System.out.println("log(e)      = " + Math.log(Math.E));
-        System.out.println("Cifras de 123456 = " + ((int) Math.log10(123456) + 1));
-        System.out.println();
+    System.out.println("log10(1000) = " + Math.log10(1000));
+    System.out.println("log(e)      = " + Math.log(Math.E));
+    System.out.println("Cifras de 123456 = " + ((int) Math.log10(123456) + 1));
+    System.out.println();
 
-        /*
-        QUINTA PARTE - Aleatorios.
-          Semilla fija: la serie no cambia entre ejecuciones.
-          nextInt(6) devuelve 0, 1, 2, 3, 4 o 5. Sumar 1 lo lleva a 1..6.
-        */
-        System.out.println("\\nQUINTA PARTE: Random\\n");
+    /*
+    QUINTA PARTE - Aleatorios.
+      Semilla fija: la serie no cambia entre ejecuciones.
+      nextInt(6) devuelve 0, 1, 2, 3, 4 o 5. Sumar 1 lo lleva a 1..6.
+    */
+    System.out.println("\\nQUINTA PARTE: Random\\n");
 
-        fijo = new Random(12345);
-        dado1 = fijo.nextInt(6) + 1;
-        dado2 = fijo.nextInt(6) + 1;
-        dado3 = fijo.nextInt(6) + 1;
-        System.out.println("Tres dados con semilla 12345: " + dado1 + " " + dado2 + " " + dado3);
+    fijo = new Random(12345);
+    dado1 = fijo.nextInt(6) + 1;
+    dado2 = fijo.nextInt(6) + 1;
+    dado3 = fijo.nextInt(6) + 1;
+    System.out.println("Tres dados con semilla 12345: " + dado1 + " " + dado2 + " " + dado3);
 
-        variable = new Random();
-        dado = variable.nextInt(6) + 1;
-        System.out.println("Dado de esta ejecucion (1..6): " + dado);
-        System.out.println("Math.random() en [0.0, 1.0): " + Math.random());
-        System.out.println();
+    variable = new Random();
+    dado = variable.nextInt(6) + 1;
+    System.out.println("Dado de esta ejecucion (1..6): " + dado);
+    System.out.println("Math.random() en [0.0, 1.0): " + Math.random());
+    System.out.println();
 
-        /*
-        SEXTA PARTE - Distancia entre dos puntos.
-          d = raiz( (x2-x1)^2 + (y2-y1)^2 )
-        */
-        System.out.println("\\nSEXTA PARTE: Distancia\\n");
+    /*
+    SEXTA PARTE - Distancia entre dos puntos.
+      d = raiz( (x2-x1)^2 + (y2-y1)^2 )
+    */
+    System.out.println("\\nSEXTA PARTE: Distancia\\n");
 
-        x1 = 1;
-        y1 = 2;
-        x2 = 4;
-        y2 = 6;
-        distancia = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
-        System.out.printf("Distancia entre (%.0f,%.0f) y (%.0f,%.0f) = %.2f%n", x1, y1, x2, y2, distancia);
-    }
+    x1 = 1;
+    y1 = 2;
+    x2 = 4;
+    y2 = 6;
+    distancia = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+    System.out.printf("Distancia entre (%.0f,%.0f) y (%.0f,%.0f) = %.2f%n", x1, y1, x2, y2, distancia);
+  }
 }`,
         },
         {
@@ -2020,7 +2051,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
       slug: "condicionales",
       orden: 5,
       titulo: "Condicionales",
-      resumen: "ejecutar un bloque solo cuando se cumple una condicion booleana.",
+      resumen: "ejecutar un bloque solo cuando se cumple una condicion booleana.\nCinco ejemplos seguidos sin menu: numeros, booleanos, char y String.",
       lecturaMin: 17,
       bloques: [
         {
@@ -2029,11 +2060,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "p",
-          texto: "ejecutar un bloque solo cuando se cumple una condicion booleana.",
-        },
-        {
-          kind: "p",
-          texto: "if (condicion) { // se ejecuta si condicion es true",
+          texto: "ejecutar un bloque solo cuando se cumple una condicion booleana.\nCinco ejemplos seguidos sin menu: numeros, booleanos, char y String.",
         },
         {
           kind: "p",
@@ -2046,13 +2073,41 @@ public class E10_AprobadoOSuspenso_Resuelto {
 
     public static void main(String[] args) {
         int nota;
+        double altura;
+        boolean hoyLunes;
+        char letra;
+        String nombre;
 
+        System.out.println("\\nDemo 1: nota >= 5");
         nota = 7;
         if (nota >= 5) {
-            System.out.println("Aprobado");
+            System.out.println("Aprobado con " + nota);
         }
-        if (nota < 5) {
-            System.out.println("Suspenso");
+
+        System.out.println("\\nDemo 2: altura minima en atraccion (>= 1.40 m)");
+        altura = 1.38;
+        if (altura >= 1.40) {
+            System.out.println("Puedes subir a la atraccion");
+        } else {
+            System.out.println("Altura " + altura + " m: no alcanza el minimo");
+        }
+
+        System.out.println("\\nDemo 3: boolean hoyLunes");
+        hoyLunes = true;
+        if (hoyLunes) {
+            System.out.println("Hoy toca clase de Java");
+        }
+
+        System.out.println("\\nDemo 4: comparar char");
+        letra = 'A';
+        if (letra == 'A') {
+            System.out.println("Letra A: excelente");
+        }
+
+        System.out.println("\\nDemo 5: comparar String con equals");
+        nombre = "Agustin";
+        if (nombre.equals("Agustin")) {
+            System.out.println("Hola, " + nombre);
         }
     }
 }`,
@@ -2063,11 +2118,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "p",
-          texto: "elegir entre dos caminos segun una condicion.",
-        },
-        {
-          kind: "p",
-          texto: "if (condicion) { // rama A else { // rama B } }",
+          texto: "elegir entre dos caminos segun una condicion.\nCinco ejemplos if/else sin menu.",
         },
         {
           kind: "code",
@@ -2076,12 +2127,49 @@ public class E10_AprobadoOSuspenso_Resuelto {
 
     public static void main(String[] args) {
         int edad;
+        double altura;
+        boolean hoyLunes;
+        char letra;
+        String nombre;
 
+        System.out.println("\\nDemo 1: edad >= 18");
         edad = 17;
         if (edad >= 18) {
             System.out.println("Mayor de edad");
         } else {
             System.out.println("Menor de edad");
+        }
+
+        System.out.println("\\nDemo 2: altura atraccion");
+        altura = 1.45;
+        if (altura >= 1.40) {
+            System.out.println("Acceso permitido");
+        } else {
+            System.out.println("Acceso denegado");
+        }
+
+        System.out.println("\\nDemo 3: hoyLunes");
+        hoyLunes = false;
+        if (hoyLunes) {
+            System.out.println("Es lunes");
+        } else {
+            System.out.println("No es lunes");
+        }
+
+        System.out.println("\\nDemo 4: letra A u otra");
+        letra = 'B';
+        if (letra == 'A') {
+            System.out.println("Nota A");
+        } else {
+            System.out.println("Otra letra: " + letra);
+        }
+
+        System.out.println("\\nDemo 5: nombre Agustin u otro");
+        nombre = "Dani";
+        if (nombre.equals("Agustin")) {
+            System.out.println("Profesor local");
+        } else {
+            System.out.println("Hola, " + nombre);
         }
     }
 }`,
@@ -2092,11 +2180,11 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "p",
-          texto: "comparar una expresion con varios valores constantes (casos)\nsin encadenar muchos if-else. Cada case termina en break;\nsin break, la ejecucion sigue en el case de debajo.",
+          texto: "comparar una expresion con varios valores constantes (casos)\nsin encadenar muchos if-else. Cada case termina en break.",
         },
         {
           kind: "p",
-          texto: "switch (variable) { case valor1: break; default:",
+          texto: "Primero menu int con suma, resta y multiplicacion; luego menu char con las mismas operaciones.",
         },
         {
           kind: "code",
@@ -2104,21 +2192,53 @@ public class E10_AprobadoOSuspenso_Resuelto {
           codigo: `public class U03_Switch {
 
     public static void main(String[] args) {
-        int dia;
+        int opcionEntera;
+        int numeroA;
+        int numeroB;
+        int resultadoEntero;
+        char opcionChar;
 
-        dia = 3;
-        switch (dia) {
-            case 1:
-                System.out.println("Lunes");
-                break;
-            case 2:
-                System.out.println("Martes");
-                break;
-            case 3:
-                System.out.println("Miercoles");
-                break;
-            default:
-                System.out.println("Otro dia");
+        numeroA = 12;
+        numeroB = 4;
+
+        System.out.println("\\nSwitch int: [1] Sumar [2] Restar [3] Multiplicar");
+        opcionEntera = 2;
+        switch (opcionEntera) {
+        case 1:
+            resultadoEntero = numeroA + numeroB;
+            System.out.println(numeroA + " + " + numeroB + " = " + resultadoEntero);
+            break;
+        case 2:
+            resultadoEntero = numeroA - numeroB;
+            System.out.println(numeroA + " - " + numeroB + " = " + resultadoEntero);
+            break;
+        case 3:
+            resultadoEntero = numeroA * numeroB;
+            System.out.println(numeroA + " * " + numeroB + " = " + resultadoEntero);
+            break;
+        default:
+            System.out.println("Opcion int no valida");
+            break;
+        }
+
+        System.out.println("\\nSwitch char: a sumar, b restar, c multiplicar");
+        opcionChar = 'c';
+        switch (opcionChar) {
+        case 'a':
+            resultadoEntero = numeroA + numeroB;
+            System.out.println("Suma: " + resultadoEntero);
+            break;
+        case 'b':
+            resultadoEntero = numeroA - numeroB;
+            System.out.println("Resta: " + resultadoEntero);
+            break;
+        case 'c':
+            resultadoEntero = numeroA * numeroB;
+            System.out.println("Multiplicacion: " + resultadoEntero);
+            break;
+        default:
+            System.out.println("Letra no valida");
+            break;
         }
     }
 }`,
@@ -2129,11 +2249,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "p",
-          texto: "contrastar el switch clasico de \n(con break) y el switch expresion (con -> y valor de retorno),\nincluido el bloque con yield.",
-        },
-        {
-          kind: "p",
-          texto: "Relacionado con la practica Galicia datas (U2T2).",
+          texto: "contrastar dias del mes con break y con flechas que devuelven\nun valor. Sin bloques yield.",
         },
         {
           kind: "code",
@@ -2141,53 +2257,37 @@ public class E10_AprobadoOSuspenso_Resuelto {
           codigo: `public class U04_SwitchExpresion {
 
     public static void main(String[] args) {
-        int mes, diasClasico, diasExpresion;
-        String tipoMes;
+        int mes;
+        int diasClasico;
+        int diasExpresion;
 
         mes = 2;
 
-        /*
-         * Clasico: si olvidas un break, "caes" al case siguiente (bug tipico).
-         */
         diasClasico = 0;
         switch (mes) {
-            case 2:
-                diasClasico = 28;
-                break;
-            case 4:
-            case 6:
-            case 9:
-            case 11:
-                diasClasico = 30;
-                break;
-            default:
-                diasClasico = 31;
+        case 2:
+            diasClasico = 28;
+            break;
+        case 4:
+        case 6:
+        case 9:
+        case 11:
+            diasClasico = 30;
+            break;
+        default:
+            diasClasico = 31;
+            break;
         }
 
-        /*
-         * Expresion: cada rama devuelve un valor; no hay caida entre cases.
-         */
         diasExpresion = switch (mes) {
-            case 1, 3, 5, 7, 8, 10, 12 -> 31, 4, 6, 9, 11 -> 30, 2 -> 28;
-            default -> -1;
+        case 1, 3, 5, 7, 8, 10, 12 -> 31;
+        case 4, 6, 9, 11 -> 30;
+        case 2 -> 28;
+        default -> -1;
         };
 
-        System.out.println("Clasico mes " + mes + ": " + diasClasico);
-        System.out.println("Expresion mes " + mes + ": " + diasExpresion);
-
-        /*
-         * Bloque con yield: si una rama necesita varias lineas, se abre { }
-         * y se devuelve el valor con yield.
-         */
-        tipoMes = switch (mes) {
-            case 2 -> {
-                System.out.println("Febrero es el mes mas corto");
-                yield "corto";
-            }
-            case 4, 6, 9, 11 -> "medio";
-            default -> "largo";
-        };
-        System.out.println("Tipo de mes: " + tipoMes);
+        System.out.println("Clasico mes " + mes + ": " + diasClasico + " dias");
+        System.out.println("Expresion mes " + mes + ": " + diasExpresion + " dias");
     }
 }`,
         },
@@ -2197,165 +2297,109 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "p",
-          texto: "juntar en un solo programa lo visto en condicionales:\nif, else if, switch, ternario y condiciones compuestas.",
-        },
-        {
-          kind: "p",
-          texto: "Aqui se usa el switch clasico de , con break, el de los examenes: sin break, la ejecucion sigue en el case de debajo. La version con flechas esta en .",
+          texto: "practicar if, if-else, switch clasico y switch expresion en un solo programa.\nCada opcion delega en un metodo.",
         },
         {
           kind: "code",
           archivo: "U05_Repaso.java",
-          codigo: `public class U05_Repaso {
+          codigo: `import java.util.Scanner;
+
+public class U05_Repaso {
+
+    public static void demoIfNota() {
+        int nota;
+
+        nota = 6;
+        if (nota >= 5) {
+            System.out.println("Nota " + nota + ": aprobado");
+        } else {
+            System.out.println("Nota " + nota + ": suspenso");
+        }
+    }
+
+    public static void demoIfElseEdad() {
+        int edad;
+
+        edad = 20;
+        if (edad >= 18) {
+            System.out.println("Edad " + edad + ": mayor de edad");
+        } else {
+            System.out.println("Edad " + edad + ": menor de edad");
+        }
+    }
+
+    public static void demoSwitchDia() {
+        int dia;
+
+        dia = 3;
+        switch (dia) {
+        case 1:
+            System.out.println("Lunes");
+            break;
+        case 2:
+            System.out.println("Martes");
+            break;
+        case 3:
+            System.out.println("Miercoles");
+            break;
+        default:
+            System.out.println("Otro dia de la semana");
+            break;
+        }
+    }
+
+    public static void demoSwitchMes() {
+        int mes;
+        int dias;
+
+        mes = 4;
+        dias = switch (mes) {
+        case 2 -> 28;
+        case 4, 6, 9, 11 -> 30;
+        default -> 31;
+        };
+        System.out.println("Mes " + mes + " tiene " + dias + " dias");
+    }
+
+    public static void mostrarMenu() {
+        System.out.println("\\n¡Opciones del menu!\\n"
+                + "[1] - If con nota\\n"
+                + "[2] - If-else con edad\\n"
+                + "[3] - Switch int dia de la semana\\n"
+                + "[4] - Switch expresion dias del mes\\n"
+                + "[0] - Salir");
+    }
 
     public static void main(String[] args) {
-        double peso, altura, imc, suma, media, tarifa;
-        String categoria, usuario, escrito, aviso, acceso;
-        int mes, anio, dias, opcion, x, z, temperatura, edad, asistencia, gramos;
-        boolean bisiesto, activo, promociona, urgente;
+        Scanner teclado;
+        int opcion;
 
-        /*
-        PRIMERA PARTE - Varias franjas con else if.
-          Solo entra una rama. El orden importa: de la mas restrictiva a la menos.
-        */
-        System.out.println("\\nPRIMERA PARTE: IMC");
-
-        peso = 72.5;
-        altura = 1.78;
-        imc = peso / (altura * altura);
-        if (imc < 18.5) {
-            categoria = "bajo peso";
-        } else if (imc < 25) {
-            categoria = "peso normal";
-        } else if (imc < 30) {
-            categoria = "sobrepeso";
-        } else {
-            categoria = "obesidad";
-        }
-        System.out.printf("Peso %.1f kg, altura %.2f m -> IMC %.1f: %s%n",
-                peso, altura, imc, categoria);
-
-        /*
-        SEGUNDA PARTE - switch con casos agrupados y anio bisiesto.
-          Varios case seguidos, sin break, comparten el mismo bloque.
-        */
-        System.out.println("\\nSEGUNDA PARTE: Dias del mes");
-
-        mes = 2;
-        anio = 2024;
-        bisiesto = (anio % 4 == 0 && anio % 100 != 0) || anio % 400 == 0;
-        switch (mes) {
-            case 4:
-            case 6:
-            case 9:
-            case 11:
-                dias = 30;
-                break;
-            case 2:
-                dias = bisiesto ? 29 : 28;
-                break;
-            default:
-                dias = 31;
-                break;
-        }
-        System.out.println("El mes " + mes + " del anio " + anio + " tiene " + dias + " dias");
-
-        /*
-        TERCERA PARTE - Menu. Cada case termina en break.
-        */
-        System.out.println("\\nTERCERA PARTE: Menu");
-
-        opcion = 2;
-        switch (opcion) {
+        teclado = new Scanner(System.in);
+        do {
+            mostrarMenu();
+            System.out.print("Opcion: ");
+            opcion = teclado.nextInt();
+            switch (opcion) {
             case 1:
-                System.out.println("Has elegido: Ver perfil");
+                demoIfNota();
                 break;
             case 2:
-                System.out.println("Has elegido: Editar datos");
+                demoIfElseEdad();
                 break;
             case 3:
-                System.out.println("Has elegido: Cerrar sesion");
+                demoSwitchDia();
+                break;
+            case 4:
+                demoSwitchMes();
+                break;
+            case 0:
+                System.out.println("Hasta luego");
                 break;
             default:
-                System.out.println("Opcion invalida");
+                System.out.println("Opcion no valida");
                 break;
-        }
-
-        /*
-        CUARTA PARTE - Errores que salen en el examen.
-          En un if de int, = no compila: la condicion tiene que ser boolean.
-          Con un boolean, = si compila y ademas cambia la variable.
-          Los double no se comparan con ==. Los String se comparan con equals.
-          Un rango se escribe con las dos comparaciones unidas por &&.
-        */
-        System.out.println("\\nCUARTA PARTE: Cuatro comprobaciones");
-
-        x = 3;
-        if (x == 5) {
-            System.out.println("x vale 5");
-        } else {
-            System.out.println("x vale " + x + ". En el if se compara con ==");
-        }
-
-        activo = true;
-        if (activo = false) {
-            System.out.println("Este texto no sale: la asignacion vale false");
-        }
-        System.out.println("activo = false dentro del if dejo activo en " + activo);
-
-        suma = 0.1 + 0.2;
-        System.out.println("0.1 + 0.2 == 0.3 -> " + (suma == 0.3));
-        System.out.println("con tolerancia     -> " + (Math.abs(suma - 0.3) < 1e-9));
-
-        usuario = "admin";
-        escrito = new String("admin");
-        System.out.println("== entre textos     -> " + (usuario == escrito));
-        System.out.println("equals entre textos -> " + usuario.equals(escrito));
-
-        z = 7;
-        if (z >= 0 && z <= 10) {
-            System.out.println("z (" + z + ") esta entre 0 y 10");
-        }
-
-        /*
-        QUINTA PARTE - Anidado, ternario y condiciones compuestas.
-        */
-        System.out.println("\\nQUINTA PARTE: Anidado, ternario y tarifa");
-
-        temperatura = 28;
-        if (temperatura > 30) {
-            aviso = "Alerta de calor";
-        } else if (temperatura >= 20) {
-            aviso = "Dia agradable";
-        } else {
-            aviso = "Dia fresco";
-        }
-        System.out.println("Temp " + temperatura + " C -> " + aviso);
-
-        edad = 17;
-        acceso = edad >= 18 ? "Acceso permitido" : "Acceso denegado";
-        System.out.println("Edad " + edad + ": " + acceso);
-
-        media = 8.2;
-        asistencia = 65;
-        promociona = (media >= 5 && asistencia >= 80) || media >= 8;
-        System.out.printf("media=%.1f asistencia=%d%% -> %s%n",
-                media, asistencia, promociona ? "PROMOCIONA" : "NO PROMOCIONA");
-
-        gramos = 1200;
-        urgente = true;
-        if (gramos <= 500) {
-            tarifa = 3.50;
-        } else if (gramos <= 2000) {
-            tarifa = 6.00;
-        } else {
-            tarifa = 9.50;
-        }
-        if (urgente) {
-            tarifa = tarifa * 1.40;
-        }
-        System.out.printf("Paquete %d g, urgente: %s -> %.2f euros%n",
-                gramos, urgente ? "si" : "no", tarifa);
+            }
+        } while (opcion != 0);
     }
 }`,
         },
@@ -2509,8 +2553,8 @@ public class E10_AprobadoOSuspenso_Resuelto {
       slug: "bucles",
       orden: 6,
       titulo: "Bucles",
-      resumen: "repetir un bloque mientras se cumpla una condicion, sin fijar\nel numero de iteraciones en la cabecera del bucle.",
-      lecturaMin: 19,
+      resumen: "repetir un bloque mientras se cumpla una condicion.\nTres bloques: contador 0..5, tabla con teclado y while con switch de continuar.",
+      lecturaMin: 16,
       bloques: [
         {
           kind: "h3",
@@ -2518,43 +2562,58 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "p",
-          texto: "repetir un bloque mientras se cumpla una condicion, sin fijar\nel numero de iteraciones en la cabecera del bucle.",
-        },
-        {
-          kind: "p",
-          texto: "Evaluar la condicion antes de cada vuelta.",
-        },
-        {
-          kind: "p",
-          texto: "Modificar dentro del cuerpo las variables que intervienen en la condicion",
-        },
-        {
-          kind: "p",
-          texto: "Inicializar el contador o acumulador antes del while.",
+          texto: "repetir un bloque mientras se cumpla una condicion.\nTres bloques: contador 0..5, tabla con teclado y while con switch de continuar.",
         },
         {
           kind: "code",
           archivo: "U01_While.java",
-          codigo: `public class U01_While {
+          codigo: `import java.util.Scanner;
+
+public class U01_While {
 
     public static void main(String[] args) {
-        int numero, suma, contador;
+        Scanner teclado;
+        int numero;
+        int tabla;
+        int multiplicador;
+        boolean continuar;
+        int opcionMenu;
 
-        System.out.println("\\nwhile: del 1 al 5");
-        numero = 1;
+        System.out.println("\\nBloque 1: numero de 0 a 5");
+        numero = 0;
         while (numero <= 5) {
             System.out.println(numero);
             numero++;
         }
 
-        System.out.println("\\nwhile: suma acumulada 1+2+3+4+5");
-        suma = 0;
-        contador = 1;
-        while (contador <= 5) {
-            suma += contador;
-            contador++;
+        teclado = new Scanner(System.in);
+        System.out.print("\\nBloque 2: tabla del numero que indiques: ");
+        tabla = teclado.nextInt();
+        multiplicador = 1;
+        while (multiplicador <= 10) {
+            System.out.println(tabla + " x " + multiplicador + " = " + (tabla * multiplicador));
+            multiplicador++;
         }
-        System.out.println("Suma = " + suma);
+
+        System.out.println("\\nBloque 3: while con switch para seguir o salir");
+        continuar = true;
+        while (continuar) {
+            System.out.println("¡Opciones del menu!\\n[1] - Seguir\\n[2] - Salir");
+            System.out.print("Opcion: ");
+            opcionMenu = teclado.nextInt();
+            switch (opcionMenu) {
+            case 1:
+                System.out.println("Seguimos una vuelta mas");
+                break;
+            case 2:
+                System.out.println("Salimos del bucle");
+                continuar = false;
+                break;
+            default:
+                System.out.println("Opcion no valida");
+                break;
+            }
+        }
     }
 }`,
         },
@@ -2564,41 +2623,51 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "p",
-          texto: "ejecutar el cuerpo del bucle al menos una vez y repetir mientras\nla condicion sea verdadera.",
-        },
-        {
-          kind: "p",
-          texto: "La condicion se comprueba despues del cuerpo.",
-        },
-        {
-          kind: "p",
-          texto: "Garantiza una ejecucion minima (menus, peticion de datos al usuario).",
-        },
-        {
-          kind: "p",
-          texto: "Sintaxis: do { // cuerpo (siempre se ejecuta al menos una vez) while (condicion); }",
+          texto: "comparar while y do-while con continuar en false\ny un menu do-while tipico de examen.",
         },
         {
           kind: "code",
           archivo: "U02_DoWhile.java",
-          codigo: `public class U02_DoWhile {
+          codigo: `import java.util.Scanner;
+
+public class U02_DoWhile {
 
     public static void main(String[] args) {
-        int numero, opcion, intentos;
+        Scanner teclado;
+        boolean continuar;
+        int opcion;
 
-        System.out.println("\\ndo-while: del 1 al 5");
-        numero = 1;
+        System.out.println("\\nComparacion: while vs do-while con continuar = false al inicio");
+        continuar = false;
+        System.out.println("--- while ---");
+        while (continuar) {
+            System.out.println("El while no entra");
+        }
+        System.out.println("--- do-while ---");
         do {
-            System.out.println(numero);
-            numero++;
-        } while (numero <= 5);
+            System.out.println("El do-while se ejecuta al menos una vez");
+            continuar = true;
+        } while (!continuar);
 
-        System.out.println("\\ndo-while: menu simplificado (sale con 0)");
-        intentos = 0;
+        teclado = new Scanner(System.in);
         do {
-            intentos++;
-            opcion = intentos == 1 ? 1 : 0; // simulacion: primera vuelta 1, luego 0
-            System.out.println("Opcion simulada: " + opcion);
+            System.out.println("\\n¡Opciones del menu!\\n[1] - Saludo\\n[2] - Creditos\\n[0] - Salir");
+            System.out.print("Opcion: ");
+            opcion = teclado.nextInt();
+            switch (opcion) {
+            case 1:
+                System.out.println("Hola desde do-while");
+                break;
+            case 2:
+                System.out.println("Material de Agustin Marquez");
+                break;
+            case 0:
+                System.out.println("Hasta luego");
+                break;
+            default:
+                System.out.println("Opcion no valida");
+                break;
+            }
         } while (opcion != 0);
     }
 }`,
@@ -2609,39 +2678,40 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "p",
-          texto: "entender la sintaxis y el uso del for cuando conoces\nde antemano cuantas veces debe repetirse un bloque.",
-        },
-        {
-          kind: "p",
-          texto: "Inicializacion - suele declarar el contador (ej. int numero = 0).",
-        },
-        {
-          kind: "p",
-          texto: "Condicion - se evalua antes de cada vuelta; si es falsa, el bucle termina.",
-        },
-        {
-          kind: "p",
-          texto: "Actualizacion - se ejecuta al final de cada vuelta (ej. numero++).",
+          texto: "tabla de multiplicar (7 fija o leida) y tablas anidadas del 1 al 5.",
         },
         {
           kind: "code",
           archivo: "U03_For.java",
-          codigo: `public class U03_For {
+          codigo: `import java.util.Scanner;
+
+public class U03_For {
 
     public static void main(String[] args) {
-        System.out.println("\\nfor: del 1 al 5");
-        for (int numero = 1; numero <= 5; numero++) {
-            System.out.println(numero);
+        Scanner teclado;
+        int tabla;
+        int multiplicador;
+        int fila;
+        int columna;
+
+        teclado = new Scanner(System.in);
+        System.out.print("\\nTabla del numero (Enter para usar 7): ");
+        if (teclado.hasNextInt()) {
+            tabla = teclado.nextInt();
+        } else {
+            tabla = 7;
+            teclado.nextLine();
+        }
+        for (multiplicador = 1; multiplicador <= 10; multiplicador++) {
+            System.out.println(tabla + " x " + multiplicador + " = " + (tabla * multiplicador));
         }
 
-        System.out.println("\\nfor: pares del 2 al 10");
-        for (int numero = 2; numero <= 10; numero += 2) {
-            System.out.println(numero);
-        }
-
-        System.out.println("\\nfor: cuenta atras 5 a 1");
-        for (int numero = 5; numero >= 1; numero--) {
-            System.out.println(numero);
+        System.out.println("\\nTablas del 1 al 5 con for anidado");
+        for (fila = 1; fila <= 5; fila++) {
+            for (columna = 1; columna <= 10; columna++) {
+                System.out.print(fila + "x" + columna + "=" + (fila * columna) + "\\t");
+            }
+            System.out.println();
         }
     }
 }`,
@@ -2652,44 +2722,77 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "p",
-          texto: "Elegir while, do-while o for según el problema.",
-        },
-        {
-          kind: "p",
-          texto: "while: la condición puede no cumplirse nunca.",
-        },
-        {
-          kind: "p",
-          texto: "do-while: al menos una ejecución.",
-        },
-        {
-          kind: "p",
-          texto: "for: repeticiones con índice o rango conocido.",
+          texto: "Repaso de bucles con menu do-while.",
         },
         {
           kind: "code",
           archivo: "U04_Repaso.java",
-          codigo: `public class U04_Repaso {
+          codigo: `import java.util.Scanner;
+
+public class U04_Repaso {
+
+    public static void demoWhile() {
+        int numero;
+
+        numero = 0;
+        while (numero <= 5) {
+            System.out.println("while: " + numero);
+            numero++;
+        }
+    }
+
+    public static void demoDoWhileMenu() {
+        int opcion;
+
+        do {
+            System.out.println("\\nMini menu\\n[1] - Hola\\n[0] - Salir");
+            System.out.print("Opcion: ");
+            opcion = 0;
+            System.out.println("Simulamos salir en la primera vuelta");
+        } while (opcion != 0);
+    }
+
+    public static void demoForTabla() {
+        int tabla;
+        int multiplicador;
+
+        tabla = 3;
+        for (multiplicador = 1; multiplicador <= 5; multiplicador++) {
+            System.out.println(tabla + " x " + multiplicador + " = " + (tabla * multiplicador));
+        }
+    }
 
     public static void main(String[] args) {
-        int contador = 1;
-        while (contador <= 3) {
-            System.out.println("while " + contador);
-            contador++;
-        }
+        Scanner teclado;
+        int opcion;
 
-        int intento = 0;
+        teclado = new Scanner(System.in);
         do {
-            intento++;
-            System.out.println("do-while intento " + intento);
-        } while (intento < 2);
-
-        for (int indice = 0; indice < 3; indice++) {
-            if (indice == 1) {
-                continue;
+            System.out.println("\\n¡Opciones del menu!\\n"
+                    + "[1] - While 0..5\\n"
+                    + "[2] - Do-while menu minimo\\n"
+                    + "[3] - For tabla\\n"
+                    + "[0] - Salir");
+            System.out.print("Opcion: ");
+            opcion = teclado.nextInt();
+            switch (opcion) {
+            case 1:
+                demoWhile();
+                break;
+            case 2:
+                demoDoWhileMenu();
+                break;
+            case 3:
+                demoForTabla();
+                break;
+            case 0:
+                System.out.println("Hasta luego");
+                break;
+            default:
+                System.out.println("Opcion no valida");
+                break;
             }
-            System.out.println("for indice " + indice);
-        }
+        } while (opcion != 0);
     }
 }`,
         },
@@ -2699,11 +2802,7 @@ public class E10_AprobadoOSuspenso_Resuelto {
         },
         {
           kind: "p",
-          texto: "comprobar el tipo con hasNextInt/hasNextDouble\nantes de leer, para no romper el programa con una excepcion.",
-        },
-        {
-          kind: "p",
-          texto: "Relacionado con Galicia viaxe (U2T3).",
+          texto: "Validacion de entrada con Scanner: enteros, doubles y bucle hasta dato valido.",
         },
         {
           kind: "code",
@@ -2713,22 +2812,51 @@ public class E10_AprobadoOSuspenso_Resuelto {
 public class U05_ValidarEntradaScanner {
 
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
+        Scanner teclado;
         int edad;
+        double precio;
+        String lineaLimpia;
+        boolean edadValida;
 
-        System.out.print("Edad (entero): ");
+        teclado = new Scanner(System.in);
 
-        if (!teclado.hasNextInt()) {
-            System.out.println("Dato no valido");
-            return;
+        System.out.println("\\nBloque 1: hasNextInt y rango de edad");
+        edadValida = false;
+        while (!edadValida) {
+            System.out.print("Edad (0-120): ");
+            if (teclado.hasNextInt()) {
+                edad = teclado.nextInt();
+                if (edad >= 0 && edad <= 120) {
+                    System.out.println("Edad aceptada: " + edad);
+                    edadValida = true;
+                } else {
+                    System.out.println("Fuera de rango");
+                }
+            } else {
+                System.out.println("No es un entero");
+                lineaLimpia = teclado.nextLine();
+            }
         }
 
-        edad = teclado.nextInt();
-        if (edad < 0 || edad > 120) {
-            System.out.println("Fuera de rango");
+        System.out.println("\\nBloque 2: hasNextDouble para precio");
+        System.out.print("Precio: ");
+        if (teclado.hasNextDouble()) {
+            precio = teclado.nextDouble();
+            System.out.println("Precio leido: " + precio);
         } else {
-            System.out.println("Edad leida: " + edad);
+            System.out.println("Precio no valido");
+            teclado.nextLine();
         }
+
+        System.out.println("\\nBloque 3: nextLine limpia tras error (simulado)");
+        System.out.print("Escribe la palabra SI: ");
+        lineaLimpia = teclado.nextLine();
+        while (!lineaLimpia.equals("SI")) {
+            System.out.println("No coincide, prueba otra vez");
+            System.out.print("Escribe la palabra SI: ");
+            lineaLimpia = teclado.nextLine();
+        }
+        System.out.println("Correcto");
     }
 }`,
         },
@@ -2898,61 +3026,12 @@ public class U05_ValidarEntradaScanner {
       slug: "metodos",
       orden: 7,
       titulo: "Métodos",
-      resumen: "entender que es un metodo, por que sirve y como se declara y se llama.",
-      lecturaMin: 29,
+      resumen: "crear metodos que ejecutan una accion pero no devuelven ningun valor.",
+      lecturaMin: 24,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 Metodos",
-        },
-        {
-          kind: "p",
-          texto: "entender que es un metodo, por que sirve y como se declara y se llama.",
-        },
-        {
-          kind: "p",
-          texto: "modificador: en este curso usamos public static para llamar desde main.",
-        },
-        {
-          kind: "p",
-          texto: "tipo de retorno: void si no devuelve nada, o int, double, String, etc.",
-        },
-        {
-          kind: "p",
-          texto: "nombre: en camelCase y descriptivo (calcularMedia, mostrarMenu).",
-        },
-        {
-          kind: "code",
-          archivo: "U01_Metodos.java",
-          codigo: `import java.util.Scanner;
-
-public class U01_Metodos {
-
-    public static void mostrarBienvenida() {
-        System.out.println("Bienvenido al programa");
-    }
-
-    public static int sumar(int primero, int segundo) {
-        return primero + segundo;
-    }
-
-    public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        int primero, segundo, resultado;
-        mostrarBienvenida();
-        System.out.print("Primer numero: ");
-        primero = teclado.nextInt();
-        System.out.print("Segundo numero: ");
-        segundo = teclado.nextInt();
-        resultado = sumar(primero, segundo);
-        System.out.println("Suma: " + resultado);
-        System.out.println("Suma de 10 y 2: " + sumar(10, 2));
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U02 Metodos Void",
+          texto: "U01 Metodos Void",
         },
         {
           kind: "p",
@@ -2972,10 +3051,10 @@ public class U01_Metodos {
         },
         {
           kind: "code",
-          archivo: "U02_MetodosVoid.java",
+          archivo: "U01_MetodosVoid.java",
           codigo: `import java.util.Scanner;
 
-public class U02_MetodosVoid {
+public class U01_MetodosVoid {
 
     public static void mostrarMensaje() {
         System.out.println("Hola desde un metodo void");
@@ -3003,7 +3082,7 @@ public class U02_MetodosVoid {
         },
         {
           kind: "h3",
-          texto: "U03 Metodos Return",
+          texto: "U02 Metodos Return",
         },
         {
           kind: "p",
@@ -3023,8 +3102,8 @@ public class U02_MetodosVoid {
         },
         {
           kind: "code",
-          archivo: "U03_MetodosReturn.java",
-          codigo: `public class U03_MetodosReturn {
+          archivo: "U02_MetodosReturn.java",
+          codigo: `public class U02_MetodosReturn {
 
     public static int sumar(int primero, int segundo) {
         return primero + segundo;
@@ -3067,7 +3146,7 @@ public class U02_MetodosVoid {
         },
         {
           kind: "h3",
-          texto: "U04 Metodos Parametros",
+          texto: "U03 Metodos Parametros",
         },
         {
           kind: "p",
@@ -3087,8 +3166,8 @@ public class U02_MetodosVoid {
         },
         {
           kind: "code",
-          archivo: "U04_MetodosParametros.java",
-          codigo: `public class U04_MetodosParametros {
+          archivo: "U03_MetodosParametros.java",
+          codigo: `public class U03_MetodosParametros {
 
     public static double calcularMedia(double notaUno, double notaDos, double notaTres) {
         double suma, media;
@@ -3121,7 +3200,7 @@ public class U02_MetodosVoid {
         },
         {
           kind: "h3",
-          texto: "U05 Metodos Estructuras",
+          texto: "U04 Metodos Estructuras",
         },
         {
           kind: "p",
@@ -3141,8 +3220,8 @@ public class U02_MetodosVoid {
         },
         {
           kind: "code",
-          archivo: "U05_MetodosEstructuras.java",
-          codigo: `public class U05_MetodosEstructuras {
+          archivo: "U04_MetodosEstructuras.java",
+          codigo: `public class U04_MetodosEstructuras {
 
     public static String calificarNota(double nota) {
         if (nota >= 5) {
@@ -3200,7 +3279,7 @@ public class U02_MetodosVoid {
         },
         {
           kind: "h3",
-          texto: "U06 Metodos Sobrecarga",
+          texto: "U05 Metodos Sobrecarga",
         },
         {
           kind: "p",
@@ -3220,8 +3299,8 @@ public class U02_MetodosVoid {
         },
         {
           kind: "code",
-          archivo: "U06_MetodosSobrecarga.java",
-          codigo: `public class U06_MetodosSobrecarga {
+          archivo: "U05_MetodosSobrecarga.java",
+          codigo: `public class U05_MetodosSobrecarga {
 
     public static int maximo(int primero, int segundo) {
         return primero >= segundo ? primero : segundo;
@@ -3259,91 +3338,97 @@ public class U02_MetodosVoid {
         },
         {
           kind: "h3",
-          texto: "U07 Metodos Comparacion",
+          texto: "U06 Repaso",
         },
         {
           kind: "p",
-          texto: "decidir que tipo de metodo usar segun el problema y como organizar el codigo.",
-        },
-        {
-          kind: "p",
-          texto: "void sin parametros: accion fija (mostrarMenu, mostrarCreditos).",
-        },
-        {
-          kind: "p",
-          texto: "void con parametros: accion que depende de datos (saludar(nombre)).",
-        },
-        {
-          kind: "p",
-          texto: "con return: calculo o consulta que devuelve un valor para usarlo despues.",
+          texto: "Repaso de metodos: void, return, parametros, condicionales y sobrecarga.",
         },
         {
           kind: "code",
-          archivo: "U07_MetodosComparacion.java",
+          archivo: "U06_Repaso.java",
           codigo: `import java.util.Scanner;
 
-public class U07_MetodosComparacion {
+public class U06_Repaso {
 
-    public static int leerEntero(Scanner teclado, String mensaje) {
-        System.out.print(mensaje);
-        return teclado.nextInt();
+    public static void saludoVoid() {
+        System.out.println("Hola desde void");
     }
 
-    public static boolean esPar(int numero) {
-        return numero % 2 == 0;
+    public static int sumar(int a, int b) {
+        return a + b;
     }
 
-    public static void mostrarResultado(int numero, boolean par) {
-        if (par) {
-            System.out.println(numero + " es par");
+    public static void saludarNombre(String nombre) {
+        System.out.println("Hola, " + nombre);
+    }
+
+    public static String calificar(int nota) {
+        String resultado;
+
+        if (nota >= 5) {
+            resultado = "Aprobado";
         } else {
-            System.out.println(numero + " es impar");
+            resultado = "Suspenso";
         }
+        return resultado;
     }
 
-    public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        int numero;
-        numero = leerEntero(teclado, "Numero: ");
-        mostrarResultado(numero, esPar(numero));
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U08 Repaso",
-        },
-        {
-          kind: "p",
-          texto: "Repaso de métodos — void, return, parámetros y sobrecarga en un solo sitio.",
-        },
-        {
-          kind: "code",
-          archivo: "U08_Repaso.java",
-          codigo: `public class U08_Repaso {
-
-    public static void main(String[] args) {
-        mostrarTitulo();
-        int suma = sumar(4, 6);
-        System.out.println("suma=" + suma);
-        System.out.println("doble int=" + doble(5));
-        System.out.println("doble double=" + doble(2.5));
-    }
-
-    static void mostrarTitulo() {
-        System.out.println("\\nRepaso metodos");
-    }
-
-    static int sumar(int izquierda, int derecha) {
-        return izquierda + derecha;
-    }
-
-    static int doble(int valor) {
+    public static int doble(int valor) {
         return valor * 2;
     }
 
-    static double doble(double valor) {
+    public static double doble(double valor) {
         return valor * 2.0;
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado;
+        int opcion;
+        String nombre;
+        int nota;
+
+        teclado = new Scanner(System.in);
+        do {
+            System.out.println("\\n¡Opciones del menu!\\n"
+                    + "[1] - Void saludo\\n"
+                    + "[2] - Return suma\\n"
+                    + "[3] - Parametro saludar\\n"
+                    + "[4] - If dentro de metodo calificar\\n"
+                    + "[5] - Sobrecarga doble int/double\\n"
+                    + "[0] - Salir");
+            System.out.print("Opcion: ");
+            opcion = teclado.nextInt();
+            switch (opcion) {
+            case 1:
+                saludoVoid();
+                break;
+            case 2:
+                System.out.println("4 + 6 = " + sumar(4, 6));
+                break;
+            case 3:
+                teclado.nextLine();
+                System.out.print("Nombre: ");
+                nombre = teclado.nextLine();
+                saludarNombre(nombre);
+                break;
+            case 4:
+                System.out.print("Nota: ");
+                nota = teclado.nextInt();
+                System.out.println(calificar(nota));
+                break;
+            case 5:
+                System.out.println("doble(5)=" + doble(5));
+                System.out.println("doble(2.5)=" + doble(2.5));
+                break;
+            case 0:
+                System.out.println("Hasta luego");
+                break;
+            default:
+                System.out.println("Opcion no valida");
+                break;
+            }
+        } while (opcion != 0);
     }
 }`,
         },
@@ -3599,420 +3684,80 @@ public class E10_CalculadoraModular_Resuelto {
       slug: "repaso-control-flujo",
       orden: 8,
       titulo: "Repaso de control de flujo",
-      resumen: "consolidar bucles y condicionales combinados antes de examen o practica final de EV1.",
-      lecturaMin: 39,
+      resumen: "Repaso UT2: calculadora con menu y dos operandos double.",
+      lecturaMin: 12,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 Repaso Mixto",
+          texto: "U01 Calculadora",
         },
         {
           kind: "p",
-          texto: "consolidar bucles y condicionales combinados antes de examen o practica final de EV1.",
-        },
-        {
-          kind: "p",
-          texto: "En UT2 has estudiado por separado condicionales (if, if-else, switch en u02condicionales), bucles (for, while, do-while en u03bucles) y metodos (void, return, parametros en u04metodos). Este subtema u05repaso mezcla las tres familias de bucles con las tres familias de condicionales en problemas cortos, como los 30 ejercicios de ejercicios/.",
-        },
-        {
-          kind: "p",
-          texto: "Matriz de combinaciones (9 patrones): for, while y do-while, cada uno con if, if-else y switch. El detalle esta en .",
-        },
-        {
-          kind: "p",
-          texto: "Recorrido teorico recomendado: de a . Practica: del E01 al E30 en ejercicios/pendientes y ejercicios/resueltos. Cierre del subtema: .",
+          texto: "Repaso UT2: calculadora con menu y dos operandos double.",
         },
         {
           kind: "code",
-          archivo: "U01_RepasoMixto.java",
-          codigo: `public class U01_RepasoMixto {
-
-    public static void main(String[] args) {
-        int numero, limite, contadorMultiplosTres, sumaMultiplosCinco;
-
-        limite = 20;
-        contadorMultiplosTres = 0;
-        sumaMultiplosCinco = 0;
-
-        System.out.println("Repaso UT2: for + if (numeros del 1 al " + limite + ")");
-        for (numero = 1; numero <= limite; numero++) {
-            if (numero % 15 == 0) {
-                System.out.println(numero + " multiplo de 3 y de 5");
-                contadorMultiplosTres++;
-                sumaMultiplosCinco += numero;
-            } else if (numero % 3 == 0) {
-                System.out.println(numero + " multiplo de 3");
-                contadorMultiplosTres++;
-            } else if (numero % 5 == 0) {
-                System.out.println(numero + " multiplo de 5");
-                sumaMultiplosCinco += numero;
-            } else {
-                System.out.println(numero + " ninguno");
-            }
-        }
-
-        System.out.println("\\nMultiplos de 3 encontrados: " + contadorMultiplosTres);
-        System.out.println("Suma de los multiplos de 5: " + sumaMultiplosCinco);
-        System.out.println("Sigue el orden U02 a U10 en teoria/ y luego los 30 ejercicios.");
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U02 For Con Condicionales",
-        },
-        {
-          kind: "p",
-          texto: "recorrer un rango conocido y aplicar decisiones en cada vuelta.",
-        },
-        {
-          kind: "p",
-          texto: "Patron tipico: el for controla cuantas veces iteras; el if o el switch decide que hacer con cada valor.",
-        },
-        {
-          kind: "p",
-          texto: "for + if: filtrar (solo multiplos de 3, solo vocales, solo primos). for + if-else: clasificar cada numero (par o impar, mayor o menor que un limite). for + switch: traducir un indice a etiquetas (dias, notas, estaciones).",
-        },
-        {
-          kind: "p",
-          texto: "Ejercicios de referencia: E01, E03, E05, E08, E11, E14, E17, E20, E23, E26 y E29 en ejercicios/pendientes y ejercicios/resueltos.",
-        },
-        {
-          kind: "code",
-          archivo: "U02_ForConCondicionales.java",
-          codigo: `public class U02_ForConCondicionales {
-
-    public static void main(String[] args) {
-        int indice;
-
-        System.out.println("for + if: multiplos de 3 (1..15)");
-        for (indice = 1; indice <= 15; indice++) {
-            if (indice % 3 == 0) {
-                System.out.println(indice);
-            }
-        }
-
-        System.out.println("\\nfor + if-else: par o impar (1..6)");
-        for (indice = 1; indice <= 6; indice++) {
-            if (indice % 2 == 0) {
-                System.out.println(indice + " PAR");
-            } else {
-                System.out.println(indice + " IMPAR");
-            }
-        }
-
-        System.out.println("\\nfor + switch: dias (1..3)");
-        for (indice = 1; indice <= 3; indice++) {
-            switch (indice) {
-                case 1:
-                    System.out.println("Lunes");
-                    break;
-                case 2:
-                    System.out.println("Martes");
-                    break;
-                case 3:
-                    System.out.println("Miercoles");
-                    break;
-                default:
-                    System.out.println("Otro dia");
-            }
-        }
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U03 While Con Condicionales",
-        },
-        {
-          kind: "p",
-          texto: "repetir mientras se cumpla una condicion y decidir en cada paso con if o switch.",
-        },
-        {
-          kind: "p",
-          texto: "El while es util cuando el numero de vueltas no esta fijado en un rango simple (por ejemplo, leer hasta agotar datos o procesar hasta que un contador llegue a un tope).",
-        },
-        {
-          kind: "p",
-          texto: "while + if-else: clasificar valores mientras avanzas un contador. while + if: mostrar solo los que cumplen una propiedad. while + switch: elegir accion segun codigo mientras el bucle sigue activo.",
-        },
-        {
-          kind: "p",
-          texto: "Recuerda: actualiza la variable de control dentro del while (contador++, numero /= 10) para evitar bucles infinitos.",
-        },
-        {
-          kind: "code",
-          archivo: "U03_WhileConCondicionales.java",
-          codigo: `public class U03_WhileConCondicionales {
-
-    public static void main(String[] args) {
-        int contador;
-
-        System.out.println("while + if-else: PAR o IMPAR (1..8)");
-        contador = 1;
-        while (contador <= 8) {
-            if (contador % 2 == 0) {
-                System.out.println(contador + " PAR");
-            } else {
-                System.out.println(contador + " IMPAR");
-            }
-            contador++;
-        }
-
-        System.out.println("\\nwhile + if: solo mayores que 5 (1..8)");
-        contador = 1;
-        while (contador <= 8) {
-            if (contador > 5) {
-                System.out.println(contador);
-            }
-            contador++;
-        }
-
-        System.out.println("\\nwhile + switch: operaciones (1..3)");
-        contador = 1;
-        while (contador <= 3) {
-            switch (contador) {
-                case 1:
-                    System.out.println("Sumar");
-                    break;
-                case 2:
-                    System.out.println("Restar");
-                    break;
-                case 3:
-                    System.out.println("Salir");
-                    break;
-                default:
-                    System.out.println("Desconocido");
-            }
-            contador++;
-        }
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U04 Do While Con Condicionales",
-        },
-        {
-          kind: "p",
-          texto: "ejecutar al menos una vez y decidir dentro del cuerpo con if o switch.",
-        },
-        {
-          kind: "p",
-          texto: "El do-while encaja bien en menus (mostrar opciones y repetir hasta elegir salir), en validacion de entrada (pedir un dato al menos una vez y repetir si no es valido) y en recuentos descendentes (procesar y luego comprobar si quedan vueltas).",
-        },
-        {
-          kind: "p",
-          texto: "Forma general: do { cuerpo con if, switch o lectura while (condicion);} Fijate en el punto y coma final tras el while.",
-        },
-        {
-          kind: "p",
-          texto: "Ejercicios de referencia: E04, E07, E10, E13, E16, E19, E22, E25 y E28 en ejercicios/pendientes y ejercicios/resueltos.",
-        },
-        {
-          kind: "code",
-          archivo: "U04_DoWhileConCondicionales.java",
-          codigo: `public class U04_DoWhileConCondicionales {
-
-    public static void main(String[] args) {
-        int numero;
-
-        System.out.println("do-while + if: cuenta atras 10..1, solo mayores que 5");
-        numero = 10;
-        do {
-            if (numero > 5) {
-                System.out.println(numero);
-            }
-            numero--;
-        } while (numero >= 1);
-
-        System.out.println("\\ndo-while + if-else: par o impar (1..4)");
-        numero = 1;
-        do {
-            if (numero % 2 == 0) {
-                System.out.println(numero + " par");
-            } else {
-                System.out.println(numero + " impar");
-            }
-            numero++;
-        } while (numero <= 4);
-
-        System.out.println("\\ndo-while + switch: simular menu (1..3)");
-        numero = 1;
-        do {
-            switch (numero) {
-                case 1:
-                    System.out.println("Alta");
-                    break;
-                case 2:
-                    System.out.println("Consulta");
-                    break;
-                case 3:
-                    System.out.println("Salir");
-                    break;
-                default:
-                    System.out.println("Opcion invalida");
-            }
-            numero++;
-        } while (numero <= 3);
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U05 Acumuladores y Contadores",
-        },
-        {
-          kind: "p",
-          texto: "no solo imprimir en cada vuelta, sino llevar estadisticas del recorrido.",
-        },
-        {
-          kind: "p",
-          texto: "Contador: variable que aumenta cuando ocurre algo, por ejemplo if (esPar) contadorPares++;",
-        },
-        {
-          kind: "p",
-          texto: "Acumulador: variable que suma valores, por ejemplo acumulado += indice.",
-        },
-        {
-          kind: "p",
-          texto: "Maximo y minimo: comparar en cada vuelta con if y guardar el mejor valor.",
-        },
-        {
-          kind: "code",
-          archivo: "U05_AcumuladoresYContadores.java",
-          codigo: `public class U05_AcumuladoresYContadores {
-
-    public static void main(String[] args) {
-        int indice, limite, contadorPares, acumuladoPares, maximo;
-
-        limite = 20;
-        contadorPares = 0;
-        acumuladoPares = 0;
-        maximo = 0;
-
-        for (indice = 1; indice <= limite; indice++) {
-            if (indice % 2 == 0) {
-                contadorPares++;
-                acumuladoPares += indice;
-                if (indice > maximo) {
-                    maximo = indice;
-                }
-            }
-        }
-
-        System.out.println("Pares encontrados: " + contadorPares);
-        System.out.println("Suma de pares: " + acumuladoPares);
-        System.out.println("Par maximo: " + maximo);
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U06 Break y Continue",
-        },
-        {
-          kind: "p",
-          texto: "controlar el flujo dentro de bucles anidados o con condicionales.",
-        },
-        {
-          kind: "p",
-          texto: "break: sale del bucle mas interno inmediatamente (por ejemplo, un primo deja de buscar en cuanto encuentra un divisor).",
-        },
-        {
-          kind: "p",
-          texto: "continue: salta al siguiente ciclo sin ejecutar el resto del cuerpo.",
-        },
-        {
-          kind: "p",
-          texto: "Ejemplo clasico (primos): el bucle externo recorre candidatos y el bucle interno busca divisores. Si encuentra uno, break evita comprobar mas divisores. Se ve en el main de esta clase.",
-        },
-        {
-          kind: "code",
-          archivo: "U06_BreakYContinue.java",
-          codigo: `public class U06_BreakYContinue {
-
-    public static void main(String[] args) {
-        int candidato, divisor, limite;
-        boolean esPrimo;
-
-        limite = 30;
-
-        System.out.println("Primos hasta " + limite + " (break)");
-        for (candidato = 2; candidato <= limite; candidato++) {
-            esPrimo = true;
-            for (divisor = 2; divisor * divisor <= candidato; divisor++) {
-                if (candidato % divisor == 0) {
-                    esPrimo = false;
-                    break;
-                }
-            }
-            if (esPrimo) {
-                System.out.println(candidato);
-            }
-        }
-
-        System.out.println("\\nMultiplos de 3 sin el 15 (continue)");
-        for (candidato = 1; candidato <= 20; candidato++) {
-            if (candidato % 3 != 0) {
-                continue;
-            }
-            if (candidato == 15) {
-                continue;
-            }
-            System.out.println(candidato);
-        }
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U07 Menus Con Teclado",
-        },
-        {
-          kind: "p",
-          texto: "construir un menu que se repite hasta que el usuario elige salir.",
-        },
-        {
-          kind: "p",
-          texto: "Patron tipico de examen y practica: 1. Declarar Scanner teclado y las variables al inicio del main. 2. do-while con condicion opcion != 0 (o similar). 3. Mostrar opciones, leer opcion y usar switch para cada caso. 4. Caso 0: mensaje de salida y fin del bucle.",
-        },
-        {
-          kind: "p",
-          texto: "Relacionado con y los ejercicios E10, E22, E25, E26 y E28.",
-        },
-        {
-          kind: "code",
-          archivo: "U07_MenusConTeclado.java",
+          archivo: "U01_Calculadora.java",
           codigo: `import java.util.Scanner;
 
-public class U07_MenusConTeclado {
+public class U01_Calculadora {
+
+    public static double leerDouble(Scanner teclado, String mensaje) {
+        double valor;
+
+        System.out.print(mensaje);
+        valor = teclado.nextDouble();
+        return valor;
+    }
 
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
+        Scanner teclado;
         int opcion;
+        double operandoA;
+        double operandoB;
+        double resultado;
 
+        teclado = new Scanner(System.in);
         do {
-            System.out.println("\\n¡Opciones del menú!");
-            System.out.println();
-            System.out.println("[1] - Ver saludo");
-            System.out.println("[2] - Ver fecha ficticia");
-            System.out.println("[0] - Salir");
+            System.out.println("\\n¡Opciones del menu!\\n"
+                    + "[1] - Sumar\\n"
+                    + "[2] - Restar\\n"
+                    + "[3] - Multiplicar\\n"
+                    + "[4] - Dividir\\n"
+                    + "[0] - Salir");
             System.out.print("Opcion: ");
             opcion = teclado.nextInt();
-
+            if (opcion >= 1 && opcion <= 4) {
+                operandoA = leerDouble(teclado, "Primer numero: ");
+                operandoB = leerDouble(teclado, "Segundo numero: ");
+            }
             switch (opcion) {
-                case 1:
-                    System.out.println("Hola desde el menu de repaso");
-                    break;
-                case 2:
-                    System.out.println("Hoy practicas bucles + condicionales");
-                    break;
-                case 0:
-                    System.out.println("Hasta luego");
-                    break;
-                default:
-                    System.out.println("Opcion no valida");
+            case 1:
+                resultado = operandoA + operandoB;
+                System.out.println("Resultado: " + resultado);
+                break;
+            case 2:
+                resultado = operandoA - operandoB;
+                System.out.println("Resultado: " + resultado);
+                break;
+            case 3:
+                resultado = operandoA * operandoB;
+                System.out.println("Resultado: " + resultado);
+                break;
+            case 4:
+                if (operandoB != 0) {
+                    resultado = operandoA / operandoB;
+                    System.out.println("Resultado: " + resultado);
+                } else {
+                    System.out.println("No se puede dividir entre cero");
+                }
+                break;
+            case 0:
+                System.out.println("Hasta luego");
+                break;
+            default:
+                System.out.println("Opcion no valida");
+                break;
             }
         } while (opcion != 0);
     }
@@ -4020,484 +3765,128 @@ public class U07_MenusConTeclado {
         },
         {
           kind: "h3",
-          texto: "U08 Matriz Combinaciones",
+          texto: "U02 Notas Curso",
         },
         {
           kind: "p",
-          texto: "saber que patron practicar segun el enunciado del examen.",
-        },
-        {
-          kind: "p",
-          texto: "Como elegir el bucle en un enunciado nuevo: Rango fijo 1..N o recorrer un array: for. Condicion que puede no ejecutarse nunca: while. Menu o validar entrada al menos una vez: do-while.",
-        },
-        {
-          kind: "p",
-          texto: "Como elegir la condicional: Una sola comprobacion o filtro: if. Dos ramas excluyentes: if-else (o cadena if-else if). Muchos casos sobre el mismo valor: switch.",
-        },
-        {
-          kind: "p",
-          texto: "Bloques teoricos: a . Practica final: practicas/pruebaslibres2023/.",
+          texto: "Repaso UT2: media de notas leidas una a una sin usar arrays.",
         },
         {
           kind: "code",
-          archivo: "U08_MatrizCombinaciones.java",
-          codigo: `public class U08_MatrizCombinaciones {
+          archivo: "U02_NotasCurso.java",
+          codigo: `import java.util.Scanner;
+
+public class U02_NotasCurso {
+
+    public static double calcularMedia(double suma, int cantidad) {
+        double media;
+
+        media = suma / cantidad;
+        return media;
+    }
+
+    public static String calificar(double media) {
+        String mensaje;
+
+        if (media >= 5) {
+            mensaje = "Aprobado";
+        } else {
+            mensaje = "Suspenso";
+        }
+        return mensaje;
+    }
 
     public static void main(String[] args) {
-        System.out.println("Matriz de combinaciones UT2 (numero de ejercicio E{NN})");
-        System.out.println("bucle    | if            | if-else        | switch");
-        System.out.println("for      | 1, 8, 17, 20  | 5, 14, 23, 29  | 3, 11, 26");
-        System.out.println("while    | 9, 24         | 2, 12, 21, 27  | 6, 15, 18, 30");
-        System.out.println("do-while | 4, 13, 28     | 7, 16, 19      | 10, 22, 25");
+        Scanner teclado;
+        int cantidadNotas;
+        int contador;
+        double nota;
+        double suma;
+        double media;
+        String resultado;
+
+        teclado = new Scanner(System.in);
+        System.out.print("Cuantas notas vas a introducir? ");
+        cantidadNotas = teclado.nextInt();
+        suma = 0;
+        contador = 1;
+        while (contador <= cantidadNotas) {
+            System.out.print("Nota " + contador + ": ");
+            nota = teclado.nextDouble();
+            suma = suma + nota;
+            contador++;
+        }
+        media = calcularMedia(suma, cantidadNotas);
+        resultado = calificar(media);
+        System.out.printf("Media %.2f -> %s%n", media, resultado);
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U09 Estrategia Repaso",
+          texto: "U03 Tablas Menu",
         },
         {
           kind: "p",
-          texto: "abordar los 30 ejercicios y los problemas de examen con metodo, no a ciegas.",
-        },
-        {
-          kind: "p",
-          texto: "Paso 1, leer el enunciado y clasificar: identifica el bucle (for, while, do-while), identifica la condicional (if, if-else, switch) y detecta si necesitas contador, acumulador o menu (ver ).",
-        },
-        {
-          kind: "p",
-          texto: "Paso 2, esqueleto minimo antes de detalles: variables al inicio, bucle elegido, condicional dentro y actualizar el contador en while y do-while.",
-        },
-        {
-          kind: "p",
-          texto: "Paso 3, probar con valores pequenos: limite 5 en lugar de 100 y 2 o 3 opciones de menu. Comprueba casos borde (0, negativos, opcion invalida en switch).",
+          texto: "Repaso UT2: tablas de multiplicar con menu (una tabla o bloque 1..5).",
         },
         {
           kind: "code",
-          archivo: "U09_EstrategiaRepaso.java",
-          codigo: `public class U09_EstrategiaRepaso {
+          archivo: "U03_TablasMenu.java",
+          codigo: `import java.util.Scanner;
 
-    public static void main(String[] args) {
-        System.out.println("Estrategia de repaso UT2");
-        System.out.println("[1] - Clasifica el enunciado: bucle + condicional + contador.");
-        System.out.println("[2] - Escribe el esqueleto: variables, bucle, condicional.");
-        System.out.println("[3] - Prueba con valores pequenos y casos borde.");
+public class U03_TablasMenu {
+
+    public static void tablaDe(int numero) {
+        int multiplicador;
+
+        for (multiplicador = 1; multiplicador <= 10; multiplicador++) {
+            System.out.println(numero + " x " + multiplicador + " = " + (numero * multiplicador));
+        }
     }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U10 Repaso",
-        },
-        {
-          kind: "p",
-          texto: "repaso rapido UT2 con menu canonico\n(boolean continuar + do-while + switch).",
-        },
-        {
-          kind: "p",
-          texto: "SOLUCION: un metodo por tema (tarifas, String/case, parking, switch, tres bucles, break/continue, Scanner, printf, digitos, metodos, arrays). Salir pone continuar = false.",
-        },
-        {
-          kind: "code",
-          archivo: "U10_Repaso.java",
-          codigo: `import java.util.Arrays;
-import java.util.Scanner;
 
-public class U10_Repaso {
+    public static void tablasUnoACinco() {
+        int fila;
+        int columna;
+
+        for (fila = 1; fila <= 5; fila++) {
+            System.out.println("\\nTabla del " + fila);
+            for (columna = 1; columna <= 10; columna++) {
+                System.out.println(fila + " x " + columna + " = " + (fila * columna));
+            }
+        }
+    }
 
     public static void main(String[] args) {
-        /* --- Variables al principio del metodo --- */
-        Scanner teclado = new Scanner(System.in);
-        boolean continuar;
+        Scanner teclado;
         int opcion;
-        continuar = true;
+        int numeroTabla;
 
+        teclado = new Scanner(System.in);
         do {
-            System.out.println(""
-                    + "\\n¡Opciones del menu!\\n"
-                    + "[1] - If/else y tarifas cine (T1).\\n"
-                    + "[2] - String: equals, ignoreCase, upper/lower.\\n"
-                    + "[3] - Parking en centimos (T1).\\n"
-                    + "[4] - Switch y bisiesto (T2).\\n"
-                    + "[5] - Tres bucles: while, do-while, for.\\n"
-                    + "[6] - Break y continue.\\n"
-                    + "[7] - Validar Scanner (T3).\\n"
-                    + "[8] - Printf y duracion (T3).\\n"
-                    + "[9] - Digitos con while (T4).\\n"
-                    + "[10] - Metodos: void, return, parametros.\\n"
-                    + "[11] - Arrays heladas (T7).\\n"
-                    + "[0] - Salir.\\n");
+            System.out.println("\\n¡Opciones del menu!\\n"
+                    + "[1] - Tabla de un numero\\n"
+                    + "[2] - Tablas del 1 al 5\\n"
+                    + "[0] - Salir");
             System.out.print("Opcion: ");
-
-            if (!teclado.hasNextInt()) {
-                System.out.println("Escribe un numero de opcion.");
-                teclado.next();
-                opcion = -1;
-            } else {
-                opcion = teclado.nextInt();
-            }
-
+            opcion = teclado.nextInt();
             switch (opcion) {
-                case 1:
-                    repasoIfElseYTarifas();
-                    break;
-                case 2:
-                    repasoStringEqualsYCase();
-                    break;
-                case 3:
-                    repasoParkingCentimos();
-                    break;
-                case 4:
-                    repasoSwitchYBisiesto();
-                    break;
-                case 5:
-                    repasoTresBucles();
-                    break;
-                case 6:
-                    repasoBreakContinue();
-                    break;
-                case 7:
-                    repasoValidarScanner(teclado);
-                    break;
-                case 8:
-                    repasoPrintfYDuracion();
-                    break;
-                case 9:
-                    repasoDigitosWhile();
-                    break;
-                case 10:
-                    repasoMetodosFirma();
-                    break;
-                case 11:
-                    repasoArraysHeladas();
-                    break;
-                case 0:
-                    System.out.println("Listo. Suerte en el examen.");
-                    continuar = false;
-                    break;
-                default:
-                    System.out.println("Opcion no valida.");
-                    break;
-            }
-        } while (continuar);
-    }
-
-    /**
-     * T1: if/else con rangos de edad (sin String todavia).
-     */
-    public static void repasoIfElseYTarifas() {
-        int edad, precio;
-
-        System.out.println("\\n1. If/else tarifas");
-        edad = 20;
-        if (edad < 0 || edad > 120) {
-            precio = -1;
-        } else if (edad < 4) {
-            precio = 0;
-        } else if (edad <= 13) {
-            precio = 5;
-        } else if (edad >= 65) {
-            precio = 4;
-        } else {
-            precio = 8;
-        }
-        System.out.println("Edad " + edad + " sin carne -> " + precio);
-        System.out.println("TRUCO: ordena de lo mas concreto a lo general.");
-        System.out.println("TRUCO: mayores con >= 65 (no solo > 65).");
-    }
-
-    /**
-     * U2A1 / T1: == vs equals / equalsIgnoreCase; toUpperCase / toLowerCase.
-     */
-    public static void repasoStringEqualsYCase() {
-        String literal, leido, minusculas, mayusculas;
-
-        System.out.println("\\n2. String equals y case");
-        literal = "XOVE";
-        leido = new String("XOVE");
-        minusculas = literal.toLowerCase();
-        mayusculas = "xove".toUpperCase();
-
-        System.out.println("literal == leido -> " + (literal == leido));
-        System.out.println("literal.equals(leido) -> " + literal.equals(leido));
-        System.out.println("equalsIgnoreCase(\\"xove\\") -> "
-                + literal.equalsIgnoreCase("xove"));
-        System.out.println("toLowerCase -> " + minusculas);
-        System.out.println("toUpperCase(\\"xove\\") -> " + mayusculas);
-        System.out.println("TRUCO: Scanner crea objeto nuevo -> no uses ==.");
-        System.out.println("TRUCO: carnés -> equalsIgnoreCase, o upper/lower + equals.");
-    }
-
-    /**
-     * T1: parkingFee en centimos.
-     */
-    public static void repasoParkingCentimos() {
-        int minutos, fee, extraHours;
-        boolean residente;
-
-        System.out.println("\\n3. Parking centimos");
-        minutos = 61;
-        residente = false;
-
-        if (minutos < 0 || minutos > 1440) {
-            fee = -1;
-        } else if (minutos <= 15) {
-            fee = 0;
-        } else if (minutos <= 60) {
-            fee = 150;
-        } else {
-            extraHours = (minutos - 60 + 59) / 60;
-            fee = 150 + 100 * extraHours;
-        }
-        if (fee > 1200) {
-            fee = 1200;
-        }
-        if (residente && fee >= 0) {
-            fee = fee / 2;
-        }
-
-        System.out.println("61 min no residente -> " + fee + " (250).");
-        System.out.println("TRUCO: (min - 60 + 59) / 60 redondea horas arriba.");
-        System.out.println("TRUCO: tope 1200 ANTES de la mitad del residente.");
-    }
-
-    /**
-     * T2: switch clasico vs expresion; bisiesto.
-     */
-    public static void repasoSwitchYBisiesto() {
-        int mes, anio, diasClasico, diasExpresion;
-        boolean bisiesto;
-
-        System.out.println("\\n4. Switch y bisiesto");
-        mes = 2;
-        anio = 2024;
-        bisiesto = anio % 4 == 0 && (anio % 100 != 0 || anio % 400 == 0);
-
-        diasClasico = 0;
-        switch (mes) {
-            case 2:
-                if (bisiesto) {
-                    diasClasico = 29;
-                } else {
-                    diasClasico = 28;
-                }
+            case 1:
+                System.out.print("Numero de la tabla: ");
+                numeroTabla = teclado.nextInt();
+                tablaDe(numeroTabla);
                 break;
-            case 4:
-            case 6:
-            case 9:
-            case 11:
-                diasClasico = 30;
+            case 2:
+                tablasUnoACinco();
+                break;
+            case 0:
+                System.out.println("Hasta luego");
                 break;
             default:
-                diasClasico = 31;
-        }
-
-        diasExpresion = switch (mes) {
-            case 1, 3, 5, 7, 8, 10, 12 -> 31, 4, 6, 9, 11 -> 30, 2 -> bisiesto ? 29 : 28;
-            default -> -1;
-        };
-
-        System.out.println("Clasico feb/" + anio + " -> " + diasClasico);
-        System.out.println("Expresion feb/" + anio + " -> " + diasExpresion);
-        System.out.println("TRUCO clasico: sin break caes al case siguiente.");
-        System.out.println("TRUCO expresion: default -> -1 si el mes no vale.");
-    }
-
-    /**
-     * U2A4 / U2A5: while, do-while y for.
-     */
-    public static void repasoTresBucles() {
-        int posicion, vueltas;
-
-        System.out.println("\\n5. Tres bucles");
-
-        System.out.print("while (0..2): ");
-        posicion = 0;
-        while (posicion < 3) {
-            System.out.print(posicion + " ");
-            posicion++;
-        }
-        System.out.println("| TRUCO: 0 veces si la condicion ya es falsa.");
-
-        System.out.print("do-while (menu): ");
-        vueltas = 0;
-        do {
-            System.out.print("vuelta ");
-            vueltas++;
-        } while (vueltas < 1);
-        System.out.println("| TRUCO: siempre 1 vez; ideal para menus.");
-
-        System.out.print("for (indice): ");
-        for (posicion = 0; posicion < 3; posicion++) {
-            System.out.print(posicion + " ");
-        }
-        System.out.println("| TRUCO: init + condicion + paso en una linea.");
-    }
-
-    /**
-     * U2A5: break vs continue.
-     */
-    public static void repasoBreakContinue() {
-        int posicion;
-
-        System.out.println("\\n6. Break y continue");
-        System.out.print("continue (salta el 2): ");
-        for (posicion = 0; posicion < 5; posicion++) {
-            if (posicion == 2) {
-                continue;
-            }
-            System.out.print(posicion + " ");
-        }
-        System.out.println();
-
-        System.out.print("break (para en el 2): ");
-        for (posicion = 0; posicion < 5; posicion++) {
-            if (posicion == 2) {
+                System.out.println("Opcion no valida");
                 break;
             }
-            System.out.print(posicion + " ");
-        }
-        System.out.println();
-        System.out.println("TRUCO: continue = saltar esta vuelta; break = salir del bucle.");
-    }
-
-    /**
-     * T3: hasNext* y nextLine tras numero.
-     */
-    public static void repasoValidarScanner(Scanner teclado) {
-        int numero;
-        String texto;
-
-        System.out.println("\\n7. Validar Scanner");
-        System.out.println("TRUCO: if (!hasNextInt()) { mensaje; return; }");
-        System.out.print("Escribe un entero de prueba: ");
-        if (!teclado.hasNextInt()) {
-            System.out.println("No era un entero (asi evitas la excepcion).");
-            teclado.next();
-            return;
-        }
-        numero = teclado.nextInt();
-        teclado.nextLine();
-        System.out.print("Ahora una linea de texto: ");
-        texto = teclado.nextLine();
-        System.out.println("Leido: " + numero + " | \\"" + texto + "\\"");
-        System.out.println("TRUCO: tras nextInt() haz nextLine() antes del destino.");
-    }
-
-    /**
-     * T3: printf y durationText.
-     */
-    public static void repasoPrintfYDuracion() {
-        int minutos;
-        String texto;
-
-        System.out.println("\\n8. Printf y duracion");
-        minutos = 125;
-        texto = String.format("%d h %02d min", minutos / 60, minutos % 60);
-        System.out.println(minutos + " -> " + texto);
-        System.out.printf("printf demo: %s vale %d%n", "edad", 20);
-        System.out.println("TRUCO: %02d pone cero (05); %d no.");
-        System.out.println("TRUCO: %n = salto de linea portable.");
-    }
-
-    /**
-     * T4: digitos con % 10 y / 10.
-     */
-    public static void repasoDigitosWhile() {
-        long codigo, resto;
-        int suma, posicion, digito;
-
-        System.out.println("\\n9. Digitos con while");
-        codigo = 185L;
-        suma = 0;
-        posicion = 0;
-        resto = codigo;
-        while (resto > 0) {
-            digito = (int) (resto % 10);
-            if (posicion % 2 == 0) {
-                suma = suma + digito * 2;
-            } else {
-                suma = suma + digito;
-            }
-            System.out.println("  pos " + posicion + " digito " + digito);
-            resto = resto / 10;
-            posicion++;
-        }
-        System.out.println("Suma=" + suma + " multiplo de 10? " + (suma % 10 == 0));
-        System.out.println("TRUCO: % 10 ultimo digito; / 10 lo quita.");
-    }
-
-    /**
-     * Metodos: void vs return y parametros.
-     */
-    public static void repasoMetodosFirma() {
-        int resultado;
-
-        System.out.println("\\n10. Metodos");
-        System.out.println("void -> hace algo (imprimir); no devuelve valor.");
-        System.out.println("int/boolean/String -> return valor; lo guardas o usas.");
-        mostrarSaludo("alumna");
-        resultado = duplicar(7);
-        System.out.println("duplicar(7) -> " + resultado);
-        System.out.println("TRUCO: parametros = datos de entrada; return = salida.");
-    }
-
-    /**
-     * Demo void: solo imprime.
-     *
-     * @param nombre texto a saludar
-     */
-    public static void mostrarSaludo(String nombre) {
-        System.out.println("Hola, " + nombre);
-    }
-
-    /**
-     * Demo return: multiplica por 2.
-     *
-     * @param numero valor de entrada
-     * @return el doble de numero
-     */
-    public static int duplicar(int numero) {
-        return numero * 2;
-    }
-
-    /**
-     * T7: arrays, heladas, dia mas frio, calibrar.
-     */
-    public static void repasoArraysHeladas() {
-        int[] temps;
-        int desvio, heladas, diaFrio, minimo, posicion;
-
-        System.out.println("\\n11. Arrays heladas");
-        temps = new int[] {2, -1, 0, -3};
-        desvio = 1;
-        System.out.println("length -> " + temps.length);
-
-        for (posicion = 0; posicion < temps.length; posicion++) {
-            temps[posicion] = temps[posicion] - desvio;
-        }
-        System.out.println("Tras calibrar: " + Arrays.toString(temps));
-
-        heladas = 0;
-        for (posicion = 0; posicion < temps.length; posicion++) {
-            if (temps[posicion] < 0) {
-                heladas++;
-            }
-        }
-
-        minimo = temps[0];
-        diaFrio = 1;
-        for (posicion = 1; posicion < temps.length; posicion++) {
-            if (temps[posicion] < minimo) {
-                minimo = temps[posicion];
-                diaFrio = posicion + 1;
-            }
-        }
-
-        System.out.println("Heladas (<0): " + heladas);
-        System.out.println("Dia mas frio (1-based): " + diaFrio);
-        System.out.println("TRUCO: for (t : temps) t -= x NO modifica el array.");
-        System.out.println("TRUCO: array vacio -> comprueba length antes de [0].");
+        } while (opcion != 0);
     }
 }`,
         },
@@ -5121,8 +4510,8 @@ public class U10_Repaso {
       slug: "strings-y-envolventes",
       orden: 10,
       titulo: "Strings y envolventes",
-      resumen: "entender que un String no cambia de contenido tras crearse. Operaciones\ncomo +, += o concat generan objetos nuevos. Distinguir una referencia\nque cambia de un o",
-      lecturaMin: 24,
+      resumen: "Teoria: inmutabilidad de .",
+      lecturaMin: 19,
       bloques: [
         {
           kind: "h3",
@@ -5130,11 +4519,7 @@ public class U10_Repaso {
         },
         {
           kind: "p",
-          texto: "entender que un String no cambia de contenido tras crearse. Operaciones\ncomo +, += o concat generan objetos nuevos. Distinguir una referencia\nque cambia de un objeto que se modifica, y ver el pool de literales de forma breve.",
-        },
-        {
-          kind: "p",
-          texto: "Siguiente bloque: . Practica del bloque en ejercicios/pendientes y ejercicios/resueltos, del E01 al E10.",
+          texto: "Teoria: inmutabilidad de .",
         },
         {
           kind: "code",
@@ -5142,38 +4527,39 @@ public class U10_Repaso {
           codigo: `public class U01_StringInmutabilidad {
 
     public static void main(String[] args) {
-        String original = "Hola", referenciaMisma = original, concatenado, conMas, nombre1 = "Daniel", nombre2 = "Agustin", literalA = "Ana", literalB = "Ana", conNew = new String("Ana");
+        String original;
+        String referenciaMisma;
+        String concatenado;
+        String conMas;
+        String nombre1;
+        String nombre2;
+        String literalA;
+        String literalB;
+        String conNew;
 
-        // concat y + no modifican original: crean otro String
+        original = "Hola";
+        referenciaMisma = original;
         concatenado = original.concat(" mundo");
         conMas = original + "!";
-        System.out.println("original:     " + original);
-        System.out.println("concatenado:  " + concatenado);
-        System.out.println("con +:        " + conMas);
-        System.out.println("original intacto: " + original.equals("Hola"));
+        System.out.println("original: " + original);
+        System.out.println("concatenado: " + concatenado);
+        System.out.println("con +: " + conMas);
 
-        /*
-         * += reserva un String nuevo en RAM (por ejemplo "Daniel" + " Masso" -> "Daniel Masso")
-         * y el recolector puede liberar el literal antiguo cuando ya no hay referencias.
-         */
+        nombre1 = "Daniel";
+        nombre2 = "Agustin";
         nombre1 += " Masso";
         System.out.println("tras +=: " + nombre1);
-
-        /*
-         * concat tambien crea un String nuevo; si no se guarda el resultado,
-         * el original sigue igual (error tipico en clase).
-         */
         nombre2.concat(" Pina");
-        System.out.println("concat sin asignar (sigue Agustin): " + nombre2);
+        System.out.println("concat sin asignar: " + nombre2);
         nombre2 = nombre2.concat(" Pina");
         System.out.println("concat asignado: " + nombre2);
 
-        // Literales iguales suelen compartir la misma referencia (string pool)
+        literalA = "Ana";
+        literalB = "Ana";
+        conNew = new String("Ana");
         System.out.println("literalA == literalB: " + (literalA == literalB));
-        System.out.println("literalA == conNew:   " + (literalA == conNew));
+        System.out.println("literalA == conNew: " + (literalA == conNew));
         System.out.println("literalA.equals(conNew): " + literalA.equals(conNew));
-
-        // == compara referencia; equals compara contenido
         System.out.println("original == referenciaMisma: " + (original == referenciaMisma));
     }
 }`,
@@ -5184,7 +4570,7 @@ public class U10_Repaso {
         },
         {
           kind: "p",
-          texto: "usar length, charAt, substring, indexOf,\ncontains, trim, replace, split, startsWith,\nendsWith y compareTo / compareToIgnoreCase. El resultado de\ncompareTo es negativo, cero o positivo segun el orden lexicografico.",
+          texto: "usar length, charAt, substring, indexOf,\ncontains, trim, replace, startsWith,\nendsWith y compareTo / compareToIgnoreCase. El resultado de\ncompareTo es negativo, cero o positivo segun el orden lexicografico.",
         },
         {
           kind: "p",
@@ -5203,10 +4589,28 @@ public class U02_MetodosString {
          * Valores    => [D][a][n][i][e][l][ ][M][a][s][s][o]
          * length     => 12
          */
-        String nombreCompleto = "Daniel Masso", nombre, apellido, texto = "Programacion", sucio = "   Programacion en Java   ", lenguajes = "Java Python C++", x = "casa", y = "caso", a = "Java", b = "java", leido;
-        String[] partes;
-        int orden, posicion;
-        Scanner teclado = new Scanner(System.in);
+        String nombreCompleto;
+        String nombre;
+        String apellido;
+        String texto;
+        String sucio;
+        String x;
+        String y;
+        String a;
+        String b;
+        String leido;
+        int orden;
+        int posicion;
+        Scanner teclado;
+
+        nombreCompleto = "Daniel Masso";
+        texto = "Programacion";
+        sucio = "   Programacion en Java   ";
+        x = "casa";
+        y = "caso";
+        a = "Java";
+        b = "java";
+        teclado = new Scanner(System.in);
 
         System.out.println("length: " + nombreCompleto.length());
         System.out.println("charAt(0) nombre: " + nombreCompleto.charAt(0));
@@ -5228,12 +4632,6 @@ public class U02_MetodosString {
         // trim y replace devuelven un String nuevo
         System.out.println("trim: [" + sucio.trim() + "]");
         System.out.println("replace: " + sucio.trim().replace("Java", "Python"));
-
-        // split devuelve un array de Strings
-        partes = lenguajes.split(" ");
-        for (posicion = 0; posicion < partes.length; posicion++) {
-            System.out.println("parte " + posicion + ": " + partes[posicion]);
-        }
 
         System.out.println("startsWith(\\"Prog\\"): " + texto.startsWith("Prog"));
         System.out.println("endsWith(\\"cion\\"): " + texto.endsWith("cion"));
@@ -5272,43 +4670,33 @@ public class U02_MetodosString {
           texto: "U03 String Builder",
         },
         {
-          kind: "p",
-          texto: "ver que StringBuilder es mutable. append modifica el mismo objeto,\ninsert, delete, deleteCharAt, replace, setCharAt y\nreverse tambien. En bucles con muchas concatenaciones evita crear un String\nnuevo en cada vuelta, a diferencia de += con String.",
-        },
-        {
           kind: "code",
           archivo: "U03_StringBuilder.java",
           codigo: `public class U03_StringBuilder {
 
     public static void main(String[] args) {
-        StringBuilder constructor = new StringBuilder(), editable = new StringBuilder("Hola mundo"), enBucle = new StringBuilder();
-        String conMas = "";
+        StringBuilder constructor;
+        StringBuilder editable;
+        StringBuilder enBucle;
+        String conMas;
         int numero;
 
-        /*
-         * StringBuilder no crea un String nuevo en cada modificacion:
-         * usa un buffer mutable y al final se obtiene el texto con toString().
-         */
-        constructor.append("Hola");
-        constructor.append(' ');
-        constructor.append("mundo");
-        constructor.append('!');
-        System.out.println("StringBuilder: " + constructor.toString());
+        constructor = new StringBuilder();
+        editable = new StringBuilder("Hola mundo");
+        enBucle = new StringBuilder();
+        conMas = "";
 
-        // Otros metodos que modifican el mismo objeto
+        constructor.append("Hola").append(' ').append("mundo").append('!');
+        System.out.println("StringBuilder: " + constructor);
+
         editable.insert(4, " bello");
-        System.out.println("insert: " + editable);
         editable.delete(4, 10);
-        System.out.println("delete: " + editable);
         editable.setCharAt(0, 'h');
-        System.out.println("setCharAt: " + editable);
         editable.replace(5, 10, "Java");
-        System.out.println("replace: " + editable);
         editable.deleteCharAt(editable.length() - 1);
-        System.out.println("deleteCharAt: " + editable);
-        System.out.println("reverse: " + editable.reverse());
+        editable.reverse();
+        System.out.println("editable final: " + editable);
 
-        // Contraste: += con String crea objetos intermedios en cada vuelta
         for (numero = 1; numero <= 5; numero++) {
             conMas += numero;
             if (numero < 5) {
@@ -5317,7 +4705,6 @@ public class U02_MetodosString {
         }
         System.out.println("Con += (String): " + conMas);
 
-        // Preferible en bucles: un solo buffer mutable
         enBucle.append("Numeros: ");
         for (numero = 1; numero <= 5; numero++) {
             enBucle.append(numero);
@@ -5335,11 +4722,7 @@ public class U02_MetodosString {
         },
         {
           kind: "p",
-          texto: "usar la libreria estandar de Java para convertir texto a numeros\n(Integer.parseInt, Double.parseDouble), limpiar la entrada (trim,\ncambio de coma por punto), autoboxing y unboxing, constantes MAX_VALUE y\nMIN_VALUE, metodos de Character y comparacion con equals frente a\n==.",
-        },
-        {
-          kind: "p",
-          texto: "Los tipos envolventes ya se nombraron en UT1; aqui se aplican junto a cadenas. Bloque anterior: . Siguiente: . Practica del bloque en ejercicios/pendientes y ejercicios/resueltos, del E31 al E40.",
+          texto: "Teoria: envolventes y conversion desde .",
         },
         {
           kind: "code",
@@ -5349,49 +4732,42 @@ public class U02_MetodosString {
 public class U04_Envolventes {
 
     public static void main(String[] args) {
-        String textoEntero = "42", textoDecimal = "3.14", cadena;
-        int entero, parteEntera, primitivo = 10;
-        double decimal, leido;
-        Integer envolvente, otro, caja;
-        Scanner teclado = new Scanner(System.in);
+        String textoEntero;
+        String textoDecimal;
+        String cadena;
+        int entero;
+        int parteEntera;
+        int primitivo;
+        double decimal;
+        double leido;
+        Integer envolvente;
+        Integer otro;
+        Integer caja;
+        Scanner teclado;
+
+        textoEntero = "42";
+        textoDecimal = "3.14";
+        primitivo = 10;
+        teclado = new Scanner(System.in);
 
         entero = Integer.parseInt(textoEntero);
         decimal = Double.parseDouble(textoDecimal);
         envolvente = entero;
         otro = Integer.valueOf("42");
+        System.out.println("Entero: " + entero + " Decimal: " + decimal);
 
-        System.out.println("Entero: " + entero);
-        System.out.println("Decimal: " + decimal);
-        System.out.println("Autoboxing: " + envolvente);
-        System.out.println("valueOf: " + otro);
-        System.out.println("equals: " + envolvente.equals(otro));
-
-        // Autoboxing (int a Integer) y unboxing (Integer a int)
         caja = primitivo;
         entero = caja + 5;
-        System.out.println("Unboxing en la suma: " + entero);
+        System.out.println("Unboxing: " + entero);
+        System.out.println("MAX/MIN: " + Integer.MAX_VALUE + " / " + Integer.MIN_VALUE);
+        System.out.println("isDigit: " + Character.isDigit('7'));
 
-        // Constantes de cada envolvente
-        System.out.println("Integer.MAX_VALUE: " + Integer.MAX_VALUE);
-        System.out.println("Integer.MIN_VALUE: " + Integer.MIN_VALUE);
-
-        // Metodos de Character
-        System.out.println("isDigit('7'): " + Character.isDigit('7'));
-        System.out.println("isLetter('7'): " + Character.isLetter('7'));
-        System.out.println("toUpperCase('a'): " + Character.toUpperCase('a'));
-
-        // Cache de Integer: entre -128 y 127 == puede dar true; fuera no
-        System.out.println("100 == 100: " + (Integer.valueOf(100) == Integer.valueOf(100)));
-        System.out.println("1000 == 1000: " + (Integer.valueOf(1000) == Integer.valueOf(1000)));
-        System.out.println("1000 equals 1000: " + Integer.valueOf(1000).equals(Integer.valueOf(1000)));
-
-        // Entrada por teclado: limpiar antes de parsear
-        System.out.print("Introduce un numero (usa . o ,) --> ");
-        cadena = teclado.nextLine(), = cadena.replace(',', '.').trim();
+        System.out.print("Numero (. o ,): ");
+        cadena = teclado.nextLine();
+        cadena = cadena.replace(',', '.').trim();
         leido = Double.parseDouble(cadena);
         parteEntera = (int) leido;
-        System.out.println("Double.parseDouble: " + leido);
-        System.out.println("Casteo a int: " + parteEntera);
+        System.out.println("leido=" + leido + " parteEntera=" + parteEntera);
     }
 }`,
         },
@@ -5439,53 +4815,97 @@ public class U04_Envolventes {
         },
         {
           kind: "p",
-          texto: "juntar en un solo programa lo visto en los cinco bloques anteriores. Inmutabilidad\n(U01), metodos de String (U02), StringBuilder (U03), conversion con envolventes\n(U04) y comparacion con equals (U05).",
-        },
-        {
-          kind: "p",
-          texto: "Ejemplo: se parte una lista de notas en texto, se convierten a numeros, se acumula un resumen y se comprueba el resultado con equals.",
-        },
-        {
-          kind: "p",
-          texto: "Bloque anterior: . Los ejercicios del E01 al E50 cubren cada bloque en ejercicios/pendientes y ejercicios/resueltos.",
+          texto: "Repaso strings y envolventes con menu.",
         },
         {
           kind: "code",
           archivo: "U06_Repaso.java",
-          codigo: `public class U06_Repaso {
+          codigo: `import java.util.Scanner;
+
+public class U06_Repaso {
+
+    public static void demoInmutabilidad() {
+        String base;
+        String otra;
+
+        base = "Hola";
+        otra = base.concat(" mundo");
+        System.out.println("base intacta: " + base + " otra: " + otra);
+    }
+
+    public static void demoMetodosString() {
+        String texto;
+
+        texto = "Programacion";
+        System.out.println("length: " + texto.length());
+        System.out.println("substring(0,7): " + texto.substring(0, 7));
+        System.out.println("contains("gram"): " + texto.contains("gram"));
+    }
+
+    public static void demoStringBuilder() {
+        StringBuilder buffer;
+
+        buffer = new StringBuilder();
+        buffer.append("a").append("b").append("c");
+        System.out.println(buffer.toString());
+    }
+
+    public static void demoEnvolventes() {
+        int valor;
+
+        valor = Integer.parseInt("25");
+        System.out.println("parseInt: " + valor);
+    }
+
+    public static void demoEquals() {
+        String a;
+        String b;
+
+        a = "Java";
+        b = new String("Java");
+        System.out.println("equals: " + a.equals(b));
+        System.out.println("==: " + (a == b));
+    }
 
     public static void main(String[] args) {
-        String lineaNotas = "  7, 5, abc, 9, 10  ", textoLimpio;
-        String[] partes;
-        StringBuilder resumen = new StringBuilder();
-        int nota, suma = 0, validas = 0, posicion;
+        Scanner teclado;
+        int opcion;
 
-        // U01 y U02: trim devuelve un String nuevo; split separa por comas
-        textoLimpio = lineaNotas.trim();
-        partes = textoLimpio.split(",");
-
-        // U03: un StringBuilder acumula el resumen sin crear Strings intermedios
-        resumen.append("Notas validas:");
-        for (posicion = 0; posicion < partes.length; posicion++) {
-            try {
-                // U04: parseInt convierte el texto; trim quita espacios de cada parte
-                nota = Integer.parseInt(partes[posicion].trim());
-                suma += nota;
-                validas++;
-                resumen.append(' ').append(nota);
-            } catch (NumberFormatException excepcion) {
-                System.out.println("Se ignora: " + partes[posicion].trim());
+        teclado = new Scanner(System.in);
+        do {
+            System.out.println("\\n¡Opciones del menu!\\n"
+                    + "[1] - Inmutabilidad\\n"
+                    + "[2] - Metodos String\\n"
+                    + "[3] - StringBuilder\\n"
+                    + "[4] - Envolventes parseInt\\n"
+                    + "[5] - equals\\n"
+                    + "[0] - Salir");
+            System.out.print("Opcion: ");
+            opcion = teclado.nextInt();
+            switch (opcion) {
+            case 1:
+                demoInmutabilidad();
+                break;
+            case 2:
+                demoMetodosString();
+                break;
+            case 3:
+                demoStringBuilder();
+                break;
+            case 4:
+                demoEnvolventes();
+                break;
+            case 5:
+                demoEquals();
+                break;
+            case 0:
+                System.out.println("Hasta luego");
+                break;
+            default:
+                System.out.println("Opcion no valida");
+                break;
             }
-        }
-        System.out.println(resumen);
-        System.out.println("Validas: " + validas + ", suma: " + suma);
-
-        // U05: comparar contenido con equals, nunca con ==
-        if ("Notas validas: 7 5 9 10".equals(resumen.toString())) {
-            System.out.println("El resumen coincide");
-        } else {
-            System.out.println("El resumen es distinto");
-        }
+        } while (opcion != 0);
     }
 }`,
         },
@@ -5753,22 +5173,22 @@ public class U02_ArraysBucles {
             opcion = teclado.nextInt();
 
             switch (opcion) {
-                case 1:
-                    System.out.println("¡Dime el tamaño del array!");
-                    tamano = teclado.nextInt();
+            case 1:
+                System.out.println("¡Dime el tamaño del array!");
+                tamano = teclado.nextInt();
 
-                    arrayNumeros = new int[tamano];
-                    break;
-                case 2:
-                    break;
-                case 3:
-                    break;
-                case 4:
-                    System.out.println("¡Gracias por usar el programa! Hasta luego.");
-                    break;
-                default:
-                    System.out.println("¡Error! Introduce una opción valida.");
-                    break;
+                arrayNumeros = new int[tamano];
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            case 4:
+                System.out.println("¡Gracias por usar el programa! Hasta luego.");
+                break;
+            default:
+                System.out.println("¡Error! Introduce una opción valida.");
+                break;
             }
 
         } while (opcion != 4);
@@ -5805,7 +5225,7 @@ public class U02_ArraysBucles {
          * Posiciones    => [0][1][2][3]
          * Valores       => [10][20][30][40]
          */
-        int[] notas = {10, 20, 30, 40};
+        int[] notas = { 10, 20, 30, 40 };
 
         /*
          * length devuelve cuantas posiciones tiene el array (no el ultimo indice).
@@ -5842,7 +5262,7 @@ public class U02_ArraysBucles {
           codigo: `public class U04_CopiarArrays {
 
     public static void main(String[] args) {
-        int[] origen = {10, 20, 30, 40}, malCopia, buenaCopia;
+        int[] origen = { 10, 20, 30, 40 }, malCopia, buenaCopia;
         int indice;
 
         /*
@@ -5890,39 +5310,113 @@ public class U02_ArraysBucles {
         },
         {
           kind: "p",
-          texto: "sumar dos arrays de la misma longitud posicion a posicion\ny guardar el resultado en un tercer array.",
-        },
-        {
-          kind: "p",
-          texto: "Practica en E10_ArraySumarArrays.",
+          texto: "Operaciones con dos arrays: suma posicion a posicion, unir, totales e interna.",
         },
         {
           kind: "code",
           archivo: "U05_SumarArrays.java",
-          codigo: `public class U05_SumarArrays {
+          codigo: `import java.util.Scanner;
 
-    public static void main(String[] args) {
-        int[] arrayA = {1, 2, 3, 4, 5}, arrayB = {10, 20, 30, 40, 50}, suma;
+public class U05_SumarArrays {
+
+    public static void imprimir(int[] datos) {
         int indice;
 
-        /*
-         * Misma longitud. En cada indice i:
-         * suma[i] = arrayA[i] + arrayB[i]
-         *
-         * A    => [1 ][2 ][3 ][4 ][5 ]
-         * B    => [10][20][30][40][50]
-         * suma => [11][22][33][44][55]
-         */
-        suma = new int[arrayA.length];
-        for (indice = 0; indice < arrayA.length; indice++) {
-            suma[indice] = arrayA[indice] + arrayB[indice];
-        }
-
-        System.out.print("Suma A+B: ");
-        for (indice = 0; indice < suma.length; indice++) {
-            System.out.print(suma[indice] + " ");
+        for (indice = 0; indice < datos.length; indice++) {
+            System.out.print(datos[indice] + " ");
         }
         System.out.println();
+    }
+
+    public static int[] sumarPosicion(int[] a, int[] b) {
+        int[] resultado;
+        int indice;
+
+        resultado = new int[a.length];
+        for (indice = 0; indice < a.length; indice++) {
+            resultado[indice] = a[indice] + b[indice];
+        }
+        return resultado;
+    }
+
+    public static int[] unir(int[] a, int[] b) {
+        int[] resultado;
+        int indice;
+        int destino;
+
+        resultado = new int[a.length + b.length];
+        destino = 0;
+        for (indice = 0; indice < a.length; indice++) {
+            resultado[destino] = a[indice];
+            destino++;
+        }
+        for (indice = 0; indice < b.length; indice++) {
+            resultado[destino] = b[indice];
+            destino++;
+        }
+        return resultado;
+    }
+
+    public static int sumaTotal(int[] datos) {
+        int total;
+        int indice;
+
+        total = 0;
+        for (indice = 0; indice < datos.length; indice++) {
+            total += datos[indice];
+        }
+        return total;
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado;
+        int opcion;
+        int[] arrayA;
+        int[] arrayB;
+        int[] resultado;
+        int totalA;
+        int totalB;
+
+        teclado = new Scanner(System.in);
+        arrayA = new int[] { 1, 2, 3, 4, 5 };
+        arrayB = new int[] { 10, 20, 30, 40, 50 };
+
+        do {
+            System.out.println("\\n¡Opciones del menu!\\n"
+                    + "[1] - Suma posicion a posicion\\n"
+                    + "[2] - Unir A y B\\n"
+                    + "[3] - Total A + total B\\n"
+                    + "[4] - Suma interna de un array\\n"
+                    + "[0] - Salir");
+            System.out.print("Opcion: ");
+            opcion = teclado.nextInt();
+            switch (opcion) {
+            case 1:
+                resultado = sumarPosicion(arrayA, arrayB);
+                System.out.print("Suma A+B: ");
+                imprimir(resultado);
+                break;
+            case 2:
+                resultado = unir(arrayA, arrayB);
+                System.out.print("Unido: ");
+                imprimir(resultado);
+                break;
+            case 3:
+                totalA = sumaTotal(arrayA);
+                totalB = sumaTotal(arrayB);
+                System.out.println("totalA=" + totalA + " totalB=" + totalB + " suma=" + (totalA + totalB));
+                break;
+            case 4:
+                System.out.println("Suma arrayA=" + sumaTotal(arrayA));
+                break;
+            case 0:
+                System.out.println("Hasta luego");
+                break;
+            default:
+                System.out.println("Opcion no valida");
+                break;
+            }
+        } while (opcion != 0);
     }
 }`,
         },
@@ -5944,8 +5438,10 @@ public class U02_ArraysBucles {
           codigo: `public class U06_InsertarArrayEnOtro {
 
     public static void main(String[] args) {
-        int[] destino = {0, 0, 0, 0, 0, 0, 0, 0}, origen = {7, 8, 9};
-        int inicio = 2, indice;
+        int[] destino;
+        int inicio;
+        destino = { 0, 0, 0, 0, 0, 0, 0, 0 }, origen = { 7, 8, 9 };
+        inicio = 2, indice;
 
         /*
          * destino (antes) => [0][0][0][0][0][0][0][0]
@@ -5991,7 +5487,7 @@ public class U02_ArraysBucles {
           codigo: `public class U07_IndicesExtremos {
 
     public static void main(String[] args) {
-        int[] notas = {8, 6, 9, 7, 10};
+        int[] notas = { 8, 6, 9, 7, 10 };
         int indiceMin, indiceMax, indice, total;
         double media;
 
@@ -6098,9 +5594,9 @@ public class U02_ArraysBucles {
          * fil2 [ 0 ][ 1 ][ 0 ]
          */
         int[][] tablero = {
-                {0, 1, 0},
-                {1, 0, 1},
-                {0, 1, 0}
+                { 0, 1, 0 },
+                { 1, 0, 1 },
+                { 0, 1, 0 }
         };
 
         /*
@@ -6126,12 +5622,12 @@ public class U02_ArraysBucles {
 
     public static void main(String[] args) {
 
-        int[] notas = {10, 20, 30, 40};
+        int[] notas = { 10, 20, 30, 40 };
 
         int[][] tablero = {
-                {0, 1, 0},
-                {1, 0, 1},
-                {0, 1, 0}
+                { 0, 1, 0 },
+                { 1, 0, 1 },
+                { 0, 1, 0 }
         };
 
         /*
@@ -6223,7 +5719,7 @@ public class U10_ArrayBurbuja {
           codigo: `public class U11_BuscarYContar {
 
     public static void main(String[] args) {
-        int[] datos = {3, 7, 3, 9, 3, 1};
+        int[] datos = { 3, 7, 3, 9, 3, 1 };
         int buscado, primera, cuenta, posicion;
 
         buscado = 3;
@@ -6250,27 +5746,100 @@ public class U10_ArrayBurbuja {
         },
         {
           kind: "p",
-          texto: "Repaso de arrays — recorrido, suma, máximo y copia.",
+          texto: "Repaso arrays 1D/2D y bucles con menu.",
         },
         {
           kind: "code",
           archivo: "U12_Repaso.java",
-          codigo: `public class U12_Repaso {
+          codigo: `import java.util.Scanner;
+
+public class U12_Repaso {
+
+    public static void demoUnoD() {
+        int[] notas;
+        int indice;
+
+        notas = new int[] { 4, 7, 9, 6 };
+        notas[0] = 5;
+        for (indice = 0; indice < notas.length; indice++) {
+            System.out.println("notas[" + indice + "]=" + notas[indice]);
+        }
+    }
+
+    public static void demoDosD() {
+        int[][] tablero;
+        int fila;
+        int columna;
+
+        tablero = new int[2][3];
+        tablero[0][0] = 1;
+        tablero[1][2] = 9;
+        for (fila = 0; fila < tablero.length; fila++) {
+            for (columna = 0; columna < tablero[fila].length; columna++) {
+                System.out.print(tablero[fila][columna] + " ");
+            }
+            System.out.println();
+        }
+    }
+
+    public static void demoWhile() {
+        int numero;
+
+        numero = 0;
+        while (numero <= 3) {
+            System.out.println("while: " + numero);
+            numero++;
+        }
+    }
+
+    public static void demoForSuma() {
+        int[] datos;
+        int indice;
+        int suma;
+
+        datos = new int[] { 2, 4, 6 };
+        suma = 0;
+        for (indice = 0; indice < datos.length; indice++) {
+            suma += datos[indice];
+        }
+        System.out.println("suma=" + suma);
+    }
 
     public static void main(String[] args) {
-        int[] notas = { 4, 7, 9, 6 };
-        int suma = 0, maximo = notas[0];
-        for (int indice = 0; indice < notas.length; indice++) {
-            suma += notas[indice];
-            if (notas[indice] > maximo) {
-                maximo = notas[indice];
+        Scanner teclado;
+        int opcion;
+
+        teclado = new Scanner(System.in);
+        do {
+            System.out.println("\\n¡Opciones del menu!\\n"
+                    + "[1] - Array 1D\\n"
+                    + "[2] - Array 2D\\n"
+                    + "[3] - While 0..3\\n"
+                    + "[4] - For suma 1D\\n"
+                    + "[0] - Salir");
+            System.out.print("Opcion: ");
+            opcion = teclado.nextInt();
+            switch (opcion) {
+            case 1:
+                demoUnoD();
+                break;
+            case 2:
+                demoDosD();
+                break;
+            case 3:
+                demoWhile();
+                break;
+            case 4:
+                demoForSuma();
+                break;
+            case 0:
+                System.out.println("Hasta luego");
+                break;
+            default:
+                System.out.println("Opcion no valida");
+                break;
             }
-        }
-        int[] copia = new int[notas.length];
-        for (int indice = 0; indice < notas.length; indice++) {
-            copia[indice] = notas[indice];
-        }
-        System.out.println("suma=" + suma + " maximo=" + maximo + " copia[0]=" + copia[0]);
+        } while (opcion != 0);
     }
 }`,
         },
@@ -6279,9 +5848,7 @@ public class U10_ArrayBurbuja {
           titulo: "E01 Intro 1",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 1 de arrays.",
-          solucion: `package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
-
-public class E01_Intro1_Resuelto {
+          solucion: `public class E01_Intro1_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 1, 2, 3 };
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
@@ -6293,9 +5860,7 @@ public class E01_Intro1_Resuelto {
           titulo: "E02 Intro 2",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 2 de arrays.",
-          solucion: `package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
-
-public class E02_Intro2_Resuelto {
+          solucion: `public class E02_Intro2_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 2, 3, 4 };
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
@@ -6307,9 +5872,7 @@ public class E02_Intro2_Resuelto {
           titulo: "E03 Intro 3",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 3 de arrays.",
-          solucion: `package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
-
-public class E03_Intro3_Resuelto {
+          solucion: `public class E03_Intro3_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 3, 4, 5 };
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
@@ -6321,9 +5884,7 @@ public class E03_Intro3_Resuelto {
           titulo: "E04 Intro 4",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 4 de arrays.",
-          solucion: `package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
-
-public class E04_Intro4_Resuelto {
+          solucion: `public class E04_Intro4_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 4, 5, 6 };
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
@@ -6335,9 +5896,7 @@ public class E04_Intro4_Resuelto {
           titulo: "E05 Intro 5",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 5 de arrays.",
-          solucion: `package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
-
-public class E05_Intro5_Resuelto {
+          solucion: `public class E05_Intro5_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 5, 6, 7 };
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
@@ -6349,9 +5908,7 @@ public class E05_Intro5_Resuelto {
           titulo: "E06 Intro 6",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 6 de arrays.",
-          solucion: `package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
-
-public class E06_Intro6_Resuelto {
+          solucion: `public class E06_Intro6_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 6, 7, 8 };
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
@@ -6363,9 +5920,7 @@ public class E06_Intro6_Resuelto {
           titulo: "E07 Intro 7",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 7 de arrays.",
-          solucion: `package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
-
-public class E07_Intro7_Resuelto {
+          solucion: `public class E07_Intro7_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 7, 8, 9 };
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
@@ -6377,9 +5932,7 @@ public class E07_Intro7_Resuelto {
           titulo: "E08 Intro 8",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 8 de arrays.",
-          solucion: `package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
-
-public class E08_Intro8_Resuelto {
+          solucion: `public class E08_Intro8_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 8, 9, 10 };
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
@@ -6391,9 +5944,7 @@ public class E08_Intro8_Resuelto {
           titulo: "E09 Intro 9",
           dificultad: "Medio",
           enunciado: "OBJETIVO: Bloque Intro: practica 9 de arrays.",
-          solucion: `package ev2.ut4_colecciones.u01arrays.ejercicios.resueltos;
-
-public class E09_Intro9_Resuelto {
+          solucion: `public class E09_Intro9_Resuelto {
     public static void main(String[] args) {
         int[] datos = { 9, 10, 11 };
         System.out.println("longitud=" + datos.length + " primero=" + datos[0]);
@@ -7228,7 +6779,7 @@ public class U11_LinkedListOperacionesYExtremos {
         },
         {
           kind: "p",
-          texto: "Repaso ArrayList, Map y Set en un solo recorrido.",
+          texto: "Repaso ArrayList, Map, Set, LinkedList y array primitivo.",
         },
         {
           kind: "code",
@@ -7236,24 +6787,101 @@ public class U11_LinkedListOperacionesYExtremos {
           codigo: `import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.LinkedList;
+import java.util.Scanner;
 
 public class U12_Repaso {
 
-    public static void main(String[] args) {
-        List<String> nombres = new ArrayList<>();
-        nombres.add("Ana");
-        nombres.add("Luis");
-        nombres.add("Ana");
+    public static void demoArrayList() {
+        ArrayList<String> lista;
+        int indice;
 
-        Set<String> unicos = new HashSet<>(nombres);
-        Map<String, Integer> longitudes = new HashMap<>();
-        for (String nombre : unicos) {
-            longitudes.put(nombre, nombre.length());
+        lista = new ArrayList<>();
+        lista.add("Ana");
+        lista.add("Luis");
+        System.out.println("get(0)=" + lista.get(0));
+        for (indice = 0; indice < lista.size(); indice++) {
+            System.out.println(lista.get(indice));
         }
-        System.out.println("lista=" + nombres.size() + " unicos=" + unicos + " longitudes=" + longitudes);
+    }
+
+    public static void demoHashMap() {
+        HashMap<String, Integer> mapa;
+
+        mapa = new HashMap<>();
+        mapa.put("Java", 1);
+        mapa.put("SQL", 2);
+        System.out.println("Java -> " + mapa.get("Java"));
+    }
+
+    public static void demoHashSet() {
+        HashSet<String> conjunto;
+
+        conjunto = new HashSet<>();
+        conjunto.add("rojo");
+        conjunto.add("rojo");
+        conjunto.add("azul");
+        System.out.println(conjunto);
+    }
+
+    public static void demoLinkedList() {
+        LinkedList<String> lista;
+
+        lista = new LinkedList<>();
+        lista.addFirst("primero");
+        lista.addLast("ultimo");
+        System.out.println("first=" + lista.getFirst() + " last=" + lista.getLast());
+    }
+
+    public static void demoArrayPrimitivo() {
+        int[] numeros;
+        int indice;
+
+        numeros = new int[] { 10, 20, 30 };
+        for (indice = 0; indice < numeros.length; indice++) {
+            System.out.println(numeros[indice]);
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado;
+        int opcion;
+
+        teclado = new Scanner(System.in);
+        do {
+            System.out.println("\\n¡Opciones del menu!\\n"
+                    + "[1] - ArrayList\\n"
+                    + "[2] - HashMap\\n"
+                    + "[3] - HashSet\\n"
+                    + "[4] - LinkedList\\n"
+                    + "[5] - int[] primitivo\\n"
+                    + "[0] - Salir");
+            System.out.print("Opcion: ");
+            opcion = teclado.nextInt();
+            switch (opcion) {
+            case 1:
+                demoArrayList();
+                break;
+            case 2:
+                demoHashMap();
+                break;
+            case 3:
+                demoHashSet();
+                break;
+            case 4:
+                demoLinkedList();
+                break;
+            case 5:
+                demoArrayPrimitivo();
+                break;
+            case 0:
+                System.out.println("Hasta luego");
+                break;
+            default:
+                System.out.println("Opcion no valida");
+                break;
+            }
+        } while (opcion != 0);
     }
 }`,
         },
@@ -7478,47 +7106,27 @@ public class E100_LinkedListIterator_Resuelto {
       slug: "estructuras-avanzadas",
       orden: 13,
       titulo: "Estructuras de datos avanzadas",
-      resumen: "escribir clases y metodos que funcionen con varios tipos sin duplicar\ncodigo y sin casteos, dejando que el compilador detecte los errores de tipo.",
-      lecturaMin: 13,
+      resumen: "Genericos: clase Caja<T>.",
+      lecturaMin: 18,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 Genericos",
+          texto: "U01 Genericos Caja",
         },
         {
           kind: "p",
-          texto: "escribir clases y metodos que funcionen con varios tipos sin duplicar\ncodigo y sin casteos, dejando que el compilador detecte los errores de tipo.",
-        },
-        {
-          kind: "p",
-          texto: "Un parametro de tipo se escribe entre < > (por convencion T, A, B, E).",
-        },
-        {
-          kind: "p",
-          texto: "Los genericos solo trabajan con objetos: usa Integer en lugar de int.",
-        },
-        {
-          kind: "p",
-          texto: "<T extends Comparable<T>> limita el tipo a los que se pueden comparar.",
+          texto: "Genericos: clase Caja<T>.",
         },
         {
           kind: "code",
-          archivo: "U01_Genericos.java",
-          codigo: `import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
+          archivo: "U01_GenericosCaja.java",
+          codigo: `public class U01_GenericosCaja {
 
-public class U01_Genericos {
-
-    /*
-     * Clase generica: T es un tipo que se decide al crear el objeto.
-     * Caja<String> guarda String; Caja<Integer> guarda Integer.
-     */
     static class Caja<T> {
         private T contenido;
 
-        public void guardar(T contenido) {
-            this.contenido = contenido;
+        public void guardar(T valor) {
+            contenido = valor;
         }
 
         public T obtener() {
@@ -7526,258 +7134,301 @@ public class U01_Genericos {
         }
     }
 
-    /*
-     * Dos parametros de tipo: cada uno puede ser distinto.
-     */
-    static class Par<A, B> {
-        private final A primero;
-        private final B segundo;
-
-        public Par(A primero, B segundo) {
-            this.primero = primero;
-            this.segundo = segundo;
-        }
-
-        public A getPrimero() {
-            return primero;
-        }
-
-        public B getSegundo() {
-            return segundo;
-        }
-    }
-
-    /*
-     * Metodo generico: el <T> va antes del tipo de retorno.
-     * Sirve para cualquier lista sin escribir un metodo por tipo.
-     */
-    static <T> void mostrarLista(List<T> lista) {
-        int posicion;
-
-        for (posicion = 0; posicion < lista.size(); posicion++) {
-            System.out.println("  " + posicion + ": " + lista.get(posicion));
-        }
-    }
-
-    /*
-     * Tipo acotado: T debe implementar Comparable<T> para poder usar compareTo.
-     */
-    static <T extends Comparable<T>> T mayor(T primero, T segundo) {
-        T resultado;
-
-        if (primero.compareTo(segundo) >= 0) {
-            resultado = primero;
-        } else {
-            resultado = segundo;
-        }
-        return resultado;
-    }
-
-    /*
-     * Comodin: acepta List<Integer>, List<Double>... (cualquier subtipo de Number).
-     * Con comodin se puede leer, pero no anadir elementos a la lista.
-     */
-    static double sumar(List<? extends Number> lista) {
-        double suma = 0;
-
-        for (Number numero : lista) {
-            suma += numero.doubleValue();
-        }
-        return suma;
-    }
-
-    private static void demoClaseGenerica(Scanner teclado) {
-        Caja<String> cajaNombre = new Caja<>();
-        Caja<Integer> cajaEdad = new Caja<>();
-        Par<String, Integer> alumno;
-        String nombre;
-        int edad;
-
-        System.out.println("\\nClase generica: Caja<T> y Par<A, B>");
-        System.out.print("Nombre: ");
-        nombre = teclado.nextLine();
-        System.out.print("Edad: ");
-        edad = Integer.parseInt(teclado.nextLine());
-
-        cajaNombre.guardar(nombre);
-        cajaEdad.guardar(edad);
-        alumno = new Par<>(cajaNombre.obtener(), cajaEdad.obtener());
-
-        System.out.println("Caja<String>: " + cajaNombre.obtener());
-        System.out.println("Caja<Integer>: " + cajaEdad.obtener());
-        System.out.println("Par: " + alumno.getPrimero() + " tiene " + alumno.getSegundo() + " anios");
-    }
-
-    private static void demoColeccionTipada() {
-        ArrayList<String> frutas = new ArrayList<>();
-        String primera;
-
-        System.out.println("\\nColeccion tipada: ArrayList<String>");
-        frutas.add("manzana");
-        frutas.add("pera");
-
-        /*
-         * frutas.add(5); no compila: el compilador avisa antes de ejecutar.
-         * Sin genericos (ArrayList sin <>) haria falta un casteo y fallaria en ejecucion.
-         */
-        primera = frutas.get(0);
-        System.out.println("Primera fruta: " + primera);
-    }
-
-    private static void demoMetodosGenericos() {
-        List<Integer> numeros = new ArrayList<>();
-        List<String> nombres = new ArrayList<>();
-        List<Double> decimales = new ArrayList<>();
-
-        System.out.println("\\nMetodos genericos");
-        numeros.add(7);
-        numeros.add(3);
-        nombres.add("Ana");
-        nombres.add("Luis");
-        decimales.add(1.5);
-        decimales.add(2.25);
-
-        System.out.println("Lista de enteros:");
-        mostrarLista(numeros);
-        System.out.println("Lista de nombres:");
-        mostrarLista(nombres);
-
-        System.out.println("Mayor de 7 y 3: " + mayor(7, 3));
-        System.out.println("Mayor de Ana y Luis: " + mayor("Ana", "Luis"));
-
-        System.out.println("Suma de enteros: " + sumar(numeros));
-        System.out.println("Suma de decimales: " + sumar(decimales));
-    }
-
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
+        Caja<String> texto;
+        Caja<Integer> numero;
 
-        demoClaseGenerica(teclado);
-        demoColeccionTipada();
-        demoMetodosGenericos();
+        texto = new Caja<>();
+        numero = new Caja<>();
+        texto.guardar("Hola");
+        numero.guardar(42);
+        System.out.println(texto.obtener());
+        System.out.println(numero.obtener());
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U02 Pattern Matcher",
+          texto: "U02 Genericos Metodos",
         },
         {
           kind: "p",
-          texto: "validar, buscar, extraer y reemplazar texto describiendo su forma con\nun patron en lugar de recorrerlo caracter a caracter.",
-        },
-        {
-          kind: "p",
-          texto: "Pattern.compile(regex) crea el patron; patron.matcher(texto) crea el Matcher.",
-        },
-        {
-          kind: "p",
-          texto: "matches() exige que TODO el texto cumpla el patron.",
-        },
-        {
-          kind: "p",
-          texto: "find() busca la siguiente coincidencia dentro del texto.",
+          texto: "Metodos genericos mostrar y mayor.",
         },
         {
           kind: "code",
-          archivo: "U02_PatternMatcher.java",
-          codigo: `import java.util.Scanner;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+          archivo: "U02_GenericosMetodos.java",
+          codigo: `import java.util.ArrayList;
+import java.util.List;
 
-public class U02_PatternMatcher {
+public class U02_GenericosMetodos {
 
-    private static void demoMatches() {
-        Pattern patronCodigo = Pattern.compile("\\\\d{5}");
-        Matcher comprobador;
-        String[] codigos = {"28013", "2801", "28O13"};
-        int posicion;
+    static <T> void mostrar(List<T> lista) {
+        int indice;
 
-        System.out.println("\\nmatches(): el texto completo cumple el patron");
-        for (posicion = 0; posicion < codigos.length; posicion++) {
-            comprobador = patronCodigo.matcher(codigos[posicion]);
-            System.out.println(codigos[posicion] + " -> " + comprobador.matches());
-        }
-
-        /*
-         * Atajo para una sola comprobacion, sin guardar el Pattern.
-         * Si se valida muchas veces, compilar el Pattern una vez es mas eficiente.
-         */
-        System.out.println("Pattern.matches: " + Pattern.matches("[a-z]+", "java"));
-        System.out.println("String.matches: " + "Java".matches("[a-z]+"));
-    }
-
-    private static void demoFind() {
-        Pattern patronNumero = Pattern.compile("\\\\d+");
-        Matcher buscador;
-        String texto = "Pedido 15: 3 cafes y 12 tostadas";
-        int contador = 0;
-
-        System.out.println("\\nfind(): coincidencias dentro del texto");
-        buscador = patronNumero.matcher(texto);
-        while (buscador.find()) {
-            contador++;
-            System.out.println("Coincidencia " + contador + ": " + buscador.group()
-                    + " (posicion " + buscador.start() + " a " + buscador.end() + ")");
+        for (indice = 0; indice < lista.size(); indice++) {
+            System.out.println(lista.get(indice));
         }
     }
 
-    private static void demoGrupos() {
-        Pattern patronFecha = Pattern.compile("(\\\\d{2})/(\\\\d{2})/(\\\\d{4})");
-        Matcher comprobador;
-        String fecha = "25/12/2026";
-
-        System.out.println("\\nGrupos de captura");
-        comprobador = patronFecha.matcher(fecha);
-        if (comprobador.matches()) {
-            System.out.println("Todo: " + comprobador.group(0));
-            System.out.println("Dia: " + comprobador.group(1));
-            System.out.println("Mes: " + comprobador.group(2));
-            System.out.println("Anio: " + comprobador.group(3));
+    static <T extends Comparable<T>> T mayor(T a, T b) {
+        if (a.compareTo(b) >= 0) {
+            return a;
         }
-    }
-
-    private static void demoFlagsReemplazoYSplit() {
-        Pattern patronJava = Pattern.compile("java", Pattern.CASE_INSENSITIVE);
-        Matcher buscador;
-        String frase = "Java, JAVA y java", sinEspacios = "uno   dos    tres";
-        String[] partes;
-        int posicion;
-
-        System.out.println("\\nFlags, replaceAll y split");
-        buscador = patronJava.matcher(frase);
-        System.out.println("Sin distinguir mayusculas: " + buscador.replaceAll("LENGUAJE"));
-        System.out.println("Espacios normalizados: " + sinEspacios.replaceAll("\\\\s+", " "));
-
-        partes = "pan, leche;huevos".split("\\\\s*[,;]\\\\s*");
-        for (posicion = 0; posicion < partes.length; posicion++) {
-            System.out.println("Parte " + posicion + ": " + partes[posicion]);
-        }
-    }
-
-    private static void demoValidacionTeclado(Scanner teclado) {
-        Pattern patronEmail = Pattern.compile("[\\\\w.]+@\\\\w+(\\\\.\\\\w+)+");
-        String email;
-
-        System.out.println("\\nValidacion por teclado");
-        System.out.print("Escribe un email: ");
-        email = teclado.nextLine();
-
-        if (patronEmail.matcher(email).matches()) {
-            System.out.println("Formato de email valido");
-        } else {
-            System.out.println("Formato de email no valido");
-        }
+        return b;
     }
 
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
+        List<Integer> enteros;
+        List<String> nombres;
 
-        demoMatches();
-        demoFind();
-        demoGrupos();
-        demoFlagsReemplazoYSplit();
-        demoValidacionTeclado(teclado);
+        enteros = new ArrayList<>();
+        enteros.add(3);
+        enteros.add(9);
+        nombres = new ArrayList<>();
+        nombres.add("Ana");
+        nombres.add("Luis");
+        mostrar(enteros);
+        mostrar(nombres);
+        System.out.println("mayor int: " + mayor(3, 9));
+        System.out.println("mayor String: " + mayor("Ana", "Luis"));
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U03 Genericos Comodines",
+        },
+        {
+          kind: "p",
+          texto: "Comodin ? extends Number para sumar listas numericas.",
+        },
+        {
+          kind: "code",
+          archivo: "U03_GenericosComodines.java",
+          codigo: `import java.util.ArrayList;
+import java.util.List;
+
+public class U03_GenericosComodines {
+
+    static double sumar(List<? extends Number> lista) {
+        double total;
+        int indice;
+
+        total = 0;
+        for (indice = 0; indice < lista.size(); indice++) {
+            total += lista.get(indice).doubleValue();
+        }
+        return total;
+    }
+
+    public static void main(String[] args) {
+        List<Integer> enteros;
+        List<Double> decimales;
+
+        enteros = new ArrayList<>();
+        enteros.add(2);
+        enteros.add(3);
+        decimales = new ArrayList<>();
+        decimales.add(1.5);
+        decimales.add(2.5);
+        System.out.println("suma enteros: " + sumar(enteros));
+        System.out.println("suma decimales: " + sumar(decimales));
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U04 Pattern Matches",
+        },
+        {
+          kind: "p",
+          texto: "Pattern.compile y matches para codigos.",
+        },
+        {
+          kind: "code",
+          archivo: "U04_PatternMatches.java",
+          codigo: `import java.util.regex.Pattern;
+
+public class U04_PatternMatches {
+
+    public static void main(String[] args) {
+        Pattern patronCodigo;
+        String codigoValido;
+        String codigoCorto;
+
+        patronCodigo = Pattern.compile("\\\\d{5}");
+        codigoValido = "28013";
+        codigoCorto = "2801";
+        System.out.println(codigoValido + " -> " + patronCodigo.matcher(codigoValido).matches());
+        System.out.println(codigoCorto + " -> " + patronCodigo.matcher(codigoCorto).matches());
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U05 Pattern Find Grupos",
+        },
+        {
+          kind: "p",
+          texto: "find y grupos de captura.",
+        },
+        {
+          kind: "code",
+          archivo: "U05_PatternFindGrupos.java",
+          codigo: `import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+public class U05_PatternFindGrupos {
+
+    public static void main(String[] args) {
+        Pattern patronNumero;
+        Matcher buscador;
+        String texto;
+        Pattern patronFecha;
+        Matcher fechaMatcher;
+        String fecha;
+
+        patronNumero = Pattern.compile("\\\\d+");
+        texto = "Pedido 15: 3 cafes";
+        buscador = patronNumero.matcher(texto);
+        while (buscador.find()) {
+            System.out.println(buscador.group());
+        }
+
+        patronFecha = Pattern.compile("(\\\\d{2})/(\\\\d{2})/(\\\\d{4})");
+        fecha = "25/12/2026";
+        fechaMatcher = patronFecha.matcher(fecha);
+        if (fechaMatcher.matches()) {
+            System.out.println("Dia=" + fechaMatcher.group(1) + " Mes=" + fechaMatcher.group(2));
+        }
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U06 Pattern Reemplazo",
+        },
+        {
+          kind: "p",
+          texto: "replaceAll para normalizar espacios.",
+        },
+        {
+          kind: "code",
+          archivo: "U06_PatternReemplazo.java",
+          codigo: `public class U06_PatternReemplazo {
+
+    public static void main(String[] args) {
+        String sucio;
+        String limpio;
+
+        sucio = "uno   dos    tres";
+        limpio = sucio.replaceAll("\\\\s+", " ");
+        System.out.println("[" + limpio + "]");
+    }
+}`,
+        },
+        {
+          kind: "h3",
+          texto: "U07 Repaso",
+        },
+        {
+          kind: "p",
+          texto: "Repaso genericos y regex con menu.",
+        },
+        {
+          kind: "code",
+          archivo: "U07_Repaso.java",
+          codigo: `import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+import java.util.regex.Pattern;
+
+public class U07_Repaso {
+
+    static class Caja<T> {
+        private T valor;
+
+        void guardar(T v) {
+            valor = v;
+        }
+
+        T obtener() {
+            return valor;
+        }
+    }
+
+    static <T> void mostrar(List<T> lista) {
+        int indice;
+
+        for (indice = 0; indice < lista.size(); indice++) {
+            System.out.println(lista.get(indice));
+        }
+    }
+
+    public static void demoCaja() {
+        Caja<String> caja;
+
+        caja = new Caja<>();
+        caja.guardar("DAM");
+        System.out.println(caja.obtener());
+    }
+
+    public static void demoMetodoGenerico() {
+        List<String> datos;
+
+        datos = new ArrayList<>();
+        datos.add("uno");
+        datos.add("dos");
+        mostrar(datos);
+    }
+
+    public static void demoMatches() {
+        System.out.println(Pattern.matches("\\\\d{3}", "123"));
+    }
+
+    public static void demoFind() {
+        String texto;
+
+        texto = "a1b22c";
+        System.out.println(texto.replaceAll("\\\\d+", "#"));
+    }
+
+    public static void main(String[] args) {
+        Scanner teclado;
+        int opcion;
+
+        teclado = new Scanner(System.in);
+        do {
+            System.out.println("\\n¡Opciones del menu!\\n"
+                    + "[1] - Caja generica\\n"
+                    + "[2] - Metodo generico\\n"
+                    + "[3] - matches\\n"
+                    + "[4] - find/replace\\n"
+                    + "[0] - Salir");
+            System.out.print("Opcion: ");
+            opcion = teclado.nextInt();
+            switch (opcion) {
+            case 1:
+                demoCaja();
+                break;
+            case 2:
+                demoMetodoGenerico();
+                break;
+            case 3:
+                demoMatches();
+                break;
+            case 4:
+                demoFind();
+                break;
+            case 0:
+                System.out.println("Hasta luego");
+                break;
+            default:
+                System.out.println("Opcion no valida");
+                break;
+            }
+        } while (opcion != 0);
     }
 }`,
         },
@@ -7802,9 +7453,12 @@ public class E01_CajaGenerica_Resuelto {
     }
 
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        Caja<String> cajaNombre = new Caja<>();
-        Caja<Integer> cajaEdad = new Caja<>();
+        Scanner teclado;
+        Caja<String> cajaNombre;
+        Caja<Integer> cajaEdad;
+        teclado = new Scanner(System.in);
+        cajaNombre = new Caja<>();
+        cajaEdad = new Caja<>();
         String nombre;
         int edad;
 
@@ -7831,8 +7485,10 @@ import java.util.Scanner;
 
 public class E02_ListaStringsTeclado_Resuelto {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        ArrayList<String> palabras = new ArrayList<>();
+        Scanner teclado;
+        ArrayList<String> palabras;
+        teclado = new Scanner(System.in);
+        palabras = new ArrayList<>();
         String palabra;
         int contador;
 
@@ -7910,9 +7566,12 @@ public class E04_MetodoGenericoMostrar_Resuelto {
     }
 
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        List<Integer> numeros = new ArrayList<>();
-        List<String> nombres = new ArrayList<>();
+        Scanner teclado;
+        List<Integer> numeros;
+        List<String> nombres;
+        teclado = new Scanner(System.in);
+        numeros = new ArrayList<>();
+        nombres = new ArrayList<>();
         int contador;
 
         for (contador = 1; contador <= 2; contador++) {
@@ -7980,8 +7639,10 @@ import java.util.Scanner;
 
 public class E06_HashMapGenerico_Resuelto {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        HashMap<String, Integer> stock = new HashMap<>();
+        Scanner teclado;
+        HashMap<String, Integer> stock;
+        teclado = new Scanner(System.in);
+        stock = new HashMap<>();
         String producto;
         int unidades, contador;
 
@@ -8016,9 +7677,12 @@ public class E07_IntercambiarGenerico_Resuelto {
     }
 
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        Integer[] numeros = {10, 20, 30, 40};
-        String[] letras = {"A", "B", "C", "D"};
+        Scanner teclado;
+        Integer[] numeros;
+        String[] letras;
+        teclado = new Scanner(System.in);
+        numeros = {10, 20, 30, 40};
+        letras = {"A", "B", "C", "D"};
         int posicionA, posicionB;
 
         System.out.print("Posicion A (0-3): ");
@@ -8053,9 +7717,12 @@ public class E08_ComodinSumaNumeros_Resuelto {
     }
 
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        List<Integer> enteros = new ArrayList<>();
-        List<Double> decimales = new ArrayList<>();
+        Scanner teclado;
+        List<Integer> enteros;
+        List<Double> decimales;
+        teclado = new Scanner(System.in);
+        enteros = new ArrayList<>();
+        decimales = new ArrayList<>();
         int contador;
 
         for (contador = 1; contador <= 2; contador++) {
@@ -8098,8 +7765,10 @@ public class E09_PilaGenerica_Resuelto {
     }
 
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        Pila<String> pila = new Pila<>();
+        Scanner teclado;
+        Pila<String> pila;
+        teclado = new Scanner(System.in);
+        pila = new Pila<>();
         int contador;
 
         for (contador = 1; contador <= 3; contador++) {
@@ -8136,8 +7805,10 @@ public class E10_ContarAparicionesGenerico_Resuelto {
     }
 
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        List<String> palabras = new ArrayList<>();
+        Scanner teclado;
+        List<String> palabras;
+        teclado = new Scanner(System.in);
+        palabras = new ArrayList<>();
         String buscada;
         int contador;
 
@@ -8194,8 +7865,11 @@ import java.util.Scanner;
 public class U01_RepasoArraysYListas {
 
     private static void demoArray(Scanner teclado) {
-        int[] notas = new int[3];
-        int indice, suma = 0;
+        int[] notas;
+        int indice, suma;
+        notas = new int[3];
+        indice = 0;
+        suma = 0;
         double media;
 
         System.out.println("\\nArray: tamano fijo");
@@ -8244,8 +7918,9 @@ public class U01_RepasoArraysYListas {
     }
 
     private static void demoFiltrarLista() {
-        ArrayList<Integer> numeros = new ArrayList<>();
-        ArrayList<Integer> pares = new ArrayList<>();
+        ArrayList<Integer> numeros, pares;
+        numeros = new ArrayList<>();
+        pares = new ArrayList<>();
         int contador;
 
         System.out.println("\\nFiltrar una lista");
@@ -8318,8 +7993,10 @@ public class U02_RepasoMapasSetsYRegex {
     }
 
     private static void demoMapa() {
-        HashMap<String, Integer> stock = new HashMap<>();
-        String producto = "tornillos";
+        HashMap<String, Integer> stock;
+        String producto;
+        stock = new HashMap<>();
+        producto = "tornillos";
 
         System.out.println("\\nHashMap: producto -> unidades");
         stock.put("tornillos", 40);
@@ -8401,9 +8078,13 @@ public class U02_RepasoMapasSetsYRegex {
 
 public class E01_ArrayEstadisticas_Resuelto {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        int[] numeros = new int[5];
-        int indice, suma = 0, maximo, minimo;
+        Scanner teclado;
+        int[] numeros;
+        int indice, suma;
+        teclado = new Scanner(System.in);
+        numeros = new int[5];
+        indice = 0, maximo, minimo;
+        suma = 0, maximo, minimo;
         double media;
 
         for (indice = 0; indice < numeros.length; indice++) {
@@ -8440,8 +8121,10 @@ public class E01_ArrayEstadisticas_Resuelto {
 
 public class E02_ArrayInvertido_Resuelto {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        int[] numeros = new int[5];
+        Scanner teclado;
+        int[] numeros;
+        teclado = new Scanner(System.in);
+        numeros = new int[5];
         int indice;
 
         for (indice = 0; indice < numeros.length; indice++) {
@@ -8465,9 +8148,15 @@ public class E02_ArrayInvertido_Resuelto {
 
 public class E03_MatrizSumaFilas_Resuelto {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        int[][] matriz = new int[2][3];
-        int fila, columna, sumaFila, sumaTotal = 0;
+        Scanner teclado;
+        int[][] matriz;
+        int fila, columna, sumaFila, sumaTotal;
+        teclado = new Scanner(System.in);
+        matriz = new int[2][3];
+        fila = 0;
+        columna = 0;
+        sumaFila = 0;
+        sumaTotal = 0;
 
         for (fila = 0; fila < matriz.length; fila++) {
             for (columna = 0; columna < matriz[fila].length; columna++) {
@@ -8499,8 +8188,10 @@ import java.util.Scanner;
 
 public class E04_ListaNombresOrdenados_Resuelto {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        ArrayList<String> nombres = new ArrayList<>();
+        Scanner teclado;
+        ArrayList<String> nombres;
+        teclado = new Scanner(System.in);
+        nombres = new ArrayList<>();
         int contador;
 
         for (contador = 1; contador <= 4; contador++) {
@@ -8526,9 +8217,11 @@ import java.util.Scanner;
 
 public class E05_ListaFiltrarPares_Resuelto {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        ArrayList<Integer> numeros = new ArrayList<>();
-        ArrayList<Integer> pares = new ArrayList<>();
+        Scanner teclado;
+        ArrayList<Integer> numeros, pares;
+        teclado = new Scanner(System.in);
+        numeros = new ArrayList<>();
+        pares = new ArrayList<>();
         int contador;
 
         for (contador = 1; contador <= 6; contador++) {
@@ -8559,8 +8252,10 @@ import java.util.TreeMap;
 
 public class E06_MapaFrecuenciaPalabras_Resuelto {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        TreeMap<String, Integer> frecuencias = new TreeMap<>();
+        Scanner teclado;
+        TreeMap<String, Integer> frecuencias;
+        teclado = new Scanner(System.in);
+        frecuencias = new TreeMap<>();
         String frase;
         String[] palabras;
         int posicion;
@@ -8589,8 +8284,10 @@ import java.util.Scanner;
 
 public class E07_MapaAgendaTelefonos_Resuelto {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        HashMap<String, String> agenda = new HashMap<>();
+        Scanner teclado;
+        HashMap<String, String> agenda;
+        teclado = new Scanner(System.in);
+        agenda = new HashMap<>();
         String nombre, telefono, buscado;
         int contador;
 
@@ -8624,8 +8321,10 @@ import java.util.TreeSet;
 
 public class E08_SetSinDuplicados_Resuelto {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        HashSet<Integer> conjunto = new HashSet<>();
+        Scanner teclado;
+        HashSet<Integer> conjunto;
+        teclado = new Scanner(System.in);
+        conjunto = new HashSet<>();
         TreeSet<Integer> ordenados;
         int numero, repetidos = 0, contador;
 
@@ -8665,8 +8364,10 @@ public class E09_GenericoMaximoLista_Resuelto {
     }
 
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        List<Integer> numeros = new ArrayList<>();
+        Scanner teclado;
+        List<Integer> numeros;
+        teclado = new Scanner(System.in);
+        numeros = new ArrayList<>();
         int contador;
 
         for (contador = 1; contador <= 4; contador++) {
@@ -8689,9 +8390,12 @@ import java.util.regex.Pattern;
 
 public class E10_EmailsValidosLista_Resuelto {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        Pattern patron = Pattern.compile("[\\\\w.]+@\\\\w+(\\\\.\\\\w+)+");
-        ArrayList<String> validos = new ArrayList<>();
+        Scanner teclado;
+        Pattern patron;
+        ArrayList<String> validos;
+        teclado = new Scanner(System.in);
+        patron = Pattern.compile("[\\\\w.]+@\\\\w+(\\\\.\\\\w+)+");
+        validos = new ArrayList<>();
         String email;
         int descartados = 0, contador;
 
@@ -8720,7 +8424,7 @@ public class E10_EmailsValidosLista_Resuelto {
       orden: 15,
       titulo: "POO básica",
       resumen: "Una clase es la plantilla que describe que datos (atributos) tiene algo. Un objeto es una copia concreta de esa plantilla, creada con el operador new.",
-      lecturaMin: 43,
+      lecturaMin: 33,
       bloques: [
         {
           kind: "h3",
@@ -9038,7 +8742,7 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "p",
-          texto: "La demo ampliada con varias clases del dominio juego está en , que usa , y .",
+          texto: "La demo ampliada con varias clases del dominio juego está en practicas/internojuego/Main.java (Jugador, Partida, Inventario).",
         },
         {
           kind: "code",
@@ -9068,158 +8772,15 @@ public class E10_EmailsValidosLista_Resuelto {
         },
         {
           kind: "h3",
-          texto: "U08 Jugador",
+          texto: "U08 Repaso",
         },
         {
           kind: "p",
-          texto: "Ejemplo de clase: jugador de un videojuego con atributos y constructor. Modela un jugador con nombre, edad, estado online y saldo. Se usa desde junto a y .",
+          texto: "Repaso Moto con menu.",
         },
         {
           kind: "code",
-          archivo: "U08_Jugador/Jugador.java",
-          codigo: `public class Jugador {
-
-    /** Atributos comunes a todos los objetos de esta clase. */
-    public String nombre;
-    public int edad;
-    public boolean online;
-    public double saldo;
-
-    public Jugador(String nombre, int edad) {
-        this.nombre = nombre;
-        this.edad = edad;
-        this.online = false;
-        this.saldo = 0.0;
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U09 Partida",
-        },
-        {
-          kind: "p",
-          texto: "Ejemplo de clase: partida o mapa de un videojuego. Es otra clase del mismo dominio que , para mostrar varios tipos de objetos relacionados.",
-        },
-        {
-          kind: "code",
-          archivo: "U09_Partida/Partida.java",
-          codigo: `public class Partida {
-
-    public String nombreMapa;
-    public int maxJugadores;
-    public boolean clasificada;
-
-    public Partida(String nombreMapa, int maxJugadores, boolean clasificada) {
-        this.nombreMapa = nombreMapa;
-        this.maxJugadores = maxJugadores;
-        this.clasificada = clasificada;
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U10 Inventario",
-        },
-        {
-          kind: "p",
-          texto: "Ejemplo de clase: objeto de inventario de un videojuego. Es el tercer tipo de objeto del ejemplo de juego, junto a y .",
-        },
-        {
-          kind: "code",
-          archivo: "U10_Inventario/Inventario.java",
-          codigo: `public class Inventario {
-
-    public String objeto;
-    public int cantidad;
-    public double pesoTotal;
-
-    public Inventario(String objeto, int cantidad, double pesoTotal) {
-        this.objeto = objeto;
-        this.cantidad = cantidad;
-        this.pesoTotal = pesoTotal;
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U11 Ejemplo Objetos Juego",
-        },
-        {
-          kind: "p",
-          texto: "Varias clases del dominio juego trabajando juntas.",
-        },
-        {
-          kind: "code",
-          archivo: "U11_EjemploObjetosJuego/Main.java",
-          codigo: `import ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U08_Jugador.Jugador;
-import ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U09_Partida.Partida;
-import ev2.ut5_pooexcepcionesio.u01poobasica.teoria.U10_Inventario.Inventario;
-
-public class Main {
-
-    public static void main(String[] args) {
-        Jugador jugador1 = new Jugador("Diego", 19), jugador2 = new Jugador("Lucia", 21);
-        Partida partida = new Partida("Bosque Sombrio", 10, true);
-        Inventario inventario = new Inventario("Pocion", 3, 1.2);
-
-        jugador1.online = true;
-        jugador1.saldo = 25.75;
-
-        jugador2.online = false;
-        jugador2.saldo = 8.40;
-
-        System.out.println("Jugador 1: " + jugador1.nombre + ", edad " + jugador1.edad
-                + ", online=" + jugador1.online + ", saldo=" + jugador1.saldo);
-        System.out.println("Jugador 2: " + jugador2.nombre + ", edad " + jugador2.edad
-                + ", online=" + jugador2.online + ", saldo=" + jugador2.saldo);
-        System.out.println("Partida: " + partida.nombreMapa + ", max " + partida.maxJugadores
-                + ", clasificada=" + partida.clasificada);
-        System.out.println("Inventario: " + inventario.objeto + " x" + inventario.cantidad
-                + ", peso=" + inventario.pesoTotal);
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U12 Poo Basica",
-        },
-        {
-          kind: "p",
-          texto: "Índice del subtema POO básica (UT5). Se pasa de la programación estructurada a clases y objetos. Orden sugerido de la teoría:",
-        },
-        {
-          kind: "p",
-          texto: "1. 2. 3. 4. 5. 6. 7. 8. Ejemplo de juego: , , y 9. Repaso final: y su Main",
-        },
-        {
-          kind: "p",
-          texto: "Los ejercicios E01 a E10 cubren clases y objetos, E11 a E20 constructores, E21 a E30 encapsulamiento y E31 a E40 miembros estáticos. Práctica multiclase en practicas/internoconcesionario/.",
-        },
-        {
-          kind: "code",
-          archivo: "U12_PooBasica/Main.java",
-          codigo: `public class Main {
-
-    public static void main(String[] args) {
-        System.out.println("POO basica: lee cada bloque de teoria en orden");
-        System.out.println("Orden: clases -> constructores -> encapsulamiento -> estatico");
-        System.out.println("       -> instancias -> metodos -> objetos/juego -> repaso Moto");
-        System.out.println("Practica: internoconcesionario");
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U13 Repaso Moto",
-        },
-        {
-          kind: "p",
-          texto: "Ejemplo del modelo Moto.",
-        },
-        {
-          kind: "code",
-          archivo: "U13_RepasoMoto/Moto.java",
+          archivo: "U08_Repaso/Moto.java",
           codigo: `public class Moto {
 
     private String matricula;
@@ -9236,57 +8797,63 @@ public class Main {
         this.itv = true;
     }
 
-    public String getMatricula() {
-        return matricula;
-    }
-
-    public String getMarca() {
-        return marca;
-    }
-
-    public String getTitular() {
-        return titular;
-    }
-
-    public int getVelocidadMax() {
-        return velocidadMax;
-    }
-
-    public boolean isItv() {
-        return itv;
-    }
-
-    public void setTitular(String titular) {
-        this.titular = titular;
-    }
-
     public void hacerRuido() {
-        System.out.println("¡Runnnnnn! ¡Runnnnn!");
+        System.out.println("Runnnnnn");
     }
 
     @Override
     public String toString() {
-        return "¡Datos de la moto!\\n"
-                + "- Titular: " + this.titular + "\\n"
-                + "- Matricula: " + this.matricula + "\\n"
-                + "- Marca: " + this.marca + "\\n"
-                + "- Velocidad Maxima: " + this.velocidadMax + "\\n"
-                + "- ITV: " + this.itv + "\\n";
+        return "Moto " + marca + " (" + matricula + ") titular " + titular;
     }
 }`,
         },
         {
           kind: "code",
-          archivo: "U13_RepasoMoto/Main.java",
-          codigo: `public class Main {
+          archivo: "U08_Repaso/Main.java",
+          codigo: `import java.util.Scanner;
+
+public class Main {
+
     public static void main(String[] args) {
-        Moto moto001 = new Moto("ABC123", "Kawazaki", "Daniel", 180), moto002 = new Moto("DF5432", "Yamaha", "Agustin", 120);
+        Scanner teclado;
+        int opcion;
+        Moto moto1;
+        Moto moto2;
 
-        System.out.println(moto001);
-        System.out.println(moto002);
+        teclado = new Scanner(System.in);
+        moto1 = new Moto("ABC123", "Kawasaki", "Daniel", 180);
+        moto2 = new Moto("DF5432", "Yamaha", "Agustin", 120);
 
-        moto001.hacerRuido();
-        moto002.hacerRuido();
+        do {
+            System.out.println("\\n¡Opciones del menu!\\n"
+                    + "[1] - Crear motos (mostrar)\\n"
+                    + "[2] - hacerRuido\\n"
+                    + "[3] - toString\\n"
+                    + "[0] - Salir");
+            System.out.print("Opcion: ");
+            opcion = teclado.nextInt();
+            switch (opcion) {
+            case 1:
+                System.out.println("Motos en memoria:");
+                System.out.println(moto1);
+                System.out.println(moto2);
+                break;
+            case 2:
+                moto1.hacerRuido();
+                moto2.hacerRuido();
+                break;
+            case 3:
+                System.out.println(moto1.toString());
+                System.out.println(moto2.toString());
+                break;
+            case 0:
+                System.out.println("Hasta luego");
+                break;
+            default:
+                System.out.println("Opcion no valida");
+                break;
+            }
+        } while (opcion != 0);
     }
 }`,
         },
@@ -9442,8 +9009,10 @@ public class E06_ObjetoAlumnoTeclado_Resuelto {
     }
 
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        Alumno alumno = new Alumno();
+        Scanner teclado;
+        Alumno alumno;
+        teclado = new Scanner(System.in);
+        alumno = new Alumno();
 
         System.out.print("Nombre del alumno: ");
         alumno.nombre = teclado.nextLine();
@@ -11941,8 +11510,10 @@ public class U01_RepasoPooYExcepciones {
     }
 
     private static void demoExcepcionesDelSistema() {
-        int[] datos = {10, 20, 30};
-        String texto = "abc";
+        int[] datos;
+        String texto;
+        datos = {10, 20, 30};
+        texto = "abc";
         int resultado;
 
         System.out.println("\\nExcepciones del sistema");
@@ -12068,8 +11639,10 @@ public class U02_RepasoFicherosIO {
     }
 
     private static void demoSerializacion() {
-        File fichero = null;
-        Alumno original = new Alumno("Pablo", 19), copia;
+        File fichero;
+        Alumno original;
+        fichero = null;
+        original = new Alumno("Pablo", 19), copia;
 
         System.out.println("\\nObjetos: serializar y deserializar");
         try {
@@ -12212,8 +11785,10 @@ public class E02_ContadorInstanciasStatic_Resuelto {
     }
 
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        Producto[] productos = new Producto[3];
+        Scanner teclado;
+        Producto[] productos;
+        teclado = new Scanner(System.in);
+        productos = new Producto[3];
         String nombre;
         double precio;
         int indice;
@@ -12277,8 +11852,10 @@ public class E03_HerenciaYPolimorfismoAnimales_Resuelto {
     }
 
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        ArrayList<Animal> animales = new ArrayList<>();
+        Scanner teclado;
+        ArrayList<Animal> animales;
+        teclado = new Scanner(System.in);
+        animales = new ArrayList<>();
         String nombrePerro, nombreGato;
 
         System.out.print("Nombre del perro: ");
@@ -12452,8 +12029,10 @@ public class E06_ExcepcionPropiaSaldo_Resuelto {
 
 public class E07_FinallyIndiceArray_Resuelto {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        String[] nombres = {"Ana", "Luis", "Marta"};
+        Scanner teclado;
+        String[] nombres;
+        teclado = new Scanner(System.in);
+        nombres = {"Ana", "Luis", "Marta"};
         String textoIndice;
         int posicion;
 
@@ -12488,8 +12067,10 @@ import java.util.Scanner;
 
 public class E08_EscribirYLeerFicheroTexto_Resuelto {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        File fichero = null;
+        Scanner teclado;
+        File fichero;
+        teclado = new Scanner(System.in);
+        fichero = null;
         String linea;
         int contador;
 
@@ -12539,8 +12120,10 @@ import java.util.Scanner;
 
 public class E09_ContarLineasYFicheroInexistente_Resuelto {
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        File fichero = null;
+        Scanner teclado;
+        File fichero;
+        teclado = new Scanner(System.in);
+        fichero = null;
         String linea, ruta;
         int lineas = 0, palabras = 0;
 
@@ -12609,8 +12192,10 @@ public class E10_SerializarObjetoAlumno_Resuelto {
     }
 
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
-        File fichero = null;
+        Scanner teclado;
+        File fichero;
+        teclado = new Scanner(System.in);
+        fichero = null;
         Alumno original, copia;
         String nombre;
         int edad;
@@ -12734,8 +12319,10 @@ public class E10_SerializarObjetoAlumno_Resuelto {
           archivo: "U01_Herencia/Main.java",
           codigo: `public class Main {
     public static void main(String[] args) {
-        Animal generico = new Animal("criatura");
-        Perro rex = new Perro("Rex");
+        Animal generico;
+        Perro rex;
+        generico = new Animal("criatura");
+        rex = new Perro("Rex");
         System.out.println(generico.describir());
         System.out.println(rex.describir());
     }
@@ -12898,8 +12485,10 @@ public class E10_SerializarObjetoAlumno_Resuelto {
     }
 
     static class Padre {
-        protected String visible = "ok";
-        private String oculto = "secret";
+        protected String visible;
+        private String oculto;
+        visible = "ok";
+        oculto = "secret";
         String getOculto() { return oculto; }
     }
 
@@ -13101,8 +12690,10 @@ public class E01_ListaBase_Resuelto {
     }
 
     public static void main(String[] args) {
-        Figura[] figs = { new Cuadrado(2), new Circulo(1) };
-        double suma = 0;
+        Figura[] figs;
+        double suma;
+        figs = { new Cuadrado(2), new Circulo(1) };
+        suma = 0;
         int indice;
         for (indice = 0; indice < figs.length; indice++) {
             suma += figs[indice].area();
@@ -13230,8 +12821,10 @@ public class E01_ListaBase_Resuelto {
     }
 
     public static void main(String[] args) {
-        Figura ref = new Cuadrado(2);
-        Cuadrado c = new Cuadrado(2);
+        Figura ref;
+        Cuadrado c;
+        ref = new Cuadrado(2);
+        c = new Cuadrado(2);
         System.out.println(ref.area());
         System.out.println(c.area());
     }
@@ -14231,8 +13824,10 @@ public class E07_ComparableIdea_Resuelto {
         public double aplicar(double base) { return base * 0.07; }
     }
     public static void main(String[] args) {
-        Impuesto[] impuestos = { new Iva(), new Igic() };
-        double base = 100, suma = 0;
+        Impuesto[] impuestos;
+        double base;
+        impuestos = { new Iva(), new Igic() };
+        base = 100, suma = 0;
         int indice;
         for (indice = 0; indice < impuestos.length; indice++) {
             suma += impuestos[indice].aplicar(base);
@@ -14618,8 +14213,10 @@ public class U06_Ordenacion {
           enunciado: "OBJETIVO: Cuenta frecuencias de palabras con Map.",
           solucion: `public class E01_FrecuenciaMap_Resuelto {
     public static void main(String[] args) {
-        String[] palabras = { "hola", "mundo", "hola", "java" };
-        java.util.Map<String, Integer> frecuencias = new java.util.HashMap<>();
+        String[] palabras;
+        java.util.Map<String, Integer> frecuencias;
+        palabras = { "hola", "mundo", "hola", "java" };
+        frecuencias = new java.util.HashMap<>();
         for (String palabra : palabras) {
             int actual = frecuencias.getOrDefault(palabra, 0);
             frecuencias.put(palabra, actual + 1);
@@ -14692,8 +14289,10 @@ public class E02_ListaNombres_Resuelto {
           enunciado: "OBJETIVO: Elimina duplicados con Set.",
           solucion: `public class E02_SetUnicos_Resuelto {
     public static void main(String[] args) {
-        java.util.List<String> lista = java.util.Arrays.asList("a", "b", "a", "c");
-        java.util.Set<String> unicos = new java.util.HashSet<>(lista);
+        java.util.List<String> lista;
+        java.util.Set<String> unicos;
+        lista = java.util.Arrays.asList("a", "b", "a", "c");
+        unicos = new java.util.HashSet<>(lista);
         System.out.println(unicos);
     }
 }`,
@@ -18940,9 +18539,12 @@ public class U01_Spring {
      * pedir las dependencias, igual que un metodo {@code @Bean} recibe otros beans.
      */
     static class ContenedorSimple {
-        private final Map<String, Function<ContenedorSimple, Object>> fabricas = new HashMap<>();
-        private final Map<String, Boolean> esSingleton = new HashMap<>();
-        private final Map<String, Object> instancias = new HashMap<>();
+        private final Map<String, Function<ContenedorSimple, Object>> fabricas;
+        private final Map<String, Boolean> esSingleton;
+        private final Map<String, Object> instancias;
+        fabricas = new HashMap<>();
+        esSingleton = new HashMap<>();
+        instancias = new HashMap<>();
 
         void registrarSingleton(String nombre, Function<ContenedorSimple, Object> fabrica) {
             fabricas.put(nombre, fabrica);
@@ -19162,8 +18764,10 @@ public class U01_Spring {
           enunciado: "OBJETIVO: Inyecta un repositorio en un servicio por constructor.",
           solucion: `public class E02_InyeccionConstructor_Resuelto {
     public static void main(String[] args) {
-        Repositorio repo = new Repositorio();
-        Servicio servicio = new Servicio(repo);
+        Repositorio repo;
+        Servicio servicio;
+        repo = new Repositorio();
+        servicio = new Servicio(repo);
         servicio.guardar("dato");
     }
 
@@ -19193,8 +18797,10 @@ public class U01_Spring {
           enunciado: "OBJETIVO: Demuestra que el mismo bean se reutiliza (misma instancia).",
           solucion: `public class E03_BeanSingleton_Resuelto {
     public static void main(String[] args) {
-        java.util.Map<String, Object> contenedor = new java.util.HashMap<>();
-        Object bean = new Object();
+        java.util.Map<String, Object> contenedor;
+        Object bean;
+        contenedor = new java.util.HashMap<>();
+        bean = new Object();
         contenedor.put("servicio", bean);
         Object primero = contenedor.get("servicio"), segundo = contenedor.get("servicio");
         System.out.println(primero == segundo);
@@ -19251,8 +18857,10 @@ public class U01_Spring {
           enunciado: "OBJETIVO: Detecta un bean ausente y muestra un mensaje claro.",
           solucion: `public class E04_BeanNoRegistrado_Resuelto {
     public static void main(String[] args) {
-        java.util.Map<String, Object> contenedor = new java.util.HashMap<>();
-        String nombre = "pagos";
+        java.util.Map<String, Object> contenedor;
+        String nombre;
+        contenedor = new java.util.HashMap<>();
+        nombre = "pagos";
         if (!contenedor.containsKey(nombre)) {
             System.out.println("Bean no registrado: " + nombre);
         }
@@ -19631,9 +19239,12 @@ public class U01_RepasoUt8 {
      * singletons. Detecta clases sin marcar y dependencias circulares.
      */
     static class ContenedorReflexivo {
-        private final Map<Class<?>, Class<?>> implementaciones = new HashMap<>();
-        private final Map<Class<?>, Object> singletons = new HashMap<>();
-        private final Set<Class<?>> enCreacion = new HashSet<>();
+        private final Map<Class<?>, Class<?>> implementaciones;
+        private final Map<Class<?>, Object> singletons;
+        private final Set<Class<?>> enCreacion;
+        implementaciones = new HashMap<>();
+        singletons = new HashMap<>();
+        enCreacion = new HashSet<>();
 
         void registrar(Class<?> contrato, Class<?> implementacion) {
             implementaciones.put(contrato, implementacion);
@@ -19915,8 +19526,10 @@ public class E02_BajaLogica_Resuelto {
           enunciado: "OBJETIVO: Servicio que solo orquesta (delega).",
           solucion: `public class E03_CapaServicio_Resuelto {
     public static void main(String[] args) {
-        Repo repo = new Repo();
-        Servicio servicio = new Servicio(repo);
+        Repo repo;
+        Servicio servicio;
+        repo = new Repo();
+        servicio = new Servicio(repo);
         servicio.ejecutar();
     }
 
@@ -20316,7 +19929,7 @@ interface CalculadoraDivide {
  * @author Agustin. A. Marquez. Pina
  * @since 03/06/2026
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
- * @see <a href="https://github.com/Agu1406/ClasesParticulares">Repositorio GitHub</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
 public class U03_InterfacesFuncionales {
