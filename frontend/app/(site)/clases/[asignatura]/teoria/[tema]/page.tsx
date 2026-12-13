@@ -5,6 +5,7 @@ import { JsonLd } from "../../../../../components/JsonLd";
 import { PageIntro } from "../../../../../components/PageIntro";
 import { SiteBand } from "../../../../../components/SiteBand";
 import { ProgresoTemaEfecto } from "../../../components/ProgresoTemaEfecto";
+import { TeoriaNav } from "../../../components/TeoriaNav";
 import { TemaMaterial } from "../../../components/TemaMaterial";
 import { TemarioRail } from "../../../components/TemarioRail";
 import TeoriaRenderer from "../../../components/TeoriaRenderer";
@@ -173,40 +174,21 @@ export default async function TeoriaTemaPage({ params }: Props) {
           </article>
         )}
 
-        <nav
-          className="s-teoria-nav s-band"
-          aria-label="Navegación del temario"
-        >
-          <div className="s-band-inner s-band-inner--5xl flex flex-col gap-4 border-t-0 pt-0 md:flex-row md:items-center md:justify-between">
-            {anterior ? (
-              <Link
-                href={`/clases/${slug}/teoria/${anterior.slug}`}
-                className="s-link"
-              >
-                ← {anterior.titulo}
-              </Link>
-            ) : (
-              <span />
-            )}
-            {hrefTemario ? (
-              <Link href={hrefTemario} className="s-link md:text-center">
-                Volver al temario
-              </Link>
-            ) : null}
-            {siguiente ? (
-              <Link
-                href={`/clases/${slug}/teoria/${siguiente.slug}`}
-                className="s-link md:text-right"
-              >
-                {siguiente.titulo} →
-              </Link>
-            ) : (
-              <Link href={`/clases/${slug}`} className="s-link md:text-right">
-                Ficha y test →
-              </Link>
-            )}
-          </div>
-        </nav>
+        <TeoriaNav
+          slug={slug}
+          anterior={
+            anterior
+              ? { slug: anterior.slug, titulo: anterior.titulo }
+              : null
+          }
+          siguiente={
+            siguiente
+              ? { slug: siguiente.slug, titulo: siguiente.titulo }
+              : null
+          }
+          hrefTemario={hrefTemario}
+          fichaHref={`/clases/${slug}`}
+        />
       </TemarioRail>
     </>
   );

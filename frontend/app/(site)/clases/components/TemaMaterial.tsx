@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { SiteBand } from "../../../components/SiteBand";
 import type { MaterialArchivo, MaterialPaquete } from "../../../lib/teoria/material";
 import { contarPacks } from "../../../lib/teoria/material";
@@ -7,6 +8,10 @@ import {
   partesNombreMaterial,
 } from "../../../lib/teoria/materialJava";
 import { MaterialCodigo } from "./MaterialCodigo";
+import {
+  MaterialCodigoIndice,
+  type MaterialCodigoItem,
+} from "./MaterialCodigoIndice";
 import { MaterialDescargaPacks } from "./MaterialDescargaPacks";
 
 type Props = {
@@ -46,7 +51,7 @@ function esOscura(indice: number, total: number): boolean {
  *
  * @author Agu1406
  * @since 06/12/2026
- * @version 1.1.1
+ * @version 1.2.0
  */
 export function TemaMaterial({
   paquete,
@@ -80,10 +85,10 @@ export function TemaMaterial({
           className="s-tema-material-nav s-tema-acciones mt-5"
           aria-label="Secciones del material"
         >
-          <a href="#material-ejercicios" className="s-btn-secondary">
+          <a href={hrefEjercicios} className="s-btn-secondary">
             Ejercicios
           </a>
-          <a href="#material-practicas" className="s-btn-secondary">
+          <a href={hrefPracticas} className="s-btn-secondary">
             Prácticas
           </a>
         </nav>
@@ -129,6 +134,41 @@ export function TemaMaterial({
       )}
     </>
   );
+
+  const itemsEjercicios: MaterialCodigoItem[] = paquete.ejercicios.map(
+    (par) => ({
+      id: par.id,
+      titulo: par.titulo,
+      objetivo: par.objetivo || undefined,
+      nombre: par.pendiente.nombre,
+      codigo: par.pendiente.codigo,
+      resuelto: par.resuelto
+        ? { nombre: par.resuelto.nombre, codigo: par.resuelto.codigo }
+        : undefined,
+    }),
+  );
+
+  const itemsPracticas: MaterialCodigoItem[] = paquete.practicas.map((pr) => ({
+    id: pr.id,
+    titulo: pr.titulo,
+    nombre: pr.pendiente?.nombre ?? "",
+    codigo: pr.pendiente?.codigo ?? "",
+    resuelto: pr.resuelto
+      ? { nombre: pr.resuelto.nombre, codigo: pr.resuelto.codigo }
+      : undefined,
+    nota: pr.pendiente
+      ? "Enunciado en PDF: en preparación (misma plantilla que el resto del material)."
+      : "Sin plantilla pendiente en esta carpeta; el enunciado en PDF llegará cuando esté listo el generador.",
+  }));
+
+  const primerEjId = itemsEjercicios[0]?.id;
+  const hrefEjercicios = primerEjId
+    ? `?ej=${encodeURIComponent(primerEjId)}#material-ejercicios`
+    : "#material-ejercicios";
+  const primerPrId = itemsPracticas[0]?.id;
+  const hrefPracticas = primerPrId
+    ? `?pr=${encodeURIComponent(primerPrId)}#material-practicas`
+    : "#material-practicas";
 
   const bloqueDescarga = (
     <>
@@ -256,34 +296,19 @@ export function TemaMaterial({
           Empieza por el pendiente. En la barra del editor, Solución cambia a
           la versión resuelta. El pack de pendientes no incluye soluciones.
         </p>
-        {paquete.ejercicios.length === 0 ? (
-          <p className="mt-6 s-muted">No hay ejercicios emparejados.</p>
-        ) : (
-          <div className="mt-8 flex flex-col gap-10">
-            {paquete.ejercicios.map((par) => (
-              <section key={par.id} aria-label={par.titulo}>
-                <h3 className="s-teoria-h3">{par.titulo}</h3>
-                {par.objetivo ? (
-                  <p className="s-muted mt-2 s-text-ui">
-                    {par.objetivo}
-                  </p>
-                ) : null}
-                <MaterialCodigo
-                  nombre={par.pendiente.nombre}
-                  codigo={par.pendiente.codigo}
-                  resuelto={
-                    par.resuelto
-                      ? {
-                          nombre: par.resuelto.nombre,
-                          codigo: par.resuelto.codigo,
-                        }
-                      : undefined
-                  }
-                />
-              </section>
-            ))}
-          </div>
-        )}
+        <Suspense
+          fallback={
+            <p className="mt-8 s-muted s-text-ui">Cargando ejercicios…</p>
+          }
+        >
+          <MaterialCodigoIndice
+            items={itemsEjercicios}
+            queryKey="ej"
+            sectionId="material-ejercicios"
+            selectorLabel="Elegir ejercicio"
+            emptyMessage="No hay ejercicios emparejados."
+          />
+        </Suspense>
       </SiteBand>
 
       <SiteBand
@@ -299,46 +324,22 @@ export function TemaMaterial({
           Prácticas
         </h2>
         <p className="s-muted mt-3 s-text-ui s-tema-material-lead">
-          Proyectos de <span className="s-mono">practicas/</span>. Enunciado en
-          PDF, próximamente.
+          Proyectos en <span className="s-mono">practicas/</span>: una por
+          tema, con enunciado en PDF y plantilla de código cuando aplica.
         </p>
-        {paquete.practicas.length === 0 ? (
-          <p className="mt-6 s-muted">
-            Este tema aún no tiene prácticas en el material.
-          </p>
-        ) : (
-          <ul className="mt-8 flex flex-col gap-10">
-            {paquete.practicas.map((pr) => (
-              <li key={pr.id}>
-                <h3 className="s-teoria-h3">{pr.titulo}</h3>
-                <p className="s-muted s-mono s-text-ui">
-                  Enunciado en PDF, próximamente
-                </p>
-                {pr.pendiente ? (
-                  <div className="mt-4">
-                    <MaterialCodigo
-                      nombre={pr.pendiente.nombre}
-                      codigo={pr.pendiente.codigo}
-                      resuelto={
-                        pr.resuelto
-                          ? {
-                              nombre: pr.resuelto.nombre,
-                              codigo: pr.resuelto.codigo,
-                            }
-                          : undefined
-                      }
-                    />
-                  </div>
-                ) : (
-                  <p className="mt-3 s-muted s-text-ui">
-                    Sin <span className="s-mono">.java</span> pendiente en esta
-                    carpeta.
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
+        <Suspense
+          fallback={
+            <p className="mt-8 s-muted s-text-ui">Cargando prácticas…</p>
+          }
+        >
+          <MaterialCodigoIndice
+            items={itemsPracticas}
+            queryKey="pr"
+            sectionId="material-practicas"
+            selectorLabel="Elegir práctica"
+            emptyMessage="Este tema aún no tiene prácticas en el material."
+          />
+        </Suspense>
         <p className="mt-10 s-tema-material-lead">
           <Link href="#material" className="s-link s-mono s-text-ui">
             Volver al material
