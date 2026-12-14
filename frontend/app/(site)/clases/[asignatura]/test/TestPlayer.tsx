@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Breadcrumbs } from "../../../../components/Breadcrumbs";
 import { etiquetaAlcance, etiquetaModo } from "../../../../lib/tests/config";
 import { panelDePregunta } from "../../../../lib/tests/panelPregunta";
@@ -29,12 +29,7 @@ type Props = {
   preguntas: Pregunta[];
 };
 
-const TEST_LEGAL_LINKS = [
-  { href: "/aviso-legal", label: "Aviso legal" },
-  { href: "/privacidad", label: "Privacidad" },
-  { href: "/derechos", label: "Derechos" },
-  { href: "/cookies", label: "Cookies" },
-] as const;
+const LETRAS_OPCION = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 function claveSesion(slug: string, config: TestConfig): string {
   return `clases:${slug}:${config.alcance}:${config.modo}:${config.aleatorio ? "aleatorio" : "fijo"}:${config.cronometro ? "crono" : "no"}`;
@@ -91,6 +86,7 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
   const [indice, setIndice] = useState(0);
   const [ahora, setAhora] = useState(0);
   const [terminado, setTerminado] = useState(false);
+  const cuerpoRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const guardada = leerSesion(clave);
@@ -115,6 +111,10 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
       document.documentElement.classList.remove("s-test-playing");
     };
   }, [sesion, terminado]);
+
+  useEffect(() => {
+    cuerpoRef.current?.scrollTo(0, 0);
+  }, [indice]);
 
   function guardar(siguiente: Sesion) {
     setSesion(siguiente);
@@ -223,10 +223,8 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
   const bloqueada = esAyuda && comprobada;
   const acerto = marcada === pregunta.correcta;
   const panel = panelDePregunta(pregunta);
-  const tituloPregunta =
-    panel.kind === "code" ? panel.titulo : pregunta.enunciado;
-  const enunciadoAccesible =
-    panel.kind === "code" ? pregunta.enunciado : tituloPregunta;
+  const enunciadoId = `test-enunciado-${pregunta.id}`;
+  const enunciadoTexto = panel.titulo;
 
   function marcar(opcionId: string) {
     if (bloqueada || !sesion || !pregunta) return;
@@ -260,84 +258,19 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
   const puedeSeguir = esAyuda ? comprobada : Boolean(marcada);
   const etiquetaSiguiente =
     indice + 1 >= total ? "Ver resultado" : "Siguiente";
+  const quedan = Math.max(0, total - (indice + 1));
 
   return (
-    <div className="s-test-player flex flex-col gap-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="s-muted s-text-ui">
-            <Link href={`/clases/${slug}`} className="s-link">
-              {nombre}
-            </Link>
-            <span aria-hidden="true"> · </span>
-            <span>
-              {etiquetaAlcance(config.alcance)}, {etiquetaModo(config.modo)}
-            </span>
-          </p>
-          <p className="s-mono mt-3 s-text-ui">
-            {String(indice + 1).padStart(2, "0")} /{" "}
-            {String(total).padStart(2, "0")}
-            <span className="s-muted"> · {pregunta.tema}</span>
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          {config.cronometro ? (
-            <p className="s-mono s-text-lead" aria-live="off">
-              <span className="sr-only">Tiempo transcurrido: </span>
-              {formatoTiempo(transcurrido)}
-            </p>
-          ) : null}
-          <button type="button" className="s-link" onClick={salirAConfig}>
-            Salir a configurar
-          </button>
-        </div>
-      </div>
-
-      <nav className="s-test-player-legal" aria-label="Enlaces legales">
-        <ul>
-          {TEST_LEGAL_LINKS.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} className="s-link">
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <div
-        className="s-progress"
-        role="progressbar"
-        aria-valuemin={1}
-        aria-valuemax={total}
-        aria-valuenow={indice + 1}
-        aria-label={`Pregunta ${indice + 1} de ${total}`}
-      >
-        <span style={{ width: `${((indice + 1) / total) * 100}%` }} />
-      </div>
-
+    <div className="s-test-player flex flex-col">
+      <div className="s-test-player-cuerpo" ref={cuerpoRef}>
       <div className="s-test-player-split">
         <div className="s-test-player-main">
-          <h1 className="s-test-player-enunciado s-text-subhead font-semibold tracking-tight">
-            {enunciadoAccesible}
-          </h1>
-          {panel.kind === "code" ? (
-            <p className="s-muted s-mono mt-3 s-text-ui">
-              {pregunta.tipo === "teoria" ? "Teoría" : "Práctica"} ·{" "}
-              {tituloPregunta}
-            </p>
-          ) : (
-            <p className="s-muted s-mono mt-3 s-text-ui">
-              {pregunta.tipo === "teoria" ? "Teoría" : "Práctica"}
-            </p>
-          )}
-
           <div
             role="radiogroup"
-            aria-label="Respuestas"
-            className="s-test-player-opciones mt-6 flex flex-col"
+            aria-labelledby={enunciadoId}
+            className="s-test-player-opciones s-test-player-opciones--tiles"
           >
-            {pregunta.opciones.map((opcion) => {
+            {pregunta.opciones.map((opcion, i) => {
               const seleccionada = marcada === opcion.id;
               let estado: "idle" | "correcta" | "incorrecta" | "solucion" =
                 "idle";
@@ -347,6 +280,7 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
               } else if (seleccionada) {
                 estado = "solucion";
               }
+              const letra = LETRAS_OPCION[i] ?? String(i + 1);
               return (
                 <button
                   key={opcion.id}
@@ -354,73 +288,101 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
                   role="radio"
                   aria-checked={seleccionada}
                   data-estado={estado}
-                  className="s-choice"
+                  className="s-test-player-opcion"
                   disabled={bloqueada}
                   onClick={() => marcar(opcion.id)}
                 >
-                  {opcion.texto}
+                  <span className="s-test-player-opcion-letra" aria-hidden>
+                    {letra}
+                  </span>
+                  <span className="s-test-player-opcion-label">
+                    {opcion.texto}
+                  </span>
                 </button>
               );
             })}
           </div>
 
-          {bloqueada ? (
-            <p role="status" className={`mt-6 ${acerto ? "s-ok" : "s-ko"}`}>
-              {acerto ? "Correcta. " : "Incorrecta. "}
-              {pregunta.explicacion}
-            </p>
+          {esAyuda ? (
+            <div
+              className="s-test-player-feedback"
+              aria-live="polite"
+            >
+              {bloqueada ? (
+                <p
+                  role="status"
+                  className={acerto ? "s-ok" : "s-ko"}
+                >
+                  {acerto ? "Correcta. " : "Incorrecta. "}
+                  {pregunta.explicacion}
+                </p>
+              ) : null}
+            </div>
           ) : null}
-
-          <div className="s-test-player-nav-desktop mt-8 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              className="s-btn-secondary"
-              disabled={indice === 0}
-              onClick={anterior}
-            >
-              Anterior
-            </button>
-            <button
-              type="button"
-              className="s-btn"
-              disabled={!puedeSeguir}
-              onClick={continuar}
-            >
-              {etiquetaSiguiente}
-            </button>
-            <button type="button" className="s-link" onClick={reiniciar}>
-              Empezar de nuevo
-            </button>
-          </div>
         </div>
 
         <aside className="s-test-player-panel" aria-label="Contexto de la pregunta">
-          {panel.kind === "code" ? (
-            <CodigoVista
-              key={`${pregunta.id}-code`}
-              nombre={`pregunta.${extensionDeSlug(slug)}`}
-              codigo={panel.codigo}
-              language={lang}
-            />
-          ) : (
-            <div className="s-test-player-panel-texto">
-              <p className="s-muted s-mono s-text-ui tracking-wider">
-                {panel.titulo}
-              </p>
-              <p className="mt-4 s-text-body">{panel.texto}</p>
-              {bloqueada ? (
-                <p className="s-muted mt-6 s-text-ui">
-                  {pregunta.explicacion}
-                </p>
-              ) : (
-                <p className="s-muted mt-6 s-text-ui">
-                  Lee el enunciado con calma y elige la opción. En modo ayuda
-                  verás la explicación al responder.
-                </p>
-              )}
-            </div>
-          )}
+          <h2 id={enunciadoId} className="sr-only">
+            {enunciadoTexto}
+          </h2>
+          <CodigoVista
+            key={`${pregunta.id}-code`}
+            nombre={`pregunta.${extensionDeSlug(slug)}`}
+            codigo={panel.codigo}
+            language={lang}
+          />
         </aside>
+      </div>
+      </div>
+
+      <div className="s-test-player-chrome">
+      <div className="s-test-player-dock">
+        <div className="s-test-player-dock-row">
+          <span className="s-test-player-dock-pos s-mono" aria-hidden="true">
+            {String(indice + 1).padStart(2, "0")}
+          </span>
+          <div
+            className="s-progress s-test-player-dock-bar"
+            role="progressbar"
+            aria-valuemin={1}
+            aria-valuemax={total}
+            aria-valuenow={indice + 1}
+            aria-label={`Pregunta ${indice + 1} de ${total}. Quedan ${quedan}.`}
+          >
+            <span style={{ width: `${((indice + 1) / total) * 100}%` }} />
+          </div>
+          <span className="s-test-player-dock-tot s-mono s-muted" aria-hidden="true">
+            {String(total).padStart(2, "0")}
+          </span>
+          {config.cronometro ? (
+            <p className="s-test-player-dock-time s-mono" aria-live="off">
+              <span className="sr-only">Tiempo transcurrido: </span>
+              {formatoTiempo(transcurrido)}
+            </p>
+          ) : null}
+        </div>
+      </div>
+
+      <div className="s-test-player-nav-desktop mt-4 flex flex-wrap items-center gap-4">
+        <button
+          type="button"
+          className="s-btn-secondary"
+          disabled={indice === 0}
+          onClick={anterior}
+        >
+          Anterior
+        </button>
+        <button
+          type="button"
+          className="s-btn"
+          disabled={!puedeSeguir}
+          onClick={continuar}
+        >
+          {etiquetaSiguiente}
+        </button>
+        <button type="button" className="s-link" onClick={reiniciar}>
+          Empezar de nuevo
+        </button>
       </div>
 
       <div
@@ -444,6 +406,7 @@ export default function TestPlayer({ slug, nombre, config, preguntas }: Props) {
         >
           <span>{etiquetaSiguiente}</span>
         </button>
+      </div>
       </div>
     </div>
   );

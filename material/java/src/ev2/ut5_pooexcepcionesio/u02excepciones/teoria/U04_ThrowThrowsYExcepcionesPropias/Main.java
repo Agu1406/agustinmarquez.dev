@@ -12,13 +12,11 @@ package ev2.ut5_pooexcepcionesio.u02excepciones.teoria.U04_ThrowThrowsYExcepcion
  * Checked (extienden {@link Exception} pero no {@code RuntimeException}): el compilador exige
  * {@code try-catch} o {@code throws} en la cabecera del metodo.
  *
- * Indice: {@link U01_Excepciones}. Anterior: {@link U03_TryCatchFinally}.
- * Siguiente: {@link U05_ExcepcionesYPooDemo}.
+ * Indice: {@code U01_Excepciones}. Anterior: {@code U03_TryCatchFinally}.
+ * Siguiente: {@code U05_ExcepcionesYPooDemo}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 06/09/2026
- * @see U03_TryCatchFinally
- * @see U05_ExcepcionesYPooDemo
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>

@@ -1,4 +1,4 @@
-package ev2.ut5_pooexcepcionesio.u02excepciones.teoria;
+package ev2.ut5_pooexcepcionesio.u02excepciones.teoria.U03_TryCatchFinally;
 
 import java.util.Scanner;
 
@@ -10,18 +10,16 @@ import java.util.Scanner;
  * concreto a lo mas general. La entrada por teclado sigue el estilo de UT3 ({@code Scanner}
  * mas {@code parseInt}).
  *
- * Indice: {@link U01_Excepciones}. Anterior: {@link U02_ExcepcionesConceptos}.
- * Siguiente: {@link U04_ThrowThrowsYExcepcionesPropias}.
+ * Indice: {@code U01_Excepciones}. Anterior: {@code U02_ExcepcionesConceptos}.
+ * Siguiente: {@code U04_ThrowThrowsYExcepcionesPropias}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 06/09/2026
- * @see U02_ExcepcionesConceptos
- * @see U04_ThrowThrowsYExcepcionesPropias
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
-public class U03_TryCatchFinally {
+public class Main {
 
     public static void main(String[] args) {
         System.out.println("TRY - CATCH - FINALLY\n");

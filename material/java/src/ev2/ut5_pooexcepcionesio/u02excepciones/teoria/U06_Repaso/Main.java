@@ -13,12 +13,10 @@ import java.util.Scanner;
  * Cada opcion llama a un metodo con su truco de examen. Salir pone {@code continuar} a
  * {@code false}. Practica: ejercicios {@code E01} a {@code E14} de {@code ejercicios/}.
  *
- * Indice: {@link U01_Excepciones}. Anterior: {@link U05_ExcepcionesYPooDemo}.
+ * Indice: {@code U01_Excepciones}. Anterior: {@code U05_ExcepcionesYPooDemo}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 30/11/2026
- * @see U01_Excepciones
- * @see U05_ExcepcionesYPooDemo
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>

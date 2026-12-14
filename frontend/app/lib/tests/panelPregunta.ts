@@ -1,63 +1,73 @@
 import type { Pregunta } from "./types";
 
+const ANCHO_JAVADOC = 72;
+
 /**
- * Extrae un fragmento de código del enunciado si lo hay (backticks o frase tipo código).
- * No inventa campos en el banco: solo reutiliza el texto de la pregunta.
+ * Extrae bloques fenced (```). Sin heurística sobre el texto de la pregunta.
  */
 export function snippetDesdeEnunciado(enunciado: string): string {
   const fences = [...enunciado.matchAll(/```[\w]*\n?([\s\S]*?)```/g)].map(
-    (m) => m[1].trim(),
+    (m) => m[1].replace(/^\n/, "").replace(/\n$/, "").trimEnd(),
   );
-  if (fences.length > 0) return fences.join("\n\n");
-
-  const ticks = [...enunciado.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
-  if (ticks.length > 0) return ticks.join("\n");
-
-  const sinPregunta = enunciado.replace(/[¿?].*$/u, "").trim();
-  if (
-    sinPregunta.length > 0 &&
-    sinPregunta.length < 220 &&
-    /[{};]|::|<<|=>|\bdef\b|\bclass\b|\bint\b|\bvoid\b|\bstring\b|\bcout\b|\bprint\b/i.test(
-      sinPregunta,
-    )
-  ) {
-    return sinPregunta;
-  }
-
-  return enunciado.trim();
+  return fences.join("\n\n").trim();
 }
 
 export function enunciadoSinSnippet(
   enunciado: string,
   snippet: string,
 ): string {
-  if (!snippet || snippet === enunciado.trim()) return enunciado;
-  let resto = enunciado;
-  for (const tick of enunciado.matchAll(/`([^`]+)`/g)) {
-    if (snippet.includes(tick[1])) {
-      resto = resto.replace(tick[0], "").trim();
-    }
-  }
-  resto = resto.replace(/```[\w]*\n?[\s\S]*?```/g, "").trim();
-  if (snippet !== enunciado.trim() && resto.startsWith(snippet)) {
-    resto = resto.slice(snippet.length).trim();
-  }
-  return resto.replace(/\s{2,}/g, " ").trim() || enunciado;
+  const resto = enunciado.replace(/```[\w]*\n?[\s\S]*?```/g, "").trim();
+  return resto.replace(/\s{2,}/g, " ").trim() || (snippet ? "" : enunciado);
 }
 
-export type PanelPregunta =
-  | { kind: "code"; codigo: string; titulo: string }
-  | { kind: "texto"; texto: string; titulo: string };
+function envolverJavaDoc(texto: string, ancho: number): string[] {
+  const lineas: string[] = [];
+  for (const parrafo of texto.split(/\n+/)) {
+    const palabras = parrafo.trim().split(/\s+/).filter(Boolean);
+    if (palabras.length === 0) continue;
+    let actual = "";
+    for (const palabra of palabras) {
+      const candidato = actual ? `${actual} ${palabra}` : palabra;
+      if (candidato.length <= ancho) {
+        actual = candidato;
+      } else {
+        if (actual) lineas.push(actual);
+        actual = palabra;
+      }
+    }
+    if (actual) lineas.push(actual);
+  }
+  return lineas;
+}
+
+/**
+ * Fuente única para CodigoVista: JavaDoc (tema + enunciado) y, si hay, el snippet.
+ */
+export function fuenteJavaDocPregunta(pregunta: Pregunta): string {
+  const snippet = snippetDesdeEnunciado(pregunta.enunciado);
+  const titulo = enunciadoSinSnippet(pregunta.enunciado, snippet);
+  const tipo = pregunta.tipo === "teoria" ? "Teoría" : "Práctica";
+  const cabecera = `${pregunta.tema} · ${tipo}`;
+  const cuerpo = envolverJavaDoc(
+    [cabecera, titulo].filter(Boolean).join("\n"),
+    ANCHO_JAVADOC,
+  );
+  const javadoc = ["/**", ...cuerpo.map((l) => ` * ${l}`), " */"].join("\n");
+  if (snippet) return `${javadoc}\n${snippet}\n`;
+  return `${javadoc}\n`;
+}
+
+export type PanelPregunta = {
+  kind: "code";
+  codigo: string;
+  titulo: string;
+};
 
 export function panelDePregunta(pregunta: Pregunta): PanelPregunta {
-  if (pregunta.tipo === "practica") {
-    const codigo = snippetDesdeEnunciado(pregunta.enunciado);
-    const titulo = enunciadoSinSnippet(pregunta.enunciado, codigo);
-    return { kind: "code", codigo, titulo };
-  }
+  const snippet = snippetDesdeEnunciado(pregunta.enunciado);
   return {
-    kind: "texto",
-    texto: pregunta.enunciado,
-    titulo: pregunta.tema,
+    kind: "code",
+    codigo: fuenteJavaDocPregunta(pregunta),
+    titulo: enunciadoSinSnippet(pregunta.enunciado, snippet) || pregunta.tema,
   };
 }

@@ -1,4 +1,4 @@
-package ev2.ut5_pooexcepcionesio.u02excepciones.teoria;
+package ev2.ut5_pooexcepcionesio.u02excepciones.teoria.U02_ExcepcionesConceptos;
 
 /**
  * Teoria: que es una excepcion y tipos habituales en Java.
@@ -7,16 +7,15 @@ package ev2.ut5_pooexcepcionesio.u02excepciones.teoria;
  * romper) y reconocer las excepciones mas usadas en este subtema, enlazando con parseo de
  * Strings (UT3), division y arrays (UT4).
  *
- * Indice: {@link U01_Excepciones}. Siguiente: {@link U03_TryCatchFinally}.
+ * Indice: {@code U01_Excepciones}. Siguiente: {@code U03_TryCatchFinally}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 06/09/2026
- * @see U03_TryCatchFinally
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
-public class U02_ExcepcionesConceptos {
+public class Main {
 
     public static void main(String[] args) {
         int dividendo, resultado;

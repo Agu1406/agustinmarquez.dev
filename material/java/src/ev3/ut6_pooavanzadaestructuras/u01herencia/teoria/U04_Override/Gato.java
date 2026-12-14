@@ -1,0 +1,23 @@
+package ev3.ut6_pooavanzadaestructuras.u01herencia.teoria.U04_Override;
+
+/**
+ * Subclase: otro {@code @Override} de {@code hacerSonido}.
+ *
+ * @author Agustin. A. Marquez. Pina
+ * @since 14/12/2026
+ * @see Animal
+ * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
+ */
+public class Gato extends Animal {
+
+    public Gato(String nombre) {
+        super(nombre);
+    }
+
+    @Override
+    public void hacerSonido() {
+        System.out.println(nombre + " dice: Miau!");
+    }
+}

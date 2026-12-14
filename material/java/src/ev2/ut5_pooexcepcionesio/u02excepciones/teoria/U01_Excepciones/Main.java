@@ -1,4 +1,4 @@
-package ev2.ut5_pooexcepcionesio.u02excepciones.teoria;
+package ev2.ut5_pooexcepcionesio.u02excepciones.teoria.U01_Excepciones;
 
 /**
  * Teoria: indice del subtema excepciones (UT5).
@@ -9,11 +9,11 @@ package ev2.ut5_pooexcepcionesio.u02excepciones.teoria;
  * encapsulamiento ({@code Cuenta} en POO basica).
  *
  * Orden de estudio:
- * {@link U02_ExcepcionesConceptos}: que es una excepcion y tipos habituales.
- * {@link U03_TryCatchFinally}: {@code try}, {@code catch} y {@code finally}.
- * {@link U04_ThrowThrowsYExcepcionesPropias}: {@code throw}, {@code throws} y clases propias.
- * {@link U05_ExcepcionesYPooDemo}: validacion de negocio en una {@code Cuenta}.
- * {@link U06_Repaso}: menu de repaso del subtema.
+ * {@code U02_ExcepcionesConceptos}: que es una excepcion y tipos habituales.
+ * {@code U03_TryCatchFinally}: {@code try}, {@code catch} y {@code finally}.
+ * {@code U04_ThrowThrowsYExcepcionesPropias}: {@code throw}, {@code throws} y clases propias.
+ * {@code U05_ExcepcionesYPooDemo}: validacion de negocio en una {@code Cuenta}.
+ * {@code U06_Repaso}: menu de repaso del subtema.
  *
  * Practica: ejercicios {@code E01} a {@code E14} en {@code ejercicios/} y el proyecto
  * {@code practicas/ejemplointernoexcepciones/}.
@@ -24,7 +24,7 @@ package ev2.ut5_pooexcepcionesio.u02excepciones.teoria;
  * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
  */
-public class U01_Excepciones {
+public class Main {
 
     public static void main(String[] args) {
         System.out.println("Excepciones, orden de estudio:");

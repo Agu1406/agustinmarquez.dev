@@ -52,50 +52,7 @@ ${body}
   );
 }
 
-write(
-  "src/ev3/ut6_pooavanzadaestructuras/u01herencia/teoria/U01_Herencia.java",
-  `package ev3.ut6_pooavanzadaestructuras.u01herencia.teoria;
-
-/**
- * OBJETIVO: Herencia con extends — reutilizar y especializar.
- *
- * Animal es la base; Perro redefine describir().
- *
-${pie}
- */
-public class U01_Herencia {
-    public static void main(String[] args) {
-        Animal generico = new Animal("criatura");
-        Perro rex = new Perro("Rex");
-        System.out.println(generico.describir());
-        System.out.println(rex.describir());
-    }
-
-    static class Animal {
-        protected final String nombre;
-
-        Animal(String nombre) {
-            this.nombre = nombre;
-        }
-
-        String describir() {
-            return "Animal: " + nombre;
-        }
-    }
-
-    static class Perro extends Animal {
-        Perro(String nombre) {
-            super(nombre);
-        }
-
-        @Override
-        String describir() {
-            return "Perro: " + nombre;
-        }
-    }
-}
-`,
-);
+// Teoria: carpetas U01_Indice … U07_Repaso (no regenerar mono U01_Herencia.java aqui).
 
 pair(
   "u01herencia",

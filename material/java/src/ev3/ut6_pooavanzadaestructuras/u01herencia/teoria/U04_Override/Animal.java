@@ -1,16 +1,12 @@
-package ev3.ut6_pooavanzadaestructuras.u01herencia.teoria.Animal;
+package ev3.ut6_pooavanzadaestructuras.u01herencia.teoria.U04_Override;
 
 /**
- * Superclase de la jerarquia de animales.
- *
- * Objetivo: atributos {@code protected} (visibles en subclases), constructor
- * y metodo {@code hacerSonido()} pensado para sobrescribirse.
+ * Superclase con metodos pensados para sobrescribirse.
  *
  * @author Agustin. A. Marquez. Pina
- * @since 18/09/2026
+ * @since 14/12/2026
  * @see Perro
  * @see Gato
- * @see U01_HerenciaIntro
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>
@@ -28,7 +24,7 @@ public class Animal {
     }
 
     public void hacerSonido() {
-        System.out.println(nombre + " hace un sonido generico...");
+        System.out.println(nombre + " hace un sonido generico.");
     }
 
     @Override

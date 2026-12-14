@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { SiteBand } from "../../../components/SiteBand";
 import type { MaterialArchivo, MaterialPaquete } from "../../../lib/teoria/material";
@@ -51,7 +50,7 @@ function esOscura(indice: number, total: number): boolean {
  *
  * @author Agu1406
  * @since 06/12/2026
- * @version 1.2.0
+ * @version 1.2.1
  */
 export function TemaMaterial({
   paquete,
@@ -340,11 +339,6 @@ export function TemaMaterial({
             emptyMessage="Este tema aún no tiene prácticas en el material."
           />
         </Suspense>
-        <p className="mt-10 s-tema-material-lead">
-          <Link href="#material" className="s-link s-mono s-text-ui">
-            Volver al material
-          </Link>
-        </p>
       </SiteBand>
     </div>
   );

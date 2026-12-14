@@ -91,26 +91,26 @@ export default async function ClasePage({ params }: Props) {
   const practicaAcciones =
     banco.length > 0
       ? [
-          {
-            icon: "test" as const,
-            title: `Tests de ${clase.nombre}`,
-            text: `${totalPreguntas} preguntas de teoría y código. Entra al configurador, elige modo ayuda o examen, alcance, orden y cronómetro.`,
-            href: `/clases/${slug}/test`,
-            label: `Tests de ${clase.nombre}`,
-            primary: true,
-          },
-          ...(slug === "java"
-            ? [
-                {
-                  icon: "examen" as const,
-                  title: "Exámenes prácticos",
-                  text: "Abre enunciados de examen de código, mira la plantilla pendiente y la solución en Monaco, y descarga los ficheros para practicar en local.",
-                  href: "/clases/java/examenes",
-                  label: "Exámenes prácticos",
-                },
-              ]
-            : []),
-        ]
+        {
+          icon: "test" as const,
+          title: `Tests de ${clase.nombre}`,
+          text: `${totalPreguntas} preguntas de teoría y código. Entra al configurador, elige modo ayuda o examen, alcance, orden y cronómetro.`,
+          href: `/clases/${slug}/test`,
+          label: `Tests de ${clase.nombre}`,
+          primary: true,
+        },
+        ...(slug === "java"
+          ? [
+            {
+              icon: "examen" as const,
+              title: "Exámenes prácticos",
+              text: "Abre enunciados de examen de código, mira la plantilla pendiente y la solución en Monaco, y descarga los ficheros para practicar en local.",
+              href: "/clases/java/examenes",
+              label: "Exámenes prácticos",
+            },
+          ]
+          : []),
+      ]
       : [];
   const practicaHeadingId = `titulo-practica-${slug}`;
   const entorno = getClaseEntorno(slug);
@@ -204,7 +204,7 @@ export default async function ClasePage({ params }: Props) {
       ) : null}
 
       {!flagship &&
-      (grupos.length > 0 || clase.pdf || (!temario && banco.length === 0)) ? (
+        (grupos.length > 0 || clase.pdf || (!temario && banco.length === 0)) ? (
         <SiteBand>
           <div className="flex flex-col gap-12">
             {grupos.map((grupo, grupoIndex) => (

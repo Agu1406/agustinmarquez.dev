@@ -10,13 +10,11 @@ package ev2.ut5_pooexcepcionesio.u02excepciones.teoria.U05_ExcepcionesYPooDemo;
  * Puente con el encapsulamiento de {@code u01poobasica/teoria}. Practica: {@code E14_CuentaRetirar}
  * y {@code ejemplointernoexcepciones}.
  *
- * Indice: {@link U01_Excepciones}. Anterior: {@link U04_ThrowThrowsYExcepcionesPropias}.
- * Siguiente: {@link U06_Repaso}.
+ * Indice: {@code U01_Excepciones}. Anterior: {@code U04_ThrowThrowsYExcepcionesPropias}.
+ * Siguiente: {@code U06_Repaso}.
  *
  * @author Agustin. A. Marquez. Pina
  * @since 06/09/2026
- * @see U04_ThrowThrowsYExcepcionesPropias
- * @see U06_Repaso
  * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
  * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
  * @see <a href="https://agustinmarquez.dev">Sitio web</a>

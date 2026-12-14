@@ -1,8 +1,8 @@
 import type { Pregunta } from "./types";
 
 /**
- * Banco de Java alineado con material/java (EV1–EV3).
- * Temas: fundamentos, control de flujo, colecciones, POO, persistencia, funcional.
+ * Banco de Java (RA + traza). Sin nombres de demos del material (U0N / E0N).
+ * Práctica: snippet en fences para CodigoVista. Teoría: RA conceptual.
  */
 export const java: readonly Pregunta[] = [
   {
@@ -39,7 +39,7 @@ export const java: readonly Pregunta[] = [
     id: "java-ut1-t-main",
     tema: "Entorno, JVM y JDK",
     tipo: "teoria",
-    enunciado: "¿Por dónde empieza a ejecutarse el programa de esta unidad?",
+    enunciado: "¿Por dónde empieza a ejecutarse un programa Java de consola?",
     opciones: [
       { id: "a", texto: "Por la primera línea del archivo, aunque sea un comentario." },
       { id: "b", texto: "Por main: la JVM llama a ese método." },
@@ -48,38 +48,49 @@ export const java: readonly Pregunta[] = [
     ],
     correcta: "b",
     explicacion:
-      "El punto de entrada es main. Los comentarios no se ejecutan. package solo organiza carpetas y en esta unidad se ignora. println corre cuando el flujo llega a esa línea, no por estar escrito.",
+      "El punto de entrada es main. Los comentarios no se ejecutan. package solo organiza paquetes. println corre cuando el flujo llega a esa línea.",
   },
   {
     id: "java-ut1-p-nombre-clase",
     tema: "Entorno, JVM y JDK",
     tipo: "practica",
-    enunciado:
-      "El archivo se llama E02_MiSegundoPrograma.java y la clase pública se llama Hola. ¿Qué pasa al compilar?",
+    enunciado: `El archivo se llama Hola.java y contiene esto. ¿Qué ocurre al compilar con javac Hola.java?
+
+\`\`\`java
+public class Adios {
+    public static void main(String[] args) {
+        System.out.println("Adios");
+    }
+}
+\`\`\``,
     opciones: [
-      { id: "a", texto: "Compila y genera Hola.class." },
+      { id: "a", texto: "Compila y genera Adios.class." },
       { id: "b", texto: "javac protesta: la clase pública debe llamarse igual que el archivo." },
       { id: "c", texto: "Compila si main está vacío." },
-      { id: "d", texto: "Compila, y se ejecuta con java E02_MiSegundoPrograma.java." },
+      { id: "d", texto: "Compila, y se ejecuta con java Hola.java." },
     ],
     correcta: "b",
     explicacion:
-      "El nombre de la clase pública y el del .java tienen que coincidir. Un main vacío no lo arregla. Al ejecutar se escribe java y el nombre de la clase, sin .java.",
+      "La clase pública y el .java tienen que coincidir. Un main vacío no lo arregla. Al ejecutar se usa el nombre de la clase, sin .java.",
   },
   {
     id: "java-ut1-p-hola",
     tema: "Entorno, JVM y JDK",
     tipo: "practica",
-    enunciado: "¿Qué imprime el primer programa, U01_Programa1?",
+    enunciado: `¿Qué imprime este código?
+
+\`\`\`java
+System.out.println("Hola");
+\`\`\``,
     opciones: [
-      { id: "a", texto: "Hola" },
-      { id: "b", texto: "¡Hola mundo! Esta es tu primera lección." },
-      { id: "c", texto: "!Hola mundo!" },
-      { id: "d", texto: "¡Este es otro ejemplo de como imprimir mensajes!" },
+      { id: "a", texto: "Hola mundo" },
+      { id: "b", texto: "Hola" },
+      { id: "c", texto: "\"Hola\"" },
+      { id: "d", texto: "Nada: println no escribe en consola." },
     ],
     correcta: "b",
     explicacion:
-      "U01_Programa1 imprime «¡Hola mundo! Esta es tu primera lección.». «!Hola mundo!» es U02_Programa3. El otro ejemplo largo es U02_Programa2. «Hola» a secas no está en estas clases.",
+      "println escribe exactamente el texto entre comillas, sin comillas extras. No añade «mundo» por su cuenta.",
   },
   {
     id: "java-ut1-t-string",
@@ -97,26 +108,15 @@ export const java: readonly Pregunta[] = [
       "String es el tipo del texto, entre comillas dobles. char guarda un solo carácter entre comillas simples. int y boolean no aceptan un texto.",
   },
   {
-    id: "java-ut1-p-pi",
-    tema: "Variables y tipos",
-    tipo: "practica",
-    enunciado:
-      "En U02_CasteoTipos, valorPI vale 3.1416 y se hace (int) valorPI. ¿Qué se imprime en «El valor de PI convertido en entero se ve asi: »?",
-    opciones: [
-      { id: "a", texto: "3.1416" },
-      { id: "b", texto: "3" },
-      { id: "c", texto: "4, porque redondea." },
-      { id: "d", texto: "3.0" },
-    ],
-    correcta: "b",
-    explicacion:
-      "(int) sobre el double corta los decimales y no redondea: de 3.1416 se queda el 3. No deja 3.1416 ni 3.0; el 3.0 sería un cast a double.",
-  },
-  {
     id: "java-ut1-p-cast",
     tema: "Variables y tipos",
     tipo: "practica",
-    enunciado: "double valorPI = 3.1416; ¿Qué imprime System.out.println((int) valorPI);?",
+    enunciado: `¿Qué imprime este código?
+
+\`\`\`java
+double n = 3.1416;
+System.out.println((int) n);
+\`\`\``,
     opciones: [
       { id: "a", texto: "3.1416" },
       { id: "b", texto: "3" },
@@ -131,16 +131,21 @@ export const java: readonly Pregunta[] = [
     id: "java-ut1-p-char",
     tema: "Variables y tipos",
     tipo: "practica",
-    enunciado: "char letra = 'A'; ¿Qué representa (int) letra?",
+    enunciado: `¿Qué representa (int) letra en este código?
+
+\`\`\`java
+char letra = 'A';
+int codigo = (int) letra;
+\`\`\``,
     opciones: [
       { id: "a", texto: "El texto \"A\"." },
-      { id: "b", texto: "El código numérico de esa letra en la tabla ASCII. No es el mismo que el de 'a'." },
+      { id: "b", texto: "El código numérico de esa letra (ASCII/Unicode). No es el mismo que el de 'a'." },
       { id: "c", texto: "1, porque es la primera letra." },
       { id: "d", texto: "No compila: char y int no se relacionan." },
     ],
     correcta: "b",
     explicacion:
-      "Un char pasado a int da su código en la tabla ASCII. La clase dice que 'A' mayúscula no es lo mismo que 'a'. No se convierte en el texto \"A\" ni en 1 por ser la primera letra, y el casteo es legal.",
+      "Un char pasado a int da su código. 'A' y 'a' no coinciden. No se convierte en el texto \"A\" ni en 1, y el casteo es legal.",
   },
   {
     id: "java-ut1-t-javadoc",
@@ -176,7 +181,13 @@ export const java: readonly Pregunta[] = [
     id: "java-ut2-p-division",
     tema: "Operadores y básicos",
     tipo: "practica",
-    enunciado: "Con int a = 17 e int b = 5, ¿qué imprime System.out.println(a / b)?",
+    enunciado: `¿Qué imprime este código?
+
+\`\`\`java
+int a = 17;
+int b = 5;
+System.out.println(a / b);
+\`\`\``,
     opciones: [
       { id: "a", texto: "3" },
       { id: "b", texto: "3.4" },
@@ -185,13 +196,18 @@ export const java: readonly Pregunta[] = [
     ],
     correcta: "a",
     explicacion:
-      "Los dos operandos son int, así que / descarta los decimales y deja 3. 3.4 es a / (double) b. 3.0 también conserva un decimal. El resto 17 % 5 es 2, no el cociente.",
+      "Los dos operandos son int, así que / descarta los decimales y deja 3. 3.4 es a / (double) b. El resto 17 % 5 es 2, no el cociente.",
   },
   {
     id: "java-ut2-p-postfijo",
     tema: "Operadores y básicos",
     tipo: "practica",
-    enunciado: "int n = 10; n = n++; ¿qué valor queda en n?",
+    enunciado: `Tras ejecutar esto, ¿qué valor queda en n?
+
+\`\`\`java
+int n = 10;
+n = n++;
+\`\`\``,
     opciones: [
       { id: "a", texto: "11" },
       { id: "b", texto: "10" },
@@ -201,36 +217,6 @@ export const java: readonly Pregunta[] = [
     correcta: "b",
     explicacion:
       "n++ entrega el valor antiguo, 10, y la asignación lo vuelve a guardar. El incremento se pierde. n = ++n sí dejaría 11. La sentencia es legal.",
-  },
-  {
-    id: "java-ut2-t-flags",
-    tema: "Operadores y básicos",
-    tipo: "teoria",
-    enunciado: "¿Por qué flags & 4 == 4 no compila, y qué hay que escribir?",
-    opciones: [
-      { id: "a", texto: "Compila y comprueba el bit. No hay que cambiar nada." },
-      { id: "b", texto: "== se hace antes que &, devuelve boolean, y & no admite int y boolean. Vale (flags & 4) == 4." },
-      { id: "c", texto: "El fallo es el 4: hay que escribir flags && 4 == 4." },
-      { id: "d", texto: "Hay que escribir flags & 4 = 4, porque = compara." },
-    ],
-    correcta: "b",
-    explicacion:
-      "== tiene más precedencia que & y produce un boolean. (flags & 4) == 4 agrupa el AND primero. && no opera con enteros. = asigna, no compara.",
-  },
-  {
-    id: "java-ut2-p-desplazamiento",
-    tema: "Operadores y básicos",
-    tipo: "practica",
-    enunciado: "En un int, ¿qué distancia usa de verdad el desplazamiento n << k?",
-    opciones: [
-      { id: "a", texto: "Los 5 bits bajos de k: k & 31." },
-      { id: "b", texto: "Los 6 bits bajos de k: k & 63." },
-      { id: "c", texto: "Siempre k, aunque pase de 31." },
-      { id: "d", texto: ">>> rellena con el bit de signo y << rellena con unos." },
-    ],
-    correcta: "a",
-    explicacion:
-      "Un int tiene 32 bits, así que la distancia efectiva es k & 31. k & 63 es la máscara de un long. >>> rellena con ceros; >> conserva el signo.",
   },
   {
     id: "java-ut2-t-radianes",
@@ -281,61 +267,165 @@ export const java: readonly Pregunta[] = [
     id: "java-ut2-p-switch",
     tema: "Condicionales",
     tipo: "practica",
-    enunciado: "Un switch clásico sobre un int sin break en un case, ¿qué ocurre?",
+    enunciado: `¿Qué imprime este switch clásico?
+
+\`\`\`java
+int n = 1;
+switch (n) {
+    case 1:
+        System.out.print("a");
+    case 2:
+        System.out.print("b");
+        break;
+    default:
+        System.out.print("c");
+}
+\`\`\``,
     opciones: [
-      { id: "a", texto: "Solo se ejecuta ese case y el programa termina." },
-      { id: "b", texto: "Sigue ejecutando los case siguientes hasta un break o el final (fall-through)." },
-      { id: "c", texto: "No compila: break es obligatorio." },
-      { id: "d", texto: "Salta al default siempre." },
+      { id: "a", texto: "a" },
+      { id: "b", texto: "ab" },
+      { id: "c", texto: "abc" },
+      { id: "d", texto: "No compila: falta break en case 1." },
     ],
     correcta: "b",
     explicacion:
-      "Sin break hay fall-through. break no es obligatorio para compilar. default solo corre si encaja o se cae hasta él.",
+      "Sin break en case 1 hay fall-through: imprime a y sigue a case 2 (b), luego break. default no corre. break no es obligatorio para compilar.",
   },
   {
-    id: "java-ut2-t-while",
+    id: "java-ut2-p-while",
     tema: "Bucles",
-    tipo: "teoria",
-    enunciado: "¿Cuándo se evalúa la condición de un while?",
+    tipo: "practica",
+    enunciado: `¿Qué imprime este código?
+
+\`\`\`java
+int n = 10;
+while (n < 5) {
+    System.out.print(n);
+}
+System.out.print("x");
+\`\`\``,
     opciones: [
-      { id: "a", texto: "Solo una vez, al entrar." },
-      { id: "b", texto: "Antes de cada vuelta; si es falsa, no entra o no continúa." },
-      { id: "c", texto: "Después de cada vuelta, como do-while." },
-      { id: "d", texto: "Al final del método main." },
+      { id: "a", texto: "10x" },
+      { id: "b", texto: "x" },
+      { id: "c", texto: "10" },
+      { id: "d", texto: "Nada: el while no termina." },
     ],
     correcta: "b",
     explicacion:
-      "while comprueba antes de cada iteración. do-while comprueba después. No es una sola evaluación al entrar.",
+      "while comprueba antes: 10 < 5 es falso, no entra al cuerpo. Después imprime x. Un do-while sí imprimiría 10.",
   },
   {
-    id: "java-ut2-t-for",
+    id: "java-ut2-p-dowhile",
     tema: "Bucles",
-    tipo: "teoria",
-    enunciado: "En for (int i = 0; i < n; i++), ¿dónde vive la variable i?",
+    tipo: "practica",
+    enunciado: `¿Qué imprime este código?
+
+\`\`\`java
+int n = 10;
+do {
+    System.out.print(n);
+} while (n < 5);
+\`\`\``,
     opciones: [
-      { id: "a", texto: "En todo el método, después del for también." },
-      { id: "b", texto: "Solo dentro del for (ámbito del bucle)." },
-      { id: "c", texto: "En toda la clase." },
-      { id: "d", texto: "Solo en la condición, no en el cuerpo." },
+      { id: "a", texto: "10" },
+      { id: "b", texto: "Nada" },
+      { id: "c", texto: "1010" },
+      { id: "d", texto: "5" },
+    ],
+    correcta: "a",
+    explicacion:
+      "do-while ejecuta el cuerpo una vez y luego comprueba. 10 < 5 es falso: no se repite. Un while no habría impreso nada.",
+  },
+  {
+    id: "java-ut2-p-for-scope",
+    tema: "Bucles",
+    tipo: "practica",
+    enunciado: `¿Compila este código?
+
+\`\`\`java
+for (int i = 0; i < 3; i++) {
+    System.out.print(i);
+}
+System.out.print(i);
+\`\`\``,
+    opciones: [
+      { id: "a", texto: "Sí: imprime 0123." },
+      { id: "b", texto: "Sí: imprime 0122 (i vale 2 al salir)." },
+      { id: "c", texto: "No: i no existe fuera del for." },
+      { id: "d", texto: "Sí: imprime 0120." },
+    ],
+    correcta: "c",
+    explicacion:
+      "i declarada en la cabecera del for solo vive dentro del bucle. Usarla después no compila.",
+  },
+  {
+    id: "java-ut2-p-for-print",
+    tema: "Bucles",
+    tipo: "practica",
+    enunciado: `¿Qué imprime este bucle?
+
+\`\`\`java
+for (int i = 0; i < 3; i++) {
+    System.out.print(i);
+}
+\`\`\``,
+    opciones: [
+      { id: "a", texto: "0123" },
+      { id: "b", texto: "012" },
+      { id: "c", texto: "123" },
+      { id: "d", texto: "333" },
     ],
     correcta: "b",
     explicacion:
-      "Si declaras i en la cabecera del for, su ámbito es el bucle. Fuera no existe.",
+      "i recorre 0, 1 y 2. i < 3 corta antes del 3. No empieza en 1 ni imprime tres veces el 3.",
   },
   {
     id: "java-ut2-p-break",
     tema: "Bucles",
     tipo: "practica",
-    enunciado: "¿Qué hace break dentro de un for?",
+    enunciado: `¿Qué imprime este código?
+
+\`\`\`java
+for (int i = 1; i <= 5; i++) {
+    if (i == 3) {
+        break;
+    }
+    System.out.print(i);
+}
+\`\`\``,
     opciones: [
-      { id: "a", texto: "Salta a la siguiente vuelta del for." },
-      { id: "b", texto: "Termina el bucle más interno y sigue después de él." },
-      { id: "c", texto: "Termina el método main." },
-      { id: "d", texto: "Borra la variable del contador." },
+      { id: "a", texto: "1245" },
+      { id: "b", texto: "12" },
+      { id: "c", texto: "12345" },
+      { id: "d", texto: "123" },
     ],
     correcta: "b",
     explicacion:
-      "break sale del bucle. continue salta a la siguiente vuelta. No acaba main por sí solo.",
+      "break sale del bucle. Cuando i es 3 no se imprime y no hay más vueltas. continue habría saltado solo el 3 (1245).",
+  },
+  {
+    id: "java-ut2-p-continue",
+    tema: "Bucles",
+    tipo: "practica",
+    enunciado: `¿Qué imprime este código?
+
+\`\`\`java
+for (int i = 1; i <= 5; i++) {
+    if (i % 2 == 0) {
+        continue;
+    }
+    System.out.print(i);
+}
+\`\`\``,
+    opciones: [
+      { id: "a", texto: "24" },
+      { id: "b", texto: "12345" },
+      { id: "c", texto: "135" },
+      { id: "d", texto: "1" },
+    ],
+    correcta: "c",
+    explicacion:
+      "continue salta el println en los pares. Quedan los impares 1, 3 y 5. No termina el bucle en el primer par.",
   },
   {
     id: "java-ut2-t-metodo",
@@ -343,7 +433,7 @@ export const java: readonly Pregunta[] = [
     tipo: "teoria",
     enunciado: "Un método static, ¿necesita una instancia de la clase para llamarlo?",
     opciones: [
-      { id: "a", texto: "Sí: siempre new AntesDeLlamar()." },
+      { id: "a", texto: "Sí: siempre new Demo() antes." },
       { id: "b", texto: "No: se llama con el nombre de la clase (o desde el mismo ámbito estático)." },
       { id: "c", texto: "Solo si devuelve void." },
       { id: "d", texto: "Solo si está en main." },
@@ -356,16 +446,22 @@ export const java: readonly Pregunta[] = [
     id: "java-ut2-p-return",
     tema: "Métodos",
     tipo: "practica",
-    enunciado: "Si un método declara int como tipo de retorno, ¿qué debe hacer?",
+    enunciado: `Este método declara int como retorno. ¿Qué es correcto?
+
+\`\`\`java
+static int doble(int n) {
+    System.out.println(n * 2);
+}
+\`\`\``,
     opciones: [
-      { id: "a", texto: "Puede no devolver nada si el cuerpo está vacío." },
-      { id: "b", texto: "Devolver un int en todos los caminos posibles (o lanzar excepción)." },
-      { id: "c", texto: "Solo imprimir el número con println." },
-      { id: "d", texto: "Devolver un String con el número." },
+      { id: "a", texto: "Compila: println ya «devuelve» el número." },
+      { id: "b", texto: "No compila: falta return de un int (o lanzar una excepción)." },
+      { id: "c", texto: "Compila si el cuerpo está vacío." },
+      { id: "d", texto: "Compila si return \"ok\"; al final." },
     ],
     correcta: "b",
     explicacion:
-      "Hay que return un int (o abortar con excepción). println no sustituye al return. El tipo debe coincidir.",
+      "Hay que return un int en todos los caminos (o abortar con excepción). println no sustituye al return. El tipo debe coincidir.",
   },
   {
     id: "java-ut3-t-string-inmutable",
@@ -380,7 +476,30 @@ export const java: readonly Pregunta[] = [
     ],
     correcta: "b",
     explicacion:
-      "Inmutable: el objeto no cambia por dentro. Operaciones tipicas devuelven una cadena nueva.",
+      "Inmutable: el objeto no cambia por dentro. Operaciones típicas devuelven una cadena nueva.",
+  },
+  {
+    id: "java-ut3-p-equals",
+    tema: "Strings y envolventes",
+    tipo: "practica",
+    enunciado: `¿Qué imprime este código?
+
+\`\`\`java
+String a = new String("si");
+String b = new String("si");
+System.out.print(a == b);
+System.out.print(" ");
+System.out.print(a.equals(b));
+\`\`\``,
+    opciones: [
+      { id: "a", texto: "true true" },
+      { id: "b", texto: "false true" },
+      { id: "c", texto: "true false" },
+      { id: "d", texto: "false false" },
+    ],
+    correcta: "b",
+    explicacion:
+      "new String crea dos objetos: == es false. equals compara el texto: true.",
   },
   {
     id: "java-ut4-t-array-length",
@@ -396,6 +515,27 @@ export const java: readonly Pregunta[] = [
     correcta: "b",
     explicacion:
       "En arrays length es un campo. length() es de String. size() es de colecciones como ArrayList.",
+  },
+  {
+    id: "java-ut4-p-array-index",
+    tema: "Arrays",
+    tipo: "practica",
+    enunciado: `¿Qué imprime este código?
+
+\`\`\`java
+int[] a = {10, 20, 30};
+System.out.print(a[1]);
+System.out.print(a.length);
+\`\`\``,
+    opciones: [
+      { id: "a", texto: "103" },
+      { id: "b", texto: "203" },
+      { id: "c", texto: "2010" },
+      { id: "d", texto: "No compila: length lleva paréntesis." },
+    ],
+    correcta: "b",
+    explicacion:
+      "El índice 1 es el segundo valor (20). length es 3. a[1] no es 10. length no lleva ().",
   },
   {
     id: "java-ut4-t-arraylist",
@@ -415,8 +555,8 @@ export const java: readonly Pregunta[] = [
   {
     id: "java-ut4-p-map",
     tema: "ArrayList y mapas",
-    tipo: "practica",
-    enunciado: "En un Map<String, Integer>, ¿qué identifica de forma única cada valor?",
+    tipo: "teoria",
+    enunciado: "En un Map<String, Integer>, ¿qué identifica de forma única cada entrada?",
     opciones: [
       { id: "a", texto: "El orden de inserción siempre." },
       { id: "b", texto: "La clave (key)." },
@@ -475,7 +615,7 @@ export const java: readonly Pregunta[] = [
   {
     id: "java-ut5-p-checked",
     tema: "Excepciones",
-    tipo: "practica",
+    tipo: "teoria",
     enunciado: "Una checked exception en un método, ¿qué obliga a hacer?",
     opciones: [
       { id: "a", texto: "Nada: Java las ignora." },
@@ -550,7 +690,7 @@ export const java: readonly Pregunta[] = [
   {
     id: "java-ut9-p-optional",
     tema: "Optional",
-    tipo: "practica",
+    tipo: "teoria",
     enunciado: "¿Para qué se usa Optional en la API moderna de Java?",
     opciones: [
       { id: "a", texto: "Para sustituir todos los int por objetos." },
