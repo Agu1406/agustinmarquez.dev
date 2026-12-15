@@ -35,6 +35,6 @@ public class Cuenta {
     }
 
     public String toString() {
-        return String.format(java.util.Locale.US, "%s: %.2f €", titular, saldo);
+        return String.format("%s: %.2f €", titular, saldo);
     }
 }

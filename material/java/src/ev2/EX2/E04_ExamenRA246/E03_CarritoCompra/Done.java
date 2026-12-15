@@ -1,6 +1,4 @@
 package ev2.EX2.E04_ExamenRA246.E03_CarritoCompra;
-
-import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -26,7 +24,6 @@ public class Done {
 
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        teclado.useLocale(Locale.US);
         int cantidad = teclado.nextInt(), indice = 0, unidades;
         Articulo[] carrito = new Articulo[cantidad];
         String operacion, codigo;
@@ -57,10 +54,10 @@ public class Done {
 
         indice = 0;
         while (indice < cantidad) {
-            System.out.printf(Locale.US, "%s: %d · %.2f €%n", carrito[indice].getCodigo(), carrito[indice].getUnidades(), carrito[indice].total());
+            System.out.printf("%s: %d · %.2f €%n", carrito[indice].getCodigo(), carrito[indice].getUnidades(), carrito[indice].total());
             ticket += carrito[indice].total();
             indice++;
         }
-        System.out.printf(Locale.US, "Ticket: %.2f €%n", ticket);
+        System.out.printf("Ticket: %.2f €%n", ticket);
     }
 }

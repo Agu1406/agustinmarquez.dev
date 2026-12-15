@@ -1,6 +1,4 @@
 package ev2.EX2.E04_ExamenRA246.E01_TemperaturasSala;
-
-import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -20,7 +18,6 @@ public class Main {
         Scanner teclado;
 
         teclado = new Scanner(System.in);
-        teclado.useLocale(Locale.US);
         // TODO: leer 21 doubles; Media sensor k; Máxima; Días bajo 18.0
         throw new UnsupportedOperationException("Ejercicio 1 pendiente");
     }

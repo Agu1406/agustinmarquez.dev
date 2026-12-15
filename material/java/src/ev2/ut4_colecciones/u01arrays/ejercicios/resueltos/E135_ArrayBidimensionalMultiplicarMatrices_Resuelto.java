@@ -29,15 +29,15 @@ public class E135_ArrayBidimensionalMultiplicarMatrices_Resuelto {
      * @return Nueva matriz con el producto A por B
      */
     public static int[][] multiplicarMatrices(int[][] matrizA, int[][] matrizB) {
-        int tamano;
+        int tamano, acumulador, fila, columna, contador;
         int[][] resultado;
-        tamano = matrizA.length, acumulador;
+        tamano = matrizA.length;
         resultado = new int[tamano][tamano];
-        
-        for (int fila = 0; fila < tamano; fila++) {
-            for (int columna = 0; columna < tamano; columna++) {
+
+        for (fila = 0; fila < tamano; fila++) {
+            for (columna = 0; columna < tamano; columna++) {
                 acumulador = 0;
-                for (int contador = 0; contador < tamano; contador++) {
+                for (contador = 0; contador < tamano; contador++) {
                     acumulador = acumulador + matrizA[fila][contador] * matrizB[contador][columna];
                 }
                 resultado[fila][columna] = acumulador;

@@ -15,7 +15,7 @@ public class E45_Sumar5_Resuelto {
     public static void main(String[] args) {
         int[] datos;
         int suma;
-        datos = { 5, 7, 9 };
+        datos = new int[] { 5, 7, 9 };
         suma = 0;
         for (int valor : datos) {
             suma += valor;

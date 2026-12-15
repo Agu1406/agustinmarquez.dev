@@ -1,6 +1,4 @@
 package ev2.EX2.E01_ExamenRA246.E03_InventarioTienda;
-
-import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -21,7 +19,6 @@ public class Main {
         Scanner teclado;
 
         teclado = new Scanner(System.in);
-        teclado.useLocale(Locale.US);
         // TODO: pedir datos con "Introduce ... => "; array de productos
         // TODO: completar Producto.java (sin public en la clase)
         // TODO: operaciones V/R hasta FIN; mensajes de error

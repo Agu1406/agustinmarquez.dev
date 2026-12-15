@@ -98,12 +98,4 @@ public class Main {
         }
         return (double) dividendo / divisor;
     }
-
-    /** Excepcion propia COMPROBADA: extiende Exception. */
-    static class EdadInvalidaException extends Exception {
-
-        public EdadInvalidaException(String mensaje) {
-            super(mensaje);
-        }
-    }
 }

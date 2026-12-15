@@ -1,6 +1,4 @@
 package ev2.EX2.E02_ExamenRA246.E04_NominasEmpresa;
-
-import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -15,21 +13,32 @@ import java.util.Scanner;
 public class Done {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        teclado.useLocale(Locale.US);
-        int cantidad = teclado.nextInt(), indice = 0;
-        Empleado[] plantilla = new Empleado[cantidad];
-        String tipo, nombre, mayorNombre = "";
-        double total = 0, mayorSalario = -1, salarioActual;
+        Empleado[] plantilla;
+        String tipo, nombre, mayorNombre;
+        int cantidad, indice, horas;
+        double total, mayorSalario, salarioActual, sueldo, precioHora, ventas, comision;
+        total = 0;
+        mayorSalario = -1;
+        mayorNombre = "";
 
+        cantidad = teclado.nextInt();
+        plantilla = new Empleado[cantidad];
+
+        indice = 0;
         while (indice < cantidad) {
             tipo = teclado.next();
             nombre = teclado.next();
             if (tipo.equals("F")) {
-                plantilla[indice] = new Fijo(nombre, teclado.nextDouble());
+                sueldo = teclado.nextDouble();
+                plantilla[indice] = new Fijo(nombre, sueldo);
             } else if (tipo.equals("H")) {
-                plantilla[indice] = new PorHoras(nombre, teclado.nextInt(), teclado.nextDouble());
+                horas = teclado.nextInt();
+                precioHora = teclado.nextDouble();
+                plantilla[indice] = new PorHoras(nombre, horas, precioHora);
             } else {
-                plantilla[indice] = new Comercial(nombre, teclado.nextDouble(), teclado.nextDouble());
+                ventas = teclado.nextDouble();
+                comision = teclado.nextDouble();
+                plantilla[indice] = new Comercial(nombre, ventas, comision);
             }
             indice++;
         }
@@ -37,15 +46,16 @@ public class Done {
         indice = 0;
         while (indice < cantidad) {
             salarioActual = plantilla[indice].salario();
-            System.out.printf(Locale.US, "%s (%s): %.2f €%n", plantilla[indice].getNombre(), plantilla[indice].tipo(), salarioActual);
-            total += salarioActual;
+            System.out.printf("%s (%s): %.2f €%n", plantilla[indice].getNombre(),
+                    plantilla[indice].tipo(), salarioActual);
+            total = total + salarioActual;
             if (salarioActual > mayorSalario) {
                 mayorSalario = salarioActual;
                 mayorNombre = plantilla[indice].getNombre();
             }
             indice++;
         }
-        System.out.printf(Locale.US, "Total: %.2f €%n", total);
+        System.out.printf("Total: %.2f €%n", total);
         System.out.println("Mayor salario: " + mayorNombre);
     }
 }

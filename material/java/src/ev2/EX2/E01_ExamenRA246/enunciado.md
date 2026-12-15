@@ -119,7 +119,7 @@ El programa carga los productos en un array y aplica las ventas y reposiciones d
 
 ### Tu programa tiene que
 
-- Lee el número de productos y, después, una línea por producto: `A1 2.50 10` (código, precio con `Locale.US` y stock).
+- Lee el número de productos y, después, una línea por producto: `A1 2.50 10` (código, precio y stock).
 - Lee operaciones hasta `FIN`: `V A1 3` para vender y `R B2 10` para reponer.
 - Si el código no existe, muestra `No existe el producto C3`. Si no hay stock suficiente para una venta, `Stock insuficiente de B2 (quedan 5)`.
 - Al terminar, muestra cada producto como `A1: 7 unidades · 17.50 €` y, al final, `Valor total: ` con la suma.

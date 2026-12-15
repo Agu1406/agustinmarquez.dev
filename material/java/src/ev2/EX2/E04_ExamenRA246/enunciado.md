@@ -34,7 +34,7 @@ Una sala de ensayos tiene 3 sensores que registran la temperatura de cada día d
 
 ### Tu programa tiene que
 
-- Guarda las lecturas en una matriz `double[3][7]` (sensor × día) con `Locale.US`. Lee 21 valores en ese orden (sensor 1 los 7 días, luego sensor 2, luego sensor 3).
+- Guarda las lecturas en una matriz `double[3][7]` (sensor × día). Lee 21 valores en ese orden (sensor 1 los 7 días, luego sensor 2, luego sensor 3).
 - Muestra `Media sensor 1: `, `Media sensor 2: ` y `Media sensor 3: ` con un decimal.
 - Muestra `Máxima: 22.5 en sensor 2 día 2` (índices empezando en 1; si hay empate, la primera aparición).
 - Muestra `Días bajo 18.0: ` con cuántas celdas son estrictamente menores que 18,0.
@@ -127,7 +127,7 @@ Una tienda online mantiene un carrito. Escribe una clase `Articulo` con código,
 
 ### Tu programa tiene que
 
-- Lee el número de artículos y, después, una línea por artículo: `A1 3.50 2` (código, precio con `Locale.US`, unidades).
+- Lee el número de artículos y, después, una línea por artículo: `A1 3.50 2` (código, precio, unidades).
 - Lee operaciones hasta `FIN`: `+ A1 1` suma unidades y `- B2 1` quita unidades.
 - Si el código no existe, muestra `No existe el artículo C3`. Si no hay unidades suficientes al quitar, `Unidades insuficientes de B2 (quedan 1)`.
 - Al terminar, muestra cada artículo como `A1: 3 · 10.50 €` y `Ticket: ` con la suma de totales.

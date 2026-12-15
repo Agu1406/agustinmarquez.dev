@@ -15,7 +15,7 @@ public class E01_FrecuenciaMap_Resuelto {
     public static void main(String[] args) {
         String[] palabras;
         java.util.Map<String, Integer> frecuencias;
-        palabras = { "hola", "mundo", "hola", "java" };
+        palabras = new String[] { "hola", "mundo", "hola", "java" };
         frecuencias = new java.util.HashMap<>();
         for (String palabra : palabras) {
             int actual = frecuencias.getOrDefault(palabra, 0);

@@ -16,7 +16,7 @@ public class E10_RepasoEstructuras_Resuelto {
         String[] entrada;
         java.util.Set<String> unicos;
         java.util.Map<String, Integer> frec;
-        entrada = { "uno", "dos", "uno" };
+        entrada = new String[] { "uno", "dos", "uno" };
         unicos = new java.util.HashSet<>();
         frec = new java.util.HashMap<>();
         for (String valor : entrada) {

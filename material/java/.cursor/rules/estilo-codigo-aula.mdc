@@ -13,9 +13,15 @@ Canon: `material/java/README.md`. JavaDoc de ejercicios: `ejercicios-javadoc.mdc
 - Formateador: **Eclipse JDT** vía `redhat.java`, perfil `aula-java` en `eclipse-java-formatter.xml` (settings en `.vscode` / `material/java/.vscode`).
 - El JDT manda sangrado, llaves y no compactar métodos en una línea. **Aula** manda nombres (`teclado`, sin `i`/`j`/`k`) y vars al inicio: eso no lo resuelve el formateador; no pelear a mano contra Format Document.
 
-## JavaDoc
+## JavaDoc (sencillo)
 
-- Cuerpo en **texto plano**: sin `<p>`, `<b>`, `<br>`, `<ul>` de adorno. Sí `{@code}` / `{@link}`.
+Gusto personal del titular: **poco texto, didáctico, sin ceremonias**.
+
+- Cuerpo en **texto plano**: sin `<p>`, `<b>`, `<br>`, `<ul>` de adorno. Sí `{@code}` / `{@link}` puntuales.
+- **Corto:** 1–4 frases de objetivo/concepto. No ensayos ni tutoriales embebidos en el bloque de clase.
+- **Sin ceremonia:** no rellenar `@param` / `@return` / `@throws` en getters, setters ni demos de aula salvo que el ejercicio enseñe esas etiquetas.
+- Teoría: blurb corto + pie. Si hace falta detalle, comentarios `/* … */` junto al código, no un JavaDoc de media página.
+- Ejercicios: solo `OBJETIVO` (pendiente) u `OBJETIVO` + `SOLUCIÓN` (resuelto) + pie — ver `ejercicios-javadoc.mdc`.
 - Pie: `@author` / `@since` / tres `@see` (mailto, GitHub, `https://agustinmarquez.dev` sin `www`).
 - Pendientes de `u01entornojvmjdk`: solo `package` + JavaDoc (sin `class`/`main`).
 

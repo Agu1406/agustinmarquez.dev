@@ -214,35 +214,4 @@ public class Main {
         }
         System.out.println("TRUCO: el atributo es private; solo retirar() lo cambia.");
     }
-
-    /** Excepcion propia comprobada. */
-    static class EdadInvalidaException extends Exception {
-
-        public EdadInvalidaException(String mensaje) {
-            super(mensaje);
-        }
-    }
-
-    /** Cuenta minima con saldo encapsulado. */
-    static class Cuenta {
-        private double saldo;
-
-        Cuenta(double saldoInicial) {
-            this.saldo = saldoInicial;
-        }
-
-        public double getSaldo() {
-            return saldo;
-        }
-
-        public void retirar(double importe) {
-            if (importe <= 0) {
-                throw new IllegalArgumentException("El importe debe ser positivo.");
-            }
-            if (importe > saldo) {
-                throw new IllegalArgumentException("Saldo insuficiente.");
-            }
-            saldo -= importe;
-        }
-    }
 }

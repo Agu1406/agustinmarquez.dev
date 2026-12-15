@@ -1,6 +1,4 @@
 package ev2.EX2.E02_ExamenRA246.E03_CuentaBanco;
-
-import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -21,7 +19,6 @@ public class Main {
         Scanner teclado;
 
         teclado = new Scanner(System.in);
-        teclado.useLocale(Locale.US);
         // TODO: leer titular; bucle de operaciones I/R hasta FIN
         // TODO: completar {@link Cuenta} en Cuenta.java (sin public en la clase)
         throw new UnsupportedOperationException("Ejercicio 3 pendiente");

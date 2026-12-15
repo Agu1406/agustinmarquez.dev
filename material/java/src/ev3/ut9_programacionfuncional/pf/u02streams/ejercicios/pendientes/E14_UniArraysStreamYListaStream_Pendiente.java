@@ -19,7 +19,7 @@ public class E14_UniArraysStreamYListaStream_Pendiente {
     public static void main(String[] args) {
         int[] datos;
         List<String> nombres;
-        datos = {1, 2, 3, 4, 5};
+        datos = new int[] {1, 2, 3, 4, 5};
         nombres = List.of("Ana", "Luis", "Bea");
     }
 }

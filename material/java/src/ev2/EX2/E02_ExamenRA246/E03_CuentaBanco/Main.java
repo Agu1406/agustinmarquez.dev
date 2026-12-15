@@ -13,7 +13,6 @@ import java.util.*;
 public class Main {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        teclado.useLocale(Locale.US);
         // TODO: completar segun enunciado.md
         throw new UnsupportedOperationException("Ejercicio pendiente");
     }

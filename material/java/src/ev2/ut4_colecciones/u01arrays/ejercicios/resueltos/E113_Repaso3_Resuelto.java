@@ -15,7 +15,7 @@ public class E113_Repaso3_Resuelto {
     public static void main(String[] args) {
         int[] a;
         int suma;
-        a = { 1, 2, 3 }, b = { 4, 5, 6 };
+        a = new int[] { 1, 2, 3 }, b = { 4, 5, 6 };
         suma = 0;
         for (int valor : a) suma += valor;
         for (int valor : b) suma += valor;

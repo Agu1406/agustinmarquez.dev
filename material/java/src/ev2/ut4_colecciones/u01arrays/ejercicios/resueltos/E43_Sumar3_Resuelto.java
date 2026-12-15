@@ -15,7 +15,7 @@ public class E43_Sumar3_Resuelto {
     public static void main(String[] args) {
         int[] datos;
         int suma;
-        datos = { 3, 5, 7 };
+        datos = new int[] { 3, 5, 7 };
         suma = 0;
         for (int valor : datos) {
             suma += valor;

@@ -1,6 +1,4 @@
 package ev2.EX2.E04_ExamenRA246.E04_EntradasMuseo;
-
-import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -20,7 +18,6 @@ public class Main {
         Scanner teclado;
 
         teclado = new Scanner(System.in);
-        teclado.useLocale(Locale.US);
         // TODO: array de Entrada; G/E/F; Total y Más cara
         throw new UnsupportedOperationException("Ejercicio 4 pendiente");
     }

@@ -1,6 +1,4 @@
 package ev2.EX2.E04_ExamenRA246.E01_TemperaturasSala;
-
-import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -15,7 +13,6 @@ import java.util.Scanner;
 public class Done {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        teclado.useLocale(Locale.US);
         double[][] sala = new double[3][7];
         int sensor, dia, sensorMax = 1, diaMax = 1, bajo18 = 0;
         double suma, maxima = -1000;
@@ -46,10 +43,10 @@ public class Done {
                 }
                 dia++;
             }
-            System.out.printf(Locale.US, "Media sensor %d: %.1f%n", sensor + 1, suma / 7.0);
+            System.out.printf("Media sensor %d: %.1f%n", sensor + 1, suma / 7.0);
             sensor++;
         }
-        System.out.printf(Locale.US, "Máxima: %.1f en sensor %d día %d%n", maxima, sensorMax, diaMax);
+        System.out.printf("Máxima: %.1f en sensor %d día %d%n", maxima, sensorMax, diaMax);
         System.out.println("Días bajo 18.0: " + bajo18);
     }
 }

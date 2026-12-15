@@ -30,8 +30,8 @@ public class E07_IntercambiarGenerico_Resuelto {
         Integer[] numeros;
         String[] letras;
         teclado = new Scanner(System.in);
-        numeros = {10, 20, 30, 40};
-        letras = {"A", "B", "C", "D"};
+        numeros = new Integer[] {10, 20, 30, 40};
+        letras = new String[] {"A", "B", "C", "D"};
         int posicionA, posicionB;
 
         System.out.print("Posicion A (0-3): ");

@@ -42,20 +42,20 @@ public class E122_ArrayEliminarDuplicados_Resuelto {
      * @return Nuevo array sin duplicados
      */
     public static int[] eliminarDuplicados(int[] array) {
-        int[] auxiliar;
-        int cantidadUnicos;
-        auxiliar = new int[array.length], resultado;
+        int[] auxiliar, resultado;
+        int cantidadUnicos, indice;
+        auxiliar = new int[array.length];
         cantidadUnicos = 0;
         
-        for (int indice = 0; indice < array.length; indice++) {
+        for (indice = 0; indice < array.length; indice++) {
             if (!contiene(auxiliar, cantidadUnicos, array[indice])) {
                 auxiliar[cantidadUnicos] = array[indice];
                 cantidadUnicos++;
             }
         }
-        
+
         resultado = new int[cantidadUnicos];
-        for (int indice = 0; indice < cantidadUnicos; indice++) {
+        for (indice = 0; indice < cantidadUnicos; indice++) {
             resultado[indice] = auxiliar[indice];
         }
         return resultado;
@@ -73,7 +73,9 @@ public class E122_ArrayEliminarDuplicados_Resuelto {
     }
     
     public static void main(String[] args) {
-        int[] numeros = {4, 6, 5, 4, 2, 6, 8, 5}, sinDuplicados = eliminarDuplicados(numeros);
+        int[] numeros, sinDuplicados;
+        numeros = new int[] { 4, 6, 5, 4, 2, 6, 8, 5 };
+        sinDuplicados = eliminarDuplicados(numeros);
         
         System.out.print("Array original:       ");
         mostrar(numeros);

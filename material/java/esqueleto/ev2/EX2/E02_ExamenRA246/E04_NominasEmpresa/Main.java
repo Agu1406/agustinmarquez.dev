@@ -1,6 +1,4 @@
 package ev2.EX2.E02_ExamenRA246.E04_NominasEmpresa;
-
-import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -21,7 +19,6 @@ public class Main {
         Scanner teclado;
 
         teclado = new Scanner(System.in);
-        teclado.useLocale(Locale.US);
         // TODO: leer n empleados F/H/C; array de Empleado
         // TODO: completar Empleado.java y subclases en archivos aparte (sin public)
         // TODO: listar salarios, Total y Mayor salario

@@ -36,7 +36,7 @@ Al terminar la evaluación, la tutora quiere un resumen de las notas de su grupo
 
 - Lee el número de alumnos `n` y, después, `n` notas enteras de 0 a 10. Guárdalas en un array.
 - Si `n` es 0, muestra `Sin notas`.
-- Si no, muestra cinco líneas: `Media: ` con un decimal (`Locale.US`), `Máxima: `, `Mínima: `, `Por encima de la media: ` (estrictamente mayor) y `Ordenadas: ` con las notas separadas por espacios.
+- Si no, muestra cinco líneas: `Media: ` con un decimal, `Máxima: `, `Mínima: `, `Por encima de la media: ` (estrictamente mayor) y `Ordenadas: ` con las notas separadas por espacios.
 
 ### Ejemplo 1
 
@@ -131,7 +131,7 @@ El programa principal recibe las operaciones de un día y las aplica sobre una c
 
 ### Tu programa tiene que
 
-- Lee el titular con `nextLine` y, después, operaciones hasta `FIN`: `I 100` para ingresar y `R 30` para retirar (cantidades con `Locale.US`).
+- Lee el titular con `nextLine` y, después, operaciones hasta `FIN`: `I 100` para ingresar y `R 30` para retirar.
 - Si la cantidad no es mayor que 0, muestra `Cantidad no válida`.
 - Si no, muestra `Ingreso: 100.00 €`, `Retirada: 30.00 €` o, si no hay saldo, `Saldo insuficiente: quedan 70.00 €`.
 - Al llegar a `FIN`, muestra la cuenta con su `toString`: `Ana López: 70.00 €`.
@@ -169,7 +169,7 @@ Escribe una clase abstracta `Empleado` con el nombre, un método abstracto `doub
 
 ### Tu programa tiene que
 
-- Lee el número de empleados `n` y, después, `n` líneas: `F Ana 1500` (fijo y sueldo), `H Luis 170 10` (por horas, horas y precio) o `C Eva 1200 8000` (comercial, sueldo y ventas). Los nombres son de una palabra; los números, con `Locale.US`.
+- Lee el número de empleados `n` y, después, `n` líneas: `F Ana 1500` (fijo y sueldo), `H Luis 170 10` (por horas, horas y precio) o `C Eva 1200 8000` (comercial, sueldo y ventas). Los nombres son de una palabra.
 - Muestra una línea por empleado, `Ana (fijo): 1500.00 €`, con el tipo `fijo`, `por horas` o `comercial`.
 - Termina con `Total: ` con la suma de los salarios y `Mayor salario: ` con el nombre del que más cobra (el primero si hay empate).
 

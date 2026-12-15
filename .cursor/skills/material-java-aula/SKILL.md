@@ -31,7 +31,7 @@ Al añadir o reescribir `.java` bajo `material/java/src/`, sobre todo `teoria/` 
 - [ ] Sin `¡INICIO/FIN DEL PROGRAMA!`; usar `\n` si hace falta.
 - [ ] Variables al inicio de cada método; contadores descriptivos.
 - [ ] Si hay `Scanner`: solo `teclado`, sin `close`.
-- [ ] JavaDoc en texto plano (sin `<p>`/`<b>`/`<br>`/`<ul>`); pie con `https://agustinmarquez.dev`.
+- [ ] JavaDoc **sencillo**: 1–4 frases, texto plano (sin `<p>`/`<b>`/`<br>`/`<ul>`), sin `@param`/`@return`/`@throws` de ceremonia; pie con `https://agustinmarquez.dev`. Detalle largo → comentarios `/* … */` en el código.
 
 ## Checklist PDF al añadir material
 
@@ -46,7 +46,7 @@ Al añadir o reescribir `.java` bajo `material/java/src/`, sobre todo `teoria/` 
 
 - [ ] Par `E{NN}_…_Pendiente` + `E{NN}_…_Resuelto` (mismo nombre base).
 - [ ] Volumen: ≥10 por carpeta sencilla; en subtemas ricos, **10 por concepto/bloque** de teoría.
-- [ ] Pendiente: `OBJETIVO:` en texto plano. Resuelto: `OBJETIVO:` + `SOLUCIÓN:`.
+- [ ] Pendiente: `OBJETIVO:` corto en texto plano. Resuelto: `OBJETIVO:` + `SOLUCIÓN:` (sencillos, sin ensayos).
 - [ ] `u01entornojvmjdk` pendiente: **sin** `class`/`main`. Resto: `package` + `class` + `main`.
 - [ ] Mismo estilo de código que la rule de aula.
 - [ ] Sin Scanner en u01 entorno; en bucles/condicionales, `teclado` sin cerrar.

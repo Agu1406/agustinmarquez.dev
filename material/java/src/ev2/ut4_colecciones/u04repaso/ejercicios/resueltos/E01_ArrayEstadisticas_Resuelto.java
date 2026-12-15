@@ -20,12 +20,15 @@ public class E01_ArrayEstadisticas_Resuelto {
     public static void main(String[] args) {
         Scanner teclado;
         int[] numeros;
-        int indice, suma;
+        int indice, suma, maximo, minimo;
+        double media;
         teclado = new Scanner(System.in);
         numeros = new int[5];
-        indice = 0, maximo, minimo;
-        suma = 0, maximo, minimo;
-        double media;
+        indice = 0;
+        suma = 0;
+        maximo = 0;
+        minimo = 0;
+        media = 0;
 
         for (indice = 0; indice < numeros.length; indice++) {
             System.out.print("Numero " + (indice + 1) + ": ");

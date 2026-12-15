@@ -1,6 +1,7 @@
 package ev2.EX2.E02_ExamenRA246.E02_ContrasenaSegura;
 
 import java.util.Scanner;
+
 /**
  * Contraseña — resuelto.
  *
@@ -12,15 +13,19 @@ import java.util.Scanner;
  */
 public class Done {
     public static void main(String[] args) {
-        Scanner teclado;
+        Scanner teclado = new Scanner(System.in);
         String clave;
-        boolean corta;
+        boolean corta, faltaMay, faltaMin, faltaNum, tieneEspacio;
         int posicion;
-        teclado = new Scanner(System.in);
-        clave = teclado.nextLine();
-        corta = clave.length() < 8, faltaMay = true, faltaMin = true, faltaNum = true, tieneEspacio = false;
-        posicion = 0;
         char letra;
+
+        clave = teclado.nextLine();
+        corta = clave.length() < 8;
+        faltaMay = true;
+        faltaMin = true;
+        faltaNum = true;
+        tieneEspacio = false;
+        posicion = 0;
 
         while (posicion < clave.length()) {
             letra = clave.charAt(posicion);

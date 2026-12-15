@@ -20,21 +20,13 @@ public class Done {
 
         minusculas = "abcdefghijklmnopqrstuvwxyz";
         mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-
-        // 1) Leer el número de posiciones a mover (puede ser negativo o > 26).
-        desplazamiento = teclado.nextInt();
-        // Tras nextInt queda un salto de línea en el buffer; lo consumimos.
-        teclado.nextLine();
-        // 2) Leer el mensaje completo (puede tener espacios).
-        cadena = teclado.nextLine();
-
         cadenaCifrada = "";
         cambiadas = 0;
 
-        /*
-         * Dejamos el desplazamiento entre 0 y 25 restando o sumando 26.
-         * Ejemplo: 29 → 3; -1 → 25.
-         */
+        desplazamiento = teclado.nextInt();
+        teclado.nextLine();
+        cadena = teclado.nextLine();
+
         while (desplazamiento > 25) {
             desplazamiento = desplazamiento - 26;
         }
@@ -42,22 +34,16 @@ public class Done {
             desplazamiento = desplazamiento + 26;
         }
 
-        // Recorremos la cadena carácter a carácter (índices 0, 1, 2, …).
         for (posicion = 0; posicion < cadena.length(); posicion++) {
             caracter = cadena.charAt(posicion);
-
-            // ¿Está en minúsculas? indexOf devuelve -1 si no la encuentra.
             indice = minusculas.indexOf(caracter);
             if (indice >= 0) {
                 nuevo = indice + desplazamiento;
-                // Si nos pasamos de la z, volvemos al principio.
                 if (nuevo >= 26) {
                     nuevo = nuevo - 26;
                 }
                 cadenaCifrada = cadenaCifrada + minusculas.charAt(nuevo);
                 cambiadas = cambiadas + 1;
-
-                // ¿Está en mayúsculas?
             } else {
                 indice = mayusculas.indexOf(caracter);
                 if (indice >= 0) {
@@ -67,8 +53,6 @@ public class Done {
                     }
                     cadenaCifrada = cadenaCifrada + mayusculas.charAt(nuevo);
                     cambiadas = cambiadas + 1;
-
-                    // Espacio, coma, ñ, número… se deja igual.
                 } else {
                     cadenaCifrada = cadenaCifrada + caracter;
                 }

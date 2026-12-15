@@ -1,6 +1,4 @@
 package ev2.EX2.E01_ExamenRA246.E04_SociosGimnasio;
-
-import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -21,7 +19,6 @@ public class Main {
         Scanner teclado;
 
         teclado = new Scanner(System.in);
-        teclado.useLocale(Locale.US);
         // TODO: pedir n y cada socio con "Introduce ... => "
         // TODO: completar Socio.java y subclases en archivos aparte (sin public)
         // TODO: imprimir líneas, Total y Socio que más paga

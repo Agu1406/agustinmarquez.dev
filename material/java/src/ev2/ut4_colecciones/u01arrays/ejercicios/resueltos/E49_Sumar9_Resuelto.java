@@ -15,7 +15,7 @@ public class E49_Sumar9_Resuelto {
     public static void main(String[] args) {
         int[] datos;
         int suma;
-        datos = { 9, 11, 13 };
+        datos = new int[] { 9, 11, 13 };
         suma = 0;
         for (int valor : datos) {
             suma += valor;

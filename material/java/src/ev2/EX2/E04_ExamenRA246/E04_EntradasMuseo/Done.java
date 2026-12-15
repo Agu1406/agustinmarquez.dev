@@ -1,6 +1,4 @@
 package ev2.EX2.E04_ExamenRA246.E04_EntradasMuseo;
-
-import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -15,7 +13,6 @@ import java.util.Scanner;
 public class Done {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        teclado.useLocale(Locale.US);
         int cantidad = teclado.nextInt(), indice = 0;
         Entrada[] entradas = new Entrada[cantidad];
         String tipo, nombre, mayorNombre = "";
@@ -37,7 +34,7 @@ public class Done {
         indice = 0;
         while (indice < cantidad) {
             importeActual = entradas[indice].importe();
-            System.out.printf(Locale.US, "%s (%s): %.2f €%n", entradas[indice].getNombre(), entradas[indice].tipo(), importeActual);
+            System.out.printf("%s (%s): %.2f €%n", entradas[indice].getNombre(), entradas[indice].tipo(), importeActual);
             total += importeActual;
             if (importeActual > mayorImporte) {
                 mayorImporte = importeActual;
@@ -45,7 +42,7 @@ public class Done {
             }
             indice++;
         }
-        System.out.printf(Locale.US, "Total: %.2f €%n", total);
+        System.out.printf("Total: %.2f €%n", total);
         System.out.println("Más cara: " + mayorNombre);
     }
 }

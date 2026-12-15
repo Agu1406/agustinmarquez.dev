@@ -1,0 +1,57 @@
+package ev2.ut4_colecciones.u02arraylistymapas.teoria.U04_ArrayListCoches;
+
+import java.util.ArrayList;
+
+/**
+ * {@link ArrayList} aplicado a un stock de coches de concesionario.
+ * Cada elemento de la lista es un objeto {@link Coche}.
+ *
+ * @author Agustin. A. Marquez. Pina
+ * @since 03/06/2026
+ * @see <a href="mailto:agu1406@outlook.es">agu1406@outlook.es</a>
+ * @see <a href="https://github.com/Agu1406/agustinmarquez.dev">Repositorio GitHub</a>
+ * @see <a href="https://agustinmarquez.dev">Sitio web</a>
+ */
+public class Main {
+
+	public static void main(String[] args) {
+
+		/*
+		 * ArrayList puede guardar objetos, no solo numeros o textos sueltos.
+		 * Aqui cada posicion de la lista es un Coche completo del concesionario.
+		 *
+		 * Indice    => [0][1][2]...
+		 * Valores   => Coche, Coche, Coche...
+		 */
+		ArrayList<Coche> stock = new ArrayList<>();
+
+		/*
+		 * Entrada de vehiculos al stock con add(coche).
+		 */
+		stock.add(new Coche("Seat", "Ibiza", 14500));
+		stock.add(new Coche("Toyota", "Corolla", 24900));
+		stock.add(new Coche("Renault", "Clio", 13200));
+		stock.add(new Coche("Seat", "Leon", 22800));
+
+		System.out.println("Coches en stock: " + stock.size());
+		System.out.println("Primer coche (indice 0): " + stock.get(0));
+
+		/*
+		 * Recorrer el stock e imprimir la ficha de cada vehiculo.
+		 */
+		System.out.println("\nInventario del concesionario");
+		for (Coche coche : stock) {
+			System.out.println(coche);
+		}
+
+		/*
+		 * Acceder a un coche concreto por indice y modificar su precio (rebaja).
+		 *
+		 * Antes     => Seat Leon - 22800 EUR
+		 * Despues   => Seat Leon - 21500 EUR
+		 */
+		Coche leon = stock.get(3);
+		leon.setPrecio(21500);
+		System.out.println("\nTras rebaja del Leon: " + leon);
+	}
+}

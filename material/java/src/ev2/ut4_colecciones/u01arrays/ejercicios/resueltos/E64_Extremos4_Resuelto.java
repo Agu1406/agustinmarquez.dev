@@ -15,7 +15,7 @@ public class E64_Extremos4_Resuelto {
     public static void main(String[] args) {
         int[] datos;
         int maximo;
-        datos = { 3, 9, 1, 7 };
+        datos = new int[] { 3, 9, 1, 7 };
         maximo = datos[0], minimo = datos[0];
         for (int valor : datos) {
             if (valor > maximo) maximo = valor;

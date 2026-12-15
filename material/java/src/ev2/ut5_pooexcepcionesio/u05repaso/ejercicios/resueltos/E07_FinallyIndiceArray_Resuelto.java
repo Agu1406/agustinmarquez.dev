@@ -22,7 +22,7 @@ public class E07_FinallyIndiceArray_Resuelto {
         Scanner teclado;
         String[] nombres;
         teclado = new Scanner(System.in);
-        nombres = {"Ana", "Luis", "Marta"};
+        nombres = new String[] {"Ana", "Luis", "Marta"};
         String textoIndice;
         int posicion;
 

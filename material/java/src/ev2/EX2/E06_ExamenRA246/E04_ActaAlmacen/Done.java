@@ -1,6 +1,4 @@
 package ev2.EX2.E06_ExamenRA246.E04_ActaAlmacen;
-
-import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -68,6 +66,6 @@ class ProductoActa {
 
     @Override
     public String toString() {
-        return String.format(Locale.US, "%s:%.2f", nombre, precio);
+        return String.format("%s:%.2f", nombre, precio);
     }
 }

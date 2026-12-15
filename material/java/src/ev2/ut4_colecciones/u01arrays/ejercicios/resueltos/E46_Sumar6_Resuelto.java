@@ -15,7 +15,7 @@ public class E46_Sumar6_Resuelto {
     public static void main(String[] args) {
         int[] datos;
         int suma;
-        datos = { 6, 8, 10 };
+        datos = new int[] { 6, 8, 10 };
         suma = 0;
         for (int valor : datos) {
             suma += valor;

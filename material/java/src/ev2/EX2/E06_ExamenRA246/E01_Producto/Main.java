@@ -32,7 +32,7 @@ class Producto {
 
     @Override
     public String toString() {
-        // Provisional: usa Locale.US y 2 decimales
+        // Provisional: usa 2 decimales
         return nombre;
     }
 }

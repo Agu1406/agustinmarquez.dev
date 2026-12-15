@@ -15,7 +15,7 @@ public class E75_Bi5_Resuelto {
     public static void main(String[] args) {
         int[][] matriz;
         int suma;
-        matriz = { { 1, 2 }, { 3, 4 } };
+        matriz = new int[][] { { 1, 2 }, { 3, 4 } };
         suma = 0;
         for (int fila = 0; fila < matriz.length; fila++) {
             for (int columna = 0; columna < matriz[fila].length; columna++) {

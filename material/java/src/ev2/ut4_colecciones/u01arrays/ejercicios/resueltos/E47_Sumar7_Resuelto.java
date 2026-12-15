@@ -15,7 +15,7 @@ public class E47_Sumar7_Resuelto {
     public static void main(String[] args) {
         int[] datos;
         int suma;
-        datos = { 7, 9, 11 };
+        datos = new int[] { 7, 9, 11 };
         suma = 0;
         for (int valor : datos) {
             suma += valor;

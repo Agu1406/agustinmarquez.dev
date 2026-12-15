@@ -1,6 +1,7 @@
 package ev2.EX2.E01_ExamenRA246.E01_ButacasCine;
 
 import java.util.Scanner;
+
 /**
  * Butacas — resuelto.
  *
@@ -12,12 +13,15 @@ import java.util.Scanner;
  */
 public class Done {
     public static void main(String[] args) {
-        Scanner teclado;
+        Scanner teclado = new Scanner(System.in);
         boolean[][] sala;
-        int fila;
-        teclado = new Scanner(System.in);
+        int fila, butaca, libres, indiceFila, indiceButaca;
+
         sala = new boolean[4][6];
-        fila = teclado.nextInt(), butaca = teclado.nextInt(), libres = sala.length * sala[0].length, indiceFila, indiceButaca;
+        libres = sala.length * sala[0].length;
+
+        fila = teclado.nextInt();
+        butaca = teclado.nextInt();
 
         while (!(fila == 0 && butaca == 0)) {
             if (fila < 1 || fila > sala.length || butaca < 1 || butaca > sala[0].length) {
@@ -37,7 +41,11 @@ public class Done {
             System.out.print((indiceFila + 1) + " ");
             indiceButaca = 0;
             while (indiceButaca < sala[indiceFila].length) {
-                System.out.print(sala[indiceFila][indiceButaca] ? "X" : ".");
+                if (sala[indiceFila][indiceButaca]) {
+                    System.out.print("X");
+                } else {
+                    System.out.print(".");
+                }
                 indiceButaca++;
             }
             System.out.println();

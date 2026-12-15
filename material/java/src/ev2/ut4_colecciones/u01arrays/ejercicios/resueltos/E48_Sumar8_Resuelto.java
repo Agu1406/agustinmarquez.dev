@@ -15,7 +15,7 @@ public class E48_Sumar8_Resuelto {
     public static void main(String[] args) {
         int[] datos;
         int suma;
-        datos = { 8, 10, 12 };
+        datos = new int[] { 8, 10, 12 };
         suma = 0;
         for (int valor : datos) {
             suma += valor;

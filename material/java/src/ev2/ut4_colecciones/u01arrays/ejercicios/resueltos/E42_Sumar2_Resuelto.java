@@ -15,7 +15,7 @@ public class E42_Sumar2_Resuelto {
     public static void main(String[] args) {
         int[] datos;
         int suma;
-        datos = { 2, 4, 6 };
+        datos = new int[] { 2, 4, 6 };
         suma = 0;
         for (int valor : datos) {
             suma += valor;

@@ -31,7 +31,7 @@ public class E03_ArrayPolimorfico_Resuelto {
     public static void main(String[] args) {
         Figura[] figs;
         double suma;
-        figs = { new Cuadrado(2), new Circulo(1) };
+        figs = new Figura[] { new Cuadrado(2), new Circulo(1) };
         suma = 0;
         int indice;
         for (indice = 0; indice < figs.length; indice++) {

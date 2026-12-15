@@ -1,6 +1,4 @@
 package ev2.EX2.E01_ExamenRA246.E04_SociosGimnasio;
-
-import java.util.Locale;
 import java.util.Scanner;
 
 /**
@@ -15,12 +13,18 @@ import java.util.Scanner;
 public class Done {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        teclado.useLocale(Locale.US);
-        int cantidad = teclado.nextInt(), indice = 0, meses;
-        Socio[] socios = new Socio[cantidad];
-        String tipo, nombre, masPaga = "", etiquetaMes;
-        double total = 0, maxImporte = -1, actual;
+        Socio[] socios;
+        String tipo, nombre, masPaga, etiquetaMes;
+        int cantidad, indice, meses;
+        double total, maxImporte, actual;
+        total = 0;
+        maxImporte = -1;
+        masPaga = "";
 
+        cantidad = teclado.nextInt();
+        socios = new Socio[cantidad];
+
+        indice = 0;
         while (indice < cantidad) {
             tipo = teclado.next();
             nombre = teclado.next();
@@ -38,16 +42,21 @@ public class Done {
         indice = 0;
         while (indice < cantidad) {
             actual = socios[indice].importe();
-            etiquetaMes = socios[indice].getMeses() == 1 ? "1 mes" : socios[indice].getMeses() + " meses";
-            System.out.printf(Locale.US, "%s (%s, %s): %.2f €%n", socios[indice].getNombre(), socios[indice].modalidad(), etiquetaMes, actual);
-            total += actual;
+            if (socios[indice].getMeses() == 1) {
+                etiquetaMes = "1 mes";
+            } else {
+                etiquetaMes = socios[indice].getMeses() + " meses";
+            }
+            System.out.printf("%s (%s, %s): %.2f €%n", socios[indice].getNombre(),
+                    socios[indice].modalidad(), etiquetaMes, actual);
+            total = total + actual;
             if (actual > maxImporte) {
                 maxImporte = actual;
                 masPaga = socios[indice].getNombre();
             }
             indice++;
         }
-        System.out.printf(Locale.US, "Total: %.2f €%n", total);
+        System.out.printf("Total: %.2f €%n", total);
         System.out.println("Socio que más paga: " + masPaga);
     }
 }

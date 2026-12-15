@@ -1,8 +1,8 @@
 package ev2.EX2.E02_ExamenRA246.E01_NotasGrupo;
 
 import java.util.Arrays;
-import java.util.Locale;
 import java.util.Scanner;
+
 /**
  * Notas — resuelto.
  *
@@ -15,11 +15,13 @@ import java.util.Scanner;
 public class Done {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        teclado.useLocale(Locale.US);
-        int cantidad = teclado.nextInt(), indice, suma = 0, maxima, minima, porEncima = 0;
-        double media;
         int[] notas;
+        int cantidad, indice, suma, maxima, minima, porEncima, nota;
+        double media;
+        suma = 0;
+        porEncima = 0;
 
+        cantidad = teclado.nextInt();
         if (cantidad == 0) {
             System.out.println("Sin notas");
             return;
@@ -28,13 +30,16 @@ public class Done {
         notas = new int[cantidad];
         indice = 0;
         while (indice < cantidad) {
-            notas[indice] = teclado.nextInt();
-            suma += notas[indice];
+            nota = teclado.nextInt();
+            notas[indice] = nota;
+            suma = suma + nota;
             indice++;
         }
+
         media = suma / (double) cantidad;
         maxima = notas[0];
         minima = notas[0];
+
         indice = 0;
         while (indice < cantidad) {
             if (notas[indice] > maxima) {
@@ -48,8 +53,9 @@ public class Done {
             }
             indice++;
         }
+
         Arrays.sort(notas);
-        System.out.printf(Locale.US, "Media: %.1f%n", media);
+        System.out.printf("Media: %.1f%n", media);
         System.out.println("Máxima: " + maxima);
         System.out.println("Mínima: " + minima);
         System.out.println("Por encima de la media: " + porEncima);

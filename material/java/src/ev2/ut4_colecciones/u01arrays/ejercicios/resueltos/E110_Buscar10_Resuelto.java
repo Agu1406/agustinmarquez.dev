@@ -15,7 +15,7 @@ public class E110_Buscar10_Resuelto {
     public static void main(String[] args) {
         int[] datos;
         int buscado;
-        datos = { 2, 4, 4, 6 };
+        datos = new int[] { 2, 4, 4, 6 };
         buscado = 4, veces = 0;
         for (int valor : datos) {
             if (valor == buscado) veces++;

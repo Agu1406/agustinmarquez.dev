@@ -19,6 +19,10 @@ E{NN}_{NombreDescriptivo}_Resuelto.java   → carpeta resueltos/
 
 Legacy a migrar al tocar: `Ejercicio1_…`, `Ejercicio01_…_SIN_RESOLVER`, `…_RESUELTO`.
 
+## JavaDoc sencillo
+
+Mismo gusto que `estilo-codigo-aula.mdc`: corto (1–4 frases), texto plano, sin `@param`/`@return`/`@throws` de relleno. Solo `OBJETIVO` / `SOLUCIÓN` + pie.
+
 ## JavaDoc — pendiente
 
 Solo bloque **OBJETIVO** en texto plano (sin `<p>`, `<b>`, `<br>`, `<ul>`). Pie fijo al final:

@@ -13,27 +13,22 @@ import java.util.Scanner;
  */
 public class Main {
     public static void main(String[] args) {
-        Scanner teclado;
-        String minusculas;
-        teclado = new Scanner(System.in);
-        minusculas = "abcdefghijklmnopqrstuvwxyz", mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", cadena, cadenaCifrada;
+        Scanner teclado = new Scanner(System.in);
         int desplazamiento, cambiadas, posicion, indice, nuevo;
+        String cadena, cadenaCifrada, minusculas, mayusculas;
         char caracter;
 
-        System.out.println("Introduce el desplazamiento (numeros -26 o 26 no recomendados): ");
+        minusculas = "abcdefghijklmnopqrstuvwxyz";
+        mayusculas = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        cadenaCifrada = "";
+        cambiadas = 0;
+
         desplazamiento = teclado.nextInt();
         teclado.nextLine();
-        System.out.println("Introduce la cadena a cifrar: ");
         cadena = teclado.nextLine();
 
-        if (desplazamiento > 26) {
-            desplazamiento -= 26;
-        } else if (desplazamiento < -26) {
-            desplazamiento += 26;
-        }
-
-        // TODO: normalizar negativos a 0..25 si hace falta (ver Done)
-        // TODO: recorrer con posicion; indexOf en minusculas/mayusculas; wrap; contar
+        // TODO: normalizar desplazamiento a 0..25
+        // TODO: recorrer cadena; cifrar letras; contar cambiadas
         // TODO: imprimir "Cifrado: " y "Letras cambiadas: "
     }
 }

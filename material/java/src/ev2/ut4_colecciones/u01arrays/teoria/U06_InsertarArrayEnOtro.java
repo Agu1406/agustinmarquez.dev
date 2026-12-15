@@ -15,10 +15,12 @@ package ev2.ut4_colecciones.u01arrays.teoria;
 public class U06_InsertarArrayEnOtro {
 
     public static void main(String[] args) {
-        int[] destino;
-        int inicio;
-        destino = { 0, 0, 0, 0, 0, 0, 0, 0 }, origen = { 7, 8, 9 };
-        inicio = 2, indice;
+        int[] destino, origen;
+        int inicio, indice;
+
+        destino = new int[] { 0, 0, 0, 0, 0, 0, 0, 0 };
+        origen = new int[] { 7, 8, 9 };
+        inicio = 2;
 
         /*
          * destino (antes) => [0][0][0][0][0][0][0][0]
@@ -27,7 +29,7 @@ public class U06_InsertarArrayEnOtro {
          *
          * destino (despues) => [0][0][7][8][9][0][0][0]
          *
-         * En el destino, la casilla inicio + i recibe origen[i].
+         * En el destino, la casilla inicio + indice recibe origen[indice].
          * El resto no se toca.
          */
         if (inicio >= 0 && inicio + origen.length <= destino.length) {

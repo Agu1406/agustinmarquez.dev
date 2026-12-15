@@ -1,7 +1,6 @@
 package ev2.EX2.E02_ExamenRA246.E03_CuentaBanco;
-
-import java.util.Locale;
 import java.util.Scanner;
+
 /**
  * Cuenta — resuelto.
  *
@@ -14,31 +13,45 @@ import java.util.Scanner;
 public class Done {
     public static void main(String[] args) {
         Scanner teclado = new Scanner(System.in);
-        teclado.useLocale(Locale.US);
-        String titular = teclado.nextLine(), linea = teclado.nextLine();
-        Cuenta cuenta = new Cuenta(titular);
-        String[] partes;
-        char tipo;
+        Cuenta cuenta;
+        String titular, cadena;
+        String[] trozos;
+        char opcion;
         double cantidad;
+        boolean salir;
+        cantidad = 0;
+        opcion = ' ';
+        salir = false;
 
-        while (!linea.equals("FIN")) {
-            partes = linea.split(" ");
-            tipo = partes[0].charAt(0);
-            cantidad = Double.parseDouble(partes[1]);
-            if (cantidad <= 0) {
+        titular = teclado.nextLine();
+        cuenta = new Cuenta(titular);
+
+        while (!salir) {
+            cadena = teclado.nextLine();
+            trozos = cadena.split(" ");
+
+            if (trozos.length == 1) {
+                opcion = trozos[0].charAt(0);
+            } else {
+                opcion = trozos[0].charAt(0);
+                cantidad = Double.parseDouble(trozos[1]);
+            }
+
+            if (cadena.equals("FIN")) {
+                System.out.println(cuenta.toString());
+                salir = true;
+            } else if (cantidad <= 0) {
                 System.out.println("Cantidad no válida");
-            } else if (tipo == 'I') {
+            } else if (opcion == 'I') {
                 cuenta.ingresar(cantidad);
-                System.out.printf(Locale.US, "Ingreso: %.2f €%n", cantidad);
-            } else if (tipo == 'R') {
+                System.out.printf("Ingreso: %.2f €%n", cantidad);
+            } else if (opcion == 'R') {
                 if (cuenta.retirar(cantidad)) {
-                    System.out.printf(Locale.US, "Retirada: %.2f €%n", cantidad);
+                    System.out.printf("Retirada: %.2f €%n", cantidad);
                 } else {
-                    System.out.printf(Locale.US, "Saldo insuficiente: quedan %.2f €%n", cuenta.getSaldo());
+                    System.out.printf("Saldo insuficiente: quedan %.2f €%n", cuenta.getSaldo());
                 }
             }
-            linea = teclado.nextLine();
         }
-        System.out.println(cuenta);
     }
 }

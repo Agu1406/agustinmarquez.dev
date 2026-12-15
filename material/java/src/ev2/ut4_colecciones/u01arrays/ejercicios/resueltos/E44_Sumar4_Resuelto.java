@@ -15,7 +15,7 @@ public class E44_Sumar4_Resuelto {
     public static void main(String[] args) {
         int[] datos;
         int suma;
-        datos = { 4, 6, 8 };
+        datos = new int[] { 4, 6, 8 };
         suma = 0;
         for (int valor : datos) {
             suma += valor;

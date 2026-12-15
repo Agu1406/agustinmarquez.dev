@@ -38,7 +38,7 @@ Clase `Producto` con `nombre` (String) y `precio` (double).
 ### Qué debe hacer
 
 1. Constructor `Producto(String nombre, double precio)` que guarda los valores tal cual (la validación llega en E2).
-2. `toString()` → `nombre:X.XX` con **2 decimales** y punto decimal (`Locale.US`), p. ej. `Pan:1.50`.
+2. `toString()` → `nombre:X.XX` con **2 decimales**, p. ej. `Pan:1.50`.
 
 ### Ejemplo de salida
 
