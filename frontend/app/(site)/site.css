@@ -4098,6 +4098,50 @@ html.s-test-playing .site-theme main#contenido {
   flex: 1;
 }
 
+/* Clase PEC-2 temporal (proyector; /clase-pec2) */
+.site-theme .s-clase-pec2-cards,
+.site-theme .s-clase-pec2-metricas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .site-theme .s-clase-pec2-cards,
+  .site-theme .s-clase-pec2-metricas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.site-theme .s-clase-pec2-card,
+.site-theme .s-clase-pec2-metrica {
+  border: 1px solid var(--s-line);
+  border-radius: 4px;
+  padding: 1.25rem 1.35rem;
+  background: var(--s-surface);
+}
+
+.site-theme .s-band-dark .s-clase-pec2-card,
+.site-theme .s-band-dark .s-clase-pec2-metrica {
+  background: transparent;
+  border-color: var(--s-header-line);
+}
+
+.site-theme .s-clase-pec2-check {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.site-theme .s-clase-pec2-toc .s-proceso-list {
+  gap: 0.65rem;
+}
+
 /* Ficha: ¿Por qué elegirnos? (SiteAviso ×2, misma altura; paneles tinta en dark) */
 .site-theme .s-clase-por-que-split {
   display: grid;

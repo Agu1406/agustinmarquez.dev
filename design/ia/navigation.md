@@ -49,6 +49,12 @@ Móvil: hamburguesa accesible (drawer solo con esos enlaces). Sticky inferior: R
 
 Trabajo docente (no es ruta web): `material/java/src/ev1|ev2|ev3` — editar código ahí; la web no sirve esa carpeta.
 
+### Temporal de clase (noindex)
+
+| Ruta | Rol |
+|---|---|
+| `/clase-pec2` | PEC-2 Calidad UNED (proyector; fuera del nav y del sitemap; borrar o dejar tras la entrega) |
+
 ### Animación (material de módulo)
 
 | Ruta | Rol |
