@@ -33,6 +33,10 @@ export const JAVA_EVALUACIONES: Record<TeoriaEvaluacion, TeoriaEvaluacionMeta> =
       titulo: "POO y colecciones (RA4–RA6)",
       resumen:
         "Arrays, ArrayList y mapas, clases, excepciones, ficheros e interfaces básicas.",
+      pdf: {
+        etiqueta: "Chuletario (PDF)",
+        archivo: "madrid-agustinmarquezdev-java-ev2-chuletario.pdf",
+      },
       ras: [
         {
           codigo: "RA4",

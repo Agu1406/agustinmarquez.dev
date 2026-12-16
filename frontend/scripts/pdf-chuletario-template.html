@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{TITLE}}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --s-bg: #f3efe6;
+        --s-surface: #e8e3d5;
+        --s-text: #18181a;
+        --s-muted: #4a4d50;
+        --s-accent: #b8382b;
+        --s-line: #9fa4a8;
+        --s-header-bg: #18181a;
+        --s-header-fg: #e8e3d5;
+        --font-sans: "Schibsted Grotesk", system-ui, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, monospace;
+        --code-bg: #1e1e1e;
+      }
+      @page {
+        size: A4;
+        margin: 8mm 8mm 10mm;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        background: var(--s-bg);
+        color: var(--s-text);
+        font-family: var(--font-sans);
+        font-size: 8.5pt;
+        line-height: 1.32;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .pdf-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        padding: 0.4rem 0.65rem;
+        margin-bottom: 0.45rem;
+        background: var(--s-header-bg);
+        color: var(--s-header-fg);
+        border-radius: 4px;
+      }
+      .pdf-mark {
+        margin: 0;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        font-size: 8.5pt;
+      }
+      .pdf-mark span {
+        color: var(--s-accent);
+      }
+      .pdf-meta {
+        margin: 0;
+        text-align: right;
+        font-size: 7.5pt;
+      }
+      h1 {
+        margin: 0 0 0.2rem;
+        font-size: 13pt;
+        line-height: 1.15;
+        font-weight: 700;
+        border-bottom: 2px solid var(--s-accent);
+        padding-bottom: 0.18rem;
+      }
+      .pdf-lead {
+        margin: 0 0 0.5rem;
+        color: var(--s-muted);
+        font-size: 7.5pt;
+      }
+      .sheet {
+        columns: 2;
+        column-gap: 5mm;
+      }
+      .bloque {
+        break-inside: avoid;
+        margin: 0 0 0.4rem;
+      }
+      h2 {
+        margin: 0 0 0.2rem;
+        font-size: 9.5pt;
+        line-height: 1.2;
+        font-weight: 700;
+        border-bottom: 1.5px solid var(--s-accent);
+        padding-bottom: 0.1rem;
+      }
+      p,
+      ul {
+        margin: 0 0 0.2rem;
+      }
+      ul {
+        padding-left: 0.95rem;
+      }
+      li {
+        margin: 0.08rem 0;
+      }
+      code {
+        font-family: var(--font-mono);
+        font-size: 0.92em;
+      }
+      /* Caja tipo Monaco / Dark+ (Shiki inyecta spans con color). */
+      pre.code,
+      pre.shiki {
+        margin: 0.22rem 0 0;
+        max-width: 100%;
+        padding: 0.35rem 0.45rem;
+        border: 1px solid #3c3c3c;
+        border-radius: 4px;
+        background: var(--code-bg) !important;
+        color: #d4d4d4;
+        font-family: var(--font-mono);
+        font-size: 7pt;
+        line-height: 1.32;
+        tab-size: 4;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      pre.shiki code {
+        font-family: inherit;
+        font-size: inherit;
+        background: transparent !important;
+      }
+      .nota {
+        margin: 0.2rem 0 0;
+        padding: 0.28rem 0.4rem;
+        border: 1px solid var(--s-line);
+        border-radius: 4px;
+        background: var(--s-surface);
+        font-size: 7.5pt;
+      }
+      .nota strong {
+        color: var(--s-accent);
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="pdf-header">
+      <p class="pdf-mark"><span>{{DOMAIN}}</span> · clases de programación</p>
+      <p class="pdf-meta">{{SUBTITLE}}</p>
+    </header>
+    <h1>{{HEADING}}</h1>
+    <p class="pdf-lead">{{LEAD}}</p>
+    <div class="sheet">{{BODY}}</div>
+  </body>
+</html>

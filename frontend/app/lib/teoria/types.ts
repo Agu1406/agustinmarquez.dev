@@ -50,6 +50,8 @@ export type TeoriaEvaluacionMeta = {
   titulo: string;
   resumen: string;
   ras: readonly TeoriaRaItem[];
+  /** PDF de estudio servido en /clases/<slug>/<archivo>. */
+  pdf?: { etiqueta: string; archivo: string };
 };
 
 export type TeoriaTemario = {

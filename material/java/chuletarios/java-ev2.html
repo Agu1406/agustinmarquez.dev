@@ -1,0 +1,258 @@
+<section>
+  <div class="bloque">
+    <h2>1. Consola</h2>
+    <p><code>Scanner teclado</code> (no <code>close</code>). Tras <code>nextInt</code>/<code>nextDouble</code>, un <code>nextLine</code> consume el salto. Centinela: <code>0 0</code> o <code>FIN</code> con <code>equals</code>. Variables al inicio del método.</p>
+    <pre class="code"><code>Scanner teclado = new Scanner(System.in);
+int edad = teclado.nextInt();
+teclado.nextLine();
+String nombre = teclado.nextLine();
+System.out.printf("Total: %.2f €%n", 17.5);
+
+int fila = teclado.nextInt();
+int columna = teclado.nextInt();
+while (fila != 0 || columna != 0) {
+    fila = teclado.nextInt();
+    columna = teclado.nextInt();
+}
+String orden = teclado.next();
+while (!orden.equals("FIN")) {
+    orden = teclado.next();
+}</code></pre>
+  </div>
+</section>
+
+<section>
+  <div class="bloque">
+    <h2>2. Condicionales y bucles</h2>
+    <p><code>if</code> / <code>else if</code> / <code>else</code>. <code>switch</code> clásico con <code>break</code>. Contadores: <code>indice</code>, <code>fila</code>, <code>columna</code>. El <code>for-each</code> recorre el elemento.</p>
+    <pre class="code"><code>if (nota &gt;= 9) {
+    System.out.println("Sobresaliente");
+} else if (nota &gt;= 5) {
+    System.out.println("Aprobado");
+} else {
+    System.out.println("Suspenso");
+}
+switch (opcion) {
+    case 1:
+        System.out.println("Alta");
+        break;
+    case 2:
+        System.out.println("Baja");
+        break;
+    default:
+        System.out.println("Opcion no valida");
+        break;
+}
+while (valor != 0) {
+    valor = teclado.nextInt();
+}
+do {
+    opcion = teclado.nextInt();
+} while (opcion != 0);
+for (int indice = 0; indice &lt; palabras.length; indice++) {
+    System.out.println(palabras[indice]);
+}
+for (String palabra : palabras) {
+    System.out.println(palabra);
+}</code></pre>
+  </div>
+</section>
+
+<section>
+  <div class="bloque">
+    <h2>3. String y StringBuilder</h2>
+    <p><code>String</code> es inmutable: cada método devuelve otra. Comparar con <code>equals</code> / <code>equalsIgnoreCase</code>. Útiles: <code>length</code>, <code>charAt</code>, <code>substring</code>, <code>isLetter</code>, <code>isDigit</code>, mayúsculas/minúsculas.</p>
+    <pre class="code"><code>String texto = teclado.nextLine();
+StringBuilder limpio = new StringBuilder();
+for (int indice = 0; indice &lt; texto.length(); indice++) {
+    char letra = texto.charAt(indice);
+    if (Character.isLetter(letra)) {
+        limpio.append(Character.toLowerCase(letra));
+    } else if (Character.isDigit(letra)) {
+        limpio.append(letra);
+    }
+}
+String prefijo = texto.substring(0, 3);
+limpio.setCharAt(0, Character.toUpperCase(limpio.charAt(0)));
+limpio.deleteCharAt(limpio.length() - 1);
+System.out.println(prefijo + " " + limpio.toString());</code></pre>
+  </div>
+</section>
+
+<section>
+  <div class="bloque">
+    <h2>4. Arrays y matriz</h2>
+    <p>Array: tamaño fijo, <code>length</code>. Matriz: filas <code>sala.length</code>, columnas <code>sala[0].length</code>. El enunciado numera desde 1 → índice <code>fila - 1</code>.</p>
+    <pre class="code"><code>int[] notas = new int[5];
+int maxima = notas[0];
+for (int indice = 0; indice &lt; notas.length; indice++) {
+    if (notas[indice] &gt; maxima) {
+        maxima = notas[indice];
+    }
+}
+Arrays.sort(notas);
+System.out.println(Arrays.toString(notas));
+
+boolean[][] sala = new boolean[4][6];
+if (fila &lt; 1 || fila &gt; sala.length
+        || columna &lt; 1 || columna &gt; sala[0].length) {
+    System.out.println("Butaca " + fila + "-" + columna + " no existe");
+} else if (sala[fila - 1][columna - 1]) {
+    System.out.println("Butaca " + fila + "-" + columna + " ya ocupada");
+} else {
+    sala[fila - 1][columna - 1] = true;
+}
+int libres = 0;
+for (int f = 0; f &lt; sala.length; f++) {
+    System.out.print((f + 1) + " ");
+    for (int c = 0; c &lt; sala[0].length; c++) {
+        if (sala[f][c]) {
+            System.out.print("X");
+        } else {
+            System.out.print(".");
+            libres++;
+        }
+    }
+    System.out.println();
+}
+System.out.println("Libres: " + libres);</code></pre>
+  </div>
+</section>
+
+<section>
+  <div class="bloque">
+    <h2>5. ArrayList</h2>
+    <p>Crece con <code>add</code>. Tamaño: <code>size</code> (no <code>length</code>). Buscar por campo (isbn, código) en un bucle. Operaciones hasta <code>FIN</code>.</p>
+    <pre class="code"><code>ArrayList&lt;Libro&gt; catalogo = new ArrayList&lt;Libro&gt;();
+catalogo.add(new Libro("978A", "Java"));
+Libro encontrado = null;
+for (int indice = 0; indice &lt; catalogo.size(); indice++) {
+    if (catalogo.get(indice).getIsbn().equals("978A")) {
+        encontrado = catalogo.get(indice);
+    }
+}
+if (encontrado != null) {
+    catalogo.remove(encontrado);
+}
+for (Libro libro : catalogo) {
+    System.out.println(libro);
+}</code></pre>
+    <p class="nota"><strong>Cuál usar.</strong> Array si el tamaño no cambia. <code>ArrayList</code> si entran y salen elementos.</p>
+  </div>
+</section>
+
+<section>
+  <div class="bloque">
+    <h2>6. POO básica</h2>
+    <p>Clase = plantilla; objeto con <code>new</code>. Atributos <code>private</code>. En examen: varias clases en el mismo archivo, <strong>sin</strong> <code>public</code>. Alias = misma referencia; copia = otro <code>new</code>.</p>
+    <pre class="code"><code>class Libro {
+    private String isbn;
+    private String titulo;
+    private static int creados = 0;
+    private static final double IVA = 0.21;
+
+    Libro(String isbn, String titulo) {
+        this.isbn = isbn;
+        this.titulo = titulo;
+        creados = creados + 1;
+    }
+    public String getIsbn() { return isbn; }
+    public void setTitulo(String titulo) { this.titulo = titulo; }
+    public String toString() { return isbn + " " + titulo; }
+}
+Libro original = new Libro("978A", "Java");
+Libro alias = original;
+alias.setTitulo("Java 2");
+Libro copia = new Libro(original.getIsbn(), "Otro");</code></pre>
+  </div>
+</section>
+
+<section>
+  <div class="bloque">
+    <h2>7. Herencia y abstracción</h2>
+    <p><code>extends</code>, <code>super(...)</code> en la primera línea, <code>@Override</code>. Clase <code>abstract</code>: no se instancia. Método <code>abstract</code>: la hija lo implementa. Array de la superclase + bucle.</p>
+    <pre class="code"><code>abstract class Socio {
+    private String nombre;
+    private int meses;
+    Socio(String nombre, int meses) {
+        this.nombre = nombre;
+        this.meses = meses;
+    }
+    public String getNombre() { return nombre; }
+    public int getMeses() { return meses; }
+    public abstract double importe();
+    public abstract String modalidad();
+}
+class Basico extends Socio {
+    Basico(String nombre, int meses) { super(nombre, meses); }
+    @Override
+    public double importe() { return getMeses() * 25.0; }
+    @Override
+    public String modalidad() { return "basico"; }
+}
+class Premium extends Socio {
+    Premium(String nombre, int meses) { super(nombre, meses); }
+    @Override
+    public double importe() {
+        double total = getMeses() * 40.0;
+        if (getMeses() &gt;= 12) {
+            total = total * 0.9;
+        }
+        return total;
+    }
+    @Override
+    public String modalidad() { return "premium"; }
+}
+Socio[] socios = new Socio[2];
+socios[0] = new Basico("Ana", 3);
+socios[1] = new Premium("Luis", 12);
+for (Socio socio : socios) {
+    System.out.println(socio.getNombre() + " (" + socio.modalidad()
+            + "): " + socio.importe());
+}</code></pre>
+  </div>
+</section>
+
+<section>
+  <div class="bloque">
+    <h2>8. Paquetes</h2>
+    <p class="nota"><strong>En el examen.</strong> <code>package</code> e <code>import</code> si hace falta (<code>java.util.Scanner</code>, <code>ArrayList</code>, <code>InputMismatchException</code>). <code>java.lang</code> ya está. Todo en un archivo: sin <code>package</code> y clases sin <code>public</code>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="bloque">
+    <h2>9. Excepciones</h2>
+    <p><code>try</code> / <code>catch</code> / <code>finally</code>. Mensaje con <code>getMessage()</code>. Propia: <code>extends Exception</code> + <code>throws</code>. En <code>Main</code> se captura y se muestra el mensaje.</p>
+    <pre class="code"><code>try {
+    int cantidad = teclado.nextInt();
+    if (cantidad &lt; 0) {
+        throw new IllegalArgumentException("Cantidad invalida");
+    }
+} catch (InputMismatchException error) {
+    System.out.println("Cantidad no numerica");
+} catch (IllegalArgumentException error) {
+    System.out.println(error.getMessage());
+} finally {
+    System.out.println("Fin de la lectura");
+}
+
+class YaPrestadoException extends Exception {
+    YaPrestadoException(String mensaje) { super(mensaje); }
+}
+class Libro {
+    private boolean prestado;
+    public void prestar() throws YaPrestadoException {
+        if (prestado) {
+            throw new YaPrestadoException("Ya prestado");
+        }
+        prestado = true;
+    }
+}
+try {
+    libro.prestar();
+} catch (YaPrestadoException error) {
+    System.out.println(error.getMessage());
+}</code></pre>
+  </div>
+</section>

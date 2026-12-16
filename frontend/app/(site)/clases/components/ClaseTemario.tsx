@@ -54,7 +54,7 @@ function etiquetaUt(grupo: Grupo): string {
  *
  * @author Agu1406
  * @since 04/12/2026
- * @version 1.0.1
+ * @version 1.1.0
  */
 export function ClaseTemario({
   slug,
@@ -164,6 +164,20 @@ export function ClaseTemario({
                         >
                           Ver temas de {bloque.ev}
                         </button>
+                      ) : null}
+                      {meta.pdf ? (
+                        <a
+                          href={`/clases/${slug}/${meta.pdf.archivo}`}
+                          className="s-btn-secondary"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {meta.pdf.etiqueta}
+                          <span className="sr-only">
+                            {" "}
+                            (se abre en una pestaña nueva)
+                          </span>
+                        </a>
                       ) : null}
                     </div>
                   </div>
