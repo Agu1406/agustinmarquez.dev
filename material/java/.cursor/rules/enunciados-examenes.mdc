@@ -34,7 +34,7 @@ Modelo de referencia: `…/internotpppsalesanalytics/` (enunciado en raiz + `pen
 - **Carpeta de proyecto:** `{comunidad}{centro}{identificador}` (misma logica que el resto de `practicas/`).
 - **PDF en la raiz** del proyecto (no dentro de `pendiente/` ni `resuelto/`).
 - **`pendiente/`** y **`resuelto/`**: cada uno con subcarpetas `ejercicio_1`, `ejercicio_2`, `ejercicio_3` (un `main` aislado por ejercicio).
-- Package: `…u05examenes.practicas.{carpeta}.resuelto.ejercicio_1` (etc.).
+- Package: `…u{NN}examenes.practicas.{carpeta}.resuelto.ejercicio_1` (en UT6: `u08examenes`).
 
 ## Nombre del documento
 

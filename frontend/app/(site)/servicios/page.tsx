@@ -61,7 +61,10 @@ export default function ServiciosPage() {
                 </div>
               ) : item.icon === "webs" ? (
                 <div className="s-cta-row mt-5">
-                  <Link href="/proceso" className="s-btn-secondary">
+                  <Link href="/briefing" className="s-btn-secondary">
+                    Abrir briefing
+                  </Link>
+                  <Link href="/proceso" className="s-link">
                     Cómo encargar una web
                   </Link>
                 </div>
@@ -75,10 +78,19 @@ export default function ServiciosPage() {
           Empezar
         </h2>
         <p className="s-muted mt-4 text-lg leading-relaxed">
-          Cuéntame el encargo por correo o WhatsApp. El precio y el alcance se
-          cierran por escrito; no hay tarifas publicadas en la web.
+          Empieza por el{" "}
+          <Link href="/briefing" className="s-link">
+            briefing
+          </Link>
+          , o escribe por correo o WhatsApp. El precio y el alcance se cierran
+          por escrito; no hay tarifas publicadas en la web.
         </p>
-        <ContactCtaRow className="mt-8" />
+        <p className="mt-8">
+          <Link href="/briefing" className="s-btn">
+            Abrir briefing
+          </Link>
+        </p>
+        <ContactCtaRow className="mt-6" />
       </SiteBand>
     </div>
   );

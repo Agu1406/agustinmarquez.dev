@@ -57,7 +57,7 @@ En cada ejercicio: `Main.java` (sin resolver) y `Done.java` (resuelto). Fuentes:
 
 Cada **UT** lleva prefijo de orden y nombre: `ut{N}_{nombre}` (p. ej. `ut1_fundamentosjava`, `ut2_controlflujometodos`). Cada **subtema** bajo la UT: `u{NN}{nombre}` (p. ej. `u01entornojvmjdk`, `u02condicionales`).
 
-**Ultimo subtema de cada UT (objetivo):** `u{NN}examenes` (p. ej. `u05examenes`). Ahi van examenes de centro (distintos del banco `EXN`). Hoy solo UT6 lo implementa; el resto usa `u04repaso` / `u05repaso` como **legacy** hasta migrarlo.
+**Ultimo subtema de cada UT (objetivo):** `u{NN}examenes` (p. ej. en UT6: `u08examenes`). Ahi van examenes de centro (distintos del banco `EXN`). Hoy solo UT6 lo implementa; el resto usa `u04repaso` / `u05repaso` como **legacy** hasta migrarlo.
 
 **Excepcion UT3:** `ut3_stringsyenvolventes` no tiene subtemas `u01…`; lleva `teoria/`, `ejercicios/` y `practicas/` directamente bajo la UT (bloques `U01_`, `U02_`… en teoria).
 
@@ -110,27 +110,24 @@ En JavaDoc puede decirse «funcion»; en rutas y nombres de clase use **metodos*
 
 El ultimo subtema de cada UT usa la carpeta **`practicas/`** (igual que el resto de subtemas), no una carpeta `examenes/` aparte.
 
-**Implementado hoy:** solo UT6 tiene `u05examenes`. Proyectos migrados (IES Rosa Chacel; origen `u04repaso/practicas/madridiesrosachacelexamenes/`):
+**Implementado hoy:** solo UT6 tiene `u08examenes`. Proyectos en `ev3/ut6_pooavanzadaestructuras/u08examenes/practicas/`:
 
-- `…/madridiesrosachacelenunciadov6/` (3 ejercicios)
-- `…/madridiesrosachacel14mar2024/` (2 ejercicios)
-- `…/madridiesrosachacel15abril2024/` (2 ejercicios)
-- `…/madridiesrosachacelmarzo2023/` (1 ejercicio)
+- `madridiesrosachacelenunciadov6/` (3 ejercicios)
+- `madridiesrosachacel14mar2024/` (2 ejercicios)
+- `madridiesrosachacel15abril2024/` (2 ejercicios)
+- `madridiesrosachacelmarzo2023/` (1 ejercicio)
+- `madridiesrosachacelsinfecha/` (solo PDF enunciado)
+- `madridcesjuanpablosegundoext5/` (CES Juan Pablo EX-T5)
+- `madridcesjuanpablosegundoext7/` (CES Juan Pablo EX-T7)
+- `madridiescalderonbarcaexamen1/` (enunciado `.md`)
 
-Los PDF oficiales pueden estar en legacy (`u04repaso/practicas/`) o pendientes de colocar en la carpeta del proyecto; no asumir que estan commiteados bajo `u05examenes/`.
-
-**Legacy pendiente de migrar** (`ev3/ut6_pooavanzadaestructuras/u04repaso/practicas/`):
-
-- `madridiesrosachacelexamenes`
-- `madridiescalderonbarcaexamen1`
-- `madridiescanaveralconvocatoria2022`
-- `madridcesjuanpablosegundoext5`
+**Bancos tipo libres / convocatoria mezclada** (do-while, arrays, excepciones… no solo POO UT6) **no** van en `u08examenes`. Van en `u05repaso/practicas/` de la EV adecuada (p. ej. Canaveral junto a `pruebaslibres*` en EV2).
 
 ```
-u05examenes/
+u08examenes/
 └── practicas/
     └── madridiesrosachacelenunciadov6/
-        ├── madrid-iesrosachacel-examenes-enunciado-v6.pdf   # cuando este colocado
+        ├── madrid-iesrosachacel-examenes-enunciado-v6.pdf
         ├── pendiente/
         │   ├── ejercicio_1/   → {@code Main.java}
         │   ├── ejercicio_2/   → {@code Main.java}
@@ -144,10 +141,8 @@ u05examenes/
 Referencia identica en forma: `…/internotpppsalesanalytics/` (`pendiente/` + `resuelto/` + enunciado en la raiz).
 
 - **Carpeta de proyecto:** `{comunidad}{centro}{identificador}` (misma convencion que otras `practicas/`).
-- **Package:** `…u05examenes.practicas.madridiesrosachacelenunciadov6.resuelto.ejercicio_1` (cada ejercicio en su subcarpeta; un `main` por ejercicio).
+- **Package:** `…u08examenes.practicas.madridiesrosachacelenunciadov6.resuelto.ejercicio_1` (cada ejercicio en su subcarpeta; un `main` por ejercicio).
 - Regla Cursor: `.cursor/rules/enunciados-examenes.mdc`.
-
-Al migrar desde `u04repaso/practicas/…`, mover cada examen a `u{NN}examenes/practicas/{proyecto}/` con PDF + `pendiente/` + `resuelto/`.
 
 ### Recuperacion ordinaria
 
@@ -285,7 +280,7 @@ En cada clase principal de una practica, documentar con **objetivo pedagogico**,
 | UT | Subtemas | Contenido |
 |----|----------|-----------|
 | `ev2/ut4_colecciones` | `u01arrays`, `u02arraylistymapas`, `u03avanzadodatos`, `u04repaso` (legacy) | Arrays (`U06_ArrayBurbuja`, practicas `internotresenraya`, `internobatallanaval`); ArrayList/mapas (`internocazatesoros`, `internopescalo`) |
-| `ev2/ut5_pooexcepcionesio` | `u01poobasica`, `u02excepciones`, `u03ficherosio`, `u04guieventosbasico`, `u05repaso` (legacy) | POO basica (`U07` demo juego, `U09` repaso Moto, `internoconcesionario`); excepciones (`U01`–`U05`, ejercicios 1–11 + E12–E14, `ejemplointernoexcepciones`); ficheros; Swing |
+| `ev2/ut5_pooexcepcionesio` | `u01poobasica`, `u02excepciones`, `u03ficherosio`, `u04guieventosbasico`, `u05repaso` (legacy) | POO basica (`U07` demo juego, `U09` repaso Moto, `internoconcesionario`); excepciones (`U01`–`U05`, ejercicios 1–11 + E12–E14, `ejemplointernoexcepciones`); ficheros; Swing; en `u05repaso/practicas/`: `pruebaslibres*` y banco IES Cañaveral (`madridiescanaveralconvocatoria2022`, IFCS03 / libres) |
 
 Chuletario de estudio (PDF propio, A4): [`chuletarios/madrid-agustinmarquezdev-java-ev2-chuletario.pdf`](chuletarios/madrid-agustinmarquezdev-java-ev2-chuletario.pdf). En la ficha: `/clases/java/madrid-agustinmarquezdev-java-ev2-chuletario.pdf`. Se regenera desde `frontend/` con `npm run pdf:chuletario -- ev2` (copia también a `frontend/public/clases/java/`).
 
@@ -293,10 +288,12 @@ Chuletario de estudio (PDF propio, A4): [`chuletarios/madrid-agustinmarquezdev-j
 
 | UT | Subtemas | Contenido |
 |----|----------|-----------|
-| `ev3/ut6_pooavanzadaestructuras` | `u01herencia`, `u02polimorfismo`, `u03abstraccion`, `u04interfaces`, `u05coleccionesestructuras`, `u06concurrenciamultihilo`, `u07repaso`, `u08examenes` | Herencia (`teoria/U01_Indice`…`U07_Repaso`, Animal/Perro/Gato); polimorfismo (Figura|Vehiculo|Cuenta|Empleado); abstraccion; interfaces; colecciones; concurrencia; examenes Rosa Chacel |
+| `ev3/ut6_pooavanzadaestructuras` | `u01herencia`, `u02polimorfismo`, `u03abstraccion`, `u04interfaces`, `u05coleccionesestructuras`, `u06concurrenciamultihilo`, `u07repaso`, `u08examenes` | Herencia (`teoria/U01_Extends`…`U06_Repaso`, Animal/Perro/Gato); polimorfismo (Figura|Vehiculo|Cuenta|Empleado); abstraccion (sin `practicas/` por ahora); interfaces; colecciones; concurrencia; examenes de centro en `u08examenes` |
 | `ev3/ut7_persistenciajdbcapi` | `u01jdbc`, `u02basesdatos`, `u03pooavanzado`, `u04bdoo`, `u05repaso` (legacy) | JDBC, BDD, Hibernate |
 | `ev3/ut8_frameworksspring` | `u01spring`, `u02repaso` | **Reservado** — placeholder sin codigo Spring implementado |
 | `ev3/ut9_programacionfuncional/pf` | `u01lambda`, `u02streams`, `u03optional`, `u04principios`, `u05repaso` (legacy) | Lambda, Stream API, Optional, principios PF, TPP EPIG |
+
+**Deuda (espejos Python/Cpp):** scripts y `materialPython.ts` / `materialCpp.ts` aun citan rutas viejas de UT6 (`u01herenciapolimorfismo`, `u02coleccionesestructuras`, `u04repaso`). Actualizar cuando se toque esa familia; no bloquea el material Java.
 
 ### Simulacros `EXN` (nomenclatura por RA del alumno)
 

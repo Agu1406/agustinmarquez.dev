@@ -65,9 +65,20 @@ export default function Privacidad() {
           14 años o más.
         </li>
         <li>
+          <strong>Briefing de encargo.</strong> En{" "}
+          <Link href="/briefing" className="s-link">
+            /briefing
+          </Link>{" "}
+          puedes enviar datos del negocio (nombre, correo, teléfono opcional,
+          ciudad, tipo de encargo, oferta, público, acción deseada, dominio,
+          estado del material, plazo y notas) para preparar alcance y
+          presupuesto. Se tratan solo para responderte. Hace falta aceptar esta
+          política y declarar que tienes 14 años o más.
+        </li>
+        <li>
           <strong>Correos electrónicos.</strong> Si escribes a {mail} o usas
-          el formulario de consulta, se tratarán tu dirección, el contenido
-          del mensaje y, en su caso, el adjunto para responderte.
+          el formulario de consulta o el de briefing, se tratarán tu dirección,
+          el contenido del mensaje y, en su caso, el adjunto para responderte.
         </li>
         <li>
           <strong>Progreso del temario Java.</strong> En{" "}
@@ -109,9 +120,9 @@ export default function Privacidad() {
 
       <h2>Conservación</h2>
       <p>
-        Los correos y los adjuntos del formulario de consulta se conservan{" "}
-        {RETENTION.contact.years} años desde {RETENTION.contact.from} (
-        {RETENTION.contact.basis}). Los datos de las reservas se conservan{" "}
+        Los correos, el briefing de encargo y los adjuntos del formulario de
+        consulta se conservan {RETENTION.contact.years} años desde{" "}
+        {RETENTION.contact.from} ({RETENTION.contact.basis}). Los datos de las reservas se conservan{" "}
         {RETENTION.bookings.years} años desde {RETENTION.bookings.from} (
         {RETENTION.bookings.basis}). Hoy este sitio no emite facturas. Si las
         hubiera, se conservarían {RETENTION.tax.years} años desde{" "}

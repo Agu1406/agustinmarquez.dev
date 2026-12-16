@@ -27,6 +27,7 @@ Móvil: hamburguesa accesible (drawer solo con esos enlaces). Sticky inferior: R
 | `/servicios` | Catálogo: gráfico, redes, web, apps, clases | Alta (existe) |
 | `/#proceso` | Resumen del proceso de encargo (enlace a `/proceso`) | Alta (existe) |
 | `/proceso` | Cómo encargar una web (briefing → propuesta → diseño → publicación) | Alta (existe) |
+| `/briefing` | Formulario de briefing de encargo (negocio, alcance, materiales) | Alta (existe) |
 | `/#sobre` | Bio breve (formación, Madrid) | Alta (existe) |
 | `/#contacto` | Teaser + enlace a `/contacto` | Media (ancla estable) |
 | `/contacto` | Formulario, email, WhatsApp, LinkedIn, GitHub | Alta (existe) |

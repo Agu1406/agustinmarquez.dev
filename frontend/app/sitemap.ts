@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/servicios",
     "/proceso",
+    "/briefing",
     "/clases",
     "/clases/reservar",
     "/contacto",
@@ -29,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path === "" ||
       path === "/servicios" ||
       path === "/proceso" ||
+      path === "/briefing" ||
       path === "/clases" ||
       path === "/clases/reservar" ||
       path === "/contacto"
@@ -42,6 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           : path === "/servicios" ||
               path === "/clases/reservar" ||
               path === "/proceso" ||
+              path === "/briefing" ||
               path === "/contacto"
             ? 0.85
             : 0.3,

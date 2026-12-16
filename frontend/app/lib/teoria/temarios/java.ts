@@ -7692,8 +7692,8 @@ public class E07_IntercambiarGenerico_Resuelto {
         Integer[] numeros;
         String[] letras;
         teclado = new Scanner(System.in);
-        numeros = {10, 20, 30, 40};
-        letras = {"A", "B", "C", "D"};
+        numeros = new Integer[] {10, 20, 30, 40};
+        letras = new String[] {"A", "B", "C", "D"};
         int posicionA, posicionB;
 
         System.out.print("Posicion A (0-3): ");
@@ -8091,12 +8091,15 @@ public class E01_ArrayEstadisticas_Resuelto {
     public static void main(String[] args) {
         Scanner teclado;
         int[] numeros;
-        int indice, suma;
+        int indice, suma, maximo, minimo;
+        double media;
         teclado = new Scanner(System.in);
         numeros = new int[5];
-        indice = 0, maximo, minimo;
-        suma = 0, maximo, minimo;
-        double media;
+        indice = 0;
+        suma = 0;
+        maximo = 0;
+        minimo = 0;
+        media = 0;
 
         for (indice = 0; indice < numeros.length; indice++) {
             System.out.print("Numero " + (indice + 1) + ": ");
@@ -12033,7 +12036,7 @@ public class E07_FinallyIndiceArray_Resuelto {
         Scanner teclado;
         String[] nombres;
         teclado = new Scanner(System.in);
-        nombres = {"Ana", "Luis", "Marta"};
+        nombres = new String[] {"Ana", "Luis", "Marta"};
         String textoIndice;
         int posicion;
 
@@ -12236,46 +12239,12 @@ public class E10_SerializarObjetoAlumno_Resuelto {
       slug: "herencia",
       orden: 20,
       titulo: "Herencia",
-      resumen: "ordenar el estudio de extends, super, @Override,\r\nprotected y final antes de pasar a polimorfismo (u02), abstraccion (u03)\r\ne interfaces (u04).",
-      lecturaMin: 39,
+      resumen: "ver que la subclase recibe campos y metodos de la superclase sin\r\ncopiar codigo. Aqui Perro hereda presentar() sin @Override.",
+      lecturaMin: 36,
       bloques: [
         {
           kind: "h3",
-          texto: "U01 Indice",
-        },
-        {
-          kind: "p",
-          texto: "ordenar el estudio de extends, super, @Override,\r\nprotected y final antes de pasar a polimorfismo (u02), abstraccion (u03)\r\ne interfaces (u04).",
-        },
-        {
-          kind: "p",
-          texto: "Orden de estudio: U02_Extends: \"es un\" y heredar sin sobrescribir. U03_SuperConstructores: super(...) y orden de constructores. U04_Override: @Override, sonidos y toString. U05_Protected: protected frente a private. U06_Final: metodos y clases final. U07_Repaso: menu de repaso con Animal / Perro / Gato.",
-        },
-        {
-          kind: "p",
-          texto: "Practica: ejercicios E01 a E10 en ejercicios/.",
-        },
-        {
-          kind: "code",
-          archivo: "U01_Indice/Main.java",
-          codigo: `public class Main {
-
-    public static void main(String[] args) {
-        System.out.println("Herencia (u01), orden de estudio:");
-        System.out.println("  1. U02_Extends");
-        System.out.println("  2. U03_SuperConstructores");
-        System.out.println("  3. U04_Override");
-        System.out.println("  4. U05_Protected");
-        System.out.println("  5. U06_Final");
-        System.out.println("  6. U07_Repaso");
-        System.out.println("Despues: u02polimorfismo, u03abstraccion, u04interfaces");
-        System.out.println("Practica: ejercicios/ (E01 a E10)");
-    }
-}`,
-        },
-        {
-          kind: "h3",
-          texto: "U02 Extends",
+          texto: "U01 Extends",
         },
         {
           kind: "p",
@@ -12283,11 +12252,15 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "p",
-          texto: "Indice: U01_Indice. Siguiente: U03_SuperConstructores. Practica: E01_ClaseBase, E02_Subclase.",
+          texto: "Orden del subtema: U01_Extends, U02_SuperConstructores, U03_Override, U04_Protected, U05_Final, U06_Repaso. Practica: ejercicios E01 a E10 en ejercicios/.",
+        },
+        {
+          kind: "p",
+          texto: "Siguiente: U02_SuperConstructores. Practica inmediata: E01_ClaseBase, E02_Subclase.",
         },
         {
           kind: "code",
-          archivo: "U02_Extends/Animal.java",
+          archivo: "U01_Extends/Animal.java",
           codigo: `public class Animal {
 
     protected String nombre;
@@ -12307,7 +12280,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U02_Extends/Perro.java",
+          archivo: "U01_Extends/Perro.java",
           codigo: `public class Perro extends Animal {
 
     public Perro(String nombre) {
@@ -12317,7 +12290,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U02_Extends/Main.java",
+          archivo: "U01_Extends/Main.java",
           codigo: `public class Main {
 
     public static void main(String[] args) {
@@ -12331,13 +12304,13 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         generico.presentar();
         rex.presentar();
         System.out.println("Nombre del perro (heredado): " + rex.getNombre());
-        System.out.println("\\nSiguiente: U03_SuperConstructores");
+        System.out.println("\\nSiguiente: U02_SuperConstructores");
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U03 Super Constructores",
+          texto: "U02 Super Constructores",
         },
         {
           kind: "p",
@@ -12345,11 +12318,11 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "p",
-          texto: "Indice: U01_Indice. Anterior: U02_Extends. Siguiente: U04_Override. Practica: E03_SuperConstructor.",
+          texto: "Anterior: U01_Extends. Siguiente: U03_Override. Practica: E03_SuperConstructor.",
         },
         {
           kind: "code",
-          archivo: "U03_SuperConstructores/Animal.java",
+          archivo: "U02_SuperConstructores/Animal.java",
           codigo: `public class Animal {
 
     protected String nombre;
@@ -12366,7 +12339,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U03_SuperConstructores/Perro.java",
+          archivo: "U02_SuperConstructores/Perro.java",
           codigo: `public class Perro extends Animal {
 
     private String raza;
@@ -12388,7 +12361,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U03_SuperConstructores/Main.java",
+          archivo: "U02_SuperConstructores/Main.java",
           codigo: `public class Main {
 
     public static void main(String[] args) {
@@ -12402,13 +12375,13 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         System.out.println("Crear Perro solo con nombre (raza por defecto):");
         luna = new Perro("Luna");
         System.out.println(luna.getNombre() + " / " + luna.getRaza());
-        System.out.println("\\nSiguiente: U04_Override");
+        System.out.println("\\nSiguiente: U03_Override");
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U04 Override",
+          texto: "U03 Override",
         },
         {
           kind: "p",
@@ -12416,11 +12389,11 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "p",
-          texto: "Indice: U01_Indice. Anterior: U03_SuperConstructores. Siguiente: U05_Protected. Practica: E04_OverrideToString, E05_JerarquiaAnimal.",
+          texto: "Anterior: U02_SuperConstructores. Siguiente: U04_Protected. Practica: E04_OverrideToString, E05_JerarquiaAnimal.",
         },
         {
           kind: "code",
-          archivo: "U04_Override/Animal.java",
+          archivo: "U03_Override/Animal.java",
           codigo: `public class Animal {
 
     protected String nombre;
@@ -12445,7 +12418,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U04_Override/Gato.java",
+          archivo: "U03_Override/Gato.java",
           codigo: `public class Gato extends Animal {
 
     public Gato(String nombre) {
@@ -12460,7 +12433,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U04_Override/Perro.java",
+          archivo: "U03_Override/Perro.java",
           codigo: `public class Perro extends Animal {
 
     private String raza;
@@ -12487,7 +12460,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U04_Override/Main.java",
+          archivo: "U03_Override/Main.java",
           codigo: `public class Main {
 
     public static void main(String[] args) {
@@ -12508,13 +12481,13 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         System.out.println(rex);
         System.out.println("Raza: " + rex.getRaza());
         System.out.println(michi);
-        System.out.println("\\nSiguiente: U05_Protected");
+        System.out.println("\\nSiguiente: U04_Protected");
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U05 Protected",
+          texto: "U04 Protected",
         },
         {
           kind: "p",
@@ -12522,11 +12495,11 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "p",
-          texto: "Indice: U01_Indice. Anterior: U04_Override. Siguiente: U06_Final. Practica: E06_ProtectedVsPrivate.",
+          texto: "Anterior: U03_Override. Siguiente: U05_Final. Practica: E06_ProtectedVsPrivate.",
         },
         {
           kind: "code",
-          archivo: "U05_Protected/Animal.java",
+          archivo: "U04_Protected/Animal.java",
           codigo: `public class Animal {
 
     protected String nombre;
@@ -12544,7 +12517,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U05_Protected/Perro.java",
+          archivo: "U04_Protected/Perro.java",
           codigo: `public class Perro extends Animal {
 
     public Perro(String nombre, String chip) {
@@ -12558,7 +12531,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U05_Protected/Main.java",
+          archivo: "U04_Protected/Main.java",
           codigo: `public class Main {
 
     public static void main(String[] args) {
@@ -12567,13 +12540,13 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         rex = new Perro("Rex", "CHIP-001");
         System.out.println("PROTECTED VS PRIVATE\\n");
         System.out.println(rex.ficha());
-        System.out.println("\\nSiguiente: U06_Final");
+        System.out.println("\\nSiguiente: U05_Final");
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U06 Final",
+          texto: "U05 Final",
         },
         {
           kind: "p",
@@ -12581,11 +12554,11 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "p",
-          texto: "Indice: U01_Indice. Anterior: U05_Protected. Siguiente: U07_Repaso. Practica: E09_FinalClase.",
+          texto: "Anterior: U04_Protected. Siguiente: U06_Repaso. Practica: E09_FinalClase.",
         },
         {
           kind: "code",
-          archivo: "U06_Final/Animal.java",
+          archivo: "U05_Final/Animal.java",
           codigo: `public class Animal {
 
     protected String nombre;
@@ -12605,7 +12578,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U06_Final/Perro.java",
+          archivo: "U05_Final/Perro.java",
           codigo: `public class Perro extends Animal {
 
     public Perro(String nombre) {
@@ -12620,7 +12593,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U06_Final/Sello.java",
+          archivo: "U05_Final/Sello.java",
           codigo: `public final class Sello {
 
     private String texto;
@@ -12636,7 +12609,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U06_Final/Main.java",
+          archivo: "U05_Final/Main.java",
           codigo: `public class Main {
 
     public static void main(String[] args) {
@@ -12650,13 +12623,13 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         rex.identificar();
         rex.hacerSonido();
         System.out.println("Sello (clase final): " + sello.getTexto());
-        System.out.println("\\nSiguiente: U07_Repaso");
+        System.out.println("\\nSiguiente: U06_Repaso");
     }
 }`,
         },
         {
           kind: "h3",
-          texto: "U07 Repaso",
+          texto: "U06 Repaso",
         },
         {
           kind: "p",
@@ -12668,7 +12641,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U07_Repaso/Animal.java",
+          archivo: "U06_Repaso/Animal.java",
           codigo: `public class Animal {
 
     protected String nombre;
@@ -12693,7 +12666,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U07_Repaso/Gato.java",
+          archivo: "U06_Repaso/Gato.java",
           codigo: `public class Gato extends Animal {
 
     public Gato(String nombre) {
@@ -12708,7 +12681,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U07_Repaso/Perro.java",
+          archivo: "U06_Repaso/Perro.java",
           codigo: `public class Perro extends Animal {
 
     private String raza;
@@ -12739,7 +12712,7 @@ public class E10_SerializarObjetoAlumno_Resuelto {
         },
         {
           kind: "code",
-          archivo: "U07_Repaso/Main.java",
+          archivo: "U06_Repaso/Main.java",
           codigo: `import java.util.Scanner;
 
 public class Main {
@@ -13434,7 +13407,7 @@ public class Main {
     public static void main(String[] args) {
         String[] palabras;
         java.util.Map<String, Integer> frecuencias;
-        palabras = { "hola", "mundo", "hola", "java" };
+        palabras = new String[] { "hola", "mundo", "hola", "java" };
         frecuencias = new java.util.HashMap<>();
         for (String palabra : palabras) {
             int actual = frecuencias.getOrDefault(palabra, 0);

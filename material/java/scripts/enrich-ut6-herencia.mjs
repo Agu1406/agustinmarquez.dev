@@ -52,7 +52,7 @@ ${body}
   );
 }
 
-// Teoria: carpetas U01_Indice … U07_Repaso (no regenerar mono U01_Herencia.java aqui).
+// Teoria: carpetas U01_Extends … U06_Repaso (no regenerar mono U01_Herencia.java aqui).
 
 pair(
   "u01herencia",

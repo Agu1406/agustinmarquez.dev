@@ -71,6 +71,9 @@ export const MATERIAL_JAVA_POR_SLUG: Record<string, { rels: readonly string[] }>
     "repaso-poo-avanzada": {
       rels: ["ev3/ut6_pooavanzadaestructuras/u07repaso"],
     },
+    "examenes-poo-avanzada": {
+      rels: ["ev3/ut6_pooavanzadaestructuras/u08examenes"],
+    },
     jdbc: { rels: ["ev3/ut7_persistenciajdbcapi/u01jdbc"] },
     "bases-de-datos": { rels: ["ev3/ut7_persistenciajdbcapi/u02basesdatos"] },
     "poo-avanzado-persistencia": {

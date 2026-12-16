@@ -1283,6 +1283,16 @@ html.s-test-playing .site-theme main#contenido {
   overflow: hidden;
 }
 
+.site-theme .s-briefing-form-wrap {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+.site-theme .s-briefing-form select.s-consulta-input {
+  appearance: auto;
+  cursor: pointer;
+}
+
 .site-theme .s-consulta-fields {
   display: flex;
   flex-direction: column;

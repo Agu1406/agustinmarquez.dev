@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ContactCtaRow } from "../../components/ContactCtaRow";
 import { HeroDiagonal } from "../../components/HeroDiagonal";
 import { ProcesoStepIcon } from "../../components/ProcesoStepIcon";
@@ -57,10 +58,19 @@ export default function ProcesoPage() {
           Empezar
         </h2>
         <p className="s-muted mt-4 text-lg leading-relaxed">
-          Cuéntame el negocio por correo o WhatsApp y te respondo con los
-          siguientes pasos.
+          Empieza por el{" "}
+          <Link href="/briefing" className="s-link">
+            briefing
+          </Link>
+          : negocio, público y lo que debe hacer la web. También puedes usar
+          correo o WhatsApp.
         </p>
-        <ContactCtaRow className="mt-8" />
+        <p className="mt-8">
+          <Link href="/briefing" className="s-btn">
+            Abrir briefing
+          </Link>
+        </p>
+        <ContactCtaRow className="mt-6" />
       </SiteBand>
     </div>
   );
