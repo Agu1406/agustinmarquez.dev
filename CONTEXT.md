@@ -131,7 +131,7 @@ Detalle: `material/README.md`.
 |-------|--------|
 | Usuario | `agu1406` |
 | Evento clases | slug `clase` (`CAL.eventTypeId` = 8317198) |
-| Horario | schedule «Fin de semana» (`CAL.scheduleId` = 2775290): sáb 10:00–15:00, dom 10:00–18:00 |
+| Horario | schedule «Horas laborables» (`CAL.scheduleId` = 2775290): lun–vie y dom 10:00–14:00; sáb 10:00–19:00; overrides largos priorizan el aviso de días libres |
 | Reserva en web | `/clases/reservar` (embed) |
 | Aviso días libres | `DiasLibresAviso` + `lib/cal/diasLibres.ts`: horas = `/slots` libres (restan bookings); overrides &gt; 6 h solo priorizan; cache 15 min |
 | Secret | `CAL_API_KEY` solo servidor: local → `frontend/.env.local`; producción → **Vercel → Settings → Environment Variables** (Production; Preview opcional) + **redeploy**. Plantilla `frontend/.env.example`. Sin clave en Vercel el booker sigue y el aviso de días libres es genérico |

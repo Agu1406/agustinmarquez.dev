@@ -27,7 +27,7 @@ export const CAL = {
   eventoGeneral: "clase",
   baseUrl: "https://cal.com",
   apiBaseUrl: "https://api.cal.com/v2",
-  /** Horario «Fin de semana» ligado al evento clase. */
+  /** Horario «Horas laborables» ligado al evento clase. */
   scheduleId: 2775290,
   /** Evento «Clase particular» (slug clase). */
   eventTypeId: 8317198,
