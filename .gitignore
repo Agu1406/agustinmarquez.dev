@@ -39,6 +39,7 @@ material/cpp/**/*.mp4
 # Material de terceros y instaladores: solo local (apuntes del centro, licencias de stock, ejecutables)
 frontend/app/(site)/animacion/**/*.pdf
 frontend/app/(site)/animacion/**/*.exe
+/MaterialComp_*.pdf
 
 # Directorio local de importacion
 /classes
