@@ -23,14 +23,14 @@ export const SITE = {
  * La clave va en `CAL_API_KEY` (solo servidor).
  */
 export const CAL = {
-  usuario: "agustin-antonio-marquez-pina-pgqu0f",
+  usuario: "agu1406",
   eventoGeneral: "clase",
   baseUrl: "https://cal.com",
   apiBaseUrl: "https://api.cal.com/v2",
-  /** Horario «Horas laborables» ligado al evento clase. */
-  scheduleId: 2694233,
+  /** Horario «Fin de semana» ligado al evento clase. */
+  scheduleId: 2775290,
   /** Evento «Clase particular» (slug clase). */
-  eventTypeId: 8085857,
+  eventTypeId: 8317198,
   timeZone: "Europe/Madrid",
   /**
    * Destino de confirmación en esta web (embed → bookingSuccessfulV2).
@@ -199,9 +199,9 @@ export const HOME_PROCESO = {
     {
       icon: "briefing" as const,
       name: "Briefing",
-      text: "Me escribes por correo o WhatsApp: qué ofreces, a quién te diriges y qué debe hacer la web (llamar, reservar, pedir presupuesto).",
+      text: "Rellenas el briefing en la web (o me escribes): qué ofreces, a quién te diriges y qué debe hacer el sitio (llamar, reservar, pedir presupuesto).",
       detail:
-        "Conviene decirme si ya tienes dominio, textos e imágenes, o si parte de eso lo aportamos juntos. No hace falta un documento largo: basta con el negocio, el público y la acción principal que quieres en la home.",
+        "El formulario de /briefing ordena negocio, público, materiales y dominio. No hace falta un documento largo: con eso preparo la propuesta. También vale correo o WhatsApp si lo prefieres.",
     },
     {
       icon: "propuesta" as const,

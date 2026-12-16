@@ -24,7 +24,7 @@ Datos reales del titular. Fuente de código: `frontend/app/lib/site.ts` (`SITE`,
 | Teléfono (mostrar) | 691 64 36 61 |
 | Teléfono (E.164 / tel:) | +34691643661 |
 | Email | agustin6041@outlook.es |
-| Reserva / cita (URL) | Primaria: `/clases/reservar` (embed). Fallback Cal.com: `https://cal.com/agustin-antonio-marquez-pina-pgqu0f/clase` |
+| Reserva / cita (URL) | Primaria: `/clases/reservar` (embed). Fallback Cal.com: `https://cal.com/agu1406/clase` |
 | WhatsApp | https://wa.me/34691643661 |
 | LinkedIn | https://www.linkedin.com/in/agustin6041/ |
 | GitHub | https://github.com/Agu1406 |
@@ -129,9 +129,9 @@ Detalle: `material/README.md`.
 
 | Campo | Valor |
 |-------|--------|
-| Usuario | `agustin-antonio-marquez-pina-pgqu0f` |
-| Evento clases | slug `clase` (`CAL.eventTypeId`) |
-| Horario | schedule «Horas laborables» (`CAL.scheduleId`): base 10:00–14:00; overrides largos priorizan el aviso |
+| Usuario | `agu1406` |
+| Evento clases | slug `clase` (`CAL.eventTypeId` = 8317198) |
+| Horario | schedule «Fin de semana» (`CAL.scheduleId` = 2775290): sáb 10:00–15:00, dom 10:00–18:00 |
 | Reserva en web | `/clases/reservar` (embed) |
 | Aviso días libres | `DiasLibresAviso` + `lib/cal/diasLibres.ts`: horas = `/slots` libres (restan bookings); overrides &gt; 6 h solo priorizan; cache 15 min |
 | Secret | `CAL_API_KEY` solo servidor: local → `frontend/.env.local`; producción → **Vercel → Settings → Environment Variables** (Production; Preview opcional) + **redeploy**. Plantilla `frontend/.env.example`. Sin clave en Vercel el booker sigue y el aviso de días libres es genérico |
