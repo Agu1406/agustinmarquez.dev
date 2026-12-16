@@ -39,7 +39,7 @@ Un parking pequeño tiene 5 filas con 4 plazas cada una. El sistema anota entrad
 
 - Guarda el parking en una matriz `boolean[5][4]` (`true` = ocupada). Lee operaciones hasta `0 0`: `E f c` entra (ocupa) y `S f c` sale (libera), con fila y columna empezando en 1.
 - Los errores de plaza o de estado se modelan con **`IllegalArgumentException`** (mensaje = texto de error). Captura la excepción y muestra `getMessage()`.
-- Si la plaza no existe: `Plaza 9-1 no existe`. Si entra en una ocupada: `Plaza 1-1 ya ocupada`. Si sale de una libre: `Plaza 2-1 ya libre`. Si la operación es correcta, no muestra nada.
+- Si la plaza no existe: `Plaza 9-1 no existe`. Si entra en una ocupada: `Plaza 1-1 ya ocupada`. Si sale de una libre: `Plaza 1-1 ya libre`. Si la operación es correcta, no se imprime nada (solo errores y el plano final).
 - Al terminar, muestra cada fila con su número y sus plazas (`X` ocupada, `.` libre), como `1 X...`, y después `Libres: ` con cuántas quedan.
 
 ### Ejemplo
@@ -49,9 +49,10 @@ Un parking pequeño tiene 5 filas con 4 plazas cada una. El sistema anota entrad
 ```text
 E 1 1
 E 1 1
-S 2 1
-E 9 1
 S 1 1
+S 1 1
+E 9 1
+E 2 3
 0 0
 ```
 
@@ -59,14 +60,14 @@ S 1 1
 
 ```text
 Plaza 1-1 ya ocupada
-Plaza 2-1 ya libre
+Plaza 1-1 ya libre
 Plaza 9-1 no existe
 1 ....
-2 ....
+2 ..X.
 3 ....
 4 ....
 5 ....
-Libres: 20
+Libres: 19
 ```
 
 ---
