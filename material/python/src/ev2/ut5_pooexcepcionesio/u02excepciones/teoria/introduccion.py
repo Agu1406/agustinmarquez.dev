@@ -59,4 +59,36 @@ print(dividir(10, 0))
 print(leer_entero_seguro("7"))
 print(leer_entero_seguro("x"))
 
+"""
+CUARTA PARTE — Dos except distintos en un menu.
+ZeroDivisionError y ValueError no se tratan igual.
+"""
+print("\nMENU CON DOS EXCEPT\n")
+continuar = True
+while continuar:
+    print(
+        "[1] - Dividir dos numeros.\n"
+        "[2] - Saludar.\n"
+        "[3] - Salir.\n"
+    )
+    opcion = int(input("Elige una opcion => "))
+    match opcion:
+        case 1:
+            try:
+                a = float(input('Introduce el valor de "a" => '))
+                b = float(input('Introduce el valor de "b" => '))
+                print(f"{a} / {b} = {a / b}")
+            except ZeroDivisionError:
+                print("No se puede dividir entre cero.")
+            except ValueError:
+                print("Solo se aceptan numeros.")
+        case 2:
+            nombre = input("Introduce tu nombre => ")
+            print(f"Hola {nombre}")
+        case 3:
+            print("Fin del menu.")
+            continuar = False
+        case _:
+            print("Opcion no valida.")
+
 print("\n¡FIN DEL PROGRAMA!\n")

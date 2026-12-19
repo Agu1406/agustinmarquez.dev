@@ -26,6 +26,12 @@ print(f"Tras sort(): {nums}")
 nums.sort(reverse=True)
 print(f"Tras sort(reverse=True): {nums}")
 
+# sort() tambien ordena cadenas. El orden sigue el codigo de cada caracter.
+nombres = ["Luis", "Ana", "Marta"]
+print(f"Nombres antes: {nombres}")
+nombres.sort()
+print(f"Nombres tras sort(): {nombres}")
+
 """
 SEGUNDA PARTE — sorted() devuelve una lista nueva; la original no cambia.
 """
@@ -35,6 +41,10 @@ original = [5, 2, 8, 1]
 ordenada = sorted(original)
 print(f"Original: {original}")
 print(f"Ordenada: {ordenada}")
+
+ordenada_al_reves = sorted(original, reverse=True)
+print(f"Original sigue igual: {original}")
+print(f"sorted(reverse=True): {ordenada_al_reves}")
 
 """
 TERCERA PARTE — reverse() invierte el orden actual (no ordena).

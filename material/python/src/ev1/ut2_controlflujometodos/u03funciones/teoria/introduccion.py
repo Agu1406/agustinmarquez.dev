@@ -57,4 +57,6 @@ print(f"\nCONTAR HASTA 5\n")
 
 contar_hasta_cinco()
 
+# D.R.Y. = Don't Repeat Yourself. La funcion evita copiar el mismo bloque una y otra vez.
+
 print("\n¡FIN DEL PROGRAMA!\n")

@@ -98,4 +98,29 @@ repetir_mensaje(veces=2, texto="Dos veces (nombrado)")
 print(f"sumar(1, 2)       = {sumar(1, 2)}")
 print(f"sumar(1, 2, 3)    = {sumar(1, 2, 3)}")
 
+"""
+SEXTA PARTE - Alcance local y alcance global.
+Una variable creada dentro de una funcion solo existe dentro de esa funcion.
+Eso es el alcance local. Una variable creada fuera, en el flujo principal,
+se puede leer desde las funciones. Eso es el alcance global.
+"""
+print(f"\nALCANCE LOCAL Y GLOBAL\n")
+
+clave_aula = "AULA26"
+
+
+def mostrar_aula_norte():
+    # direccion nace aqui dentro. Fuera de esta funcion no existe.
+    direccion = "Aula norte"
+    print(f"{direccion}: clave {clave_aula}")
+
+
+def mostrar_aula_sur():
+    direccion = "Aula sur"
+    print(f"{direccion}: clave {clave_aula}")
+
+
+mostrar_aula_norte()
+mostrar_aula_sur()
+
 print("\n¡FIN DEL PROGRAMA!\n")

@@ -28,6 +28,8 @@ print('Vacia "" ->', len(""))
 SEGUNDA PARTE — Indices (base 0).
 """
 print("\nINDICES\n")
+# Posiciones => [0][1][2][3][4][5][6][7][8][9]
+# Valores    => [H][o][l][a][ ][m][u][n][d][o]
 print("Primer caracter [0]:", saludo[0])
 print("Ultimo [-1]:", saludo[-1])
 print("Espacio [4]:", repr(saludo[4]))
@@ -42,6 +44,11 @@ print("[0:8]:", frase[0:8])
 print("[9:]:", frase[9:])
 print("[-2:]:", frase[-2:])
 print("[::2] (de 2 en 2):", frase[::2])
+
+nombre_completo = "Ana Lopez Garcia"
+print("Primer nombre:", nombre_completo[0:3])
+print("Ultimo apellido:", nombre_completo[-6:])
+print("Sin el primer nombre:", nombre_completo[4:])
 
 """
 CUARTA PARTE — Recorrido.

@@ -21,18 +21,20 @@ Sitio web: https://www.agustinmarquez.dev
 """
 
 # Diferentes tipos de datos de ejemplo.
-numero_entero = 14
-numero_decimal = 3.1416
-cadena_texto = "Agustín"
-soy_humano = True
-hoy_lunes = False
+# El texto vale con comillas dobles o con comillas simples.
+numero_entero = 14  # int
+numero_decimal = 3.1416  # float
+cadena_texto = "Agustín"  # str
+cadena_texto = 'Agustín'  # str, las comillas simples tambien valen
+soy_humano = True  # bool
+hoy_lunes = False  # bool
 
 # Variables de números enteros (int)
 edad_profesor = 26
 dientes = 32
 amigos = 5
 
-# Variables de números decimales (double)
+# Variables de números decimales (float)
 altura = 1.76
 saldo_banco = 1250.35
 precio_hot_dog_costco = 1.50
@@ -57,6 +59,8 @@ print("\nINICIO DEL PROGRAMA")
 print("\n ¡Soy tú profesor! Mi nombre es " + cadena_texto + ", mucho gusto. \n")
 
 print("\n ¡IMPRIMIENDO VARIABLES DE NÚMEROS ENTEROS! \n")
+# print con comas: separa los valores con un espacio. No hace falta convertir el numero a texto.
+print("Tú profesor tiene", edad_profesor, "años.")
 print(f"Tú profesor tiene {edad_profesor} años.")
 print(f"Tú profesor tiene {dientes} dientes.")
 print(f"Tú profesor tiene {amigos} amigos.")

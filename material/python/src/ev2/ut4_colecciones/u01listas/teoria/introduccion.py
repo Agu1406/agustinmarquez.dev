@@ -25,6 +25,9 @@ numeros = []
 print(f"Lista vacia: {numeros}")
 print(f"Longitud: {len(numeros)}")
 
+# lista = [] crea una lista vacia.
+# POSICIONES => [  0  ][  1  ][  2  ]
+# VALORES    => ["Ana"]["Luis"]["Marta"]
 nombres = ["Ana", "Luis", "Marta"]
 print(f"Lista con valores: {nombres}")
 print(f"Longitud: {len(nombres)}")
@@ -35,11 +38,15 @@ SEGUNDA PARTE — Acceso por indice.
 """
 print("\nACCESO POR INDICE\n")
 
+# POSICIONES => [    0    ][   1   ][   2    ][  3 ][  4  ]
+# VALORES    => [manzana][banana][naranja][uva][kiwi]
 frutas = ["manzana", "banana", "naranja", "uva", "kiwi"]
 print(f"Frutas: {frutas}")
 print(f"Primera (indice 0): {frutas[0]}")
 print(f"Segunda (indice 1): {frutas[1]}")
+# La ultima posicion se lee con -1.
 print(f"Ultima (indice -1): {frutas[-1]}")
+# La penultima posicion se lee con -2.
 print(f"Penultima (indice -2): {frutas[-2]}")
 
 """

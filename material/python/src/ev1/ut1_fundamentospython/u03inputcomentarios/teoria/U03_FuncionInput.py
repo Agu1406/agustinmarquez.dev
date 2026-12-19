@@ -24,7 +24,14 @@ print("\nINICIO DEL PROGRAMA\n")
 PRIMERA PARTE: Primer uso de la función nativa "input()
 """
 
+# Datos predefinidos: ya vienen escritos en el codigo del programa.
+nombre_profesor = "Agustín"
+edad_profesor = 26
+print(f"Dato fijo del programa: {nombre_profesor}, {edad_profesor} años.")
+
+# Datos dinamicos: se definen cuando el programa ya esta en marcha.
 # Dentro del parantesís de "input()" escribimos un mensaje que indica que dato esperamos.
+# input lee lo que se escribe y siempre lo guarda como "str".
 nombre = input("¿Cual es tú nombre?: ")
 edad = input("¿Cual es tú edad?: ")
 altura = input("¿Cual es tú altura?: ")

@@ -30,6 +30,13 @@ PRIMERA PARTE - Sintaxis y uso de un bucle "for" con range().
 """
 print(f"\n¡PROBANDO EL BUCLE \"FOR\" CON NÚMEROS!\n")
 
+# range() tiene tres formas.
+# A) range(fin): un solo numero. Empieza en 0 y para ANTES del fin. El fin no se incluye.
+# B) range(inicio, fin): el inicio si se incluye. El fin no se incluye.
+# C) range(inicio, fin, paso): ademas marca de cuanto en cuanto avanza.
+# Con un solo argumento, el inicio por defecto es 0 y el paso por defecto es 1.
+# La variable del for puede llamarse como queramos. En una tabla tiene sentido "multiplicador".
+
 # Podemos indicar hasta que numero llegar empezando por defecto en cero.
 print("¡Primer bucle - Numeros del cero al cuatro!")
 for numero in range(6):
@@ -66,6 +73,11 @@ print(f"\n¡Letras en la misma linea!")
 for letra in nombre:
     print(letra, end=" ")
 print("")
+
+# range(len(nombre)) recorre las posiciones. nombre[posicion] saca la letra de esa posicion.
+print(f"\n¡Posicion y letra!")
+for posicion in range(len(nombre)):
+    print(f"Posicion {posicion} - Letra {nombre[posicion]}")
 
 """
 TERCERA PARTE - Acumuladores y tablas de multiplicar con range().

@@ -42,4 +42,4 @@ frontend/app/(site)/animacion/**/*.exe
 /MaterialComp_*.pdf
 
 # Directorio local de importacion
-/classes
+/ignorar

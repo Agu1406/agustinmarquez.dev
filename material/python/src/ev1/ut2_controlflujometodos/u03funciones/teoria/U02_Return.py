@@ -15,6 +15,7 @@ Sitio web: https://www.agustinmarquez.dev
 
 def sumar(a, b):
     # return entrega el resultado y termina la funcion.
+    # Con return la funcion devuelve un valor al flujo principal.
     return a + b
 
 

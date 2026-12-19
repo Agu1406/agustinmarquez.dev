@@ -26,6 +26,8 @@ edad_a = 29
 altura_a = 1.74
 
 # OPERADOR "and": Sirve para combinar dos condiciones o dos preguntas que determine un resultado u otro.
+# A veces el programa actua de una forma u otra segun varias condiciones en cadena.
+# "and" conecta esas condiciones y solo deja pasar si todas se cumplen.
 print("\n¡COMPROBANDO QUIEN PUEDE SUBIRSE Y QUIEN NO A LA MONTAÑA RUSA! (operador \"and\")\n")
 
 puede_subir = altura_p >= 1.75 and edad_p >= 18
@@ -46,9 +48,10 @@ print(f"¿El profesor puede entrar al club de Eduardo's? respuesta: {puede_entra
 # OPERADOR "or": Sirve para que siempre que al menos 1 de las condiciones se cumpla el código haga algo.
 print("\n¡COMPROBANDO SI HOY SE COMPRA TINTO DE VERANO O NO! (operador \"or\")\n")
 
-hoy_cobre = True
+hoy_cobre = False
 hoy_sabado = False
-hoy_domingo = False
+hoy_domingo = True
+# No ha cobrado y no es sabado. Como es domingo, se cumple al menos una condicion.
 compro_tinto_verano = hoy_cobre or hoy_sabado or hoy_domingo
 print(f"¿Compro tinto de verano? La respuesta es {compro_tinto_verano}")
 

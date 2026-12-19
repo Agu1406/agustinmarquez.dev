@@ -18,6 +18,16 @@ PRIMERA PARTE — Matriz 2x3 y acceso [fila][columna].
 """
 print("MATRIZ SIMPLE\n")
 
+# Lista de una dimension.
+# POSICIONES => [0][1][2]
+# VALORES    => [1][2][3]
+fila_simple = [1, 2, 3]
+print(f"Lista simple: {fila_simple}")
+
+# Matriz: cada elemento es otra lista.
+#        [0] [1] [2]
+# fila 0 [1] [2] [3]
+# fila 1 [4] [5] [6]
 matriz = [
     [1, 2, 3],
     [4, 5, 6],
@@ -35,6 +45,18 @@ print("\nRECORRIDO ANIDADO\n")
 for i in range(len(matriz)):
     for j in range(len(matriz[i])):
         print(f"  [{i}][{j}] = {matriz[i][j]}")
+
+# El bucle de fuera elige la fila. El de dentro pinta cada celda de esa fila.
+print("\nTABLERO\n")
+tablero = [
+    [" ", " ", " "],
+    [" ", "X", " "],
+    [" ", " ", "O"],
+]
+for fila in range(len(tablero)):
+    for columna in range(len(tablero[fila])):
+        print(f"[{tablero[fila][columna]}]", end="")
+    print()
 
 """
 TERCERA PARTE — Lista de alumnos: [nombre, nota1, nota2, nota3].

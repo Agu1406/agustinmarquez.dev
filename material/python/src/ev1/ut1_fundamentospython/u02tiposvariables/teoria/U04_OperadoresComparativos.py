@@ -48,11 +48,13 @@ print(f"¿Los ingresos del mes anterior superaron los del mes actual? La respues
 print(f"¿El valor de PI de ayer es menor que el valor de PI de hoy? La respuesta es: {valor_pi_ayer < valor_pi_hoy}. \n")
 
 # COMPARADOR DE MAYOR O IGUAL: El operador usado para verificar si un "X" dato es mayor o igual que otro es el signo de mayor y el signo de igual. (">=").
+print("\¡PRUEBA COMPARANDO SI UN VALOR ES MAYOR O IGUAL! (>=)\n")
+print(f"¿Los ingresos de este mes son mayores o iguales que los del mes anterior? La respuesta es: {ingresos_mes_actual >= ingresos_mes_anterior}. \n")
+print(f"¿El valor de PI de ayer es mayor o igual que el valor de PI de hoy? La respuesta es: {valor_pi_ayer >= valor_pi_hoy}. \n")
 
-# TODO: Falta explicar y terminar de hacer esto.
-
-# COMPARADOR DE MAYOR O IGUAL: El operador usado para verificar si un "X" dato es menor o igual que otro es el signo de menor y el signo de igual. ("<=").
-
-# TODO: Falta explicar y terminar de hacer esto.
+# COMPARADOR DE MENOR O IGUAL: El operador usado para verificar si un "X" dato es menor o igual que otro es el signo de menor y el signo de igual. ("<=").
+print("\¡PRUEBA COMPARANDO SI UN VALOR ES MENOR O IGUAL! (<=)\n")
+print(f"¿Los ingresos de este mes son menores o iguales que los del mes anterior? La respuesta es: {ingresos_mes_actual <= ingresos_mes_anterior}. \n")
+print(f"¿El valor de PI de ayer es menor o igual que el valor de PI de hoy? La respuesta es: {valor_pi_ayer <= valor_pi_hoy}. \n")
 
 print("\nFIN DEL PROGRAMA\n")

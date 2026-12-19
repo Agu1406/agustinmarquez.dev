@@ -69,4 +69,49 @@ else:
     # else del for: solo si no hubo break
     print("No acertaste en 10 intentos")
 
+# Bandera: el while sigue mientras continuar sea True.
+# Centinela: un valor concreto, aqui -1, apaga la bandera y corta el bucle.
+print("\nEscribe numeros. El -1 termina.")
+continuar = True
+while continuar:
+    numero = int(input("Introduce un numero => "))
+    if numero == -1:
+        continuar = False
+    else:
+        print(f"Has escrito {numero}")
+
+# Tabla con while: el contador es entero y sube de 1 en 1.
+print("\nTabla de multiplicar del 2 con while:")
+multiplicando = 2
+multiplicador = 0
+while multiplicador <= 10:
+    producto = multiplicando * multiplicador
+    print(f"{multiplicando} X {multiplicador} = {producto}")
+    multiplicador += 1
+
+# Menu: el while repite hasta que la opcion es salir.
+continuar = True
+while continuar:
+    print(
+        "\nMenu de opciones\n"
+        "[1] - Multiplicar dos numeros.\n"
+        "[2] - Dividir dos numeros.\n"
+        "[3] - Salir del programa.\n"
+    )
+    opcion = int(input("Introduce una opcion => "))
+    match opcion:
+        case 1:
+            numero1 = int(input("Introduce el numero 1 => "))
+            numero2 = int(input("Introduce el numero 2 => "))
+            print(f"{numero1} X {numero2} = {numero1 * numero2}")
+        case 2:
+            numero1 = float(input("Introduce el numero 1 => "))
+            numero2 = float(input("Introduce el numero 2 => "))
+            print(f"{numero1} / {numero2} = {numero1 / numero2}")
+        case 3:
+            print("Fin del menu.")
+            continuar = False
+        case _:
+            print(f"La opcion {opcion} no es valida.")
+
 print("\n¡FIN DEL PROGRAMA!\n")

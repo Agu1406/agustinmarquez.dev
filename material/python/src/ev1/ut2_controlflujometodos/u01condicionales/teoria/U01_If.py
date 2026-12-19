@@ -18,17 +18,19 @@ PRIMERA PARTE - Uso del if con "str" cuando es exactamente igual ("==") o difere
 print(f"\n¡PRUEBA DEL IF CON DATOS DEL TIPO \"str\"!\n")
 # Ingresamos el nombre del usuario en el programa usando input.
 nombre = input("¿Cual es tú nombre?: ")
+# lower() pasa el texto a minusculas. Asi "Agustin" y "agustin" se comparan igual.
+nombre_convertido = nombre.lower()
 
-if nombre == "Agustin":
+if nombre_convertido == "agustin":
     print(f"¡Eres el profesor!")
 
-if nombre == "Edu":
+if nombre_convertido == "edu":
     print(f"¡Eres el alumno!")
 
-if nombre != "Agustin":
+if nombre_convertido != "agustin":
     print(f"¡Tú no eres Agustín! Tú eres {nombre}")
 
-if nombre != "Edu":
+if nombre_convertido != "edu":
     print(f"¡Tú no eres Edu! Tú eres {nombre}")
 
 """

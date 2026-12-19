@@ -22,6 +22,14 @@ def es_entero(texto):
 print("\n¡INICIO DEL PROGRAMA!\n")
 
 """
+Hay dos formas de tratar una entrada que no vale.
+Validacion que fuerza un valor: si el dato no sirve, se pone uno valido y el programa sigue.
+Validacion que vuelve a pedir: no se inventa el dato. Se pide otra vez hasta que el formato sea correcto.
+Las dos se apoyan en strip() para quitar espacios y en isdigit() para ver si el texto son solo digitos.
+"""
+
+
+"""
 PRIMERA PARTE — strip(): limpiar espacios antes de validar.
 """
 print("strip()\n")
