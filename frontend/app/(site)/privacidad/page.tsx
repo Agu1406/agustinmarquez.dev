@@ -31,11 +31,11 @@ export default function Privacidad() {
       <h2>Qué datos se tratan</h2>
       <p>
         No hay cuentas de usuario, comentarios ni herramientas de analítica o
-        publicidad. El formulario de derechos solo abre tu programa de correo
-        y no envía datos a este servidor. No se recogen datos personales de
-        forma automática más allá de los registros técnicos descritos abajo.
-        Las excepciones son la reserva de clases con Cal.com, el formulario
-        de consulta de Java y el progreso local del temario, descritos abajo.
+        publicidad. No se recogen datos personales de forma automática más
+        allá de los registros técnicos descritos abajo. Las excepciones son
+        la reserva de clases con Cal.com, el formulario de consulta, el
+        briefing, el formulario de derechos y el progreso local del temario,
+        descritos abajo.
       </p>
       <ul>
         <li>
@@ -76,9 +76,19 @@ export default function Privacidad() {
           aceptar esta política y declarar que tienes 14 años o más.
         </li>
         <li>
+          <strong>Formulario de derechos.</strong> En{" "}
+          <Link href="/derechos" className="s-link">
+            /derechos
+          </Link>{" "}
+          puedes enviar el derecho que pides, tu correo y un mensaje. Esos
+          datos se tratan para atender la solicitud. Hace falta confirmar que
+          has leído esta política y que tienes 14 años o más.
+        </li>
+        <li>
           <strong>Correos electrónicos.</strong> Si escribes a {mail} o usas
-          el formulario de consulta o el de briefing, se tratarán tu dirección,
-          el contenido del mensaje y, en su caso, el adjunto para responderte.
+          el formulario de consulta, el de briefing o el de derechos, se
+          tratarán tu dirección, el contenido del mensaje y, en su caso, el
+          adjunto para responderte.
         </li>
         <li>
           <strong>Progreso del temario Java.</strong> En{" "}
@@ -120,8 +130,9 @@ export default function Privacidad() {
 
       <h2>Conservación</h2>
       <p>
-        Los correos, el briefing de encargo y los adjuntos de los formularios de
-        consulta y de briefing se conservan {RETENTION.contact.years} años desde{" "}
+        Los correos, el briefing de encargo, las solicitudes de derechos y los
+        adjuntos de los formularios de consulta y de briefing se conservan{" "}
+        {RETENTION.contact.years} años desde{" "}
         {RETENTION.contact.from} ({RETENTION.contact.basis}). Los datos de las reservas se conservan{" "}
         {RETENTION.bookings.years} años desde {RETENTION.bookings.from} (
         {RETENTION.bookings.basis}). Hoy este sitio no emite facturas. Si las

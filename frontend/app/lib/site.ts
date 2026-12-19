@@ -46,7 +46,7 @@ export const LEGAL = {
   domicilio: "Las Rozas de Madrid, Madrid, España",
   actividad:
     "Diseño y desarrollo de sitios web y clases particulares de programación online",
-  lastUpdate: "13 de diciembre de 2026",
+  lastUpdate: "19 de diciembre de 2026",
 } as const;
 
 /** Permiso educativo no exclusivo al IES Arquitecto Ventura Rodríguez (aviso legal). */

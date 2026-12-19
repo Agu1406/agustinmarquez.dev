@@ -16,9 +16,10 @@ export default function Derechos() {
     <LegalPage title="Tus derechos">
       <p>
         Desde aquí puedes pedir acceso, rectificación, supresión, oposición,
-        limitación o portabilidad. El formulario abre tu programa de correo,
-        dirigido a {SITE.email}. No crea una cuenta ni guarda el mensaje en
-        este sitio.
+        limitación o portabilidad. El formulario envía la solicitud a este
+        servidor y te respondo por correo. También puedes escribir a{" "}
+        {SITE.email}. No crea una cuenta ni guarda el mensaje en una base de
+        datos.
       </p>
       <h2>Qué pasa con una supresión</h2>
       <p>
