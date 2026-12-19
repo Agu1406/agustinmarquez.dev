@@ -10,8 +10,9 @@ Los PDF de centros quedan aquí para preparar clase; **no** se sirven en bloque 
 - [`python/`](python/) — RD 566/2024 + paridad pedagógica con Java (EV1–EV4). Misma jerarquía que el módulo `python/` del remoto histórico.
 - [`cpp/`](cpp/) — C++ / STL, mapa EV1–EV4 espejo Java/Python. Misma jerarquía que el módulo `cpp/` del remoto histórico.
 - [`procesamientoparalelo/`](procesamientoparalelo/) — UNED 71023051, MPI en C (UT1–UT6). Misma jerarquía que el módulo `procesamientoparalelo/` del remoto histórico.
+- [`animacion3d/`](animacion3d/) — CFGS Animaciones 3D, Juegos y Entornos Interactivos. PDFs y notas. Sin ficha web todavía. Misma jerarquía que el módulo `animacion3d/` del remoto histórico.
 
-Abre `java/`, `python/`, `cpp/` o `procesamientoparalelo/` en el IDE (`src` como Sources Root). Editas código, ves unidades/subtemas, `teoria/`, `ejercicios/`, `practicas/` y PDF.
+Abre `java/`, `python/`, `cpp/` o `procesamientoparalelo/` en el IDE (`src` como Sources Root). Editas código, ves unidades/subtemas, `teoria/`, `ejercicios/`, `practicas/` y PDF. `animacion3d/` se abre como carpeta de apuntes, no como Sources Root.
 
 ## Qué no va aquí
 
