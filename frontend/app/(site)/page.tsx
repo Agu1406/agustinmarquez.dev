@@ -76,6 +76,7 @@ export default function Home() {
           labelledBy="titulo-servicios"
           className="scroll-mt-16"
           data-home="panel"
+          dark
         >
           <h2 id="titulo-servicios" className="s-band-heading">
             {HOME_SERVICIOS.title}
@@ -155,11 +156,11 @@ export default function Home() {
               icon: <ProcesoStepIcon icon={step.icon} />,
             }))}
           />
-          <p className="mt-6">
-            <Link href="/proceso" className="s-link">
+          <div className="s-cta-row mt-6">
+            <Link href="/proceso" className="s-btn-secondary">
               Ver el proceso completo
             </Link>
-          </p>
+          </div>
           <ContactCtaRow
             className="mt-8"
             primaryHref="/briefing"

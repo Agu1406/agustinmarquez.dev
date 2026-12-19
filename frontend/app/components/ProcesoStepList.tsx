@@ -57,8 +57,8 @@ export function ProcesoStepList({
             {paso.detail != null ? (
               <p className="s-muted s-text-body mt-3">{paso.detail}</p>
             ) : null}
-            {paso.action ?? null}
           </div>
+          {paso.action ?? null}
         </li>
       ))}
     </ol>

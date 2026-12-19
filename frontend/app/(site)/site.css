@@ -2439,6 +2439,10 @@ html.s-test-playing .site-theme main#contenido {
   border-color: var(--s-header-line);
 }
 
+.site-theme .s-band-dark .s-proceso-icon {
+  color: var(--s-muted-on-dark);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .site-theme .s-clase-temario-filtro-chip {
     transition: none;
@@ -2584,6 +2588,13 @@ html.s-test-playing .site-theme main#contenido {
 @media (max-width: 1023px) {
   .site-theme .s-hero-diagonal__copy {
     padding-bottom: calc(104px + 1.5rem);
+  }
+}
+
+/* Móvil: el hero cabe entre la cabecera y el borde inferior del viewport. */
+@media (max-width: 767px) {
+  .site-theme .s-hero-diagonal {
+    height: calc(100svh - 4.3125rem);
   }
 }
 
@@ -4635,9 +4646,10 @@ html.s-test-playing .site-theme main#contenido {
 }
 
 .site-theme .s-proceso-step {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 1rem;
-  align-items: flex-start;
+  align-items: start;
 }
 
 .site-theme .s-proceso-icon {
@@ -4648,7 +4660,16 @@ html.s-test-playing .site-theme main#contenido {
 
 .site-theme .s-proceso-step-body {
   min-width: 0;
-  flex: 1;
+}
+
+.site-theme
+  .s-proceso-step:not(.s-clase-temario-alcance-ev):not(:has(.s-proceso-icon))
+  > .s-proceso-step-body {
+  grid-column: 1 / -1;
+}
+
+.site-theme .s-proceso-step > .s-cta-row {
+  grid-column: 1 / -1;
 }
 
 /* Memoria PEC-2 (proyector; /clase-pec2) */
