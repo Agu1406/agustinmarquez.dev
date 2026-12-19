@@ -52,6 +52,16 @@ export const SEO_INTENTIONS = {
     ] as const,
     notPrimary: ["multi-ciudad stuffing", "certificación Oracle como oferta"] as const,
   },
+  python: {
+    path: "/clases/python",
+    primary: "Clases particulares de Python online en Madrid",
+    secondary: [
+      "profesor de python",
+      "tests y modo examen Python",
+      "Python ciclo universidad",
+    ] as const,
+    notPrimary: ["multi-ciudad stuffing"] as const,
+  },
   reservar: {
     path: "/clases/reservar",
     primary: "Reservar clase de programación online en Madrid",
@@ -182,6 +192,9 @@ export function claseSeoTitle(clase: Clase): string {
 export function claseSeoDescription(clase: Clase): string {
   if (clase.slug === "java") {
     return `Clases particulares de Java online en Madrid (España): módulo Programación LOE 0485, apuntes DAM/DAW y universidad, tests. Reserva hora con ${LEGAL.titular}.`;
+  }
+  if (clase.slug === "python") {
+    return `Clases particulares de Python online en Madrid (España): apuntes de ciclo y universidad, tests y exámenes prácticos. Reserva hora con ${LEGAL.titular}.`;
   }
   return `Clases particulares de ${clase.nombre} online en Madrid (España). Temario de Grado Superior y universitario, apuntes o tests según la ficha, y reserva de hora.`;
 }

@@ -2529,6 +2529,20 @@ html.s-test-playing .site-theme main#contenido {
   align-items: center;
 }
 
+.site-theme .s-cta-row > .s-btn,
+.site-theme .s-cta-row > .s-btn-secondary {
+  flex: 1 1 0;
+  min-width: 10.5rem;
+  justify-content: center;
+}
+
+@media (max-width: 767px) {
+  .site-theme .s-cta-row > .s-btn,
+  .site-theme .s-cta-row > .s-btn-secondary {
+    flex: 1 1 100%;
+  }
+}
+
 .site-theme .s-hero-diagonal__copy {
   position: relative;
   z-index: 1;

@@ -6,6 +6,8 @@ import { SiteAviso } from "./SiteAviso";
 type Props = {
   titleId?: string;
   className?: string;
+  /** Fichas de clase: reserva. Home y /contacto: briefing. */
+  atajos?: "negocio" | "clase";
 };
 
 /**
@@ -18,8 +20,12 @@ type Props = {
 export function ConsultaCompanion({
   titleId = "titulo-consulta-companion",
   className = "s-consulta-companion",
+  atajos = "negocio",
 }: Props) {
-  const { primary, secondary } = CONTACTO_COMPANERO.atajos;
+  const { primary, secondary } =
+    atajos === "clase"
+      ? CONTACTO_COMPANERO.atajosClase
+      : CONTACTO_COMPANERO.atajos;
 
   return (
     <SiteAviso

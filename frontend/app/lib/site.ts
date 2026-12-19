@@ -94,8 +94,12 @@ export const CONTACTO_COMPANERO = {
   cierreDespues:
     "Respuesta en menos de 24 horas. Si prefieres no usar el formulario, escríbeme por correo:",
   atajos: {
-    primary: { href: "/clases/reservar", label: "Reservar clase" },
+    primary: { href: "/briefing", label: "Abrir briefing" },
     secondary: { href: "/servicios", label: "Ver servicios" },
+  },
+  atajosClase: {
+    primary: { href: "/clases/reservar", label: "Reservar clase" },
+    secondary: { href: "/clases", label: "Ver clases" },
   },
 } as const;
 

@@ -32,7 +32,13 @@ export default function ServiciosPage() {
         ]}
         title={SERVICIOS_PAGE.title}
         leads={[SERVICIOS_PAGE.lead]}
-        cta={<ContactCtaRow />}
+        cta={
+          <ContactCtaRow
+            primaryHref="/briefing"
+            primaryLabel={BRIEFING_PAGE.ctaAbrir}
+            primaryInternal
+          />
+        }
       />
 
       <SiteBand dark labelledBy="titulo-catalogo-servicios">
@@ -62,7 +68,7 @@ export default function ServiciosPage() {
                 </div>
               ) : item.icon === "webs" ? (
                 <div className="s-cta-row mt-5">
-                  <Link href="/briefing" className="s-btn-secondary">
+                  <Link href="/briefing" className="s-btn">
                     {BRIEFING_PAGE.ctaAbrir}
                   </Link>
                   <Link href="/proceso" className="s-link">
@@ -86,12 +92,12 @@ export default function ServiciosPage() {
           , o escribe por correo o WhatsApp. El precio y el alcance se cierran
           por escrito. No hay tarifas publicadas en la web.
         </p>
-        <p className="mt-8">
-          <Link href="/briefing" className="s-btn">
-            {BRIEFING_PAGE.ctaAbrir}
-          </Link>
-        </p>
-        <ContactCtaRow className="mt-6" />
+        <ContactCtaRow
+          className="mt-8"
+          primaryHref="/briefing"
+          primaryLabel={BRIEFING_PAGE.ctaAbrir}
+          primaryInternal
+        />
       </SiteBand>
     </div>
   );

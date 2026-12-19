@@ -99,13 +99,13 @@ export default async function ClasePage({ params }: Props) {
           label: `Tests de ${clase.nombre}`,
           primary: true,
         },
-        ...(slug === "java"
+        ...(slug === "java" || slug === "python"
           ? [
             {
               icon: "examen" as const,
               title: "Exámenes prácticos",
               text: "Abre enunciados de examen de código, mira la plantilla pendiente y la solución en Monaco, y descarga los ficheros para practicar en local.",
-              href: "/clases/java/examenes",
+              href: `/clases/${slug}/examenes`,
               label: "Exámenes prácticos",
             },
           ]
@@ -300,6 +300,7 @@ export default async function ClasePage({ params }: Props) {
           headingId={`titulo-consulta-${slug}`}
           idPrefix={`${slug}-consulta`}
           asignatura={slug}
+          atajos="clase"
         />
       ) : null}
     </div>

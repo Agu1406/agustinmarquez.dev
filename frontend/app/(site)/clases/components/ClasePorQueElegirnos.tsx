@@ -30,7 +30,7 @@ export function ClasePorQueElegirnos({ nombre, slug, dark = false }: Props) {
   const ventajasId = `${headingId}-ventajas`;
   const fondoId = `${headingId}-fondo`;
   const testsTexto =
-    slug === "java"
+    slug === "java" || slug === "python"
       ? "Tests de teoría y práctica, más exámenes prácticos en la propia ficha."
       : "Tests de teoría y práctica con modo ayuda o examen.";
 

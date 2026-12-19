@@ -28,7 +28,13 @@ export default function ProcesoPage() {
         ]}
         title={HOME_PROCESO.title}
         leads={[HOME_PROCESO.lead]}
-        cta={<ContactCtaRow />}
+        cta={
+          <ContactCtaRow
+            primaryHref="/briefing"
+            primaryLabel={BRIEFING_PAGE.ctaAbrir}
+            primaryInternal
+          />
+        }
       />
 
       <SiteBand dark labelledBy="titulo-pasos-proceso">
@@ -66,12 +72,12 @@ export default function ProcesoPage() {
           : negocio, público y lo que debe hacer la web. También puedes usar
           correo o WhatsApp.
         </p>
-        <p className="mt-8">
-          <Link href="/briefing" className="s-btn">
-            {BRIEFING_PAGE.ctaAbrir}
-          </Link>
-        </p>
-        <ContactCtaRow className="mt-6" />
+        <ContactCtaRow
+          className="mt-8"
+          primaryHref="/briefing"
+          primaryLabel={BRIEFING_PAGE.ctaAbrir}
+          primaryInternal
+        />
       </SiteBand>
     </div>
   );

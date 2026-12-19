@@ -38,7 +38,7 @@ export type Clase = {
 export const CLASES_HUB = {
   title: "Clases de programación online en Madrid",
   description:
-    "Clases particulares de programación online desde Madrid: Grado Superior, universidad y TFG. Lenguajes, móvil, bases de datos y materias de apoyo. Java trae apuntes, tests y práctica. El resto, según cada ficha. Reserva en la asignatura (o TFG). Si no ves la tuya, elige TFG o la más cercana.",
+    "Clases particulares de programación online desde Madrid: Grado Superior, universidad y TFG. Lenguajes, móvil, bases de datos y materias de apoyo. Java y Python traen apuntes, tests y exámenes. El resto, según cada ficha. Reserva en la asignatura (o TFG). Si no ves la tuya, elige TFG o la más cercana.",
   metaDescription: `Clases particulares de programación online en Madrid (España): Grado Superior, universitario y TFG. Apuntes, tests y reserva con ${LEGAL.titular}.`,
 } as const;
 
@@ -118,7 +118,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "Python",
     grupo: "Lenguaje",
     descripcion:
-      "Teoría y práctica de Python para ciclo y universidad: sintaxis, estructuras y funciones. Los ejercicios siguen el mismo mapa que en Java para no empezar de cero. Ideal si ya programas en otro lenguaje o empiezas aquí.",
+      "Profesor particular de Python: clases online desde Madrid para ciclo y universidad. Sintaxis, estructuras, POO y persistencia con apuntes, tests y exámenes prácticos en esta ficha. Ideal si ya programas en otro lenguaje o empiezas aquí.",
     image: logo("python", "Logo de Python", "3776AB"),
   },
   {

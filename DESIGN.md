@@ -77,11 +77,11 @@ Sin degradados de adorno. Sin sombras difusas de plantilla. Sin orbes. Sin neón
 
 ## CTAs móviles (estándar)
 
-Patrón compartido entre webs (mismas medidas que Cerrajería/Getafe). Aquí el primario es **Reservar** (`/clases/reservar`) y el secundario **WhatsApp**.
+Patrón compartido entre webs (mismas medidas que Cerrajería/Getafe). El secundario es siempre **WhatsApp**. El primario sigue la visita: **Briefing** (`/briefing`) fuera de `/clases`, y **Reservar** (`/clases/reservar`) en `/clases` y fichas.
 
 1. Cabecera móvil: solo hamburguesa accesible (borde, 44 px). WhatsApp no va en la cabecera (está en la sticky). El drawer solo lista navegación; no duplica los CTAs.
 2. Barra inferior 50/50 (`.s-sticky-cta`): fondo tinta como footer/cabecera (`--s-header-bg` / borde `--s-header-line`); primario + secundario encima. Siempre visible en móvil y tablet desde el primer pintado. Oculta desde **1024 px**; oculta también en `orientation: landscape` bajo 1024 px. Altura de barra ~**104 px**, botones en columna con icono SVG **32 px** + label **16 px** / weight **700**, `min-height` del botón ~**5.5 rem**, gap fino entre mitades. Botones de **esta** paleta (`--s-accent` / crema `--s-bg`). Hover: primario `--s-accent-hover`; secundario borde/texto `--s-accent` y fondo `--s-surface`. Foco visible con outline acento.
-3. Sin FABs circulares. Reservar / WhatsApp usable sin depender de un FAB. Sin Booksy ni «Llamar» de barbería.
+3. Sin FABs circulares. Briefing o Reservar / WhatsApp usable sin depender de un FAB. Sin Booksy ni «Llamar» de barbería.
 
 ## Marca y favicon (proceso estándar, estilo de esta web)
 
@@ -119,7 +119,7 @@ Aviso legal, privacidad, cookies y `/derechos` ya existen. Datos en `LEGAL` (`fr
 
 ## Clases: mapa de URLs
 
-Hub `/clases`. Ficha `/clases/<slug>`. Teoría `/clases/<slug>/teoria/<tema>`. Test `/clases/<slug>/test` (`noindex`). Catálogo en `clases.ts`. Reserva con `CAL` en `site.ts`. Confirmación en `/clases/reservar/ok` vía evento del embed (el redirect nativo de Cal es de plan Team; ver `frontend/README.md`).
+Hub `/clases`. Ficha `/clases/<slug>`. Teoría `/clases/<slug>/teoria/<tema>`. Test `/clases/<slug>/test` (`noindex`). Exámenes prácticos en `/clases/java/examenes` y `/clases/python/examenes` (`noindex`). Catálogo en `clases.ts`. Reserva con `CAL` en `site.ts`. Confirmación en `/clases/reservar/ok` vía evento del embed (el redirect nativo de Cal es de plan Team; ver `frontend/README.md`).
 
 Fuente de aula: `material/<lang>/` (Java en oleada 1). La web publica destilados en `lib/teoria` y `lib/tests`, no el árbol IDE ni PDF de centros en `/public`.
 

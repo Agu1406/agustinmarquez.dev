@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ConsultaBand } from "../../components/ConsultaBand";
 import { ContactCtaRow } from "../../components/ContactCtaRow";
 import { HeroDiagonal } from "../../components/HeroDiagonal";
+import { BRIEFING_PAGE } from "../../lib/briefing";
 import { CONTACTO_SEO, buildPageMetadata } from "../../lib/seo";
 import { HERO_IMAGES, SITE, legalLocalidadProvincia } from "../../lib/site";
 
@@ -26,7 +27,13 @@ export default function ContactoPage() {
         leads={[
           `${legalLocalidadProvincia()}. Escribe sin urgencia para webs locales, clases de programación online o información general.`,
         ]}
-        cta={<ContactCtaRow />}
+        cta={
+          <ContactCtaRow
+            primaryHref="/briefing"
+            primaryLabel={BRIEFING_PAGE.ctaAbrir}
+            primaryInternal
+          />
+        }
         afterCta={
           <ul className="mt-8 flex flex-col gap-3 text-lg">
             <li>

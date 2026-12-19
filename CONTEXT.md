@@ -69,11 +69,12 @@ Código espejo: `SEO_INTENTIONS` en `frontend/app/lib/seo.ts`. Herramientas: sol
 | `/` | Desarrollo web para negocios en Madrid | Sitios locales Madrid/Las Rozas; enlace a clases | «Desarrollo de software en Madrid» |
 | `/clases` | Clases de programación online en Madrid | Particulares GS/uni/TFG; online España | Doorways por barrio |
 | `/clases/java` | Clases particulares de Java online en Madrid | Profesor Java/programación; tests y modo examen; DAM/DAW/uni | Stuffing multi-ciudad; cert. Oracle como oferta |
+| `/clases/python` | Clases particulares de Python online en Madrid | Profesor Python; tests y exámenes prácticos; ciclo/uni | Stuffing multi-ciudad; no sustituye a Java como punta de lanza |
 | `/clases/c` | (secundaria con teoría) misma plantilla `claseSeoTitle` | Cuando el temario aporte SERP | Priorizar antes que Java |
 | `/clases/{otra}` | Catálogo + ficha corta | Reserva | Apuesta SEO sin temario/test |
 | `/clases/reservar` | Reservar clase de programación online en Madrid | Conversión Cal | Keywords de materia (van en ficha) |
 
-**Punta de lanza clases:** Java (temario + tests + práctica). **Home:** webs; no diluir el H1. Medición: GSC queries reales a 2–4 semanas antes de subir otra materia de tier.
+**Punta de lanza clases:** Java (temario + tests + práctica). Python es la segunda ficha completa (apuntes, tests y exámenes). **Home:** webs; no diluir el H1. El CTA fuerte de portada y servicios es el briefing. Reservar clase queda en `/clases`. Medición: GSC queries reales a 2–4 semanas antes de subir otra materia de tier.
 
 ## 7. Navegación prevista
 

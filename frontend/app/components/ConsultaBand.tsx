@@ -17,6 +17,8 @@ type Props = {
   /** H2 de franja; si falta, se usa `title`. */
   bandTitle?: string;
   bandLead?: string;
+  /** Atajos del compañero: negocio (briefing) o clase (reserva). */
+  atajos?: "negocio" | "clase";
 } & Omit<HTMLAttributes<HTMLElement>, "children" | "className" | "id">;
 
 /**
@@ -38,6 +40,7 @@ export function ConsultaBand({
   companion = true,
   bandTitle,
   bandLead,
+  atajos = "negocio",
   ...rest
 }: Props) {
   const sectionTitle = bandTitle ?? title;
@@ -72,7 +75,7 @@ export function ConsultaBand({
       {companion ? (
         <div className="s-consulta-split mt-8">
           {form}
-          <ConsultaCompanion titleId={`${id}-companion`} />
+          <ConsultaCompanion titleId={`${id}-companion`} atajos={atajos} />
         </div>
       ) : (
         form

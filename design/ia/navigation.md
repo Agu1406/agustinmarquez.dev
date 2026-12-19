@@ -13,7 +13,7 @@ Fuente de verdad del mapa de rutas de este portfolio (clases + webs). Look y CTA
 | Clases | `/clases` |
 | Contacto | `/contacto` |
 
-Móvil: hamburguesa accesible (drawer solo con esos enlaces). Sticky inferior: Reservar (`/clases/reservar`) | WhatsApp. Ver `DESIGN.md` § CTAs móviles.
+Móvil: hamburguesa accesible (drawer solo con esos enlaces). Sticky inferior: Briefing (`/briefing`) | WhatsApp fuera de `/clases`; Reservar (`/clases/reservar`) | WhatsApp en `/clases`. Ver `DESIGN.md` § CTAs móviles.
 
 ## Sitemap actual
 
@@ -47,6 +47,8 @@ Móvil: hamburguesa accesible (drawer solo con esos enlaces). Sticky inferior: R
 | `/clases/<slug>/test` | Test / configurador (`noindex`) |
 | `/clases/java/examenes` | Índice de exámenes escritos Java (`noindex`) |
 | `/clases/java/examenes/<pack>` | Pack de examen: enunciado + Monaco pendiente/resuelto (`noindex`) |
+| `/clases/python/examenes` | Índice de exámenes escritos Python (`noindex`) |
+| `/clases/python/examenes/<pack>` | Pack de examen Python: enunciado + Monaco pendiente/resuelto (`noindex`) |
 
 Trabajo docente (no es ruta web): `material/java/src/ev1|ev2|ev3` — editar código ahí; la web no sirve esa carpeta.
 

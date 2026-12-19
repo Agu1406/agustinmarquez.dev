@@ -9,6 +9,7 @@ import { ProcesoStepList } from "../components/ProcesoStepList";
 import { ProjectPanel } from "../components/ProjectPanel";
 import { ServicioStepIcon } from "../components/ServicioStepIcon";
 import { SiteBand } from "../components/SiteBand";
+import { BRIEFING_PAGE } from "../lib/briefing";
 import { HOME_SEO, buildPageMetadata } from "../lib/seo";
 import {
   HOME_HERO_IMAGE,
@@ -54,7 +55,11 @@ export default function Home() {
           leads={[lead]}
           cta={
             <div data-home="cta">
-              <ContactCtaRow />
+              <ContactCtaRow
+                primaryHref="/briefing"
+                primaryLabel={BRIEFING_PAGE.ctaAbrir}
+                primaryInternal
+              />
             </div>
           }
         >
@@ -155,7 +160,12 @@ export default function Home() {
               Ver el proceso completo
             </Link>
           </p>
-          <ContactCtaRow className="mt-8" />
+          <ContactCtaRow
+            className="mt-8"
+            primaryHref="/briefing"
+            primaryLabel={BRIEFING_PAGE.ctaAbrir}
+            primaryInternal
+          />
         </SiteBand>
 
         {PROJECTS.map((project, index) => (
