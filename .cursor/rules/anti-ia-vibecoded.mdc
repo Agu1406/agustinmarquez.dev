@@ -59,3 +59,5 @@ Excepción de este repo: UI **solo clara** (papel/crema) con contraste AA (autor
 48. Animaciones al pasar el cursor fuera de las de este `DESIGN.md`.
 49. Colores neón de plantilla.
 50. Colores pastel básicos de plantilla.
+
+Copy ES (UI, metadata, chat): rule [`copy-anti-ia.mdc`](copy-anti-ia.mdc). Incluye prohibición de `;` y destilado de tells de escritura IA.

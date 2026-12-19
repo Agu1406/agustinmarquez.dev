@@ -102,7 +102,7 @@ export default async function TestPage({ params, searchParams }: Props) {
             totalBanco === 1
               ? `1 pregunta en el banco: ${conteo.teoria === 1 ? "teoría" : "práctica"}.`
               : `${totalBanco} preguntas en el banco: ${conteo.teoria} de teoría y ${conteo.practica} de práctica.`,
-            "Respuesta múltiple. Elige alcance, modo, orden y cronómetro; al empezar se abre el jugador en esta misma URL.",
+            "Respuesta múltiple. Elige alcance, modo, orden y cronómetro. Al empezar se abre el jugador en esta misma URL.",
           ]}
           cta={
             <ContactCtaRow

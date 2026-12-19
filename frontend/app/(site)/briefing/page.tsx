@@ -32,8 +32,11 @@ export default function BriefingPage() {
 
       <SiteBand labelledBy="titulo-briefing-form">
         <h2 id="titulo-briefing-form" className="s-band-heading">
-          Formulario
+          {BRIEFING_PAGE.bandTitle}
         </h2>
+        <p className="s-muted s-text-body mx-auto mt-3 max-w-xl text-center">
+          {BRIEFING_PAGE.bandLead}
+        </p>
         <div className="s-briefing-form-wrap mt-8">
           <BriefingForm idPrefix="briefing-page" />
         </div>

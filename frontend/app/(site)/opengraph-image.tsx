@@ -40,7 +40,7 @@ export default function OpenGraphImage() {
               width: 28,
               height: 28,
               borderRadius: 6,
-              background: "#B8382B",
+              background: "#007ACC",
               color: "#F3EFE6",
               display: "flex",
               alignItems: "center",
@@ -84,7 +84,7 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             height: 6,
-            background: "#B8382B",
+            background: "#007ACC",
             width: "36%",
             borderRadius: 4,
           }}

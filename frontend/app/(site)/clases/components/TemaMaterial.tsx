@@ -157,7 +157,7 @@ export function TemaMaterial({
       : undefined,
     nota: pr.pendiente
       ? "Enunciado en PDF: en preparación (misma plantilla que el resto del material)."
-      : "Sin plantilla pendiente en esta carpeta; el enunciado en PDF llegará cuando esté listo el generador.",
+      : "Sin plantilla pendiente en esta carpeta. El enunciado en PDF llegará cuando esté listo el generador.",
   }));
 
   const primerEjId = itemsEjercicios[0]?.id;

@@ -35,6 +35,8 @@ Use this when naming actions, writing messages, or shaping any in-product copy. 
 
 If project-specific guidelines exist (for example, `DESIGN.md` (prohibido / tono) + `IGNORAR.md`), follow them as the source of truth.
 
+**Puntuación y anti-tells de escritura IA** (sin `;`, sin em dash, sin puffery): rule del repo `copy-anti-ia.mdc` (alwaysApply).
+
 ## Labels and Actions
 
 - Make button and link labels **describe the action**:

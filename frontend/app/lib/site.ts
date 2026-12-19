@@ -199,23 +199,23 @@ export const HOME_PROCESO = {
     {
       icon: "briefing" as const,
       name: "Briefing",
-      text: "Rellenas el briefing en la web (o me escribes): qué ofreces, a quién te diriges y qué debe hacer el sitio (llamar, reservar, pedir presupuesto).",
+      text: "Rellenas el briefing en la web (o me escribes). Qué ofreces, a quién te diriges y qué debe hacer el sitio (llamar, reservar, pedir presupuesto).",
       detail:
-        "El formulario de /briefing ordena negocio, público, materiales y dominio. No hace falta un documento largo: con eso preparo la propuesta. También vale correo o WhatsApp si lo prefieres.",
+        "El formulario de /briefing ordena negocio, público, materiales y dominio. No hace falta un documento largo. Con eso preparo la propuesta. También vale correo o WhatsApp si lo prefieres.",
     },
     {
       icon: "propuesta" as const,
       name: "Propuesta",
       text: "Te respondo con alcance, exclusiones y presupuesto cerrado. Lo lees con calma y decides sin compromiso.",
       detail:
-        "La propuesta deja por escrito páginas, formularios, legales y qué queda fuera (redacción, foto, hosting si lo gestionas tú). El precio y el alcance se cierran aquí; no hay tarifas publicadas en la web.",
+        "La propuesta deja por escrito páginas, formularios, legales y qué queda fuera (redacción, foto, hosting si lo gestionas tú). El precio y el alcance se cierran aquí. No hay tarifas publicadas en la web.",
     },
     {
       icon: "desarrollo" as const,
       name: "Diseño y desarrollo",
       text: "Montamos la web con tu contenido real, contacto usable y páginas legales, no con textos de relleno.",
       detail:
-        "Vas viendo avances con tu material. Revisamos móvil, enlaces y formularios antes de dar por bueno el sitio. Los cambios de alcance se hablan; no se asumen rondas infinitas.",
+        "Vas viendo avances con tu material. Revisamos móvil, enlaces y formularios antes de dar por bueno el sitio. Los cambios de alcance se hablan. No se asumen rondas infinitas.",
     },
     {
       icon: "publicacion" as const,
@@ -246,7 +246,7 @@ export const PROJECTS = [
     name: "Los Cerrajeros Madrid",
     url: "https://www.loscerrajerosmadrid.es",
     description:
-      "Cerrajería urgente 24h en Madrid y sur: landings por barrio y servicio, blog, contacto y páginas legales. SSG Astro con Content Collections; formularios de contacto y derechos en API Vercel; GTM solo tras consentimiento; i18n español y /en.",
+      "Cerrajería urgente 24h en Madrid y sur: landings por barrio y servicio, blog, contacto y páginas legales. SSG Astro con Content Collections. Formularios de contacto y derechos en API Vercel. GTM solo tras consentimiento. i18n en español y /en.",
     stack: [
       "Astro 5",
       "Tailwind 4",
@@ -266,7 +266,7 @@ export const PROJECTS = [
     name: "Ikaro Men's Barber",
     url: "https://ikaromenbarbershop.es",
     description:
-      "Landing one-page de barbería en Las Rozas: servicios, equipo, reseñas y reserva online con Booksy. Astro SSG, datos en una sola fuente, chequeo legal en el build y deploy en Cloudflare Pages; barra sticky móvil Reservar/Llamar.",
+      "Landing one-page de barbería en Las Rozas: servicios, equipo, reseñas y reserva online con Booksy. Astro SSG, datos en una sola fuente, chequeo legal en el build y deploy en Cloudflare Pages. Barra sticky móvil Reservar/Llamar.",
     stack: [
       "Astro 7",
       "TypeScript",

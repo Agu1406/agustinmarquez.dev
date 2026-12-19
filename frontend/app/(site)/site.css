@@ -7,11 +7,12 @@
   --s-surface: #e8e3d5;
   --s-text: #18181a;
   --s-muted: #4a4d50;
-  --s-accent: #b8382b;
-  --s-accent-hover: #9a2e24;
+  --s-accent: #007acc;
+  --s-accent-hover: #005a9e;
   --s-accent-fg: #f3efe6;
   --s-line: #9fa4a8;
-  --s-ko: #b8382b;
+  /* Alias semántico (errores): cambia el acento solo en --s-accent. */
+  --s-ko: var(--s-accent);
   --s-ok: #3d7a4a;
   --s-warn: #9a6b2f;
   --s-logo-well: #ffffff;
@@ -385,6 +386,7 @@
 }
 
 .site-theme .s-consulta-split > .s-consulta-aviso,
+.site-theme .s-consulta-split > .s-briefing-aviso,
 .site-theme .s-consulta-split > .s-consulta-companion {
   margin: 0;
   max-width: none;
@@ -397,11 +399,13 @@
 }
 
 .site-theme .s-consulta-split > .s-consulta-aviso.s-aviso--ventana,
+.site-theme .s-consulta-split > .s-briefing-aviso.s-aviso--ventana,
 .site-theme .s-consulta-companion.s-aviso--ventana {
   padding: 0;
 }
 
-.site-theme .s-consulta-split > .s-consulta-aviso .s-aviso-cuerpo {
+.site-theme .s-consulta-split > .s-consulta-aviso .s-aviso-cuerpo,
+.site-theme .s-consulta-split > .s-briefing-aviso .s-aviso-cuerpo {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
@@ -1283,14 +1287,493 @@ html.s-test-playing .site-theme main#contenido {
   overflow: hidden;
 }
 
+/* Briefing: wizard por fases + shell inset form | foto */
 .site-theme .s-briefing-form-wrap {
-  max-width: 42rem;
+  max-width: 56rem;
   margin-inline: auto;
+}
+
+.site-theme .s-briefing-shell {
+  border: 3px solid var(--s-accent);
+  background: color-mix(in srgb, var(--s-header-bg) 70%, var(--s-header-line));
+  overflow: hidden;
+  color: var(--s-header-fg);
+}
+
+.site-theme .s-briefing-shell-title {
+  margin: 0;
+  padding: 0.65rem 1rem;
+  background: var(--s-accent);
+  color: var(--s-accent-fg);
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: var(--s-text-ui);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.site-theme .s-briefing-shell-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.site-theme .s-briefing-shell-form {
+  min-width: 0;
+  padding: 1.1rem 1.2rem 1.2rem;
+  background: color-mix(in srgb, var(--s-header-bg) 70%, var(--s-header-line));
+  color: var(--s-header-fg);
+}
+
+/* Chrome tinta (misma paleta que .s-aviso--ventana / contacto). */
+.site-theme .s-briefing-shell .s-consulta-label,
+.site-theme .s-briefing-shell .s-consulta-check,
+.site-theme .s-briefing-shell .s-briefing-checkset legend {
+  color: var(--s-header-fg);
+}
+
+.site-theme .s-briefing-shell .s-muted,
+.site-theme .s-briefing-shell .s-consulta-lead,
+.site-theme .s-briefing-shell .s-briefing-step-lead,
+.site-theme .s-briefing-shell .s-consulta-feedback {
+  color: var(--s-muted-on-dark);
+}
+
+.site-theme .s-briefing-shell .s-consulta-input {
+  background: var(--s-header-bg);
+  border-color: var(--s-header-line);
+  color: var(--s-header-fg);
+}
+
+.site-theme .s-briefing-shell .s-consulta-input:focus-visible {
+  outline-color: var(--s-accent);
+}
+
+.site-theme .s-briefing-shell .s-link {
+  color: var(--s-accent);
+  text-decoration-color: var(--s-accent);
+}
+
+.site-theme .s-briefing-shell .s-link:hover {
+  color: var(--s-accent-hover);
+  text-decoration-color: var(--s-accent-hover);
+}
+
+.site-theme .s-briefing-shell .s-btn-secondary {
+  color: var(--s-header-fg);
+  border-color: var(--s-header-line);
+  background: transparent;
+}
+
+.site-theme .s-briefing-shell .s-btn-secondary:hover {
+  background: var(--s-header-line);
+  border-color: var(--s-accent);
+  color: var(--s-header-fg);
+}
+
+.site-theme .s-briefing-shell-media {
+  position: relative;
+  order: -1;
+  min-height: 10rem;
+  max-height: 12rem;
+  background: var(--s-header-bg);
+}
+
+.site-theme .s-briefing-shell-img {
+  object-fit: cover;
+}
+
+.site-theme .s-briefing-form {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.site-theme .s-briefing-form .s-consulta-lead {
+  margin: 0;
+  margin-inline: 0;
+  max-width: none;
+  text-align: start;
+  font-size: var(--s-text-ui);
+  line-height: 1.5;
 }
 
 .site-theme .s-briefing-form select.s-consulta-input {
   appearance: auto;
   cursor: pointer;
+}
+
+.site-theme .s-briefing-progress {
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.site-theme .s-briefing-progress-meta {
+  margin: 0 0 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--s-header-fg);
+}
+
+.site-theme .s-briefing-progress-meta-sep {
+  color: var(--s-muted-on-dark);
+  font-weight: 500;
+}
+
+.site-theme .s-briefing-progress-meta-title {
+  font-weight: 700;
+}
+
+.site-theme .s-briefing-progress-track {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--s-header-line);
+  overflow: hidden;
+}
+
+.site-theme .s-briefing-progress-fill {
+  height: 100%;
+  background: var(--s-accent);
+  border-radius: 2px;
+  transition: width 0.2s ease;
+}
+
+.site-theme .s-briefing-fields {
+  margin-top: 1rem;
+  gap: 1.15rem;
+}
+
+.site-theme .s-briefing-panel[hidden] {
+  display: none !important;
+}
+
+.site-theme .s-briefing-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.15rem;
+  /* Estabiliza la shell al cambiar de fase (fase 6 ~372 px). */
+  min-height: 23.5rem;
+}
+
+.site-theme .s-briefing-panel--active {
+  animation: s-briefing-panel-in 0.18s ease;
+}
+
+.site-theme .s-briefing-step-lead {
+  margin: 0;
+}
+
+.site-theme .s-briefing-panel .s-consulta-label {
+  gap: 0.45rem;
+}
+
+@keyframes s-briefing-panel-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 768px) {
+  .site-theme .s-briefing-shell-body {
+    grid-template-columns: minmax(0, 1.35fr) minmax(11rem, 0.85fr);
+    align-items: stretch;
+  }
+
+  .site-theme .s-briefing-shell-media {
+    order: 0;
+    min-height: 0;
+    max-height: none;
+    align-self: stretch;
+  }
+
+  .site-theme .s-briefing-progress--mobile {
+    display: none;
+  }
+}
+
+.site-theme .s-briefing-checkset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.site-theme .s-briefing-checkset legend {
+  margin-bottom: 0.65rem;
+  padding: 0;
+}
+
+.site-theme .s-briefing-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+}
+
+.site-theme .s-briefing-checklist > li {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+  line-height: inherit;
+}
+
+@media (min-width: 768px) {
+  .site-theme .s-briefing-checklist {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.site-theme .s-briefing-tile {
+  position: relative;
+  display: block;
+  min-height: 2.5rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.site-theme .s-briefing-tile-input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.site-theme .s-briefing-tile-label {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--s-header-line);
+  border-radius: 4px;
+  background: var(--s-header-bg);
+  color: var(--s-header-fg);
+  font-size: var(--s-text-ui);
+  line-height: 1.3;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.site-theme .s-briefing-tile:hover .s-briefing-tile-label {
+  border-color: var(--s-muted-on-dark);
+}
+
+.site-theme .s-briefing-tile:has(.s-briefing-tile-input:checked)
+  .s-briefing-tile-label {
+  border-color: var(--s-accent);
+  background: color-mix(in srgb, var(--s-accent) 22%, var(--s-header-bg));
+}
+
+.site-theme .s-briefing-tile:has(.s-briefing-tile-input:focus-visible)
+  .s-briefing-tile-label {
+  outline: 2px solid var(--s-accent);
+  outline-offset: 2px;
+}
+
+.site-theme .s-briefing-field-error {
+  margin-top: 0.65rem;
+}
+
+.site-theme .s-briefing-step-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.site-theme .s-briefing-step-nav-spacer {
+  display: none;
+}
+
+.site-theme .s-briefing-step-nav .s-btn,
+.site-theme .s-briefing-step-nav .s-btn-secondary {
+  min-height: 2.75rem;
+  flex: 1 1 0;
+}
+
+.site-theme .s-briefing-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 18rem;
+  margin: 0;
+  padding: 1.25rem 1rem;
+  border: 2px dashed var(--s-header-line);
+  border-radius: 4px;
+  background: var(--s-header-bg);
+  color: var(--s-header-fg);
+  text-align: center;
+  cursor: pointer;
+  font: inherit;
+}
+
+.site-theme .s-briefing-dropzone:hover {
+  border-color: var(--s-muted-on-dark);
+}
+
+.site-theme .s-briefing-dropzone:focus-visible {
+  outline: 2px solid var(--s-accent);
+  outline-offset: 2px;
+}
+
+.site-theme .s-briefing-dropzone--filled {
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+  border-style: solid;
+}
+
+.site-theme .s-briefing-dropzone-title {
+  font-weight: 600;
+  font-size: var(--s-text-body);
+}
+
+.site-theme .s-briefing-dropzone-hint {
+  margin: 0;
+}
+
+.site-theme .s-briefing-dropzone-cta {
+  margin-top: 0.35rem;
+  color: var(--s-accent);
+  font-size: var(--s-text-ui);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.site-theme .s-briefing-file-chip {
+  display: flex;
+  align-items: stretch;
+  width: min(100%, 22rem);
+  border: 1px solid var(--s-header-line);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--s-header-bg) 70%, var(--s-header-line));
+  color: var(--s-header-fg);
+  overflow: hidden;
+}
+
+.site-theme .s-briefing-file-chip__main {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.site-theme .s-briefing-file-chip__main:hover {
+  background: var(--s-header-bg);
+}
+
+.site-theme .s-briefing-file-chip__main:focus-visible {
+  outline: 2px solid var(--s-accent);
+  outline-offset: -2px;
+}
+
+.site-theme .s-briefing-file-chip__icon {
+  flex: 0 0 auto;
+  display: flex;
+  color: var(--s-accent);
+}
+
+.site-theme .s-briefing-file-chip__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.site-theme .s-briefing-file-chip__name {
+  font-weight: 600;
+  font-size: var(--s-text-ui);
+  word-break: break-word;
+}
+
+.site-theme .s-briefing-file-chip__size {
+  margin: 0;
+}
+
+.site-theme .s-briefing-file-chip__remove {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--s-header-line);
+  background: transparent;
+  color: var(--s-muted-on-dark);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.site-theme .s-briefing-file-chip__remove:hover {
+  color: var(--s-accent);
+  background: var(--s-header-bg);
+}
+
+.site-theme .s-briefing-file-chip__remove:focus-visible {
+  outline: 2px solid var(--s-accent);
+  outline-offset: -2px;
+}
+
+.site-theme .s-briefing-success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.site-theme .s-briefing-success-lead {
+  margin: 0;
+  color: var(--s-header-fg);
+  font-size: var(--s-text-lead);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.site-theme .s-briefing-form .s-consulta-feedback--error {
+  color: var(--s-ko);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-theme .s-briefing-form *,
+  .site-theme .s-briefing-panel--active {
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 .site-theme .s-consulta-fields {
@@ -3240,12 +3723,58 @@ html.s-test-playing .site-theme main#contenido {
   list-style: none;
 }
 
-.site-theme .s-aviso li {
+.site-theme
+  .s-aviso
+  li:not(.s-briefing-progress-item):not(.s-briefing-companion-item):not(
+    .s-briefing-stepper-item
+  ) {
   margin: 0.35rem 0 0;
   font-size: var(--s-text-body);
   font-weight: 600;
   line-height: 1.4;
   color: var(--s-text);
+}
+
+/* Rail del briefing: gana a .s-aviso li (especificidad con elemento) */
+.site-theme .s-briefing-progress-list > .s-briefing-progress-item {
+  color: var(--s-muted);
+  font-weight: 500;
+}
+
+.site-theme
+  .s-briefing-progress-list
+  > .s-briefing-progress-item--done,
+.site-theme
+  .s-briefing-progress-list
+  > .s-briefing-progress-item--current {
+  color: var(--s-text);
+}
+
+.site-theme
+  .s-briefing-companion.s-aviso--ventana
+  .s-briefing-progress-list
+  > .s-briefing-progress-item {
+  color: var(--s-muted-on-dark);
+  border-left-color: var(--s-header-line);
+}
+
+.site-theme
+  .s-briefing-companion.s-aviso--ventana
+  .s-briefing-progress-list
+  > .s-briefing-progress-item--done,
+.site-theme
+  .s-briefing-companion.s-aviso--ventana
+  .s-briefing-progress-list
+  > .s-briefing-progress-item--current {
+  color: var(--s-header-fg);
+  border-left-color: var(--s-accent);
+}
+
+.site-theme
+  .s-briefing-companion.s-aviso--ventana
+  .s-briefing-progress-item--current
+  .s-briefing-progress-num {
+  color: var(--s-accent);
 }
 
 .site-theme .s-aviso-dias {

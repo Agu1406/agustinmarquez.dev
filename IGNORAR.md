@@ -169,6 +169,18 @@ Por favor, evita todos estos patrones. Si ya están, quítalos. **Colores, tipog
 49. Colores neón de plantilla.
 50. Colores pastel básicos de plantilla.
 
+### Copy escrito (UI y chat): no parecer texto de chatbot
+
+Rule operativa: `.cursor/rules/copy-anti-ia.mdc`. Destilado de [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) + este archivo. No pegar el essay entero al agente.
+
+- Sin punto y coma (`;`) en copy público ES ni en respuestas del chat al usuario. Punto, dos puntos o frase nueva.
+- Sin guion largo / em dash (`—`) (ya en la lista 15/29).
+- Sin hinchar importancia ni vocabulario de relleno (*crucial*, *ecosistema digital*, *pilar*, gerundios tipo *destacando…*).
+- Sin «no solo X, sino también Y» ni «no es X, es Y».
+- Frases cortas y concretas. Hechos del negocio, no legado ni tendencias inventadas.
+
+User rule opcional (Cursor → Settings → Rules): `ES: sin ; ni em dash. Copy del proyecto: rule copy-anti-ia.`
+
 ---
 
 ## Marca y favicon (proceso común, estilo por web)

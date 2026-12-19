@@ -36,7 +36,7 @@ export const SERVICIOS_CATALOGO = [
     name: "Clases de programación",
     text: "Clases particulares online desde Madrid, abiertas a toda España: ciclos, universidad y refuerzo, con temario, tests y reserva de hora.",
     detail:
-      "Java es la ficha más completa (apuntes, tests, exámenes prácticos); el resto del catálogo según cada materia. Reserva en /clases/reservar.",
+      "Java es la ficha más completa (apuntes, tests, exámenes prácticos). El resto del catálogo, según cada materia. Reserva en /clases/reservar.",
   },
 ] as const;
 
@@ -45,7 +45,7 @@ export type ServicioIconId = (typeof SERVICIOS_CATALOGO)[number]["icon"];
 /** Teaser de la home (`#servicios`): copy distinto del catálogo completo. */
 export const HOME_SERVICIOS = {
   title: "Servicios",
-  lead: "Diseño, producto digital y clases de programación. En la página de servicios está el detalle; aquí el atajo.",
+  lead: "Diseño, producto digital y clases de programación. En la página de servicios está el detalle. Aquí, el atajo.",
   items: [
     {
       icon: "webs" as const,

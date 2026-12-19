@@ -1,0 +1,37 @@
+---
+description: Copy ES sin tells de IA (Wikipedia destilado + puntuación). UI, metadata, chat.
+alwaysApply: true
+---
+
+# Copy anti-IA (español público)
+
+Precedencia: ley ES → `IGNORAR.md` / `DESIGN.md` → esta rule. Referencia descriptiva: [Wikipedia:Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). **No** volcar el essay entero. Destilado para portfolio / pymes.
+
+Alcance: copy público (UI, leads, pasos, metadata, correos de formulario) y **respuestas del agente en español**. Fuera: código, comentarios técnicos, legales densos, temario/tests de aula.
+
+## Puntuación
+
+- **Prohibido** el punto y coma (`;`) en copy ES y en el chat al usuario. Usa punto, dos puntos o otra frase.
+- **Prohibido** el guion largo / em dash (`—`). Usa `.` `:` `()` o frase nueva.
+- Comas normales: OK.
+
+## Sin hinchar ni relleno (tells WP)
+
+- No puffery: *crucial, pivotal, landscape, testament, underscore, tapestry, delve, robust, fostering* ni ES (*imprescindible, pilar fundamental, ecosistema digital, marca un antes y un después*).
+- No gerundios de relleno al final (*destacando, asegurando, reflejando, contribuyendo a…*).
+- No «no solo X, sino también Y» ni «no es X, es Y».
+- No arrancar con *Además,* *En conclusión,* *Es importante señalar*.
+- No tríos de marketing vacíos ni legado / «tendencias más amplias».
+
+## Cómo escribir
+
+- Frases cortas. Una idea por frase. Hechos de `CONTEXT.md` / `site.ts`.
+- Sin emojis, sin viñetas check, sin jerga de moda.
+- UI: seguir también `DESIGN.md`. Skill Design DNA solo si hace falta criticar jerarquía (descartar colores ajenos).
+- Briefing (`/briefing`): todo el copy público vive en `frontend/app/lib/briefing.ts` (`BRIEFING_*` / `BRIEFING_UI`). No inventar strings sueltos en el form o la API.
+
+## User rule (opcional, global)
+
+```
+ES: sin ; ni em dash. Copy del proyecto: rule copy-anti-ia.
+```

@@ -5,6 +5,7 @@ import { HeroDiagonal } from "../../components/HeroDiagonal";
 import { ProcesoStepList } from "../../components/ProcesoStepList";
 import { ServicioStepIcon } from "../../components/ServicioStepIcon";
 import { SiteBand } from "../../components/SiteBand";
+import { BRIEFING_PAGE } from "../../lib/briefing";
 import { SERVICIOS_SEO, buildPageMetadata } from "../../lib/seo";
 import {
   HERO_IMAGES,
@@ -62,7 +63,7 @@ export default function ServiciosPage() {
               ) : item.icon === "webs" ? (
                 <div className="s-cta-row mt-5">
                   <Link href="/briefing" className="s-btn-secondary">
-                    Abrir briefing
+                    {BRIEFING_PAGE.ctaAbrir}
                   </Link>
                   <Link href="/proceso" className="s-link">
                     Cómo encargar una web
@@ -83,11 +84,11 @@ export default function ServiciosPage() {
             briefing
           </Link>
           , o escribe por correo o WhatsApp. El precio y el alcance se cierran
-          por escrito; no hay tarifas publicadas en la web.
+          por escrito. No hay tarifas publicadas en la web.
         </p>
         <p className="mt-8">
           <Link href="/briefing" className="s-btn">
-            Abrir briefing
+            {BRIEFING_PAGE.ctaAbrir}
           </Link>
         </p>
         <ContactCtaRow className="mt-6" />

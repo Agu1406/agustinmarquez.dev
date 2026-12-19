@@ -5,6 +5,7 @@ import { HeroDiagonal } from "../../components/HeroDiagonal";
 import { ProcesoStepIcon } from "../../components/ProcesoStepIcon";
 import { ProcesoStepList } from "../../components/ProcesoStepList";
 import { SiteBand } from "../../components/SiteBand";
+import { BRIEFING_PAGE } from "../../lib/briefing";
 import { PROCESO_SEO, buildPageMetadata } from "../../lib/seo";
 import { HERO_IMAGES, HOME_PROCESO } from "../../lib/site";
 
@@ -67,7 +68,7 @@ export default function ProcesoPage() {
         </p>
         <p className="mt-8">
           <Link href="/briefing" className="s-btn">
-            Abrir briefing
+            {BRIEFING_PAGE.ctaAbrir}
           </Link>
         </p>
         <ContactCtaRow className="mt-6" />

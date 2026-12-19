@@ -123,7 +123,7 @@ const IDE_VS_COMMUNITY: ClaseEntornoEnlace = {
 const IDE_PYCHARM: ClaseEntornoEnlace = {
   label: "PyCharm",
   href: "https://www.jetbrains.com/pycharm/download/",
-  text: "IDE de JetBrains para Python. Núcleo gratuito tras la prueba; alternativa a VS Code.",
+  text: "IDE de JetBrains para Python. Núcleo gratuito tras la prueba. Alternativa a VS Code.",
   brand: "pycharm",
 };
 
@@ -189,13 +189,13 @@ const DESCARGAS_POR_SLUG: Readonly<
 };
 
 const LEAD_JAVA =
-  "Descarga e instala una versión LTS estable de Java (21 o 25) y elige un IDE para las clases. Recomendamos Visual Studio Code por su flexibilidad y personalización; si lo prefieres, puedes usar IntelliJ IDEA. No recomendamos NetBeans ni Eclipse para estas clases: no encajan con las herramientas de sesión compartida que usamos (Live Share en VS Code o Code With Me en IntelliJ).";
+  "Descarga e instala una versión LTS estable de Java (21 o 25) y elige un IDE para las clases. Recomendamos Visual Studio Code por su flexibilidad y personalización. Si lo prefieres, puedes usar IntelliJ IDEA. No recomendamos NetBeans ni Eclipse para estas clases: no encajan con las herramientas de sesión compartida que usamos (Live Share en VS Code o Code With Me en IntelliJ).";
 
 const LEAD_CPP =
-  "Instala un compilador C++ estable (MinGW-w64 o MSVC Build Tools) y elige un IDE. Recomendamos Visual Studio Code con Live Share; si lo prefieres en Windows, Visual Studio Community. Descarga también la estructura de carpetas de clase.";
+  "Instala un compilador C++ estable (MinGW-w64 o MSVC Build Tools) y elige un IDE. Recomendamos Visual Studio Code con Live Share. Si lo prefieres en Windows, Visual Studio Community. Descarga también la estructura de carpetas de clase.";
 
 const LEAD_PYTHON =
-  "Instala Python 3.12 o 3.13 (versiones estables habituales) y elige un IDE. Recomendamos Visual Studio Code con Live Share; si lo prefieres, PyCharm. Descarga también la estructura de carpetas de clase.";
+  "Instala Python 3.12 o 3.13 (versiones estables habituales) y elige un IDE. Recomendamos Visual Studio Code con Live Share. Si lo prefieres, PyCharm. Descarga también la estructura de carpetas de clase.";
 
 /**
  * Datos de la franja de entorno / instalación.

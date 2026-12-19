@@ -38,7 +38,7 @@ export type Clase = {
 export const CLASES_HUB = {
   title: "Clases de programación online en Madrid",
   description:
-    "Clases particulares de programación online desde Madrid: Grado Superior, universidad y TFG. Lenguajes, móvil, bases de datos y materias de apoyo. Java trae apuntes, tests y práctica; el resto según cada ficha. Reserva en la asignatura (o TFG). Si no ves la tuya, elige TFG o la más cercana.",
+    "Clases particulares de programación online desde Madrid: Grado Superior, universidad y TFG. Lenguajes, móvil, bases de datos y materias de apoyo. Java trae apuntes, tests y práctica. El resto, según cada ficha. Reserva en la asignatura (o TFG). Si no ves la tuya, elige TFG o la más cercana.",
   metaDescription: `Clases particulares de programación online en Madrid (España): Grado Superior, universitario y TFG. Apuntes, tests y reserva con ${LEGAL.titular}.`,
 } as const;
 
@@ -50,11 +50,11 @@ export const CLASES_FAQ = [
   },
   {
     q: "¿Cómo reservo una hora?",
-    a: "Pulsa el botón Reservar en la asignatura que toque (o en TFG). Los logos solo identifican; no son el botón. También sirve la barra inferior del móvil o WhatsApp.",
+    a: "Pulsa el botón Reservar en la asignatura que toque (o en TFG). Los logos solo identifican. No son el botón. También sirve la barra inferior del móvil o WhatsApp.",
   },
   {
     q: "¿Qué pasa con las clases que ya teníamos acordadas?",
-    a: "Siguen en pie. La web es para reservar horas nuevas; lo ya quedado por WhatsApp u otro canal no se cancela al usar el calendario.",
+    a: "Siguen en pie. La web es para reservar horas nuevas. Lo ya quedado por WhatsApp u otro canal no se cancela al usar el calendario.",
   },
   {
     q: "¿Cuál es el horario?",
@@ -62,7 +62,7 @@ export const CLASES_FAQ = [
   },
   {
     q: "¿Qué elijo si no veo mi asignatura?",
-    a: "Elige TFG si es proyecto fin de grado o similar, o la materia más cercana del catálogo. En la reserva queda como etiqueta; el contenido de la clase lo adaptamos.",
+    a: "Elige TFG si es proyecto fin de grado o similar, o la materia más cercana del catálogo. En la reserva queda como etiqueta. El contenido de la clase lo adaptamos.",
   },
   {
     q: "¿Qué incluye?",
@@ -74,7 +74,7 @@ export const CLASES_FAQ = [
   },
   {
     q: "¿Cuánto cuesta?",
-    a: "El precio se concreta al reservar o por WhatsApp; no hay tarifas publicadas en la web.",
+    a: "El precio se concreta al reservar o por WhatsApp. No hay tarifas publicadas en la web.",
   },
 ] as const;
 
@@ -110,7 +110,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "Java",
     grupo: "Lenguaje",
     descripcion:
-      "Profesor particular de Java: clases online desde Madrid, teoría y práctica del módulo Programación (LOE 0485) para DAM/DAW y universidad. Objetos, colecciones e interfaces con enunciados de clase y de examen; apuntes, tests y modo examen en esta ficha.",
+      "Profesor particular de Java: clases online desde Madrid, teoría y práctica del módulo Programación (LOE 0485) para DAM/DAW y universidad. Objetos, colecciones e interfaces con enunciados de clase y de examen. Apuntes, tests y modo examen en esta ficha.",
     image: logo("java", "Pictograma de taza (Java)", "ED8B00"),
   },
   {

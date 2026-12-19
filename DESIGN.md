@@ -8,7 +8,7 @@ La web vive en `frontend/app/(site)/` y usa el tema `.site-theme` (`site.css`). 
 
 ## Idea
 
-Portfolio y clases particulares en **modo claro fijo** (sin toggle): papel/crema, tipografía negra esfera, acero para secundarios y acento rojo cálido. Superficies `#F3EFE6` / `#E8E3D5`, texto `#18181A`, acento `#B8382B`. Nada de cartel Marvel, azul frío de plantilla, morado genérico ni crema genérica de plantilla IA. Nada que parezca plantilla ni web hecha con un prompt. Los hex son de una paleta de referencia visual; **no** hay marca Rolex ni copy asociado en la UI.
+Portfolio y clases particulares en **modo claro fijo** (sin toggle): papel/crema, tipografía negra esfera, acero para secundarios y acento azul VS Code. Superficies `#F3EFE6` / `#E8E3D5`, texto `#18181A`, acento `#007ACC`. Nada de cartel Marvel, azul pastel genérico de plantilla IA, morado genérico ni crema genérica de plantilla IA. Nada que parezca plantilla ni web hecha con un prompt. Los hex son de una paleta de referencia visual; **no** hay marca Rolex ni copy asociado en la UI.
 
 ## Color (sitio) — solo claro
 
@@ -20,11 +20,11 @@ Portfolio y clases particulares en **modo claro fijo** (sin toggle): papel/crema
 | `--s-surface` | `#E8E3D5` | Franjas alternas, pie, paneles (marfil) |
 | `--s-text` | `#18181A` | Texto principal (negro esfera; AA sobre bg/surface) |
 | `--s-muted` | `#4A4D50` | Secundario (gris pizarra; AA sobre bg) |
-| `--s-accent` | `#B8382B` | Enlaces al pasar, botones, foco (rojo cálido) |
-| `--s-accent-hover` | `#9A2E24` | Hover de botones (más oscuro sobre claro) |
-| `--s-accent-fg` | `#F3EFE6` | Texto sobre botón rojo |
+| `--s-accent` | `#007ACC` | Enlaces al pasar, botones, foco (azul VS Code) |
+| `--s-accent-hover` | `#005A9E` | Hover de botones (más oscuro sobre claro) |
+| `--s-accent-fg` | `#F3EFE6` | Texto sobre botón acento |
 | `--s-line` | `#9FA4A8` | Filetes (acero) |
-| `--s-ko` | `#B8382B` | Error / fallo; título `.s-aviso--error` (mismo rojo marca; contexto distinto) |
+| `--s-ko` | `var(--s-accent)` | Error / fallo; título `.s-aviso--error` (alias del acento, no un segundo hex) |
 | `--s-ok` | `#3D7A4A` | Acierto en tests; título `.s-aviso--ok` |
 | `--s-warn` | `#9A6B2F` | Aviso / precaución; título `.s-aviso--warn` |
 | `--s-hero-veil` | `rgba(24, 24, 26, 0.72)` | Velo oscuro sobre foto (texto claro encima) |
@@ -85,7 +85,7 @@ Patrón compartido entre webs (mismas medidas que Cerrajería/Getafe). Aquí el 
 
 ## Marca y favicon (proceso estándar, estilo de esta web)
 
-1. Colores de **esta** paleta: fondo `--s-bg` + acento `--s-accent` (rojo cálido).
+1. Colores de **esta** paleta: fondo `--s-bg` + acento `--s-accent` (azul VS Code).
 2. Monograma «A» en SVG 64×64 → `frontend/public/favicon.svg`.
 3. Enlazar en el layout (`rel="icon" type="image/svg+xml"`).
 4. Cabecera: tipografía de marca ± SVG. No Lucide ni emoji como logo.
@@ -97,7 +97,7 @@ Cada proyecto en `PROJECTS` usa una captura del viewport de su URL principal (`f
 
 ## Covers del hub `/clases` (logos / marcas)
 
-En `frontend/public/clases/covers/<slug>.svg`. Campo `image` en `CLASES` (`kind: "logo" | "type"`; `brandHex` puede existir en datos pero la rejilla no lo usa). Uso **informativo**; **no** endorsement. Pozo `--s-logo-well`; pictogramas `logo` tintados con `--s-accent` vía máscara CSS. Sin pictograma (`type`): texto del nombre en `--s-accent` sobre el pozo (no SVG rojo). Java hub: taza genérica propia (no el Coffee Cup de Oracle ni Duke/OpenJDK). Créditos en el FAQ del hub. Ficha `/clases/java`: hero `JAVA_HERO_IMAGE` (`clases/java/hero-escritorio.jpg`); resto de fichas: `HERO_IMAGES.claseFicha`. Luego franjas; sin wallpaper a pantalla completa ni split en apuntes/temario.
+En `frontend/public/clases/covers/<slug>.svg`. Campo `image` en `CLASES` (`kind: "logo" | "type"`; `brandHex` puede existir en datos pero la rejilla no lo usa). Uso **informativo**; **no** endorsement. Pozo `--s-logo-well`; pictogramas `logo` tintados con `--s-accent` vía máscara CSS. Sin pictograma (`type`): texto del nombre en `--s-accent` sobre el pozo (no SVG con hex suelto). Java hub: taza genérica propia (no el Coffee Cup de Oracle ni Duke/OpenJDK). Créditos en el FAQ del hub. Ficha `/clases/java`: hero `JAVA_HERO_IMAGE` (`clases/java/hero-escritorio.jpg`); resto de fichas: `HERO_IMAGES.claseFicha`. Luego franjas; sin wallpaper a pantalla completa ni split en apuntes/temario.
 
 ## Código
 
