@@ -96,9 +96,11 @@ def build_train():
 
     wheels = []
     wheel_r = 0.72
+    rear_r = 0.92
     for i, x in enumerate((1.55, 0.0, -1.55)):
-        wheels.append(_wheel("loco_rueda_L%d" % i, (x, wheel_r, 1.28), shader, radius=wheel_r))
-        wheels.append(_wheel("loco_rueda_R%d" % i, (x, wheel_r, -1.28), shader, radius=wheel_r))
+        radius = rear_r if i == 2 else wheel_r
+        wheels.append(_wheel("loco_rueda_L%d" % i, (x, radius, 1.28), shader, radius=radius))
+        wheels.append(_wheel("loco_rueda_R%d" % i, (x, radius, -1.28), shader, radius=radius))
 
     # Vagon de pasajeros, con ventanas cuadradas.
     wagon_body = _box("vagon_caja", 3.8, 1.7, 2.5, (-5.35, 1.85, 0), shader)
@@ -113,12 +115,14 @@ def build_train():
         wheels.append(_wheel("vagon_rueda_L%d" % i, (x, wheel_r, 1.28), shader, radius=wheel_r))
         wheels.append(_wheel("vagon_rueda_R%d" % i, (x, wheel_r, -1.28), shader, radius=wheel_r))
 
-    # Vagon contenedor: caja abierta, sin techo.
+    # Vagon contenedor: caja abierta, sin techo. El borde superior iguala el techo del primer vagon.
     box_floor = _box("contenedor_suelo", 3.5, 0.28, 2.5, (-9.55, 1.05, 0), shader)
-    box_left = _box("contenedor_lado_L", 3.5, 1.2, 0.18, (-9.55, 1.72, 1.16), shader)
-    box_right = _box("contenedor_lado_R", 3.5, 1.2, 0.18, (-9.55, 1.72, -1.16), shader)
-    box_front = _box("contenedor_frente", 0.18, 1.2, 2.5, (-7.89, 1.72, 0), shader)
-    box_back = _box("contenedor_trasera", 0.18, 1.2, 2.5, (-11.21, 1.72, 0), shader)
+    wall_h = 1.71
+    wall_y = 2.045
+    box_left = _box("contenedor_lado_L", 3.5, wall_h, 0.18, (-9.55, wall_y, 1.16), shader)
+    box_right = _box("contenedor_lado_R", 3.5, wall_h, 0.18, (-9.55, wall_y, -1.16), shader)
+    box_front = _box("contenedor_frente", 0.18, wall_h, 2.5, (-7.89, wall_y, 0), shader)
+    box_back = _box("contenedor_trasera", 0.18, wall_h, 2.5, (-11.21, wall_y, 0), shader)
     hitch_box = _box("enganche_contenedor", 0.7, 0.18, 0.28, (-7.55, 1.1, 0), dark)
     for i, x in enumerate((-8.7, -10.4)):
         wheels.append(_wheel("contenedor_rueda_L%d" % i, (x, wheel_r, 1.28), shader, radius=wheel_r))

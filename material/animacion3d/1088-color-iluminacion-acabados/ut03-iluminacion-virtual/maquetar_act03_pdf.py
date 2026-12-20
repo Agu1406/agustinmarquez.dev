@@ -138,9 +138,9 @@ def build():
     page, draw = new_page()
     header_footer(draw, "Actividad 3.1  Modelado del tren de juguete", 3)
     draw.text((MARGIN, 140), "3.1  Tren de juguete", font=F_H, fill=INK)
-    draw.text((MARGIN, 200), "Render. Key light y GI. Fondo sin fin.", font=F_SMALL, fill=MUTED)
+    draw.text((MARGIN, 200), "Render con Key light y GI. Fondo sin fin.", font=F_SMALL, fill=MUTED)
     paste_fit(page, img("ACT0301_Modelado-IluminaTren", "act0301_render.png"), (MARGIN, 250, W - MARGIN, 1180))
-    draw.text((MARGIN, 1210), "Captura en perspectiva: modelo, fondo, luces y camara.", font=F_SMALL, fill=MUTED)
+    draw.text((MARGIN, 1210), "Captura en perspectiva: modelo, fondo, luces y cámara.", font=F_SMALL, fill=MUTED)
     paste_fit(page, img("ACT0301_Modelado-IluminaTren", "act0301_captura.png"), (MARGIN, 1260, W - MARGIN, H - 110))
     pages.append(page)
 
@@ -151,7 +151,7 @@ def build():
     y = 230
     y = draw_paragraph(
         draw,
-        "La autofoto tiene que mostrar la pantalla con la vista de camara completa en Maya. Esa foto la hace el alumno en su puesto. Aqui queda el hueco marcado para pegarla.",
+        "La autofoto muestra la pantalla con la vista de cámara completa en Maya. Esa foto la haces tú en el puesto. Aquí queda el hueco para pegarla.",
         MARGIN,
         y,
         F_BODY,
@@ -168,7 +168,7 @@ def build():
     page, draw = new_page()
     header_footer(draw, "Actividad 3.2  Iluminación Rembrandt", 5)
     draw.text((MARGIN, 140), "3.2  Iluminación Rembrandt", font=F_H, fill=INK)
-    draw.text((MARGIN, 200), "Render vertical 700 x 1000. Key cálida, fill neutra, back fría.", font=F_SMALL, fill=MUTED)
+    draw.text((MARGIN, 200), "Render vertical 700 x 1000. Key light cálida, Fill neutra y Back fría.", font=F_SMALL, fill=MUTED)
     paste_fit(page, img("ACT0302_IluminaRembrandt-EmilieOBrien", "act0302_render.png"), (MARGIN, 250, W - MARGIN, H - 120))
     pages.append(page)
 
@@ -176,15 +176,15 @@ def build():
     page, draw = new_page()
     header_footer(draw, "Actividad 3.2  Iluminación Rembrandt", 6)
     draw.text((MARGIN, 140), "Captura en perspectiva", font=F_H, fill=INK)
-    draw.text((MARGIN, 200), "Modelo, fondo sin fin, tres proyectores y camara.", font=F_SMALL, fill=MUTED)
+    draw.text((MARGIN, 200), "Modelo, fondo sin fin, tres proyectores y cámara.", font=F_SMALL, fill=MUTED)
     paste_fit(page, img("ACT0302_IluminaRembrandt-EmilieOBrien", "act0302_captura.png"), (MARGIN, 260, W - MARGIN, H - 120))
     pages.append(page)
 
     notes = {
-        "p1": "Proceso 1. Directional light más GI con sky dome. Amanecer a 7200 K, luz baja. Hora central a 5600 K, sol más alto y sombra más corta. La GI rellena las sombras sin borrar el volumen.",
-        "p2": "Proceso 2. GI con aiPhysicalSky. Amanecer con elevation 12. Hora central con elevation 60 y azimuth 175, como el ejemplo. El cielo aporta el color y la temperatura.",
-        "p3": "Proceso 3. IBL con sky dome. Amanecer con belfast_sunset_puresky_4k.hdr. Hora central con HDR_111_Parking_Lot_2_Ref.hdr. El mapa ilumina y se ve de fondo.",
-        "p4": "Proceso 4. Spot light y atmosphere volume. Frontal a 4800 K. Lateral a 6500 K. Se ven los haces en la atmósfera.",
+        "p1": "Proceso 1. Directional light y GI con sky dome. Al amanecer la luz va a 7200 K y queda baja. A la hora central va a 5600 K. El sol sube y la sombra se acorta. La GI rellena las sombras y deja el volumen.",
+        "p2": "Proceso 2. GI con aiPhysicalSky. Al amanecer, elevation 12. A la hora central, elevation 60 y azimuth 175, como el ejemplo. El cielo da el color y la temperatura.",
+        "p3": "Proceso 3. IBL (image based lighting) con sky dome. Al amanecer se usa belfast_sunset_puresky_4k.hdr. A la hora central se usa HDR_111_Parking_Lot_2_Ref.hdr. El mapa ilumina y se ve de fondo.",
+        "p4": "Proceso 4. Spot light y atmosphere volume. La toma frontal va a 4800 K. La lateral va a 6500 K. Se ven los haces en la atmósfera.",
     }
 
     ext = None
@@ -200,7 +200,7 @@ def build():
         (7, "Proceso 1. Luz directa y GI", "act0303_p1_amanecer.png", "act0303_p1_hora.png"),
         (8, "Proceso 2. GI y Physical Sky", "act0303_p2_amanecer.png", "act0303_p2_hora.png"),
         (9, "Proceso 3. IBL", "act0303_p3_amanecer.png", "act0303_p3_hora.png"),
-        (10, "Proceso 4. Atmosfera", "act0303_p4_frontal.png", "act0303_p4_lateral.png"),
+        (10, "Proceso 4. Atmósfera", "act0303_p4_frontal.png", "act0303_p4_lateral.png"),
     ]
     for num, title, top, bottom in pairs:
         page, draw = new_page()
@@ -247,9 +247,9 @@ def build():
     page, draw = new_page()
     header_footer(draw, "Actividad 3.4  Pecera, GI y materiales", 13)
     draw.text((MARGIN, 140), "3.4  Pecera", font=F_H, fill=INK)
-    draw.text((MARGIN, 200), "Render 1000 x 1000. Cristal, agua, color, reflexion y refraccion.", font=F_SMALL, fill=MUTED)
+    draw.text((MARGIN, 200), "Render 1000 x 1000. Cristal, agua, color, reflexión y refracción.", font=F_SMALL, fill=MUTED)
     paste_fit(page, img("ACT0304_Pecera", "act0304_render.png"), (MARGIN, 250, W - MARGIN, 1280))
-    draw.text((MARGIN, 1310), "Captura en perspectiva: pecera, luces y camara.", font=F_SMALL, fill=MUTED)
+    draw.text((MARGIN, 1310), "Captura en perspectiva: pecera, luces y cámara.", font=F_SMALL, fill=MUTED)
     paste_fit(page, img("ACT0304_Pecera", "act0304_captura.png"), (MARGIN, 1360, W - MARGIN, H - 110))
     pages.append(page)
 
