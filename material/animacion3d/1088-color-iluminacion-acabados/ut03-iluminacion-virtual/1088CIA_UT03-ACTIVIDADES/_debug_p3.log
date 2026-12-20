@@ -1,0 +1,9 @@
+START
+HDR C:\Users\Agust\Documents\Repositorios\agustinmarquez.dev\material\animacion3d\1088-color-iluminacion-acabados\ut03-iluminacion-virtual\1088CIA_UT03-ACTIVIDADES\ACT0303_IluminaciónExteriorDiurna\sourceimage\belfast_sunset_puresky_4k.hdr True
+CAM cam_frontal exists True
+SHAPE |cam_frontal|cam_frontalShape
+FILE file1 C:/Users/Agust/Documents/Repositorios/agustinmarquez.dev/material/animacion3d/1088-color-iluminacion-acabados/ut03-iluminacion-virtual/1088CIA_UT03-ACTIVIDADES/ACT0303_IluminaciónExteriorDiurna/sourceimage/golden_gate_hills_4k.exr exists True
+FILE file2 C:/Users/Agust/Documents/Repositorios/agustinmarquez.dev/material/animacion3d/1088-color-iluminacion-acabados/ut03-iluminacion-virtual/1088CIA_UT03-ACTIVIDADES/ACT0303_IluminaciónExteriorDiurna/sourceimage/golden_gate_hills_4k.exr exists True
+FILE ibl_file C:/Users/Agust/Documents/Repositorios/agustinmarquez.dev/material/animacion3d/1088-color-iluminacion-acabados/ut03-iluminacion-virtual/1088CIA_UT03-ACTIVIDADES/ACT0303_IluminaciónExteriorDiurna/sourceimage/belfast_sunset_puresky_4k.hdr exists True
+ABORT_ON_ERROR 0
+RENDER_OK C:\Users\Agust\Documents\Repositorios\agustinmarquez.dev\material\animacion3d\1088-color-iluminacion-acabados\ut03-iluminacion-virtual\1088CIA_UT03-ACTIVIDADES\ACT0303_IluminaciónExteriorDiurna\images\entrega\act0303_p3_amanecer.png True
