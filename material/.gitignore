@@ -1,6 +1,10 @@
 # Basura de IDE / build (no material pedagógico)
 .vs/
 .idea/
+__MACOSX/
+._*
+__pycache__/
+**/.mayaSwatches/
 **/out/
 **/target/
 **/build/
