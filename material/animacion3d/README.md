@@ -20,4 +20,4 @@ Aquí caben notas, enunciados y guiones en texto. Las escenas, texturas, renders
 
 El aula de coordinación, la secretaría virtual y el centro de atención al alumnado no tienen carpeta.
 
-Los PDF de CIA y FDJ01 siguen sueltos en la raíz, igual que en el módulo de origen. No se sirven en la web pública.
+Los PDF y entregas de CIA están en `1088-color-iluminacion-acabados/`, por unidad: `ut01-historia-iluminacion/`, `ut02-iluminacion-real/` y `ut03-iluminacion-virtual/`. Los de FDJ están en `0271-fundamentos-diseno-jugabilidad/`. No se sirven en la web pública.
