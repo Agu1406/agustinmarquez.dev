@@ -1,0 +1,5 @@
+START
+RENDER p4_frontal
+RENDER p4_lateral
+CAPTURE p4
+DONE

@@ -303,6 +303,25 @@ def capture_persp(out_path, camera="persp", width=1600, height=1000, fit=True, h
             if cmds.getAttr(parent + ".visibility"):
                 cmds.setAttr(parent + ".visibility", 0)
                 hidden.append(parent)
+    light_scales = []
+    for shape in cmds.ls(lights=True) or []:
+        if cmds.nodeType(shape) == "aiSkyDomeLight":
+            continue
+        parent = transform_of(shape)
+        try:
+            light_scales.append(
+                (
+                    parent,
+                    cmds.getAttr(parent + ".scaleX"),
+                    cmds.getAttr(parent + ".scaleY"),
+                    cmds.getAttr(parent + ".scaleZ"),
+                )
+            )
+            cmds.setAttr(parent + ".scaleX", max(cmds.getAttr(parent + ".scaleX"), locator_scale * 8.0))
+            cmds.setAttr(parent + ".scaleY", max(cmds.getAttr(parent + ".scaleY"), locator_scale * 8.0))
+            cmds.setAttr(parent + ".scaleZ", max(cmds.getAttr(parent + ".scaleZ"), locator_scale * 8.0))
+        except Exception:
+            pass
     cmds.modelEditor(
         panel,
         edit=True,
@@ -343,6 +362,11 @@ def capture_persp(out_path, camera="persp", width=1600, height=1000, fit=True, h
     for parent in hidden:
         if cmds.objExists(parent):
             cmds.setAttr(parent + ".visibility", 1)
+    for parent, sx, sy, sz in light_scales:
+        if cmds.objExists(parent):
+            cmds.setAttr(parent + ".scaleX", sx)
+            cmds.setAttr(parent + ".scaleY", sy)
+            cmds.setAttr(parent + ".scaleZ", sz)
     return out_path
 
 

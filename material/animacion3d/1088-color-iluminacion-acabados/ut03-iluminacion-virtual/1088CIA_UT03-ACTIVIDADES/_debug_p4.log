@@ -1,0 +1,11 @@
+START
+SPOT_T [-20.0, 520.0, 260.0]
+SPOT_R [-55.00797980144134, 0.0, 0.0]
+EXPOSURE 16.0
+INTENSITY 1.0
+DECAY 2
+CAM_T [-20.0, 140.0, 820.0]
+ATMO ['atmosfera_haces']
+RENDER_SIN C:\Users\Agust\Documents\Repositorios\agustinmarquez.dev\material\animacion3d\1088-color-iluminacion-acabados\ut03-iluminacion-virtual\1088CIA_UT03-ACTIVIDADES\_preview\p4_sin_atmosfera.png
+RENDER_NODECAY C:\Users\Agust\Documents\Repositorios\agustinmarquez.dev\material\animacion3d\1088-color-iluminacion-acabados\ut03-iluminacion-virtual\1088CIA_UT03-ACTIVIDADES\_preview\p4_sin_decay.png
+DONE

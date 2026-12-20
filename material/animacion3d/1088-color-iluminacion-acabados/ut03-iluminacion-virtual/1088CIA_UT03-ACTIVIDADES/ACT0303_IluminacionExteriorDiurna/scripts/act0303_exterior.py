@@ -160,12 +160,12 @@ def setup_proceso4(lado):
     _cove((0.50, 0.50, 0.51))
     dome = lib.make_skydome("GI_Sky", exposure=-2.2, temperature=7000)
     cmds.setAttr(lib.shape_of(dome) + ".camera", 0)
-    spot = cmds.spotLight(intensity=1.0, coneAngle=46, penumbra=10)
+    spot = cmds.spotLight(intensity=1.0, coneAngle=52 if lado == "lateral" else 46, penumbra=10)
     transform = cmds.listRelatives(spot, parent=True)[0] if cmds.nodeType(spot) == "spotLight" else spot
     transform = cmds.rename(transform, "Spot_Haz")
     shape = lib.shape_of(transform)
     cmds.setAttr(shape + ".intensity", 1.0)
-    lib.set_exposure(shape, 16.0)
+    lib.set_exposure(shape, 23.0 if lado == "lateral" else 20.0)
     lib.set_temperature(shape, 4800 if lado == "frontal" else 6500)
     cmds.setAttr(shape + ".decayRate", 2)
     cmds.setAttr(shape + ".dropoff", 3)
@@ -192,7 +192,7 @@ def setup_proceso4(lado):
 
     volume = cmds.shadingNode("aiAtmosphereVolume", asShader=True, name="atmosfera_haces")
     if cmds.attributeQuery("density", node=volume, exists=True):
-        cmds.setAttr(volume + ".density", 0.008)
+        cmds.setAttr(volume + ".density", 0.0012)
     if cmds.attributeQuery("attenuation", node=volume, exists=True):
         cmds.setAttr(volume + ".attenuation", 0.18)
     if cmds.attributeQuery("color", node=volume, exists=True):
