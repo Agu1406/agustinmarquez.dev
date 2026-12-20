@@ -165,27 +165,26 @@ def make_cyclorama(name, width, depth, height, color, radius=8.0):
         width=width,
         height=depth + height,
         sx=1,
-        sy=48,
+        sy=80,
         ch=False,
     )[0]
     count = cmds.polyEvaluate(plane, vertex=True)
-    z_min = -(depth + height) * 0.5
-    span = depth + height
-    curve_start = -depth * 0.5 + depth - radius
+    # El plano nace en XZ. Se recorre desde +Z (suelo, lado de cámara) hacia -Z (pared).
+    curve_z = -depth * 0.5 + radius
     for i in range(count):
         x, y, z = cmds.pointPosition(plane + ".vtx[%d]" % i, world=True)
-        along = ((z - z_min) / span) * span
-        if along <= depth - radius:
+        from_front = (depth + height) * 0.5 - z
+        if from_front <= depth - radius:
             new_y = 0.0
-            new_z = -depth * 0.5 + along
-        elif along <= depth:
-            u = (along - (depth - radius)) / radius
+            new_z = depth * 0.5 - from_front
+        elif from_front <= depth:
+            u = (from_front - (depth - radius)) / radius
             angle = u * (math.pi * 0.5)
-            new_z = curve_start + radius * math.sin(angle)
+            new_z = curve_z - radius * math.sin(angle)
             new_y = radius * (1.0 - math.cos(angle))
         else:
-            new_y = radius + (along - depth)
-            new_z = curve_start + radius
+            new_y = radius + (from_front - depth)
+            new_z = -depth * 0.5
         cmds.xform(plane + ".vtx[%d]" % i, ws=True, t=(x, new_y, new_z))
     shader = make_standard(name + "_mat", color, roughness=0.85, specular=0.04)
     assign_shader(plane, shader)
@@ -283,7 +282,7 @@ def _scale_cameras(camera_scale, far_clip=None, only_shape=None):
             pass
 
 
-def capture_persp(out_path, camera="persp", width=1600, height=1000, fit=True, hide_domes=True, locator_scale=1.0, far_clip=None):
+def capture_persp(out_path, camera="persp", width=1600, height=1000, fit=True, hide_domes=True, locator_scale=1.0, far_clip=None, display_lights="default"):
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     panel = cmds.getPanel(type="modelPanel") or []
     if not panel:
@@ -326,7 +325,7 @@ def capture_persp(out_path, camera="persp", width=1600, height=1000, fit=True, h
         panel,
         edit=True,
         displayAppearance="smoothShaded",
-        displayLights="default",
+        displayLights=display_lights,
         displayTextures=True,
         cameras=True,
         lights=True,

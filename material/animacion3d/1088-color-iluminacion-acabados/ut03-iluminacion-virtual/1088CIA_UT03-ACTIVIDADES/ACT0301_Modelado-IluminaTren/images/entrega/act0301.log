@@ -1,7 +1,6 @@
-START
-SCENE_OK cam=cam_tren
-CAMERAS ['cam_trenShape', 'frontShape', 'perspShape', 'sideShape', 'topShape']
-TRANSFORMS ['cam_tren', 'cam_trenShape']
-RENDER_OK
-SAVE_OK C:\Users\Agust\Documents\Repositorios\agustinmarquez.dev\material\animacion3d\1088-color-iluminacion-acabados\ut03-iluminacion-virtual\1088CIA_UT03-ACTIVIDADES\ACT0301_Modelado-IluminaTren\scenes\Tren_Madera.mb
-DONE
+RECAPTURE
+RECAPTURE_OK
+
+--- recapture luces reales ---
+RECAPTURE
+RECAPTURE_OK
