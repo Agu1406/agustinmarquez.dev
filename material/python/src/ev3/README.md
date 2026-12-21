@@ -1,5 +1,7 @@
 # EV3 — RA7–RA9 + ampliación (paridad Java/C# EV3)
 
+[`EX3/`](EX3/) existe para la misma jerarquía que Java. Todavía no tiene simulacros de Python. Ver [`EX3/README.md`](EX3/README.md).
+
 | UT | Carpeta | Subtemas | Estado |
 |----|---------|----------|--------|
 | UT6 | `ut6_pooavanzadaestructuras` | `u01herenciapolimorfismo`, `u02coleccionesestructuras`, `u03concurrenciamultihilo`, `u04repaso`, `u05examenes` | **u01 con teoría + E01–E10**; resto stub |

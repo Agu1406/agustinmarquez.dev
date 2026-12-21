@@ -1,0 +1,4 @@
+La cuota es 12,50€ y el recargo 3,00€.
+No cuenta 10000,00€ ni 12,5€ ni 8,00 €.
+Pegado: total12,00€ no vale.
+Si vale 9999,99€.

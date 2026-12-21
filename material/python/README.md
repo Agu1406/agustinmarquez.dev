@@ -22,15 +22,14 @@ Material de Python organizado **como `java/`**: evaluaciones **EV1–EV3**, unid
 python/
 ├── BOE-2024-06-20-RD-566-curso-especializacion-python.md
 ├── README.md
-├── esqueleto/                  ← arbol vacio espejo de src/ (EV1–EV4)
+├── esqueleto/                  ← arbol vacio espejo de src/ (EV1–EV3, con EX1/EX2/EX3)
 ├── sevilla/                    ← depósito original (PDFs ya copiados a practicas/)
 ├── ignorar/                    ← material ajenos / no pedagógico activo
 └── src/
     ├── ordenaryborrar/         ← depósito Elche / pendientes de clasificar
-    ├── ev1/    UT1–UT3   (fundamentos, control, strings)
-    ├── ev2/    UT4–UT5   (colecciones + datos, POO/IO)
-    ├── ev3/    UT6–UT9   (POO avanzada, persistencia, web, PF)
-    └── ev4/    banco de simulacros (paridad java/src/ev4)
+    ├── ev1/    EX1, UT1–UT3   (fundamentos, control, strings)
+    ├── ev2/    EX2, UT4–UT5   (colecciones + datos, POO/IO)
+    └── ev3/    EX3, UT6–UT9   (POO avanzada, persistencia, web, PF)
 ```
 
 `esqueleto/` copia las carpetas de `src/` sin `ordenaryborrar`, sin codigo y sin enunciados. Detalle en [`esqueleto/README.md`](esqueleto/README.md).
@@ -75,9 +74,10 @@ En `ev3/ut6_pooavanzadaestructuras/u01herenciapolimorfismo/practicas/` (misma ru
 | Gestor de tareas básico | `ev2/ut4_colecciones/u01listas/practicas/sevillaiesvelazquezgestortareasbasico/` |
 | Ejercicio ampliación Python | `ev3/ut6_pooavanzadaestructuras/u01herenciapolimorfismo/practicas/sevillaiesvelazquezejercicioampliacionpython/` |
 | Examen Elche UMH (Ing. Mecánica) | `ev2/ut5_pooexcepcionesio/u04examenes/practicas/elcheumhingenieriamecanica/` |
-| Simulacros EV4 (banco E01–E11) | `ev4/` (paridad `java/src/ev4/`) |
+| Simulacros 1.ª eval (`E01`–`E08`) | `ev1/EX1/` |
+| Simulacros 2.ª eval (`E01`–`E05`) | `ev2/EX2/` |
 
-Origen Sevilla: `python/sevilla/documentos/` (copia de referencia). Origen Elche: `python/src/ordenaryborrar/` (T5-P2, T5-P3, examen). Simulacros: adaptados desde Java `ev4`.
+Origen Sevilla: `python/sevilla/documentos/` (copia de referencia). Origen Elche: `python/src/ordenaryborrar/` (T5-P2, T5-P3, examen). Simulacros: adaptados desde Java `EX1` y `EX2`. `ev3/EX3/` existe y aún no tiene exámenes de Python.
 
 ## Módulos BOE 566/2024 → UT
 

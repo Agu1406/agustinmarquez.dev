@@ -1,5 +1,7 @@
 # EV2 — RA4–RA6 (paridad Java EV2)
 
+Simulacros de esta evaluación: [`EX2/`](EX2/) (`E01`–`E03`). Ver [`EX2/README.md`](EX2/README.md).
+
 | UT | Carpeta | Subtemas |
 |----|---------|----------|
 | UT4 | `ut4_colecciones` | `u01listas` … `u03diccionarios`, `u04numpy`, `u05pandas`, `u06repaso` |

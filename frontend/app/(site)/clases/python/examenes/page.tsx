@@ -70,6 +70,16 @@ export default function ExamenesPythonIndexPage() {
                     {pack.ejercicios.length} ejercicio
                     {pack.ejercicios.length === 1 ? "" : "s"}
                   </p>
+                  {pack.enunciadoPdf ? (
+                    <p className="mt-1">
+                      <a
+                        href={`/api/clases/python/examenes/${pack.slug}/pdf`}
+                        className="s-link s-text-ui"
+                      >
+                        Descargar enunciado en PDF
+                      </a>
+                    </p>
+                  ) : null}
                 </li>
               ))}
             </ul>

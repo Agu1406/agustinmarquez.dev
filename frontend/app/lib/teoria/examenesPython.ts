@@ -44,6 +44,18 @@ function leerSiExiste(abs: string): string | null {
   return fs.readFileSync(abs, "utf8");
 }
 
+function pdfDelPack(dir: string): string | null {
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) return null;
+  const hallado = fs
+    .readdirSync(dir)
+    .find((nombre) =>
+      /^madrid-agustinmarquezdev-python-ex\d-e\d{2}-[a-z0-9-]+\.pdf$/i.test(
+        nombre,
+      ),
+    );
+  return hallado ?? null;
+}
+
 function archivoPorSufijo(dir: string, sufijo: string): string | null {
   if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) return null;
   const hallado = fs
@@ -84,39 +96,45 @@ function ejerciciosEnDir(dir: string): ExamenEjercicio[] {
   return out;
 }
 
-function evDesdeCarpeta(nombre: string): ExamenPack["ev"] {
-  return /RA246/i.test(nombre) ? "EV2" : "EV1";
-}
+const EV_DIRS: readonly { ev: ExamenPack["ev"]; rel: string }[] = [
+  { ev: "EV1", rel: path.join("ev1", "EX1") },
+  { ev: "EV2", rel: path.join("ev2", "EX2") },
+  { ev: "EV3", rel: path.join("ev3", "EX3") },
+];
 
 function listarPacks(): ExamenPack[] {
   const root = srcRoot();
   if (!root) return [];
 
-  const base = path.join(root, "ev4");
-  if (!fs.existsSync(base) || !fs.statSync(base).isDirectory()) return [];
-
   const packs: ExamenPack[] = [];
-  const carpetas = fs
-    .readdirSync(base, { withFileTypes: true })
-    .filter((d) => d.isDirectory() && /^E\d+/i.test(d.name))
-    .map((d) => d.name)
-    .sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
 
-  for (const carpeta of carpetas) {
-    const abs = path.join(base, carpeta);
-    const ejercicios = ejerciciosEnDir(abs);
-    if (ejercicios.length === 0) continue;
+  for (const { ev, rel } of EV_DIRS) {
+    const base = path.join(root, rel);
+    if (!fs.existsSync(base) || !fs.statSync(base).isDirectory()) continue;
 
-    const md = leerSiExiste(path.join(abs, "enunciado.md")) ?? "";
-    const ev = evDesdeCarpeta(carpeta);
-    const slug = `${ev.toLowerCase()}-${slugify(carpeta)}`;
-    packs.push({
-      slug,
-      ev,
-      titulo: tituloDesdeCarpeta(carpeta),
-      enunciado: enunciadoPlano(md),
-      ejercicios,
-    });
+    const carpetas = fs
+      .readdirSync(base, { withFileTypes: true })
+      .filter((d) => d.isDirectory() && /^E\d+/i.test(d.name))
+      .map((d) => d.name)
+      .sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
+
+    for (const carpeta of carpetas) {
+      const abs = path.join(base, carpeta);
+      const ejercicios = ejerciciosEnDir(abs);
+      if (ejercicios.length === 0) continue;
+
+      const md = leerSiExiste(path.join(abs, "enunciado.md")) ?? "";
+      const slug = `${ev.toLowerCase()}-${slugify(carpeta)}`;
+      const pdf = pdfDelPack(abs);
+      packs.push({
+        slug,
+        ev,
+        titulo: tituloDesdeCarpeta(carpeta),
+        enunciado: enunciadoPlano(md),
+        enunciadoPdf: pdf ?? undefined,
+        ejercicios,
+      });
+    }
   }
 
   return packs;
@@ -131,4 +149,35 @@ export function listarExamenesPython(): readonly ExamenPack[] {
 
 export function getExamenPython(slug: string): ExamenPack | undefined {
   return listarExamenesPython().find((p) => p.slug === slug);
+}
+
+export function rutaPdfExamenPython(
+  slug: string,
+): { abs: string; nombre: string } | undefined {
+  const pack = getExamenPython(slug);
+  if (!pack?.enunciadoPdf) return undefined;
+
+  const root = srcRoot();
+  if (!root) return undefined;
+
+  const relPorEv: Record<ExamenPack["ev"], string> = {
+    EV1: path.join("ev1", "EX1"),
+    EV2: path.join("ev2", "EX2"),
+    EV3: path.join("ev3", "EX3"),
+  };
+  const base = path.join(root, relPorEv[pack.ev]);
+  if (!fs.existsSync(base) || !fs.statSync(base).isDirectory()) return undefined;
+
+  const carpeta = fs
+    .readdirSync(base, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && /^E\d+/i.test(d.name))
+    .map((d) => d.name)
+    .find((nombre) => `${pack.ev.toLowerCase()}-${slugify(nombre)}` === slug);
+  if (!carpeta) return undefined;
+
+  const abs = path.resolve(base, carpeta, pack.enunciadoPdf);
+  const raiz = path.resolve(root);
+  if (!abs.startsWith(raiz + path.sep)) return undefined;
+  if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) return undefined;
+  return { abs, nombre: pack.enunciadoPdf };
 }

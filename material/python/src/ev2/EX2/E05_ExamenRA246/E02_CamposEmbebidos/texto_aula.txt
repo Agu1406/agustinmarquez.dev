@@ -1,0 +1,2 @@
+Hola {{nombre}}, el aula {{aula}} abre a las {{hora}}.
+Si falta {{premio}}, se queda el hueco de {{premio}}.

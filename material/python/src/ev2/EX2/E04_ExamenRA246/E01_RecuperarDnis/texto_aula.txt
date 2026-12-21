@@ -1,0 +1,3 @@
+Alta 12345678Z y otra 12345678 Z.
+Baja con guion: 87654321-X.
+Cierre 11111111H. No valen 1234A ni 123456789Z.

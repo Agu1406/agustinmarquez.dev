@@ -116,7 +116,7 @@ Detalle: `design/ia/navigation.md`.
 | Qué | Dónde | Notas |
 |-----|--------|--------|
 | Trabajo docente Java (EV1–EV3) | `material/java/` | Misma jerarquía que ClasesParticulares; código + PDF de prácticas; sin zip/mp4 |
-| Trabajo docente Python (EV1–EV4) | `material/python/` | RD 566/2024; espejo de carpetas con Java; sin zip/mp4 ni `__pycache__` |
+| Trabajo docente Python (EV1–EV3) | `material/python/` | RD 566/2024; espejo de carpetas con Java (EX1/EX2/EX3); sin zip/mp4 ni `__pycache__` |
 | Trabajo docente C++ (EV1–EV4) | `material/cpp/` | Espejo Java/Python; STL / iostream; UAX en `madrid/`; sin zip/mp4 ni builds |
 | Trabajo docente Procesamiento Paralelo (UNED / MPI) | `material/procesamientoparalelo/` | UT1–UT6; código C + PDF UNED; sin zip/mp4 |
 | Apuntes Animación 3D (CFGS) | `material/animacion3d/` | PDFs y notas del ciclo. Sin ficha web todavía. Sin mp4 |

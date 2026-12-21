@@ -15,6 +15,8 @@ export type ExamenPack = {
   titulo: string;
   /** Texto plano del enunciado (sin HTML). */
   enunciado: string;
+  /** Nombre del PDF del enunciado, si el pack lo trae. */
+  enunciadoPdf?: string;
   ejercicios: readonly ExamenEjercicio[];
 };
 

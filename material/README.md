@@ -7,7 +7,7 @@ Los PDF de centros quedan aquí para preparar clase; **no** se sirven en bloque 
 ## Oleada actual
 
 - [`java/`](java/) — Programación 0485, mapa EV1–EV3 (canon). Misma jerarquía que el módulo `java/` de [ClasesParticulares](https://github.com/Agu1406/ClasesParticulares).
-- [`python/`](python/) — RD 566/2024 + paridad pedagógica con Java (EV1–EV4). Misma jerarquía que el módulo `python/` del remoto histórico.
+- [`python/`](python/) — RD 566/2024 + paridad pedagógica con Java (EV1–EV3, con EX1/EX2/EX3). Misma jerarquía que el módulo `python/` del remoto histórico.
 - [`cpp/`](cpp/) — C++ / STL, mapa EV1–EV4 espejo Java/Python. Misma jerarquía que el módulo `cpp/` del remoto histórico.
 - [`procesamientoparalelo/`](procesamientoparalelo/) — UNED 71023051, MPI en C (UT1–UT6). Misma jerarquía que el módulo `procesamientoparalelo/` del remoto histórico.
 - [`animacion3d/`](animacion3d/) — CFGS Animaciones 3D, Juegos y Entornos Interactivos. PDFs y notas. Sin ficha web todavía. Misma jerarquía que el módulo `animacion3d/` del remoto histórico.
