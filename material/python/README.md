@@ -22,6 +22,7 @@ Material de Python organizado **como `java/`**: evaluaciones **EV1–EV3**, unid
 python/
 ├── BOE-2024-06-20-RD-566-curso-especializacion-python.md
 ├── README.md
+├── esqueleto/                  ← arbol vacio espejo de src/ (EV1–EV4)
 ├── sevilla/                    ← depósito original (PDFs ya copiados a practicas/)
 ├── ignorar/                    ← material ajenos / no pedagógico activo
 └── src/
@@ -31,6 +32,9 @@ python/
     ├── ev3/    UT6–UT9   (POO avanzada, persistencia, web, PF)
     └── ev4/    banco de simulacros (paridad java/src/ev4)
 ```
+
+`esqueleto/` copia las carpetas de `src/` sin `ordenaryborrar`, sin codigo y sin enunciados. Detalle en [`esqueleto/README.md`](esqueleto/README.md).
+
 
 ### Mapa UT ↔ Java (paridad)
 
