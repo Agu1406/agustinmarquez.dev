@@ -42,7 +42,7 @@ export function ClaseParaQuien({
             href={`/clases/reservar?asignatura=${slug}`}
             className="s-link"
           >
-            Reservar
+            Reservar hora
           </Link>
           .
         </li>

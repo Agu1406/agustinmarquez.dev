@@ -63,7 +63,7 @@ export default function ServiciosPage() {
                     Ver clases
                   </Link>
                   <Link href="/clases/reservar" className="s-btn-secondary">
-                    Reservar
+                    Reservar hora
                   </Link>
                 </div>
               ) : item.icon === "webs" ? (
@@ -84,7 +84,7 @@ export default function ServiciosPage() {
         <h2 id="titulo-servicios-contacto" className="s-band-heading">
           Empezar
         </h2>
-        <p className="s-muted mt-4 text-lg leading-relaxed">
+        <p className="s-muted s-text-lead mt-4 leading-relaxed">
           Empieza por el{" "}
           <Link href="/briefing" className="s-link">
             briefing

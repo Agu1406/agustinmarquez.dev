@@ -26,6 +26,10 @@ Alcance: copy público (UI, leads, pasos, metadata, correos de formulario) y **r
 ## Cómo escribir
 
 - Frases cortas. Una idea por frase. Hechos de `CONTEXT.md` / `site.ts`.
+- H1 y lead dicen lo que se hace (oferta concreta), no un claim vacío.
+- Recortar: si un lead pasa de dos frases, acortar. Proyectos: el resultado para el cliente, no el stack.
+- El CTA primario nombra la acción (Pedir briefing, Reservar hora, Ver materias).
+- Sin stats inventadas ni reseñas inventadas. Precios solo si `CONTEXT.md` los publica.
 - Sin emojis, sin viñetas check, sin jerga de moda.
 - UI: seguir también `DESIGN.md`. Skill Design DNA solo si hace falta criticar jerarquía (descartar colores ajenos).
 - Briefing (`/briefing`): todo el copy público vive en `frontend/app/lib/briefing.ts` (`BRIEFING_*` / `BRIEFING_UI`). No inventar strings sueltos en el form o la API.

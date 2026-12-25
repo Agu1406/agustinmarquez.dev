@@ -53,7 +53,7 @@ export function ProjectPanel({ project, index }: ProjectPanelProps) {
           }
           className="s-btn"
         >
-          ¡Visitar el sitio!
+          Visitar el sitio
           <span className="sr-only">
             {" "}
             ({host}, se abre en una pestaña nueva)

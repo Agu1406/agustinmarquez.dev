@@ -38,7 +38,7 @@ export type Clase = {
 export const CLASES_HUB = {
   title: "Clases de programación online en Madrid",
   description:
-    "Clases particulares de programación online desde Madrid: Grado Superior, universidad y TFG. Lenguajes, móvil, bases de datos y materias de apoyo. Java y Python traen apuntes, tests y exámenes. El resto, según cada ficha. Reserva en la asignatura (o TFG). Si no ves la tuya, elige TFG o la más cercana.",
+    "Clases particulares online desde Madrid para ciclo, universidad y TFG. Reserva en la ficha. Si no ves tu materia, elige TFG o la más cercana.",
   metaDescription: `Clases particulares de programación online en Madrid (España): Grado Superior, universitario y TFG. Apuntes, tests y reserva con ${LEGAL.titular}.`,
 } as const;
 
@@ -50,7 +50,7 @@ export const CLASES_FAQ = [
   },
   {
     q: "¿Cómo reservo una hora?",
-    a: "Pulsa el botón Reservar en la asignatura que toque (o en TFG). Los logos solo identifican. No son el botón. También sirve la barra inferior del móvil o WhatsApp.",
+    a: "Pulsa Reservar hora en la asignatura (o en TFG). Los logos solo identifican. También sirve la barra inferior del móvil o WhatsApp.",
   },
   {
     q: "¿Qué pasa con las clases que ya teníamos acordadas?",
@@ -110,7 +110,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "Java",
     grupo: "Lenguaje",
     descripcion:
-      "Profesor particular de Java: clases online desde Madrid, teoría y práctica del módulo Programación (LOE 0485) para DAM/DAW y universidad. Objetos, colecciones e interfaces con enunciados de clase y de examen. Apuntes, tests y modo examen en esta ficha.",
+      "Clases particulares de Java online desde Madrid. Temario DAM/DAW y universidad, con apuntes, tests y exámenes en esta ficha.",
     image: logo("java", "Pictograma de taza (Java)", "ED8B00"),
   },
   {
@@ -118,7 +118,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "Python",
     grupo: "Lenguaje",
     descripcion:
-      "Profesor particular de Python: clases online desde Madrid para ciclo y universidad. Sintaxis, estructuras, POO y persistencia con apuntes, tests y exámenes prácticos en esta ficha. Ideal si ya programas en otro lenguaje o empiezas aquí.",
+      "Clases particulares de Python online desde Madrid. Ciclo y universidad, con apuntes, tests y exámenes en esta ficha.",
     image: logo("python", "Logo de Python", "3776AB"),
   },
   {
@@ -126,7 +126,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "C",
     grupo: "Lenguaje",
     descripcion:
-      "Teoría y práctica de C de Grado Superior y grado: tipos, control de flujo, cadenas y tipos compuestos. Compilas, depuras y entiendes la memoria a bajo nivel. Sirve de base clara para C++ y sistemas.",
+      "Clases de C online: tipos, control de flujo, cadenas y memoria. Temario de ciclo y grado.",
     image: logo("c", "Logo del lenguaje C", "A8B9CC"),
   },
   {
@@ -134,7 +134,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "C++",
     grupo: "Lenguaje",
     descripcion:
-      "Teoría y práctica de C++ y la STL a nivel de ciclo y universitario: clases, contenedores e iteradores. Mismo ritmo de clase que el resto de la familia C. Enfocamos lo que pide el temario, no frameworks raros.",
+      "Clases de C++ y STL online: clases, contenedores e iteradores. Temario de ciclo y universidad.",
     image: logo("cpp", "Logo de C++", "00599C"),
   },
   {
@@ -142,7 +142,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "C#",
     grupo: "Lenguaje",
     descripcion:
-      "Teoría y práctica de C# y .NET para Grado Superior y universidad: tipos, sintaxis y ejercicios. El mapa de clase espeja el de programación para que no se te mezcle con Java o C++. Útil para examen y para proyectos simples.",
+      "Clases de C# y .NET online: tipos, sintaxis y ejercicios. Temario de ciclo y universidad.",
     image: logo("csharp", "Logo de C# / .NET", "512BD4"),
   },
   {
@@ -150,7 +150,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "JavaScript",
     grupo: "Lenguaje",
     descripcion:
-      "Teoría y práctica de JavaScript en el navegador, nivel ciclo y grado: el lenguaje, el DOM y eventos. Sin marco de moda: primero lo que el motor hace de verdad. Luego encajas cualquier librería con más criterio.",
+      "Clases de JavaScript online: el lenguaje, el DOM y los eventos. Temario de ciclo y grado.",
     image: logo("javascript", "Logo de JavaScript", "F7DF1E"),
   },
   {
@@ -158,7 +158,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "PHP",
     grupo: "Lenguaje",
     descripcion:
-      "Teoría y práctica de PHP en el servidor para DAW y temario universitario: formularios, sesión y el ciclo petición-respuesta. Ves cómo llega el dato, cómo se valida y cómo se responde. Pensado para clase y para páginas reales pequeñas.",
+      "Clases de PHP online: formularios, sesión y el ciclo petición-respuesta. Temario DAW y universidad.",
     image: logo("php", "Logo de PHP", "777BB4"),
   },
   {
@@ -166,7 +166,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "SQL",
     grupo: "Lenguaje",
     descripcion:
-      "Teoría y práctica de SQL a nivel de Grado Superior y universitario: consultas, claves y el modelo relacional. Enunciados tipo examen y consultas que puedes probar. Dejas de memorizar y empiezas a plantear el JOIN con sentido.",
+      "Clases de SQL online: consultas, claves y el modelo relacional. Temario de ciclo y universidad.",
     image: logo("sql", "Logo de MySQL (referencia SQL)", "4479A1"),
   },
   {
@@ -174,7 +174,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "Linux",
     grupo: "Lenguaje",
     descripcion:
-      "Teoría y práctica de Linux para ciclo y universidad: terminal, permisos, procesos y el sistema de archivos. Comandos con propósito, no listas para copiar. Sirve para clase, prácticas y el día a día en el PC.",
+      "Clases de Linux online: terminal, permisos, procesos y archivos. Temario de ciclo y universidad.",
     image: logo("linux", "Logo de Linux", "FCC624"),
   },
   {
@@ -182,7 +182,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "Android",
     grupo: "Lenguaje",
     descripcion:
-      "Teoría y práctica de Android con Kotlin a nivel de Grado Superior (PMDM) y prácticas de grado: actividades, persistencia e interfaces. Montamos pantallas que se pueden ejecutar. Sin perder el hilo del lenguaje.",
+      "Clases de Android con Kotlin online: actividades, persistencia e interfaces. Temario PMDM y grado.",
     image: logo("android", "Logo de Android", "3DDC84"),
   },
   {
@@ -190,7 +190,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "Flutter",
     grupo: "Lenguaje",
     descripcion:
-      "Teoría y práctica de Flutter y Dart para ciclo y universitario: widgets, estado y layouts. La otra rama del temario móvil, con los mismos hábitos de clase. Vas del widget vacío a una pantalla que se entiende.",
+      "Clases de Flutter y Dart online: widgets, estado y layouts. Temario de ciclo y universidad.",
     image: logo("flutter", "Logo de Flutter", "02569B"),
   },
   {
@@ -198,7 +198,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "JavaFX",
     grupo: "Lenguaje",
     descripcion:
-      "Teoría y práctica de interfaces en Java con JavaFX, nivel Grado Superior y prácticas universitarias: escenas, controles y eventos. Conectas lo que ya sabes de Java con una UI visible. Útil para demos de escritorio.",
+      "Clases de JavaFX online: escenas, controles y eventos. Temario de ciclo y universidad.",
     image: typeMark("javafx", "Marca tipográfica de JavaFX"),
   },
   {
@@ -206,7 +206,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "React",
     grupo: "Lenguaje",
     descripcion:
-      "Teoría y práctica de React para DAW y grado: componentes, estado y el renderizado en el cliente. Empezamos por lo mínimo que hace falta para no ahogarte en el ecosistema. Luego amplías con criterio.",
+      "Clases de React online: componentes, estado y renderizado en el cliente. Temario DAW y grado.",
     image: logo("react", "Logo de React", "61DAFB"),
   },
   {
@@ -214,7 +214,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "Inglés",
     grupo: "Materia",
     descripcion:
-      "Teoría y práctica de inglés técnico de ciclo y universidad: gramática, vocabulario y comprensión. Textos y ejercicios pensados para clase y examen. El objetivo es leer y escribir lo que pide la asignatura, no relleno genérico.",
+      "Clases de inglés técnico online: gramática, vocabulario y comprensión. Temario de ciclo y universidad.",
     image: typeMark("ingles", "Marca tipográfica de Inglés"),
   },
   {
@@ -222,7 +222,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "Español",
     grupo: "Materia",
     descripcion:
-      "Teoría y práctica de lengua española para ciclo, universidad y refuerzo: comprensión, expresión escrita y lo que pide cada asignatura. Textos y ejercicios de clase y examen, sin relleno genérico.",
+      "Clases de lengua española online: comprensión y expresión escrita. Ciclo, universidad y refuerzo.",
     image: typeMark("espanol", "Marca tipográfica de Español"),
   },
   {
@@ -230,7 +230,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "Laboratorio de Informática",
     grupo: "Materia",
     descripcion:
-      "Teoría y práctica de laboratorio de Grado Superior y apoyo universitario: fuente, bases, unidades, memoria y reloj del procesador. Hay simulacro con soluciones para contrastar. Ideal antes del examen de la parte de desarrollo.",
+      "Clases de laboratorio de informática online: fuente, memoria y reloj del procesador. Hay simulacro con soluciones.",
     image: typeMark(
       "laboratorio-informatica",
       "Marca tipográfica de Laboratorio de Informática",
@@ -245,7 +245,7 @@ export const CLASES: readonly Clase[] = [
     nombre: "TFG",
     grupo: "Materia",
     descripcion:
-      "Mentoring de trabajo fin de grado y proyectos similares: dudas de diseño, código, despliegue y cómo presentar lo que ya tienes. No hay temario cerrado: venimos del enunciado o del repo. Ideal si no encajas en una asignatura del catálogo.",
+      "Mentoring de TFG y proyectos similares: diseño, código, despliegue y presentación. Partimos del enunciado o del repo.",
     image: typeMark("tfg", "Marca tipográfica de TFG"),
   },
 ];

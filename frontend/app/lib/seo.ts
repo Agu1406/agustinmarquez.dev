@@ -13,7 +13,7 @@ export const HOME_SEO = {
   /** Lead del hero (SSoT). Enlaces internos en page.tsx. */
   lead: {
     beforeProjects:
-      "Diseño y programo sitios web para negocios locales en Madrid. Aquí tienes algunos ",
+      "Diseño y programo webs para negocios locales en Madrid. Aquí van algunos ",
     projectsLabel: "publicados",
     projectsHref: "#proyectos",
     mid: ". También doy ",

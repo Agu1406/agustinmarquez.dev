@@ -61,3 +61,23 @@ Excepción de este repo: UI **solo clara** (papel/crema) con contraste AA (autor
 50. Colores pastel básicos de plantilla.
 
 Copy ES (UI, metadata, chat): rule [`copy-anti-ia.mdc`](copy-anti-ia.mdc). Incluye prohibición de `;` y destilado de tells de escritura IA.
+
+## Deslop (destilado)
+
+Lista de vídeo, filtrada por `DESIGN.md` / `CONTEXT.md`. No rediseñar contra el look de este repo.
+
+1. Nada de etiqueta de marketing encima del H1. Eyebrow solo meta de aula (EV, UT, siglas).
+2. Sin cursiva de adorno.
+3. Fuente de marca: Schibsted + JetBrains (ya en `DESIGN.md`).
+4. H1 y lead dicen la oferta concreta.
+5. Tipo grande según la escala `--s-text-*` de `DESIGN.md`. No inventar un octavo escalón.
+6. **No** cambiar el crema papel. Rechazar crema genérica de plantilla IA, no esta paleta.
+7. Foto real grande en landings (hero, retrato, capturas). No stock ni IA.
+8. El botón primario nombra la acción. Se mantiene el par contextual + WhatsApp sticky de `DESIGN.md`.
+9. Nav de 5 (Proyectos, Servicios, Sobre, Clases, Contacto). No añadir un sexto. Recortar a 3 solo si se pide.
+10. Nombre del titular en Sobre, pie y legal. No en el hero de portada.
+11. Sin stats inventadas.
+12. Sin tres cards gemelas de marketing. El catálogo `/clases` es rejilla de materias.
+13. Precios: no inventar. `CONTEXT.md` deja tarifas no publicadas. FAQ lo explica.
+14. Copy corto: una idea por frase.
+15. Sin reseñas falsas. Solo reseñas reales con permiso si el usuario las aporta.

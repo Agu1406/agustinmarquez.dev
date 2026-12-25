@@ -27,6 +27,10 @@ Origen: [zanwei/design-dna](https://github.com/zanwei/design-dna). **Precedencia
 
 - ¿Un trabajo claro por sección?
 - ¿Progreso / estado visible sin ruido?
-- ¿Tipografía en escalones `--s-text-*`?
+- ¿Tipografía en escalones `--s-text-*` (escala actual de `DESIGN.md`)?
+- ¿H1 dice la oferta, sin badge de marketing encima?
+- ¿CTA primario con verbo de acción?
+- ¿Copy corto, sin stats ni reseñas inventadas?
 - ¿Contraste AA (texto / muted / on-dark)?
 - ¿Movimiento solo CSS + `prefers-reduced-motion`?
+- ¿Paleta crema de este `DESIGN.md`, no beige genérico ni paleta nueva?

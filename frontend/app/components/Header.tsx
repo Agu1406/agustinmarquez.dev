@@ -129,7 +129,7 @@ export default function Header() {
             <Link
               key={item.href}
               href={item.href}
-              className="s-nav-chip w-fit text-lg"
+              className="s-nav-chip w-fit"
               onClick={() => setOpen(false)}
             >
               {item.label}

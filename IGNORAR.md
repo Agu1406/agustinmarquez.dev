@@ -127,6 +127,8 @@ Por favor, evita todos estos patrones. Si ya están, quítalos. **Colores, tipog
 7. Modo oscuro de bajo contraste (el dark-only AA de este `DESIGN.md` sí está autorizado).
 8. Tres cajas con icono en fila.
 9. Badge encima del titular.
+
+Deslop (destilado): H1 con la oferta, tipo de la escala de `DESIGN.md`, CTA con verbo, copy corto, foto real, nombre en Sobre/pie/legal. No cambiar el crema, no recortar la nav a 3, no inventar precios ni reseñas. Detalle en `.cursor/rules/anti-ia-vibecoded.mdc`.
 10. Iconos Lucide en todas partes.
 11. shadcn/UI sin tocar.
 12. Fade-in al hacer scroll (salvo el movimiento ya definido en este `DESIGN.md`, con reduced-motion).

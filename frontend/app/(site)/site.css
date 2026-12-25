@@ -25,17 +25,19 @@
   --s-panel-gutter: 1px;
 
   /* Escala tipográfica (DESIGN.md): no inventar rem sueltos */
-  --s-text-caption: 0.75rem;
-  --s-text-ui: 0.875rem;
-  --s-text-body: 1rem;
-  --s-text-lead: 1.125rem;
-  --s-text-subhead: 1.25rem;
-  --s-text-section: 1.875rem;
-  --s-text-display: 2.25rem;
+  --s-text-caption: 0.8125rem;
+  --s-text-ui: 0.9375rem;
+  --s-text-body: 1.125rem;
+  --s-text-lead: 1.25rem;
+  --s-text-subhead: 1.375rem;
+  --s-text-section: 2.125rem;
+  --s-text-display: 2.75rem;
 
   background: var(--s-bg);
   color: var(--s-text);
   font-family: var(--font-schibsted), system-ui, sans-serif;
+  font-size: var(--s-text-body);
+  line-height: 1.55;
   color-scheme: light;
   /* 100vw de .s-band incluye scrollbar; evita scroll horizontal en móvil */
   overflow-x: clip;
@@ -43,8 +45,14 @@
 
 @media (min-width: 768px) {
   .site-theme {
-    --s-text-section: 2.25rem;
-    --s-text-display: 3rem;
+    --s-text-section: 2.75rem;
+  }
+}
+
+/* Display 3.75rem desde escritorio: en tablet el split del hero no cabe «programación». */
+@media (min-width: 1024px) {
+  .site-theme {
+    --s-text-display: 3.75rem;
   }
 }
 
@@ -91,12 +99,12 @@
 
 .site-theme .s-text-section {
   font-size: var(--s-text-section);
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .site-theme .s-text-display {
   font-size: var(--s-text-display);
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
 /* Enlaces de texto: subrayado visible siempre, acento al pasar el cursor */
@@ -117,7 +125,7 @@
 .site-theme .s-breadcrumbs {
   color: var(--s-muted);
   font-size: var(--s-text-ui);
-  line-height: 1.25rem;
+  line-height: 1.4;
 }
 
 .site-theme .s-breadcrumbs-list {
@@ -546,7 +554,7 @@
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--s-line);
   border-radius: 4px;
-  font-size: var(--s-text-body);
+  font-size: max(1rem, var(--s-text-body));
   font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
@@ -743,7 +751,7 @@ html.s-test-playing .site-theme main#contenido {
   font-size: var(--s-text-section);
   font-weight: 700;
   letter-spacing: -0.025em;
-  line-height: 1.2;
+  line-height: 1.25;
   color: var(--s-text);
 }
 
@@ -2571,17 +2579,14 @@ html.s-test-playing .site-theme main#contenido {
   max-width: 36rem;
   font-size: var(--s-text-lead);
   line-height: 1.625;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
-  overflow: hidden;
 }
 
 .site-theme .s-hero-diagonal__copy .s-hero-intro > h1 {
   font-size: var(--s-text-display);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.2;
   letter-spacing: -0.025em;
+  overflow-wrap: break-word;
 }
 
 /* Hueco bajo el copy para no quedar bajo la sticky (~104 px; solo &lt;1024) */
@@ -2705,6 +2710,22 @@ html.s-test-playing .site-theme main#contenido {
 
   .site-theme .s-hero-diagonal__media::after {
     display: none;
+  }
+}
+
+/* Tablet: el tipo más grande no debe recortar los CTA del hero. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .site-theme .s-hero-diagonal {
+    height: auto;
+    min-height: min(100vh, 720px);
+    overflow: visible;
+  }
+
+  .site-theme .s-hero-diagonal__copy {
+    height: auto;
+    overflow: visible;
+    padding-top: 2.25rem;
+    padding-bottom: calc(104px + 1.5rem);
   }
 }
 

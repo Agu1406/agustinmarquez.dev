@@ -35,7 +35,7 @@ export default function ContactoPage() {
           />
         }
         afterCta={
-          <ul className="mt-8 flex flex-col gap-3 text-lg">
+          <ul className="mt-8 flex flex-col gap-3 s-text-lead">
             <li>
               <a href={`mailto:${SITE.email}`} className="s-link">
                 {SITE.email}
