@@ -309,7 +309,7 @@ Sufijo del examen = RA que entran (mapa catalan del centro: RA2 programas sencil
 | `ev1/EX1/E06_ExamenRA2` | RA2 (1.ª eval) | `E01_NominaSimple`, `E02_SumaHastaLimite`, `E03_MenuEstadisticas` |
 | `ev1/EX1/E07_ExamenRA2` | RA2 (1.ª eval) | `E01_FacturaLuz`, `E02_ContadorPasos`, `E03_SimplificarFracciones`, `E04_DiaDelAno` (2 h / 10 pts; permite metodos) |
 | `ev1/EX1/E08_ExamenRA2` | RA2 (1.ª eval) | `E01_TarifaAparcamiento`, `E02_RegistroTemperaturas`, `E03_PrimosGemelos`, `E04_CajeroAutomatico` |
-| `ev1/EX1/E09_ExamenRA2` | RA2 (1.ª eval, apuntesdam Modelo A) | `E01_IndiceMasaCorporal`, `E02_TicketCompra`, `E03_NumerosCapicua`, `E04_MaquinaExpendedora` |
+| `ev1/EX1/E09_ExamenRA2` | RA2 (1.ª eval, Modelo A) | `E01_IndiceMasaCorporal`, `E02_TicketCompra`, `E03_NumerosCapicua`, `E04_MaquinaExpendedora` |
 | `ev1/EX1/E10_ExamenRA2` | RA2 (1.ª eval, Galicia CIFP Adolfo Ucha · U2 torneo) | `E01_PremioPartida`, `E02_RondasTorneo`, `E03_MaximoAnotador`, `E04_ActaPartido` |
 | `ev2/EX2/E01_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_ButacasCine`, `E02_CifradoCesar`, `E03_InventarioTienda`, `E04_SociosGimnasio` |
 | `ev2/EX2/E02_ExamenRA246` | RA2 + RA4 + RA6 (2.ª eval) | `E01_NotasGrupo`, `E02_ContrasenaSegura`, `E03_CuentaBanco`, `E04_NominasEmpresa` |
@@ -319,10 +319,10 @@ Sufijo del examen = RA que entran (mapa catalan del centro: RA2 programas sencil
 | `ev2/EX2/E06_ExamenRA246` | 2.ª eval · Galicia (clases) | `E01_Producto`, `E02_PrecioValido`, `E03_PedidoUrgente`, `E04_ActaAlmacen` |
 | `ev2/EX2/E07_ExamenRA246` | 2.ª eval · Galicia (referencias) | `E01_AliasContador`, `E02_IgualdadFicha`, `E03_CopiaEquipo`, `E04_MaximoEquipo` |
 | `ev2/EX2/E08_ExamenRA246` | 2.ª eval · Galicia (Random / static) | `E01_DadoControlado`, `E02_ContadorSerie`, `E03_PlazaGaraje`, `E04_SimulacionCorta` |
-| `ev3/EX3/E01_ExamenRA3ev` | 3.ª eval (apuntesdam A) | `E01_TarifasAparcamiento`, `E02_LecturasContador`, `E03_InscripcionesCampus`, `E04_AlmacenJdbc` |
-| `ev3/EX3/E02_ExamenRA3ev` | 3.ª eval (apuntesdam B) | `E01_ClasificacionLiga`, `E02_EstacionMeteorologica`, `E03_ColaImpresion`, `E04_TransferenciasBanco` |
+| `ev3/EX3/E01_ExamenRA3ev` | 3.ª eval (Modelo A) | `E01_TarifasAparcamiento`, `E02_LecturasContador`, `E03_InscripcionesCampus`, `E04_AlmacenJdbc` |
+| `ev3/EX3/E02_ExamenRA3ev` | 3.ª eval (Modelo B) | `E01_ClasificacionLiga`, `E02_EstacionMeteorologica`, `E03_ColaImpresion`, `E04_TransferenciasBanco` |
 
-Indice de enlaces: `ev1/EX1/FUENTES.md`, `ev2/EX2/FUENTES.md`, `ev3/EX3/FUENTES.md`. Fuentes autorizadas (titular + apuntesdam) pueden guardar enunciado completo con atribucion; E04–E06 de EX1 son originales del repo.
+Indice del banco: `ev1/EX1/FUENTES.md`, `ev2/EX2/FUENTES.md`, `ev3/EX3/FUENTES.md`. Por ahora no se exige atribución externa en los enunciados.
 ## Requisitos y ejecucion
 
 - **JDK 8+** — mayoria de ejercicios de consola

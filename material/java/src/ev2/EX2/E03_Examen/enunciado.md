@@ -6,9 +6,7 @@
 **Puntuación:** 4 ejercicios · 10 puntos  
 **Temas:** Arrays, `String`, `ArrayList`, POO (clases, herencia), excepciones básicas y propias.
 
-En este repo cada ejercicio va en su carpeta (`E01_ParkingPlazas` … `E04_VehiculosPeaje`).
-
-**Esquema:** E1–E2 sin POO de dominio; E3–E4 con POO (estilo apuntesdam 2+2), ampliados con excepciones y `ArrayList`.
+**Esquema:** E1–E2 sin POO de dominio; E3–E4 con POO ampliados con excepciones y `ArrayList`.
 
 ---
 

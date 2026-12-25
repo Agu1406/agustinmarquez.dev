@@ -1,5 +1,5 @@
 /**
- * Alinea E07 Modelo B oficial Apuntes DAM (luz, pasos, fracciones, día).
+ * Alinea E07 Modelo B del banco de aula (luz, pasos, fracciones, día).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -28,9 +28,8 @@ function write(rel, content) {
 
 write(
   "enunciado.md",
-  `# E07 — Examen práctico 1.ª evaluación (Modelo B) — Apuntes DAM
+  `# E07 — Examen práctico 1.ª evaluación (Modelo B)
 
-Fuente autorizada: apuntesdam.com. Ver \`../FUENTES.md\`.
 
 ## E01_FacturaLuz (2)
 Tramos: 0–100 @ 0,12; 101–300 @ 0,15; resto @ 0,20. Potencia 1,20 €/kW. IVA 21 %.

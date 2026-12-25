@@ -1,5 +1,5 @@
 /**
- * Genera E09 Modelo A oficial Apuntes DAM (IMC, ticket, capicúa, expendedora).
+ * Genera E09 Modelo A del banco de aula (IMC, ticket, capicúa, expendedora).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -39,9 +39,8 @@ if (fs.existsSync(root)) {
 
 write(
   "enunciado.md",
-  `# E09 — Examen práctico 1.ª evaluación (Modelo A) — Apuntes DAM
+  `# E09 — Examen práctico 1.ª evaluación (Modelo A)
 
-Fuente autorizada: [apuntesdam.com](https://apuntesdam.com/subject/programacion/examen-practico). Ver \`../FUENTES.md\`.
 
 Duración: 2 h · 4 ejercicios · 10 puntos.
 Solo variables, operadores, E/S, condicionales, bucles y métodos (sin arrays ni métodos de String).

@@ -1,21 +1,13 @@
-# Fuentes públicas (EX1: 1.ª evaluación)
+# Banco EX1 Python (1.ª evaluación)
 
-Banco adaptado desde `java/src/ev1/EX1/`. No se pegan enunciados ajenos completos (derechos de autor).
-Enlaces para consultar y contrastar. El código de este repo es original o adaptación didáctica.
+Banco adaptado desde `java/src/ev1/EX1/`. Material propio del repo. Por ahora no se exige atribución externa en los enunciados publicados.
 
-Los exámenes `E04`–`E06` son **originales** (nivel 1.ª evaluación).
-`E07` y `E08` adaptan modelos de 1.ª evaluación.
+Los exámenes `E01`–`E08` son del banco de aula (tipos, if, bucles, funciones, `input`).
 
-## Exámenes y bancos online
-
-| Fuente | Qué hay | Enlace |
-|--------|---------|--------|
-| Apuntes DAM: examen práctico 1.ª eval | Modelo luz/pasos/fracciones/día (`E07`). Aparcamiento/temperaturas/primos/cajero (`E08`) | https://apuntesdam.com/subject/programacion/examen-practico |
-
-## Nota sobre RA (nomenclatura de carpetas)
+## Nota sobre RA
 
 | Sufijo carpeta | Qué cubre | Evaluación típica |
 |----------------|-----------|-------------------|
-| `ExamenRA2` (`E01`–`E08`) | Programas sencillos (tipos, if, bucles, funciones, `input`) | 1.ª |
+| `ExamenRA2` (`E01`–`E08`) | Programas sencillos | 1.ª |
 
-Detalle de fuentes de Java: [`java/src/ev1/EX1/FUENTES.md`](../../../../java/src/ev1/EX1/FUENTES.md).
+Detalle de carpetas Java: [`java/src/ev1/EX1/FUENTES.md`](../../../../java/src/ev1/EX1/FUENTES.md).

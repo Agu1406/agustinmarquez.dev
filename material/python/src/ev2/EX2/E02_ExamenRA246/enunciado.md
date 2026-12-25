@@ -4,8 +4,6 @@
 **Duración:** 2 horas · **Total:** 10 puntos  
 **RA (alumno):** RA2 · RA4 (clases, objetos, herencia) · RA6.1 (listas)
 
-Estilo inspirado en un examen práctico público de 2.ª eval (ver [`../FUENTES.md`](../FUENTES.md)). Enunciado adaptado para este repo (origen Java `ev2/EX2/E02_ExamenRA246`).
-
 ## Instrucciones
 
 1. Duración: 2 horas. Hay **4 ejercicios**; la puntuación va junto a cada título.

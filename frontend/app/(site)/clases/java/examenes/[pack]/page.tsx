@@ -52,10 +52,18 @@ export default async function ExamenJavaPackPage({ params }: Props) {
             "Plantilla pendiente (Main.java) y solución (Done.java) en el editor. Descarga desde la barra de Monaco. No es una convocatoria oficial.",
           ]}
         >
-          <p className="mt-6">
+          <p className="mt-6 flex flex-col gap-2">
             <Link href="/clases/java/examenes" className="s-link">
               Todos los exámenes
             </Link>
+            {examen.enunciadoPdf ? (
+              <a
+                href={`/api/clases/java/examenes/${examen.slug}/pdf`}
+                className="s-link"
+              >
+                Descargar enunciado en PDF
+              </a>
+            ) : null}
           </p>
         </PageIntro>
       </SiteBand>

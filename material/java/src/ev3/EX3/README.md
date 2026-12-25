@@ -1,4 +1,4 @@
-# EX3 — Simulacros 3.ª evaluación (Apuntes DAM)
+# EX3 — Simulacros 3.ª evaluación
 
 - E01_ExamenRA3ev — Modelo A (enunciado nivel E10: Instrucciones, I/O alineado con `Done`)
 - E02_ExamenRA3ev — Modelo B (enunciado nivel E10: Instrucciones, I/O alineado con `Done`)

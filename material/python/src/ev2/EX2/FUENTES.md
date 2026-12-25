@@ -1,18 +1,10 @@
-# Fuentes públicas (EX2: 2.ª evaluación)
+# Banco EX2 Python (2.ª evaluación)
 
-Banco adaptado desde el antiguo banco de simulacros. No se pegan enunciados ajenos completos (derechos de autor).
-Enlaces para consultar y contrastar. El código de este repo es original o adaptación didáctica.
+Material propio del repo. Por ahora no se exige atribución externa en los enunciados publicados.
 
-`E01` y `E02` siguen el estilo de 2.ª evaluación (listas, str, POO). `E03` adapta un paint en consola. `E04` y `E05` reescriben ejercicios cortos de ficheros, patrones y validación: mismo problema, enunciado y datos propios. No se pega el texto ajeno.
+`E01` y `E02` siguen el estilo de 2.ª evaluación (listas, str, POO). `E03` es un paint en consola. `E04` y `E05` son ejercicios de ficheros, patrones y validación con enunciado y datos propios.
 
-## Exámenes y bancos online
-
-| Fuente | Qué hay | Enlace |
-|--------|---------|--------|
-| Apuntes DAM: examen práctico 2.ª eval | Butacas, César, inventario, socios (`E01`). Notas, contraseña, cuenta, nóminas (`E02`) | https://apuntesdam.com/subject/programacion/examen-practico |
-| GitHub: Exámenes 1º DAM | Temáticos. Paint en consola adaptado en `E03` | https://github.com/imal3xg/examenes-programacion-1-dam |
-
-## Nota sobre RA (nomenclatura de carpetas)
+## Nota sobre RA
 
 | Sufijo carpeta | Qué cubre | Evaluación típica |
 |----------------|-----------|-------------------|

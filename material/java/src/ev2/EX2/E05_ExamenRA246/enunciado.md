@@ -6,8 +6,6 @@
 **Duración:** 2 h · **Total:** 10 puntos  
 **Temas:** String, StringBuilder, métodos estáticos, clase simple, Scanner
 
-En este repo: carpetas `E01_ContarVocales` … `E04_ResumenCodigo`.
-
 ---
 
 ## Instrucciones

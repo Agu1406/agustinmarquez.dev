@@ -72,6 +72,18 @@ function leerSiExiste(abs: string): string | null {
   return fs.readFileSync(abs, "utf8");
 }
 
+function pdfDelPack(dir: string): string | null {
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) return null;
+  const hallado = fs
+    .readdirSync(dir)
+    .find((nombre) =>
+      /^madrid-agustinmarquezdev-java-ex\d-e\d{2}-[a-z0-9-]+\.pdf$/i.test(
+        nombre,
+      ),
+    );
+  return hallado ?? null;
+}
+
 function ejerciciosEnDir(dir: string): ExamenEjercicio[] {
   const out: ExamenEjercicio[] = [];
   const mainRoot = leerSiExiste(path.join(dir, "Main.java"));
@@ -138,11 +150,13 @@ function listarPacks(): ExamenPack[] {
 
       const md = leerSiExiste(path.join(abs, "enunciado.md")) ?? "";
       const slug = `${ev.toLowerCase()}-${slugify(carpeta)}`;
+      const pdf = pdfDelPack(abs);
       packs.push({
         slug,
         ev,
         titulo: tituloDesdeCarpeta(carpeta),
         enunciado: enunciadoPlano(md),
+        enunciadoPdf: pdf ?? undefined,
         ejercicios,
       });
     }
@@ -160,4 +174,35 @@ export function listarExamenesJava(): readonly ExamenPack[] {
 
 export function getExamenJava(slug: string): ExamenPack | undefined {
   return listarExamenesJava().find((p) => p.slug === slug);
+}
+
+export function rutaPdfExamenJava(
+  slug: string,
+): { abs: string; nombre: string } | undefined {
+  const pack = getExamenJava(slug);
+  if (!pack?.enunciadoPdf) return undefined;
+
+  const root = srcRoot();
+  if (!root) return undefined;
+
+  const relPorEv: Record<ExamenPack["ev"], string> = {
+    EV1: path.join("ev1", "EX1"),
+    EV2: path.join("ev2", "EX2"),
+    EV3: path.join("ev3", "EX3"),
+  };
+  const base = path.join(root, relPorEv[pack.ev]);
+  if (!fs.existsSync(base) || !fs.statSync(base).isDirectory()) return undefined;
+
+  const carpeta = fs
+    .readdirSync(base, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && /^E\d+/i.test(d.name))
+    .map((d) => d.name)
+    .find((nombre) => `${pack.ev.toLowerCase()}-${slugify(nombre)}` === slug);
+  if (!carpeta) return undefined;
+
+  const abs = path.resolve(base, carpeta, pack.enunciadoPdf);
+  const raiz = path.resolve(root);
+  if (!abs.startsWith(raiz + path.sep)) return undefined;
+  if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) return undefined;
+  return { abs, nombre: pack.enunciadoPdf };
 }

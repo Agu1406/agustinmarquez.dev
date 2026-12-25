@@ -6,8 +6,6 @@
 **Duración:** 2 h · **Total:** 10 puntos  
 **Temas:** Referencias, alias, `equals` / `==`, arrays de objetos, copias superficial y profunda
 
-En este repo: carpetas `E01_AliasContador` … `E04_MaximoEquipo`.
-
 ---
 
 ## Instrucciones

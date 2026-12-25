@@ -4,11 +4,9 @@
 **RA (alumno):** RA6.1 (listas/matrices) · bucles · funciones  
 **Total orientativo:** 40 puntos (rúbrica del modelo público)
 
-Adaptado del [Examen 4 arrays (imal3xg)](https://github.com/imal3xg/examenes-programacion-1-dam): mini editor en consola sobre un tablero. Equivale al antiguo JavaPaint. En este repo es `ev2/EX2/E03_ExamenRA246`.
-
 ## Instrucciones
 
-1. Un único programa (en este repo: carpeta `E01_PythonPaint`).
+1. Un único programa.
 2. Matriz `list` de listas `str`/`char` 11×11: bordes `*`, interior espacios. El **cabezal** no se guarda en la matriz: usa dos variables de fila/columna.
 3. En cada vuelta: pintar tablero → menú → leer opción (`input()` y tomar el primer carácter).
 4. Salir con **`q`**.

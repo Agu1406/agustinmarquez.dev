@@ -4,8 +4,6 @@
 **Duración:** 2 horas · **Total:** 10 puntos  
 **Temas:** ficheros de texto, cadenas, listas, diccionarios y validación.
 
-En este repo cada ejercicio va en su carpeta (`E01_FiltrarCorreos` … `E03_AsignaturasPorDni`). Ejecuta cada programa desde la carpeta del ejercicio.
-
 ## Instrucciones
 
 1. Duración: 2 horas. Hay **3 ejercicios**. La puntuación va junto a cada título.
