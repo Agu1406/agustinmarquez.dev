@@ -6,7 +6,6 @@
 **Duración:** ~2 h 35 min (ventana del centro) · **Total:** 10 puntos  
 **Temas:** Condicionales, bucles, métodos, arrays, `Scanner`, `printf`
 
-En este repo cada ejercicio va en su carpeta (`E01_PremioPartida` … `E04_ActaPartido`), con `Main.java` (pendiente) y `Done.java` (resuelto).  
 Práctica de centro (ficheros `U2E*_usuario.java` y PDF):  
 `ev1/ut2_controlflujometodos/u05repaso/practicas/galiciacifprodolfouchapineiroexameu2torneovideoxogos/`  
 (`galicia-cifprodolfouchapineiro-exame-u2-practico.pdf`).

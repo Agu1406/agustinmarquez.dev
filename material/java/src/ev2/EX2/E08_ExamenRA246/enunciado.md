@@ -6,8 +6,6 @@
 **Duración:** 2 h · **Total:** 10 puntos  
 **Temas:** `Random` como parámetro, miembros `static`, encapsulación, `Scanner`
 
-En este repo: carpetas `E01_DadoControlado` … `E04_SimulacionCorta`.
-
 ---
 
 ## Instrucciones

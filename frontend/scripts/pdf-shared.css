@@ -1,0 +1,741 @@
+/* Piezas compartidas de PDF (editar aquí = todos los documentos). */
+:root {
+  --s-bg: #f3efe6;
+  --s-surface: #e8e3d5;
+  --s-text: #18181a;
+  --s-muted: #4a4d50;
+  --s-accent: #007acc;
+  --s-warn: #9a6b2f;
+  --s-ok: #3d7a4a;
+  --s-line: #9fa4a8;
+  --s-header-bg: #18181a;
+  --s-header-fg: #e8e3d5;
+  --s-header-line: #4a4d50;
+  --font-sans: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --code-bg: #1e1e1e;
+  --code-bar: #252526;
+  --code-border: #3c3c3c;
+  --code-fg: #d4d4d4;
+  --chrome-h: 11mm;
+  --chrome-gap: 8mm;
+  --footer-h: 17mm;
+  --page-x: 14mm;
+  /* Altura útil de una página A4 bajo cabecera fija y pie Playwright. */
+  --page-body-h: calc(297mm - var(--chrome-h) - var(--chrome-gap) - var(--footer-h) - 2mm);
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--s-bg);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 10.5pt;
+  line-height: 1.45;
+  color: var(--s-text);
+  /* Solo cabecera fija: el pie lo pinta Playwright en el margen inferior. */
+  padding: calc(var(--chrome-h) + var(--chrome-gap)) 0 0;
+}
+
+/* —— Cabecera (chrome) —— */
+.pdf-chrome {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--chrome-h);
+  padding: 0 var(--page-x);
+  background: var(--s-header-bg);
+  color: var(--s-header-fg);
+}
+
+.pdf-chrome--header {
+  top: 0;
+  border-bottom: 1px solid var(--s-header-line);
+}
+
+.pdf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 9.5pt;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pdf-brand-mark {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.pdf-brand-domain {
+  color: var(--s-accent);
+}
+
+.pdf-chrome-meta {
+  margin: 0;
+  text-align: right;
+  font-size: 8.5pt;
+  color: var(--s-header-fg);
+  opacity: 0.92;
+}
+
+.pdf-chrome-meta a,
+a.pdf-brand {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* —— Intro de documento —— */
+.pdf-main {
+  padding: 0 var(--page-x) var(--chrome-gap);
+}
+
+.pdf-eyebrow {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--s-muted);
+}
+
+.pdf-main > h1,
+.pdf-doc-title {
+  margin: 0 0 0.75rem;
+  font-size: 16pt;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--s-text);
+  border-bottom: 3px solid var(--s-accent);
+  padding-bottom: 0.3rem;
+}
+
+.pdf-lead {
+  margin: 0 0 1rem;
+  font-size: 10pt;
+  color: var(--s-muted);
+}
+
+/* —— Cuerpo tipográfico —— */
+.pdf-body {
+  font-size: 10.5pt;
+}
+
+.pdf-body h2 {
+  margin: 1.15rem 0 0.45rem;
+  font-size: 12.5pt;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border-bottom: 1.5px solid var(--s-accent);
+  padding-bottom: 0.2rem;
+}
+
+.pdf-body h3 {
+  margin: 0.9rem 0 0.35rem;
+  font-size: 11pt;
+  font-weight: 700;
+}
+
+.pdf-body p,
+.pdf-body ul,
+.pdf-body ol {
+  margin: 0 0 0.6rem;
+}
+
+.pdf-body ul,
+.pdf-body ol {
+  padding-left: 1.15rem;
+}
+
+.pdf-body li {
+  margin: 0.12rem 0;
+}
+
+.pdf-body hr {
+  margin: 1rem 0;
+  border: 0;
+  border-top: 1px solid var(--s-line);
+}
+
+.pdf-body code {
+  font-family: var(--font-mono);
+  font-size: 9pt;
+}
+
+.pdf-body p code,
+.pdf-body li code,
+.pdf-body td code,
+.pdf-body th code {
+  padding: 0.05rem 0.25rem;
+  border: 1px solid var(--s-line);
+  border-radius: 3px;
+  background: var(--s-surface);
+}
+
+.pdf-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 0.85rem;
+  font-size: 10pt;
+}
+
+.pdf-body th,
+.pdf-body td {
+  border: 1px solid var(--s-line);
+  padding: 0.32rem 0.5rem;
+  text-align: left;
+}
+
+.pdf-body th {
+  background: var(--s-surface);
+  font-weight: 700;
+}
+
+.pdf-table caption {
+  caption-side: top;
+  text-align: left;
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--s-muted);
+}
+
+/* —— Aviso plano (callouts cortos) —— */
+.pdf-aviso {
+  margin: 0 0 0.85rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--s-line);
+  border-radius: 4px;
+  background: var(--s-surface);
+}
+
+.pdf-aviso-titulo {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--s-accent);
+}
+
+.pdf-aviso--info .pdf-aviso-titulo {
+  color: var(--s-accent);
+}
+
+.pdf-aviso--warn .pdf-aviso-titulo {
+  color: var(--s-warn);
+}
+
+.pdf-aviso h2 {
+  display: none;
+}
+
+.pdf-aviso ol,
+.pdf-aviso ul {
+  margin: 0;
+}
+
+/* —— Instrucciones tipo ventana (SiteAviso chrome=ventana) —— */
+.pdf-ventana {
+  margin: 0 0 0.85rem;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid var(--s-accent);
+  border-radius: 4px;
+  background: var(--s-bg);
+  break-inside: avoid;
+}
+
+.pdf-ventana-titulo {
+  margin: 0;
+  padding: 0.45rem 0.85rem;
+  background: var(--s-accent);
+  color: #f3efe6;
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pdf-ventana-cuerpo {
+  padding: 0.7rem 0.85rem 0.8rem;
+  background: var(--s-bg);
+  color: var(--s-text);
+}
+
+.pdf-ventana-cuerpo ol,
+.pdf-ventana-cuerpo ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.pdf-ventana-cuerpo li {
+  margin: 0.1rem 0;
+  font-size: 9.5pt;
+  line-height: 1.35;
+}
+
+.pdf-ventana h2 {
+  display: none;
+}
+
+/* —— Meta oscura —— */
+.pdf-meta-panel {
+  margin: 0 0 0.85rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--s-header-line);
+  border-radius: 4px;
+  background: var(--s-header-bg);
+  color: var(--s-header-fg);
+  break-inside: avoid;
+}
+
+.pdf-meta-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0 0 0.4rem;
+  font-size: 9.5pt;
+  line-height: 1.35;
+}
+
+.pdf-meta-row:last-child {
+  margin-bottom: 0;
+}
+
+.pdf-meta-icon {
+  flex: 0 0 auto;
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-top: 0.12rem;
+  color: var(--s-accent);
+}
+
+.pdf-meta-label {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--s-accent);
+  min-width: 4.6rem;
+}
+
+.pdf-meta-value {
+  flex: 1 1 auto;
+  color: var(--s-header-fg);
+}
+
+.pdf-meta-value strong {
+  font-weight: 700;
+  color: #f3efe6;
+}
+
+.pdf-meta-panel code {
+  font-family: var(--font-mono);
+  font-size: 8.5pt;
+  color: #e8e3d5;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+/* —— Portada (meta + instrucciones + puntuación = 1 página) —— */
+.pdf-portada {
+  box-sizing: border-box;
+  min-height: var(--page-body-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  break-inside: avoid;
+  break-after: page;
+}
+
+/* —— Puntuación —— */
+.pdf-puntuacion {
+  margin: 0 0 0.5rem;
+  break-inside: avoid;
+}
+
+.pdf-puntuacion .pdf-table,
+.pdf-puntuacion table {
+  margin-bottom: 0;
+}
+
+/* —— Ejercicio (1 página por bloque, centrado vertical) —— */
+.pdf-ejercicio {
+  box-sizing: border-box;
+  min-height: var(--page-body-h);
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--s-line);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  break-before: page;
+  break-inside: avoid;
+  font-size: 9.5pt;
+  line-height: 1.35;
+}
+
+.pdf-ejercicio--primero {
+  /* La portada ya fuerza salto; evita página en blanco. */
+  break-before: auto;
+}
+
+.pdf-ejercicio .pdf-relato,
+.pdf-ejercicio .pdf-criterio,
+.pdf-ejercicio .pdf-nota,
+.pdf-ejercicio .pdf-nota-cierre,
+.pdf-ejercicio p,
+.pdf-ejercicio li {
+  font-size: 9.5pt;
+}
+
+.pdf-ejercicio .pdf-monaco pre,
+.pdf-ejercicio .pdf-monaco pre.shiki {
+  font-size: 7.5pt;
+  line-height: 1.32;
+  padding: 0.4rem 0.55rem;
+}
+
+.pdf-ejercicio .pdf-monaco-tab {
+  min-height: 1.4rem;
+  font-size: 7.5pt;
+  padding: 0.15rem 0.55rem;
+}
+
+.pdf-ejercicio .pdf-ejemplo {
+  margin: 0.4rem 0 0.5rem;
+  padding: 0.4rem 0.5rem 0.15rem;
+}
+
+.pdf-ejercicio .pdf-tarea {
+  margin: 0.4rem 0 0.5rem;
+}
+
+.pdf-ejercicio .pdf-code-fig {
+  margin: 0 0 0.55rem;
+}
+
+.pdf-ejercicio-cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.55rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1.5px solid var(--s-accent);
+}
+
+.pdf-ejercicio-cabecera h2 {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  font-size: 11.5pt;
+  flex: 1 1 auto;
+}
+
+.pdf-ejercicio-meta {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--s-muted);
+  white-space: nowrap;
+}
+
+.pdf-ejercicio h3 {
+  margin: 0.75rem 0 0.3rem;
+}
+
+.pdf-relato {
+  margin: 0 0 0.55rem;
+  font-size: 10pt;
+  line-height: 1.45;
+}
+
+.pdf-criterio {
+  margin: 0 0 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--s-line);
+  border-left: 3px solid var(--s-accent);
+  border-radius: 4px;
+  background: var(--s-surface);
+  font-size: 9.5pt;
+  line-height: 1.4;
+}
+
+.pdf-tarea {
+  margin: 0.55rem 0 0.65rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--s-line);
+  border-radius: 4px;
+  background: var(--s-bg);
+  break-inside: avoid;
+}
+
+.pdf-tarea-titulo {
+  margin: 0;
+  padding: 0.4rem 0.7rem;
+  background: var(--s-surface);
+  border-bottom: 1px solid var(--s-line);
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--s-accent);
+}
+
+.pdf-tarea-cuerpo {
+  padding: 0.55rem 0.7rem 0.65rem;
+}
+
+.pdf-tarea-cuerpo > p:first-child {
+  margin-top: 0;
+}
+
+.pdf-tarea-cuerpo ol,
+.pdf-tarea-cuerpo ul {
+  margin-bottom: 0;
+}
+
+.pdf-nota,
+.nota {
+  margin: 0.45rem 0 0.55rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--s-line);
+  border-radius: 4px;
+  background: var(--s-surface);
+  font-size: 9pt;
+  color: var(--s-muted);
+}
+
+.pdf-nota strong,
+.nota strong {
+  color: var(--s-accent);
+  font-weight: 700;
+}
+
+/* —— Ejemplo Entrada/Salida —— */
+.pdf-ejemplo {
+  margin: 0.55rem 0 0.75rem;
+  padding: 0.55rem 0.65rem 0.2rem;
+  border: 1px solid var(--s-line);
+  border-radius: 4px;
+  background: var(--s-bg);
+}
+
+.pdf-ejemplo-tag {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--s-accent);
+}
+
+.pdf-ejemplo .pdf-code-fig {
+  margin-bottom: 0.65rem;
+}
+
+.pdf-nota-cierre {
+  margin: 0 0 0.55rem;
+  font-size: 9.5pt;
+  color: var(--s-muted);
+}
+
+/* —— Monaco / código —— */
+.pdf-code-fig {
+  margin: 0 0 0.85rem;
+  break-inside: avoid;
+}
+
+.pdf-code-label {
+  margin: 0 0 0.3rem;
+  font-size: 9.5pt;
+  color: var(--s-muted);
+}
+
+.pdf-monaco {
+  overflow: hidden;
+  border: 1px solid var(--code-border);
+  border-radius: 4px;
+  background: var(--code-bg);
+}
+
+.pdf-monaco-tab {
+  display: flex;
+  align-items: center;
+  min-height: 1.7rem;
+  padding: 0.25rem 0.7rem;
+  border-bottom: 1px solid var(--code-border);
+  background: var(--code-bar);
+  color: #cccccc;
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  letter-spacing: 0.02em;
+}
+
+.pdf-monaco pre,
+.pdf-monaco pre.shiki {
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  background: var(--code-bg) !important;
+  color: var(--code-fg);
+  font-family: var(--font-mono);
+  font-size: 8.5pt;
+  line-height: 1.4;
+  border: 0;
+}
+
+.pdf-monaco pre.shiki code {
+  font-family: inherit;
+  font-size: inherit;
+  background: transparent !important;
+  color: inherit;
+}
+
+.pdf-monaco pre.pdf-txt {
+  color: #6a9955;
+}
+
+.pdf-monaco pre.pdf-txt .pdf-txt-kw {
+  color: #d4d4d4;
+  font-weight: 700;
+}
+
+.pdf-monaco pre.pdf-txt .pdf-txt-prefix {
+  color: #d4d4d4;
+  font-weight: 700;
+}
+
+/* —— Chuletario (columnas; reutiliza tokens) —— */
+.pdf-sheet {
+  columns: 2;
+  column-gap: 5mm;
+}
+
+.pdf-bloque,
+.bloque {
+  break-inside: avoid;
+  margin: 0 0 0.4rem;
+}
+
+.pdf-sheet h2 {
+  margin: 0 0 0.2rem;
+  font-size: 9.5pt;
+  line-height: 1.2;
+  font-weight: 700;
+  border-bottom: 1.5px solid var(--s-accent);
+  padding-bottom: 0.1rem;
+}
+
+.pdf-sheet p,
+.pdf-sheet ul {
+  margin: 0 0 0.2rem;
+}
+
+.pdf-sheet ul {
+  padding-left: 0.95rem;
+}
+
+.pdf-sheet li {
+  margin: 0.08rem 0;
+}
+
+.pdf-sheet code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+.pdf-sheet pre.code,
+.pdf-sheet pre.shiki {
+  margin: 0.22rem 0 0;
+  max-width: 100%;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid var(--code-border);
+  border-radius: 4px;
+  background: var(--code-bg) !important;
+  color: var(--code-fg);
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  line-height: 1.32;
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.pdf-sheet pre.shiki code {
+  font-family: inherit;
+  font-size: inherit;
+  background: transparent !important;
+}
+
+.pdf-sheet .pdf-nota,
+.pdf-sheet .nota {
+  margin: 0.2rem 0 0;
+  padding: 0.28rem 0.4rem;
+  font-size: 7.5pt;
+}
+
+body.pdf-compact {
+  --page-x: 8mm;
+  font-size: 8.5pt;
+  line-height: 1.32;
+}
+
+body.pdf-compact .pdf-main > h1,
+body.pdf-compact .pdf-doc-title {
+  font-size: 13pt;
+  border-bottom-width: 2px;
+  padding-bottom: 0.18rem;
+  margin-bottom: 0.2rem;
+}
+
+body.pdf-compact .pdf-lead {
+  margin-bottom: 0.5rem;
+  font-size: 7.5pt;
+}

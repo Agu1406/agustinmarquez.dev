@@ -16,6 +16,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { createHighlighter } from "shiki";
+import {
+  SITE_DOMAIN,
+  HOME_URL,
+  fillTemplate,
+  loadSharedCss,
+  headerHtml,
+  footerTemplateHtml,
+  emptyHeaderTemplate,
+  PDF_MARGINS_CHULETARIO,
+} from "./pdf-shared.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TEMPLATE_PATH = path.join(__dirname, "pdf-chuletario-template.html");
@@ -30,9 +40,6 @@ const CHULETARIOS = path.join(
 const PREVIEW_DIR = path.join(__dirname, "..", "out", "pdf-chuletarios");
 const PUBLIC_JAVA = path.join(__dirname, "..", "public", "clases", "java");
 
-const SITE_DOMAIN = "agustinmarquez.dev";
-const SITE_NAME = "Agustín Márquez";
-
 const FICHAS = {
   ev2: {
     fuente: "java-ev2.html",
@@ -42,14 +49,6 @@ const FICHAS = {
     lead: "Chuletario A4 (2 páginas). Consola, control, String, arrays, ArrayList, POO, herencia, abstract, excepciones.",
   },
 };
-
-function fillTemplate(html, vars) {
-  let out = html;
-  for (const [key, value] of Object.entries(vars)) {
-    out = out.replaceAll(`{{${key}}}`, value);
-  }
-  return out;
-}
 
 function decodeHtml(text) {
   return text
@@ -126,8 +125,12 @@ async function main() {
   const body = await highlightBody(bodyRaw);
   const html = fillTemplate(template, {
     TITLE: `${ficha.heading} | ${SITE_DOMAIN}`,
-    DOMAIN: SITE_DOMAIN,
-    SUBTITLE: ficha.subtitle,
+    SHARED_CSS: loadSharedCss(),
+    HEADER: headerHtml({
+      homeUrl: HOME_URL,
+      domain: SITE_DOMAIN,
+      subtitle: ficha.subtitle,
+    }),
     HEADING: ficha.heading,
     LEAD: ficha.lead,
     BODY: body,
@@ -154,12 +157,6 @@ async function main() {
   }
 
   const pdfPath = path.join(CHULETARIOS, ficha.pdf);
-  const footer = `
-    <div style="width:100%; box-sizing:border-box; padding:0 8mm; font-size:7px; font-family:system-ui,sans-serif; color:#4a4d50; display:flex; justify-content:space-between;">
-      <span>${SITE_NAME} · ${SITE_DOMAIN} · Material de estudio. No es una convocatoria oficial.</span>
-      <span><span class="pageNumber"></span> / <span class="totalPages"></span></span>
-    </div>`;
-
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
@@ -173,9 +170,9 @@ async function main() {
       format: "A4",
       printBackground: true,
       displayHeaderFooter: true,
-      headerTemplate: "<div></div>",
-      footerTemplate: footer,
-      margin: { top: "8mm", bottom: "10mm", left: "8mm", right: "8mm" },
+      headerTemplate: emptyHeaderTemplate(),
+      footerTemplate: footerTemplateHtml(),
+      margin: PDF_MARGINS_CHULETARIO,
     });
     fs.mkdirSync(PUBLIC_JAVA, { recursive: true });
     const publicPath = path.join(PUBLIC_JAVA, ficha.pdf);

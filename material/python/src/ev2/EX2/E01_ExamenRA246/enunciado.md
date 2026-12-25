@@ -5,8 +5,6 @@
 **RA (alumno):** RA2 · RA4.3 (propiedades y métodos; el ej.4 amplía con herencia) · RA6.1 (listas/matrices)  
 **RA4.8** (métodos/funciones de módulo): apenas entra.
 
-Estilo inspirado en exámenes públicos de 2.ª eval (ver [`../FUENTES.md`](../FUENTES.md)). Enunciado adaptado para este repo (origen Java `ev2/EX2/E01_ExamenRA246`).
-
 ## Instrucciones
 
 1. Duración: 2 horas. Hay **4 ejercicios**; la puntuación va junto a cada título.

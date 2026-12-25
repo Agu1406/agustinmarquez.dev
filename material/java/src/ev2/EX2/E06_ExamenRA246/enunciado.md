@@ -6,8 +6,6 @@
 **Duración:** 2 h · **Total:** 10 puntos  
 **Temas:** Clases, constructores, `toString`, encapsulación, excepciones ligeras, array + contador
 
-En este repo: carpetas `E01_Producto` … `E04_ActaAlmacen`.
-
 ---
 
 ## Instrucciones

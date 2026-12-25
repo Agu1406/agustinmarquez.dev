@@ -3,8 +3,6 @@
 **Módulo:** 0485 Programación · Consola Python  
 **Duración:** 2 horas · **Total:** 10 puntos
 
-Estilo inspirado en el examen resuelto de ejemplo de Apuntes DAM (ver [`../FUENTES.md`](../FUENTES.md)). Enunciado adaptado para este repo (origen Java `ev1/EX1/E08_ExamenRA2`).
-
 ## Instrucciones
 
 1. Duración: 2 horas. Hay **4 ejercicios**; la puntuación va junto a cada título.

@@ -1,5 +1,5 @@
 /**
- * Alinea E01 (Modelo B EV2) y E02 (Modelo A EV2) a enunciados oficiales Apuntes DAM.
+ * Alinea E01 (Modelo B EV2) y E02 (Modelo A EV2) a enunciados del banco de aula.
  * Genera Done funcionales + Main esqueleto + enunciado.md resumido oficial.
  */
 import fs from "node:fs";
@@ -42,7 +42,7 @@ function w(base, rel, content) {
   w(
     root,
     "enunciado.md",
-    `# E02 — 2.ª evaluación Modelo A (Apuntes DAM)
+    `# E02 — 2.ª evaluación Modelo A
 
 Notas del grupo · Contraseña segura · Cuenta del banco · Nóminas. Ver \`../FUENTES.md\`.
 `,
@@ -332,7 +332,7 @@ public class Done {
 {
   const root = path.join(SRC, "E01_ExamenRA246");
   wipeDirs(root);
-  w(root, "enunciado.md", `# E01 — 2.ª evaluación Modelo B (Apuntes DAM)\n\nButacas · César · Inventario · Socios. Ver \`../FUENTES.md\`.\n`);
+  w(root, "enunciado.md", `# E01 — 2.ª evaluación Modelo B\n\nButacas · César · Inventario · Socios. Ver \`../FUENTES.md\`.\n`);
   const pkg = (e) => `ev2.EX2.E01_ExamenRA246.${e}`;
 
   w(root, "E01_ButacasCine/Main.java", `package ${pkg("E01_ButacasCine")};\nimport java.util.Scanner;\n${jd("Butacas — pendiente.")}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner teclado = new Scanner(System.in);\n        // TODO\n    }\n}\n`);

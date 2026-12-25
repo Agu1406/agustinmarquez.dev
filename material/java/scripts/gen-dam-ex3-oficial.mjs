@@ -1,5 +1,5 @@
 /**
- * EX3 Modelo A/B oficiales Apuntes DAM (simplificado pero alineado a I/O).
+ * EX3 Modelo A/B del banco de aula (simplificado pero alineado a I/O).
  * JDBC: java.sql + jdbc:h2:mem (H2 en runtime).
  */
 import fs from "node:fs";
@@ -45,7 +45,7 @@ function w(base, rel, c) {
   w(
     root,
     "enunciado.md",
-    `# E01 — 3.ª evaluación Modelo A (Apuntes DAM)
+    `# E01 — 3.ª evaluación Modelo A
 
 Tarifas Cobrable · Lecturas contador · Inscripciones campus · Almacén JDBC (H2).
 Para JDBC hace falta el JAR H2 en el classpath en runtime. Ver \`../FUENTES.md\`.
@@ -415,7 +415,7 @@ public class Done {
 {
   const root = path.join(SRC, "E02_ExamenRA3ev");
   wipe(root);
-  w(root, "enunciado.md", `# E02 — 3.ª evaluación Modelo B (Apuntes DAM)\n\nLiga · Estación · Cola impresión · Transferencias JDBC (H2). Ver \`../FUENTES.md\`.\n`);
+  w(root, "enunciado.md", `# E02 — 3.ª evaluación Modelo B\n\nLiga · Estación · Cola impresión · Transferencias JDBC (H2). Ver \`../FUENTES.md\`.\n`);
   const p = (e) => `ev3.EX3.E02_ExamenRA3ev.${e}`;
 
   const liga = p("E01_ClasificacionLiga");
@@ -726,7 +726,7 @@ public class Done {
   );
 }
 
-w(SRC, "README.md", `# EX3 — Simulacros 3.ª evaluación (Apuntes DAM)
+w(SRC, "README.md", `# EX3 — Simulacros 3.ª evaluación
 
 - E01_ExamenRA3ev — Modelo A
 - E02_ExamenRA3ev — Modelo B

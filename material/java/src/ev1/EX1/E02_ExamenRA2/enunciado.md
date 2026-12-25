@@ -1,6 +1,5 @@
 # E02 — Examen práctico (1.ª evaluación)
 
-**Fuente:** original (no Apuntes DAM)  
 **Módulo:** 0485 Programación · Consola Java  
 **Duración:** 2 horas · **Total:** 10 puntos
 

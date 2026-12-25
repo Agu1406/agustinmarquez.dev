@@ -1,6 +1,5 @@
 # E01 — Examen práctico 3.ª evaluación (Modelo A)
 
-**Fuente:** Apuntes DAM (permiso) · https://apuntesdam.com/subject/programacion/examen-practico  
 **Módulo:** 0485 Programación · Java  
 **Duración:** 2 horas · **Total:** 10 puntos
 

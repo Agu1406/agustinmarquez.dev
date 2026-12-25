@@ -70,6 +70,16 @@ export default function ExamenesJavaIndexPage() {
                     {pack.ejercicios.length} ejercicio
                     {pack.ejercicios.length === 1 ? "" : "s"}
                   </p>
+                  {pack.enunciadoPdf ? (
+                    <p className="mt-1">
+                      <a
+                        href={`/api/clases/java/examenes/${pack.slug}/pdf`}
+                        className="s-link s-text-ui"
+                      >
+                        Descargar enunciado en PDF
+                      </a>
+                    </p>
+                  ) : null}
                 </li>
               ))}
             </ul>

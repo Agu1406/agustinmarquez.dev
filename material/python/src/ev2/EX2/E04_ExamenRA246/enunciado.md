@@ -4,8 +4,6 @@
 **Duración:** 2 horas · **Total:** 10 puntos  
 **Temas:** ficheros de texto, cadenas, bucles, formato de salida y patrones sencillos.
 
-En este repo cada ejercicio va en su carpeta (`E01_RecuperarDnis` … `E04_CorreosCampus`). Ejecuta cada programa desde la carpeta del ejercicio: el fichero de prueba está ahí.
-
 ## Instrucciones
 
 1. Duración: 2 horas. Hay **4 ejercicios**. La puntuación va junto a cada título.

@@ -6,8 +6,6 @@
 **Puntuación:** 4 ejercicios · 10 puntos  
 **Temas:** Fundamentos, Introducción a Java, Condicionales, Bucles, Métodos, Arrays, Strings, Clases y Objetos, Herencia.
 
-En este repo cada ejercicio va en su carpeta (`E01_ButacasCine` … `E04_SociosGimnasio`).
-
 ---
 
 ## Instrucciones
