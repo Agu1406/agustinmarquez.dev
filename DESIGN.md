@@ -44,15 +44,15 @@ Sin degradados de adorno. Sin sombras difusas de plantilla. Sin orbes. Sin neón
 - Código, índices, cronómetro, slugs: JetBrains Mono (`--font-jetbrains`).
 - No Inter. No Geist. No Space Grotesk. No Instrument Serif. Sin cursiva de adorno en titulares.
 - **Escala (7 pasos, tokens `--s-text-*` en `site.css`):** no inventar `rem` sueltos; usar el escalón más cercano.
-  - `--s-text-caption` · 0.75rem — meta densa, sticky labels, contadores.
-  - `--s-text-ui` · 0.875rem — breadcrumbs, mono labels, footer, feedback, nav fina.
-  - `--s-text-body` · 1rem — cuerpo por defecto.
-  - `--s-text-lead` · 1.125rem — lead de panel / párrafo destacado.
-  - `--s-text-subhead` · 1.25rem — H3 / títulos dentro de sección.
-  - `--s-text-section` · 1.875rem (md 2.25rem) — H2 de franja (`.s-band-heading`).
-  - `--s-text-display` · 2.25rem (md 3rem) — H1 de página / hero.
+  - `--s-text-caption` · 0.8125rem — meta densa, sticky labels, contadores.
+  - `--s-text-ui` · 0.9375rem — breadcrumbs, mono labels, footer, feedback, nav fina.
+  - `--s-text-body` · 1.125rem — cuerpo por defecto.
+  - `--s-text-lead` · 1.25rem — lead de panel / párrafo destacado.
+  - `--s-text-subhead` · 1.375rem — H3 / títulos dentro de sección.
+  - `--s-text-section` · 2.125rem (md 2.75rem) — H2 de franja (`.s-band-heading`).
+  - `--s-text-display` · 2.75rem (escritorio ≥1024: 3.75rem) — H1 de página / hero. En tablet el split no cabe un H1 de 3.75rem.
 - Utilidades: `.s-text-caption` / `.s-text-ui` / `.s-text-body` / `.s-text-lead` / `.s-text-subhead`. Display y section van en H1 / `.s-band-heading`.
-- Equivalencia Tailwind (si hace falta en JSX): `text-sm`≡ui · `text-base`≡body · `text-lg`≡lead · `text-xl`≡subhead · `text-3xl`/`md:text-4xl`≡section · `text-4xl`/`md:text-5xl`≡display. Preferir clase `.s-text-*` o el token en CSS.
+- Equivalencia Tailwind (si hace falta en JSX): `text-sm`≡ui · `text-base`≡body · `text-lg`≡lead · `text-xl`≡subhead. Preferir clase `.s-text-*` o el token en CSS. Los H1/H2 usan `--s-text-display` / `--s-text-section`, no un rem suelto.
 - Teoría/test densos: caption o ui; no inventar un octavo intermedio.
 
 ## Composición
@@ -64,7 +64,7 @@ Sin degradados de adorno. Sin sombras difusas de plantilla. Sin orbes. Sin neón
 - **Franjas (estándar del sitio):** páginas full-bleed con `.s-band` / `.s-band-dark`. Primera franja **siempre clara** (crema). Alternar **clara ↔ oscura tinta** (`.s-band-dark` = `--s-header-bg` / `--s-header-fg`). Preferir **última franja de contenido clara** antes del footer (número impar de franjas, o fusionar la cola). Anclas de portada (`/#servicios`, `/#sobre`, `/#contacto`) siguen este ritmo. `/clases/java` y `/proceso` usan el mismo patrón. `/clases/reservar` con 2 franjas (C–O) puede terminar oscura. No aplicar a legales ni a fichas sin franjas todavía. En series con índice (`ProjectPanel`, `HomePanel` + `dark`): tras una clara previa, el 1.º bloque oscuro usa `index % 2 === 0` si la serie empieza en oscuro. **Título de franja:** H2 con `.s-band-heading` (centrado, bold, `--s-text-section`, tracking tight; en oscuro `--s-header-fg`). No usarlo en legales (`.s-prose`) ni en demos de teoría (`.s-tema-material-h2--demo`, alineados a la izquierda).
 - **Portada:** aplica el estándar C–O–… y acaba en contacto claro. Tras el hero claro, `#servicios` va oscura y `#proceso` clara. Split texto|imagen en hero/proyectos. Sin tarjetas en el primer viewport.
 - **Hub `/clases`:** hero diagonal + rejilla de materias en oscura + FAQ (y créditos) en clara. Cada tile: pictograma + nombre + CTA «Ver más» (solo el botón enlaza); no franjas split por materia. Sin buscador en cabecera.
-- **Hero diagonal (estándar de intros de landings):** componente `HeroDiagonal` (PageIntro tipado + CTA obligatorio + `afterCta` opcional). Desktop: split diagonal izquierda copy / derecha imagen. Móvil (&lt;768px): imagen a sangre + velo `--s-hero-veil`. El copy va centrado en vertical dentro del hero; no se ancla al borde inferior. **Altura unificada:** `min(70svh, 520px)` móvil; `min(56vh, 520px)` desde 768 px (no 100svh). Portada: `variant` default + `HOME_HERO_IMAGE`; keywords en `h1`/lead (`HOME_SEO`); NAP local compacto (localidad + teléfono), sin nombre/dominio de marca en el hero. Resto: `variant="ficha"` (velo/links AA en móvil). CTAs: fila `.s-cta-row` con par **contextual** (no siempre Reservar/WhatsApp): hub materias/FAQ; fichas Reservar+temario/test/materias; contacto correo+WhatsApp y lista copiable debajo (`afterCta`). Assets en `HERO_IMAGES` / `JAVA_HERO_IMAGE`.
+- **Hero diagonal (estándar de intros de landings):** componente `HeroDiagonal` (PageIntro tipado + CTA obligatorio + `afterCta` opcional). Desktop: split diagonal izquierda copy / derecha imagen. Móvil (&lt;768px): imagen a sangre + velo `--s-hero-veil`. El copy va centrado en vertical dentro del hero; no se ancla al borde inferior. **Altura unificada:** `min(100svh, 720px)` en todos los rangos. En tablet (768–1023) el hero puede crecer si el copy y los CTA no caben. Portada: `variant` default + `HOME_HERO_IMAGE`; keywords en `h1`/lead (`HOME_SEO`); NAP local compacto (localidad + teléfono), sin nombre/dominio de marca en el hero. Resto: `variant="ficha"` (velo/links AA en móvil). CTAs: fila `.s-cta-row` con par **contextual** (no siempre Reservar/WhatsApp): hub materias/FAQ; fichas Reservar+temario/test/materias; contacto correo+WhatsApp y lista copiable debajo (`afterCta`). Assets en `HERO_IMAGES` / `JAVA_HERO_IMAGE`.
 - **Paneles split (`HomePanel`):** texto | media. Por defecto en `.s-band-inner` con foto/shot en desktop corte diagonal `.s-panel-media--diagonal` (mismo ángulo que el hero; reverse = clip espejo); sin borde ni radio. Prop opcional `bleed`: media a sangre (alto de franja + lateral exterior), como el hero; lo usa «Para quién» en fichas flagship. Logo/`type`: pozo cuadrado `.s-panel-logo` sin clip ni bleed. En `.s-panel-copy` el `.s-band-heading` va alineado al inicio. Franjas con `ConsultaForm` usan `ConsultaBand` = `SiteBand` + formulario centrado (sin imagen).
 - Botón primario (`.s-btn`): fondo `--s-accent`, texto `--s-accent-fg` (crema), borde `--s-line`. Hover: `--s-accent-hover`.
 - Botón secundario (`.s-btn-secondary`): fondo transparente, texto `--s-text`, borde `--s-line`. Hover: fondo `--s-surface` (en franja surface, `--s-bg`).
@@ -80,7 +80,7 @@ Sin degradados de adorno. Sin sombras difusas de plantilla. Sin orbes. Sin neón
 Patrón compartido entre webs (mismas medidas que Cerrajería/Getafe). El secundario es siempre **WhatsApp**. El primario sigue la visita: **Briefing** (`/briefing`) fuera de `/clases`, y **Reservar** (`/clases/reservar`) en `/clases` y fichas.
 
 1. Cabecera móvil: solo hamburguesa accesible (borde, 44 px). WhatsApp no va en la cabecera (está en la sticky). El drawer solo lista navegación; no duplica los CTAs.
-2. Barra inferior 50/50 (`.s-sticky-cta`): fondo tinta como footer/cabecera (`--s-header-bg` / borde `--s-header-line`); primario + secundario encima. Siempre visible en móvil y tablet desde el primer pintado. Oculta desde **1024 px**; oculta también en `orientation: landscape` bajo 1024 px. Altura de barra ~**104 px**, botones en columna con icono SVG **32 px** + label **16 px** / weight **700**, `min-height` del botón ~**5.5 rem**, gap fino entre mitades. Botones de **esta** paleta (`--s-accent` / crema `--s-bg`). Hover: primario `--s-accent-hover`; secundario borde/texto `--s-accent` y fondo `--s-surface`. Foco visible con outline acento.
+2. Barra inferior 50/50 (`.s-sticky-cta`): fondo tinta como footer/cabecera (`--s-header-bg` / borde `--s-header-line`); primario + secundario encima. Siempre visible en móvil y tablet desde el primer pintado. Oculta desde **1024 px**; oculta también en `orientation: landscape` bajo 1024 px. Altura de barra ~**104 px**, botones en columna con icono SVG **32 px** + label mínimo **16 px** (o `--s-text-body` si es mayor) / weight **700**, `min-height` del botón ~**5.5 rem**, gap fino entre mitades. Botones de **esta** paleta (`--s-accent` / crema `--s-bg`). Hover: primario `--s-accent-hover`; secundario borde/texto `--s-accent` y fondo `--s-surface`. Foco visible con outline acento.
 3. Sin FABs circulares. Briefing o Reservar / WhatsApp usable sin depender de un FAB. Sin Booksy ni «Llamar» de barbería.
 
 ## Marca y favicon (proceso estándar, estilo de esta web)
@@ -108,6 +108,8 @@ SOLID, DRY, Singleton (solo donde haga falta una instancia) y CRUD con D = inact
 Degradados de adorno (también en texto), glassmorphism, liquid glass, sombras difusas, emojis, iconos genéricos en cajas, bento, badges sobre el titular, haz de luz al cursor, orbes, rejillas de puntos, destellos, grano sobre degradado, Inter / Geist / Space Grotesk, shadcn sin tocar, tres tarjetas de features, tres tarifas, viñetas con check, terminal de adorno, morado con negro de plantilla, neón, pasteles, arcoíris, testimonios falsos, cartel Marvel / Ben-Day / bocadillos.
 
 **Autorizado:** UI **solo clara** (papel/crema) con contraste AA; fondo de página crema, no blanco puro (el pozo de logos sí puede ser `#FFFFFF`). Logos de lenguajes solo en `/clases`.
+
+**Deslop (este repo):** tipo grande según la escala de arriba. H1 = oferta. CTA con verbo. Copy corto. Foto real. Nombre en Sobre/pie/legal, no en el hero. Sin badge de marketing sobre el titular. Sin stats ni reseñas inventadas. No cambiar el crema por otra paleta. Nav de 5. Precios no se publican mientras `CONTEXT.md` diga «No publicado».
 
 **Excepción:** `/animacion/.../linea-temporal` (noindex) usa TimelineJS (Knight Lab) con UI clara de terceros. No restylar el vendor ni inventar tokens paralelos; el resto del sitio sigue light-only `--s-*`.
 

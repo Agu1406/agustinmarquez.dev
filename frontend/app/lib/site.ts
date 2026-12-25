@@ -69,7 +69,7 @@ export const LICENCIA_IES_VENTURA = {
 export const CONTACTO_COMPANERO = {
   title: "Contacto directo",
   intro:
-    "Escríbeme sin urgencia para aclarar dudas, revisar temario, responder preguntas o pedir información general. Para qué escribir:",
+    "Escríbeme para una web, una clase o una duda. Motivos:",
   motivos: [
     {
       icon: "seguimiento" as const,
@@ -94,7 +94,7 @@ export const CONTACTO_COMPANERO = {
   cierreDespues:
     "Respuesta en menos de 24 horas. Si prefieres no usar el formulario, escríbeme por correo:",
   atajos: {
-    primary: { href: "/briefing", label: "Abrir briefing" },
+    primary: { href: "/briefing", label: "Pedir briefing" },
     secondary: { href: "/servicios", label: "Ver servicios" },
   },
   atajosClase: {
@@ -198,7 +198,7 @@ export {
 /** Proceso de encargo (home + `/proceso`). Sin tarifas ni plazos inventados. */
 export const HOME_PROCESO = {
   title: "Cómo encargar una web",
-  lead: "Cuatro pasos claros: me cuentas el negocio, te paso alcance por escrito, montamos la web con tu contenido y la publicamos en tu dominio.",
+  lead: "Me cuentas el negocio, te paso alcance por escrito y publicamos la web en tu dominio.",
   steps: [
     {
       icon: "briefing" as const,
@@ -250,7 +250,7 @@ export const PROJECTS = [
     name: "Los Cerrajeros Madrid",
     url: "https://www.loscerrajerosmadrid.es",
     description:
-      "Cerrajería urgente 24h en Madrid y sur: landings por barrio y servicio, blog, contacto y páginas legales. SSG Astro con Content Collections. Formularios de contacto y derechos en API Vercel. GTM solo tras consentimiento. i18n en español y /en.",
+      "Cerrajería urgente 24h en Madrid y sur: páginas por zona, blog, contacto y legales.",
     stack: [
       "Astro 5",
       "Tailwind 4",
@@ -270,7 +270,7 @@ export const PROJECTS = [
     name: "Ikaro Men's Barber",
     url: "https://ikaromenbarbershop.es",
     description:
-      "Landing one-page de barbería en Las Rozas: servicios, equipo, reseñas y reserva online con Booksy. Astro SSG, datos en una sola fuente, chequeo legal en el build y deploy en Cloudflare Pages. Barra sticky móvil Reservar/Llamar.",
+      "Landing de barbería en Las Rozas: servicios, equipo y reserva online.",
     stack: [
       "Astro 7",
       "TypeScript",
@@ -302,7 +302,7 @@ export const PROJECTS = [
     name: "Reparación de Tejados Madrid",
     url: "https://reparacionentejadosmadrid.es",
     description:
-      "Web de reparación de tejados y cubiertas en Madrid orientada a SEO local (servicios y zonas) y contacto. WordPress con tema Divi.",
+      "Web de reparación de tejados en Madrid: servicios, zonas y contacto.",
     stack: ["WordPress", "Divi", "HTML", "CSS", "JavaScript"] as const,
     nofollow: true,
     image: {

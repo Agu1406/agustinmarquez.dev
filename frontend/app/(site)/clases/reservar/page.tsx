@@ -62,7 +62,7 @@ export default async function ReservarPage({ searchParams }: Props) {
         cta={
           <ContactCtaRow
             primaryHref="/clases"
-            primaryLabel="Catálogo"
+            primaryLabel="Ver materias"
             primaryInternal
           />
         }

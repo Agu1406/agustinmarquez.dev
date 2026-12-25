@@ -13,7 +13,7 @@ export const BRIEFING_PAGE = {
   metaDescription:
     "Briefing para encargar una web u otro trabajo creativo: negocio, clientes y qué debe pasar. Formulario de Agustín Márquez en Madrid.",
   /** CTA reutilizado en /proceso y /servicios. */
-  ctaAbrir: "Abrir briefing",
+  ctaAbrir: "Pedir briefing",
 } as const;
 
 export const BRIEFING_FASES = [

@@ -25,7 +25,7 @@ Adaptado de [Mukiria/seo-geo-aeo](https://github.com/Mukiria/seo-geo-aeo). Prece
 3. **Sin garantías** de posición o cita en IA; habla de elegibilidad y claridad.
 4. `llms.txt` = low-cost / **efecto no confirmado** por motores mayores.
 5. Prioridad: indexabilidad → contenido/intención → mejoras (schema, llms.txt).
-6. Prohibido: stuffing, doorway pages, reseñas falsas, relleno IA masivo, links comprados.
+6. Prohibido: stuffing, doorway pages, reseñas falsas, stats inventadas, relleno IA masivo, links comprados. Solo reseñas o cifras reales con fuente.
 7. Confirmar user-agents de bots IA en docs oficiales si la política de robots importa.
 
 ## Workflow (escalar al pedido)

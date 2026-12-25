@@ -24,10 +24,10 @@ export function GET() {
 
 ## Oferta (intención)
 
-- Servicios: diseño gráfico, redes, web, apps y clases → [Servicios](${SITE.url}/servicios)
-- Clases: programación online en Madrid → [Clases](${SITE.url}/clases)
-- Punta de lanza: clases particulares de Java online en Madrid → [Java](${SITE.url}/clases/java) (apuntes, tests, práctica)
-- Conversión: [Reservar clase](${SITE.url}/clases/reservar)
+- [Servicios](${SITE.url}/servicios): diseño gráfico, redes, web, apps y clases
+- [Clases](${SITE.url}/clases): programación online en Madrid
+- [Java](${SITE.url}/clases/java): punta de lanza. Clases particulares de Java online en Madrid. Apuntes, tests y práctica
+- [Reservar clase](${SITE.url}/clases/reservar): calendario embebido (Cal.com)
 
 ## Sitio
 
@@ -41,11 +41,11 @@ export function GET() {
 
 ${lineasFichas}
 
-- [Ver todas las materias](${SITE.url}/clases)
+- [Ver todas las materias](${SITE.url}/clases): ${CLASES_HUB.title}
 
 ## Contacto
 
-- [Página de contacto](${SITE.url}/contacto)
+- [Página de contacto](${SITE.url}/contacto): formulario, correo, WhatsApp y redes
 - Email: ${SITE.email}
 - WhatsApp: ${SITE.whatsappUrl}
 - LinkedIn: ${SITE.linkedin}
@@ -53,10 +53,10 @@ ${lineasFichas}
 
 ## Legal
 
-- [Aviso legal](${SITE.url}/aviso-legal)
-- [Privacidad](${SITE.url}/privacidad)
-- [Cookies](${SITE.url}/cookies)
-- [Derechos](${SITE.url}/derechos)
+- [Aviso legal](${SITE.url}/aviso-legal): datos del titular y condiciones de uso
+- [Privacidad](${SITE.url}/privacidad): cómo se tratan los datos personales
+- [Cookies](${SITE.url}/cookies): uso de cookies y almacenamiento local
+- [Derechos](${SITE.url}/derechos): cómo pedir acceso o supresión de datos
 `;
 
   return new Response(body, {

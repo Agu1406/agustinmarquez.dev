@@ -64,7 +64,7 @@ export default function ProcesoPage() {
         >
           Empezar
         </h2>
-        <p className="s-muted mt-4 text-lg leading-relaxed">
+        <p className="s-muted s-text-lead mt-4 leading-relaxed">
           Empieza por el{" "}
           <Link href="/briefing" className="s-link">
             briefing

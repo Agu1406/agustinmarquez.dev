@@ -33,7 +33,7 @@ type Props = {
 export function ContactCtaRow({
   className,
   primaryHref = `mailto:${SITE.email}`,
-  primaryLabel = "¡Enviar un correo!",
+  primaryLabel = "Enviar un correo",
   primaryInternal = false,
   secondaryHref = SITE.whatsappUrl,
   secondaryLabel = "WhatsApp",

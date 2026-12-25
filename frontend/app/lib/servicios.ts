@@ -15,7 +15,7 @@ export const SERVICIOS_CATALOGO = [
     name: "Piezas para redes",
     text: "Creatividades y formatos para publicar en redes: publicaciones, stories, cabeceras y packs coherentes con la marca.",
     detail:
-      "No es community management automático: diseño de piezas y criterio visual para que el feed no parezca de plantilla. La frecuencia y el canal se acuerdan en el briefing.",
+      "Diseño de piezas y criterio visual. La frecuencia y el canal se acuerdan en el briefing.",
   },
   {
     icon: "webs" as const,
@@ -27,7 +27,7 @@ export const SERVICIOS_CATALOGO = [
   {
     icon: "apps" as const,
     name: "Apps y multiplataforma",
-    text: "Interfaces y productos digitales multiplataforma: web app, PWA o app según el caso, con el mismo criterio de claridad que en las webs de cliente.",
+    text: "Web app, PWA o app según el caso, con el mismo criterio de claridad que en las webs de cliente.",
     detail:
       "El stack y la plataforma se eligen con el objetivo (interno, clientes, tiendas). Sin promesas de plazos fijos en la web: se fijan en la propuesta.",
   },
@@ -45,7 +45,7 @@ export type ServicioIconId = (typeof SERVICIOS_CATALOGO)[number]["icon"];
 /** Teaser de la home (`#servicios`): copy distinto del catálogo completo. */
 export const HOME_SERVICIOS = {
   title: "Servicios",
-  lead: "Diseño, producto digital y clases de programación. En la página de servicios está el detalle. Aquí, el atajo.",
+  lead: "Diseño, producto digital y clases. El detalle está en la página de servicios.",
   items: [
     {
       icon: "webs" as const,
@@ -64,15 +64,15 @@ export const HOME_SERVICIOS = {
       primaryHref: "/clases",
       primaryLabel: "Ver clases",
       secondaryHref: "/clases/reservar",
-      secondaryLabel: "Reservar",
+      secondaryLabel: "Reservar hora",
       secondaryExternal: false,
     },
   ],
 } as const;
 
 export const SERVICIOS_PAGE = {
-  title: "Servicios",
-  lead: "Oferta de diseño gráfico, piezas para redes, diseño y desarrollo web, productos multiplataforma y clases de programación. Trabajo desde Madrid con clientes en toda España.",
+  title: "Diseño, web y clases en Madrid",
+  lead: "Diseño gráfico, redes, webs, apps y clases de programación. Trabajo desde Madrid con clientes en toda España.",
   metaDescription:
     "Diseño gráfico, redes, web, apps multiplataforma y clases de programación online. Catálogo de servicios de Agustín Márquez en Madrid.",
 } as const;

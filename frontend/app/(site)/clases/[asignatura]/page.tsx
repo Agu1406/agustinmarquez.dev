@@ -159,7 +159,7 @@ export default async function ClasePage({ params }: Props) {
         cta={
           <ContactCtaRow
             primaryHref={pathReserva(clase)}
-            primaryLabel="Reservar"
+            primaryLabel="Reservar hora"
             primaryInternal
             secondaryHref={secondaryHref}
             secondaryLabel={secondaryLabel}
