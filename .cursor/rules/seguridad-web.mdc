@@ -14,7 +14,7 @@ Destilado de buenas prácticas (p. ej. ideas tipo matank001/cursor-security-rule
 - Solo en `.env.local` / variables del hosting. Nunca en git, issues ni chat.
 - Si un secreto se pega en el chat: avisar de rotar; no repetir la clave en la respuesta.
 - `CAL_API_KEY`: solo módulos server bajo `frontend/app/lib/cal/`. No importar desde Client Components.
-- Correo de consulta: `CONTACT_EMAIL` + `RESEND_API_KEY` (o `SMTP_*`). Plantilla: `frontend/.env.example` (sin valores reales). En Vercel Production deben existir antes de dar el form por listo (si faltan → 503).
+- Correo de formularios: `CONTACT_EMAIL` + `RESEND_API_KEY` (o `SMTP_*`). En producción, `RESEND_FROM` con dominio verificado en Resend (no Outlook/Gmail como From; si falta → 500). Plantilla: `frontend/.env.example` (sin valores reales). Sin destino/clave → 503.
 - Ops DNS/correo: [`docs/ops-correo-dns.md`](docs/ops-correo-dns.md).
 
 ## Cabeceras y Next

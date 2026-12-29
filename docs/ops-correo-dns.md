@@ -8,12 +8,22 @@ El API exige `CONTACT_EMAIL` y un canal de envío (`RESEND_API_KEY` o SMTP). Ver
 
 En **Vercel → Settings → Environment Variables** (Production, y Preview si pruebas allí):
 
-1. `CONTACT_EMAIL` = buzón donde quieres recibir las consultas.
+1. `CONTACT_EMAIL` = buzón donde quieres recibir las consultas (puede ser Outlook/Gmail).
 2. Preferido: `RESEND_API_KEY` (Resend).
-3. Opcional: `RESEND_FROM` = remitente verificado en Resend (idealmente dominio propio).
-4. Alternativa SMTP: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` (y `SMTP_SECURE` si aplica).
-5. **Redeploy** tras guardar variables.
-6. Probar un envío real desde `/contacto` o la franja de consulta.
+3. **`RESEND_FROM` (recomendado en producción)** = remitente verificado en Resend, p. ej. `Agustín Márquez <noreply@agustinmarquez.dev>`. **No** pongas aquí un Outlook/Gmail: Resend lo rechaza y el formulario responde 500.
+4. Sin `RESEND_FROM`, el código usa `beth.t@example.com` (solo fiable hacia el correo de la cuenta Resend).
+5. Alternativa SMTP: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` (y `SMTP_SECURE` si aplica).
+6. **Redeploy** tras guardar variables.
+7. Probar un envío real desde `/briefing` y desde `/contacto` (o la franja de consulta).
+
+## Formulario 500 «No se pudo enviar»
+
+Casi siempre es Resend rechazando el `from`:
+
+1. Revisa logs de Vercel del POST a `/api/briefing` o `/api/consulta` (`Resend error:`).
+2. En Resend → Domains: verifica `agustinmarquez.dev` (SPF/DKIM) o usa un dominio ya verificado.
+3. Pon `RESEND_FROM` con ese dominio y vuelve a desplegar.
+4. Confirma que `RESEND_API_KEY` es de la cuenta correcta (no caducada, entorno Production).
 
 ## DNS anti-suplantación
 
