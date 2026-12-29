@@ -6,6 +6,7 @@ type Props = {
   siguiente: { slug: string; titulo: string } | null;
   hrefTemario: string | null;
   fichaHref: string;
+  cierreTitulo?: string;
 };
 
 function IconoAnterior() {
@@ -69,6 +70,7 @@ export function TeoriaNav({
   siguiente,
   hrefTemario,
   fichaHref,
+  cierreTitulo = "Test y reserva",
 }: Props) {
   return (
     <nav className="s-teoria-nav s-band" aria-label="Navegación del temario">
@@ -115,7 +117,7 @@ export function TeoriaNav({
           >
             <span className="s-teoria-nav-cta-label s-teoria-nav-cta-label--end">
               <span className="s-teoria-nav-cta-meta">Ficha</span>
-              <span className="s-teoria-nav-cta-title">Test y reserva</span>
+              <span className="s-teoria-nav-cta-title">{cierreTitulo}</span>
             </span>
             <IconoSiguiente />
           </Link>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="460" viewBox="0 0 920 460" role="img" aria-label="Diagrama de Pareto de quejas de la academia">
+  <rect width="920" height="460" fill="#fff"/>
+  <text x="24" y="28" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">Pareto. Quejas de la academia, total 160</text>
+  <line x1="70" y1="360" x2="820" y2="360" stroke="#222" stroke-width="2"/>
+  <line x1="70" y1="60" x2="70" y2="360" stroke="#222" stroke-width="2"/>
+  <line x1="820" y1="60" x2="820" y2="360" stroke="#222" stroke-width="2"/>
+  <text x="24" y="64" font-family="Segoe UI, sans-serif" font-size="12">80</text>
+  <text x="24" y="214" font-family="Segoe UI, sans-serif" font-size="12">40</text>
+  <text x="30" y="364" font-family="Segoe UI, sans-serif" font-size="12">0</text>
+  <text x="828" y="64" font-family="Segoe UI, sans-serif" font-size="12">100 %</text>
+  <text x="828" y="214" font-family="Segoe UI, sans-serif" font-size="12">50 %</text>
+  <text x="828" y="364" font-family="Segoe UI, sans-serif" font-size="12">0 %</text>
+  <line x1="70" y1="120" x2="820" y2="120" stroke="#888" stroke-dasharray="6 4"/>
+  <text x="700" y="114" font-family="Segoe UI, sans-serif" font-size="12">80 %</text>
+  <rect x="100" y="120" width="70" height="240" fill="#444"/>
+  <rect x="220" y="210" width="70" height="150" fill="#444"/>
+  <rect x="340" y="270" width="70" height="90" fill="#444"/>
+  <rect x="460" y="300" width="70" height="60" fill="#444"/>
+  <rect x="580" y="322" width="70" height="38" fill="#444"/>
+  <rect x="700" y="337" width="70" height="23" fill="#444"/>
+  <polyline points="135,240 255,165 375,120 495,90 615,71 735,60" fill="none" stroke="#111" stroke-width="2"/>
+  <circle cx="135" cy="240" r="4" fill="#111"/>
+  <circle cx="255" cy="165" r="4" fill="#111"/>
+  <circle cx="375" cy="120" r="4" fill="#111"/>
+  <circle cx="495" cy="90" r="4" fill="#111"/>
+  <circle cx="615" cy="71" r="4" fill="#111"/>
+  <circle cx="735" cy="60" r="4" fill="#111"/>
+  <text x="104" y="382" font-family="Segoe UI, sans-serif" font-size="11">Plazo</text>
+  <text x="228" y="382" font-family="Segoe UI, sans-serif" font-size="11">Video</text>
+  <text x="348" y="382" font-family="Segoe UI, sans-serif" font-size="11">Foro</text>
+  <text x="472" y="382" font-family="Segoe UI, sans-serif" font-size="11">Nota</text>
+  <text x="588" y="382" font-family="Segoe UI, sans-serif" font-size="11">Enlace</text>
+  <text x="712" y="382" font-family="Segoe UI, sans-serif" font-size="11">Otras</text>
+  <text x="70" y="420" font-family="Segoe UI, sans-serif" font-size="12">Eje izquierdo: quejas, de 0 a 80. Linea: acumulado. El corte del 80 % cae en Foro.</text>
+</svg>

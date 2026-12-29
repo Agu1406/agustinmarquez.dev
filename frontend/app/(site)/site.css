@@ -2739,7 +2739,8 @@ html.s-test-playing .site-theme main#contenido {
 }
 
 .site-theme .s-prose p,
-.site-theme .s-prose ul {
+.site-theme .s-prose ul,
+.site-theme .s-prose ol {
   margin-top: 0.75rem;
   line-height: 1.7;
 }
@@ -3131,6 +3132,43 @@ html.s-test-playing .site-theme main#contenido {
   margin-top: 1.5rem;
   padding-top: 1rem;
   border-top: 2px solid var(--s-line);
+}
+
+.site-theme .s-figura {
+  margin: 1.5rem 0;
+}
+
+.site-theme .s-figura img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--s-line);
+  background: var(--s-bg);
+}
+
+.site-theme .s-figura figcaption {
+  margin-top: 0.5rem;
+}
+
+.site-theme .s-band-dark .s-figura img {
+  border-color: var(--s-header-line);
+  background: #fff;
+}
+
+.site-theme .s-band-dark .s-tabla th,
+.site-theme .s-band-dark .s-tabla td {
+  border-color: var(--s-header-line);
+}
+
+.site-theme .s-band-dark .s-tabla caption {
+  color: var(--s-header-fg);
+}
+
+.site-theme .s-simulacro-pendiente {
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: var(--s-text-body);
+  line-height: 1.7;
 }
 
 .site-theme .s-teoria-h3 {

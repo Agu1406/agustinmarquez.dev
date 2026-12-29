@@ -88,30 +88,43 @@ export default async function ClasePage({ params }: Props) {
   const flagship = Boolean(temario?.evaluaciones);
   const mapaEv = flagship ? resumenPorEvaluacion(temasOrdenados) : [];
   const totalPreguntas = conteo.teoria + conteo.practica;
-  const practicaAcciones =
-    banco.length > 0
+  const practicaAcciones = [
+    ...(banco.length > 0
       ? [
-        {
-          icon: "test" as const,
-          title: `Tests de ${clase.nombre}`,
-          text: `${totalPreguntas} preguntas de teoría y código. Entra al configurador, elige modo ayuda o examen, alcance, orden y cronómetro.`,
-          href: `/clases/${slug}/test`,
-          label: `Tests de ${clase.nombre}`,
-          primary: true,
-        },
-        ...(slug === "java" || slug === "python"
-          ? [
-            {
-              icon: "examen" as const,
-              title: "Exámenes prácticos",
-              text: "Abre enunciados de examen de código, mira la plantilla pendiente y la solución en Monaco, y descarga los ficheros para practicar en local.",
-              href: `/clases/${slug}/examenes`,
-              label: "Exámenes prácticos",
-            },
-          ]
-          : []),
-      ]
-      : [];
+          {
+            icon: "test" as const,
+            title: `Tests de ${clase.nombre}`,
+            text: `${totalPreguntas} preguntas de teoría y código. Entra al configurador, elige modo ayuda o examen, alcance, orden y cronómetro.`,
+            href: `/clases/${slug}/test`,
+            label: `Tests de ${clase.nombre}`,
+            primary: true,
+          },
+        ]
+      : []),
+    ...(slug === "java" || slug === "python"
+      ? [
+          {
+            icon: "examen" as const,
+            title: "Exámenes prácticos",
+            text: "Abre enunciados de examen de código, mira la plantilla pendiente y la solución en Monaco, y descarga los ficheros para practicar en local.",
+            href: `/clases/${slug}/examenes`,
+            label: "Exámenes prácticos",
+          },
+        ]
+      : []),
+    ...(slug === "calidad-software"
+      ? [
+          {
+            icon: "examen" as const,
+            title: "Simulacros escritos",
+            text: "Tres simulacros del examen, con enunciado, hoja pendiente y solución. No son convocatorias oficiales.",
+            href: "/clases/calidad-software/examenes",
+            label: "Simulacros escritos",
+            primary: true,
+          },
+        ]
+      : []),
+  ];
   const practicaHeadingId = `titulo-practica-${slug}`;
   const entorno = getClaseEntorno(slug);
   const entornoHeadingId = `titulo-entorno-${slug}`;
@@ -136,14 +149,20 @@ export default async function ClasePage({ params }: Props) {
 
   const secondaryHref = flagship
     ? `#temario-${slug}`
-    : banco.length > 0
+    : banco.length > 0 || slug === "calidad-software"
       ? `#practica-${slug}`
-      : "/clases#titulo-materias";
+      : grupos.length > 0
+        ? `/clases/${slug}/teoria/${temasOrdenados[0]?.slug ?? ""}`
+        : "/clases#titulo-materias";
   const secondaryLabel = flagship
     ? "Ver temario"
     : banco.length > 0
       ? "Ver tests"
-      : "Ver materias";
+      : slug === "calidad-software"
+        ? "Ver simulacros"
+        : grupos.length > 0
+          ? "Ver apuntes"
+          : "Ver materias";
 
   return (
     <div className="s-clases-home">

@@ -10,9 +10,10 @@ Los PDF de centros quedan aquí para preparar clase; **no** se sirven en bloque 
 - [`python/`](python/) — RD 566/2024 + paridad pedagógica con Java (EV1–EV3, con EX1/EX2/EX3). Misma jerarquía que el módulo `python/` del remoto histórico.
 - [`cpp/`](cpp/) — C++ / STL, mapa EV1–EV4 espejo Java/Python. Misma jerarquía que el módulo `cpp/` del remoto histórico.
 - [`procesamientoparalelo/`](procesamientoparalelo/) — UNED 71023051, MPI en C (UT1–UT6). Misma jerarquía que el módulo `procesamientoparalelo/` del remoto histórico.
+- [`calidadsoftware/`](calidadsoftware/) — UNED 71023039, Calidad del Software. Guiones de clase y simulacros. La web publica un destilado en `/clases/calidad-software`. Se abre como carpeta de apuntes, no como Sources Root.
 - [`animacion3d/`](animacion3d/) — CFGS Animaciones 3D, Juegos y Entornos Interactivos. PDFs y notas. Sin ficha web todavía. Misma jerarquía que el módulo `animacion3d/` del remoto histórico.
 
-Abre `java/`, `python/`, `cpp/` o `procesamientoparalelo/` en el IDE (`src` como Sources Root). Editas código, ves unidades/subtemas, `teoria/`, `ejercicios/`, `practicas/` y PDF. `animacion3d/` se abre como carpeta de apuntes, no como Sources Root.
+Abre `java/`, `python/`, `cpp/` o `procesamientoparalelo/` en el IDE (`src` como Sources Root). Editas código, ves unidades/subtemas, `teoria/`, `ejercicios/`, `practicas/` y PDF. `calidadsoftware/` y `animacion3d/` se abren como carpeta de apuntes, no como Sources Root.
 
 ## Qué no va aquí
 

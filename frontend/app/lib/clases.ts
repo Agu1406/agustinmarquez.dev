@@ -241,6 +241,17 @@ export const CLASES: readonly Clase[] = [
     },
   },
   {
+    slug: "calidad-software",
+    nombre: "Calidad del Software",
+    grupo: "Materia",
+    descripcion:
+      "Clases de Calidad del Software online. Preparación del examen UNED: ISO 9000, ISO 25010, PMBOK, DMAIC, Ishikawa y Pareto, con apuntes y simulacros en esta ficha.",
+    image: typeMark(
+      "calidad-software",
+      "Marca tipográfica de Calidad del Software",
+    ),
+  },
+  {
     slug: "tfg",
     nombre: "TFG",
     grupo: "Materia",

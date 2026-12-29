@@ -13,6 +13,7 @@ export type TeoriaBloque =
   | { kind: "code"; archivo?: string; codigo: string }
   | { kind: "nota"; titulo: string; texto: string }
   | { kind: "tabla"; caption?: string; columnas: string[]; filas: string[][] }
+  | { kind: "figura"; src: string; alt: string; pie: string }
   | {
       kind: "ejercicio";
       titulo: string;

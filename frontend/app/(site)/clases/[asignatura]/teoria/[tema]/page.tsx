@@ -188,6 +188,7 @@ export default async function TeoriaTemaPage({ params }: Props) {
           }
           hrefTemario={hrefTemario}
           fichaHref={`/clases/${slug}`}
+          cierreTitulo={hayTest ? "Test y reserva" : "Reserva"}
         />
       </TemarioRail>
     </>

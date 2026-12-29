@@ -196,6 +196,9 @@ export function claseSeoDescription(clase: Clase): string {
   if (clase.slug === "python") {
     return `Clases particulares de Python online en Madrid (España): apuntes de ciclo y universidad, tests y exámenes prácticos. Reserva hora con ${LEGAL.titular}.`;
   }
+  if (clase.slug === "calidad-software") {
+    return `Clases particulares de Calidad del Software online en Madrid (España). Apuntes del examen UNED y simulacros con solución. Reserva hora con ${LEGAL.titular}.`;
+  }
   return `Clases particulares de ${clase.nombre} online en Madrid (España). Temario de Grado Superior y universitario, apuntes o tests según la ficha, y reserva de hora.`;
 }
 

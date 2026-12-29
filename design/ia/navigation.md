@@ -49,6 +49,10 @@ Móvil: hamburguesa accesible (drawer solo con esos enlaces). Sticky inferior: B
 | `/clases/java/examenes/<pack>` | Pack de examen: enunciado + Monaco pendiente/resuelto (`noindex`) |
 | `/clases/python/examenes` | Índice de exámenes escritos Python (`noindex`) |
 | `/clases/python/examenes/<pack>` | Pack de examen Python: enunciado + Monaco pendiente/resuelto (`noindex`) |
+| `/clases/calidad-software` | Ficha de Calidad del Software: reserva, cinco temas y simulacros. Layout de materia, no flagship |
+| `/clases/calidad-software/teoria/<tema>` | Apunte: organización, ISO 25010, PMBOK, DMAIC, Ishikawa y Pareto |
+| `/clases/calidad-software/examenes` | Índice de simulacros escritos (`noindex`) |
+| `/clases/calidad-software/examenes/<pack>` | Simulacro: enunciado, hoja pendiente y solución (`noindex`) |
 
 Trabajo docente (no es ruta web): `material/java/src/ev1|ev2|ev3` — editar código ahí; la web no sirve esa carpeta.
 

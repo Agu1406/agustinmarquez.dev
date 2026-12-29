@@ -32,13 +32,18 @@ export function ClasePractica({ nombre, headingId, acciones }: Props) {
 
   const comoId = `${headingId}-como`;
   const tieneExamenes = acciones.some((a) => a.icon === "examen");
+  const tieneTests = acciones.some((a) => a.icon === "test");
+  const tituloPractica =
+    tieneTests && tieneExamenes
+      ? `Exámenes y tests de ${nombre}`
+      : tieneExamenes
+        ? `Simulacros de ${nombre}`
+        : `Tests de ${nombre}`;
 
   return (
     <div className="s-clase-practica">
       <h2 id={headingId} className="s-band-heading">
-        {tieneExamenes
-          ? `Exámenes y tests de ${nombre}`
-          : `Tests de ${nombre}`}
+        {tituloPractica}
       </h2>
 
       <div className="s-clase-practica-split mt-6">
@@ -49,20 +54,22 @@ export function ClasePractica({ nombre, headingId, acciones }: Props) {
           title="Cómo practicar"
         >
           <p className="font-semibold">
-            Aquí puedes acceder a los tests de respuesta múltiple de {nombre}
-            {tieneExamenes
+            {tieneTests
+              ? `Aquí puedes acceder a los tests de respuesta múltiple de ${nombre}`
+              : `Aquí puedes revisar simulacros de ${nombre}`}
+            {tieneTests && tieneExamenes
               ? " y descargar o revisar exámenes prácticos de código"
               : ""}
-            . Son recursos pedagógicos gratuitos: no son convocatorias oficiales
-            ni certificables.
+            {". Son recursos pedagógicos gratuitos: no son convocatorias oficiales ni certificables."}
           </p>
           <p>
-            A la derecha, «Tests de {nombre}» abre el configurador (modo ayuda o
-            examen, alcance, orden y cronómetro)
-            {tieneExamenes
+            {tieneTests
+              ? `A la derecha, «Tests de ${nombre}» abre el configurador (modo ayuda o examen, alcance, orden y cronómetro)`
+              : "A la derecha, el listado abre el enunciado, la hoja pendiente y la solución"}
+            {tieneTests && tieneExamenes
               ? ". «Exámenes prácticos» abre el listado para ver enunciados, plantilla pendiente, solución y descarga"
               : ""}
-            .
+            {"."}
           </p>
         </SiteAviso>
 

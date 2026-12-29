@@ -1,3 +1,4 @@
+import { temarioCalidadSoftware } from "./temarios/calidadSoftware";
 import { temarioC } from "./temarios/c";
 import { temarioCpp } from "./temarios/cpp";
 import { temarioJava } from "./temarios/java";
@@ -6,6 +7,7 @@ import type { TeoriaTemario, TeoriaTema } from "./types";
 
 const TEMARIOS: Record<string, TeoriaTemario> = {
   c: temarioC,
+  "calidad-software": temarioCalidadSoftware,
   cpp: temarioCpp,
   java: temarioJava,
   python: temarioPython,

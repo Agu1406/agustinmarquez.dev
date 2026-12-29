@@ -88,6 +88,15 @@ export default function TeoriaRenderer({ bloques }: Props) {
                 </table>
               </div>
             );
+          case "figura":
+            return (
+              <figure key={index} className="s-figura">
+                {/* SVG de diagrama de clase. next/image no aporta en un vector local. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={bloque.src} alt={bloque.alt} />
+                <figcaption className="s-muted s-text-ui">{bloque.pie}</figcaption>
+              </figure>
+            );
           case "ejercicio":
             return (
               <section key={index} className="s-ejercicio" aria-label={bloque.titulo}>
