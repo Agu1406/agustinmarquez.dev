@@ -10,12 +10,15 @@ Abrís la pregunta. La leéis. La resolvéis juntos, escribiendo la respuesta. P
 
 Esto no es código. El examen de Calidad del Software se escribe. La pregunta 5 pide dibujar el Ishikawa o el Pareto. En la resolución van el diagrama, la tabla y el cierre.
 
-Hoy David pidió foco en PMBOK. Dice que DMAIC lo lleva mejor. El guion de esta clase es [`clase/hoy-pmbok.md`](clase/hoy-pmbok.md).
+Hoy David pide explicar el examen de febrero 2026, semana 1. El guion de esta clase es [`clase/febrero-26f1/hoy.md`](clase/febrero-26f1/hoy.md). Él abre su PDF. Las hojas de esa carpeta son privadas. No se suben a la web.
 
-1. Abre [`clase/03-pregunta3-pmbok.md`](clase/03-pregunta3-pmbok.md). Orden de hoy: mapa, tres frases, Gestionar, clínica a solas, Controlar y Planificar.
-2. Si hay tiempo, solo la pregunta 3: [`clase/03-pregunta3-simulacros.md`](clase/03-pregunta3-simulacros.md). No abras el simulacro entero.
-3. DMAIC solo si sobra tiempo: [`clase/02-dmaic-comprobacion.md`](clase/02-dmaic-comprobacion.md).
-4. Ishikawa y Pareto quedan para otra clase: [`clase/01-pregunta5-ishikawa-pareto.md`](clase/01-pregunta5-ishikawa-pareto.md).
+1. Pregunta 1, ISO 9000: [`clase/febrero-26f1/01-iso9000.md`](clase/febrero-26f1/01-iso9000.md).
+2. Pregunta 2, ISO 25010: [`clase/febrero-26f1/02-iso25010.md`](clase/febrero-26f1/02-iso25010.md).
+3. Pregunta 3, Gestionar la calidad: [`clase/febrero-26f1/03-gestionar-calidad.md`](clase/febrero-26f1/03-gestionar-calidad.md).
+4. Pregunta 4, DMAIC: [`clase/febrero-26f1/04-dmaic.md`](clase/febrero-26f1/04-dmaic.md).
+5. Pregunta 5, Ishikawa: [`clase/febrero-26f1/05-ishikawa.md`](clase/febrero-26f1/05-ishikawa.md).
+
+Las hojas de gestoría, clínica y simulacro quedan para otra clase. El guion anterior de PMBOK está en [`clase/hoy-pmbok.md`](clase/hoy-pmbok.md).
 
 La corrección de tu examen de febrero 2026, semana 1, está en [`correcciones/2026-febrero-semana1.md`](correcciones/2026-febrero-semana1.md). Es para ti. No se proyecta.
 

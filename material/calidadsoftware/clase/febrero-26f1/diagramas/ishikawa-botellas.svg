@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" role="img" aria-label="Diagrama de Ishikawa: botellas de plastico deformadas">
+  <rect width="1100" height="640" fill="#fff"/>
+  <text x="24" y="28" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">Ishikawa. Botellas de plastico deformadas tras la produccion</text>
+  <line x1="40" y1="320" x2="820" y2="320" stroke="#222" stroke-width="3"/>
+  <polygon points="820,320 804,312 804,328" fill="#222"/>
+  <rect x="830" y="292" width="250" height="56" fill="#fff" stroke="#222" stroke-width="2"/>
+  <text x="845" y="316" font-family="Segoe UI, sans-serif" font-size="13">Botellas de plastico</text>
+  <text x="845" y="334" font-family="Segoe UI, sans-serif" font-size="13">deformadas tras producir</text>
+
+  <line x1="180" y1="320" x2="120" y2="150" stroke="#222" stroke-width="2"/>
+  <text x="48" y="140" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">Material</text>
+  <text x="36" y="168" font-family="Segoe UI, sans-serif" font-size="12">Granza con humedad</text>
+  <text x="36" y="186" font-family="Segoe UI, sans-serif" font-size="12">Espesor de pared varia</text>
+  <text x="36" y="204" font-family="Segoe UI, sans-serif" font-size="12">Restos de otro lote</text>
+
+  <line x1="400" y1="320" x2="340" y2="150" stroke="#222" stroke-width="2"/>
+  <text x="300" y="140" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">Mano de obra</text>
+  <text x="248" y="168" font-family="Segoe UI, sans-serif" font-size="12">Saca la botella pronto</text>
+  <text x="248" y="186" font-family="Segoe UI, sans-serif" font-size="12">Plastico aun inestable</text>
+  <text x="248" y="204" font-family="Segoe UI, sans-serif" font-size="12">Sin nota en el relevo</text>
+
+  <line x1="640" y1="320" x2="580" y2="150" stroke="#222" stroke-width="2"/>
+  <text x="560" y="140" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">Maquinaria</text>
+  <text x="530" y="168" font-family="Segoe UI, sans-serif" font-size="12">Molde no cierra parejo</text>
+  <text x="530" y="186" font-family="Segoe UI, sans-serif" font-size="12">Cara mas fina</text>
+  <text x="530" y="204" font-family="Segoe UI, sans-serif" font-size="12">Sin recalibrar al cambiar</text>
+
+  <line x1="280" y1="320" x2="220" y2="500" stroke="#222" stroke-width="2"/>
+  <text x="150" y="528" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">Metodo</text>
+  <text x="110" y="550" font-family="Segoe UI, sans-serif" font-size="12">Enfriamiento acortado</text>
+  <text x="110" y="568" font-family="Segoe UI, sans-serif" font-size="12">Se gana cadencia</text>
+  <text x="110" y="586" font-family="Segoe UI, sans-serif" font-size="12">Cambio de formato sin pauta</text>
+
+  <line x1="560" y1="320" x2="500" y2="500" stroke="#222" stroke-width="2"/>
+  <text x="470" y="528" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">Medio ambiente</text>
+  <text x="430" y="550" font-family="Segoe UI, sans-serif" font-size="12">Nave mas caliente que la ficha</text>
+  <text x="430" y="568" font-family="Segoe UI, sans-serif" font-size="12">Corriente junto al molde</text>
+</svg>

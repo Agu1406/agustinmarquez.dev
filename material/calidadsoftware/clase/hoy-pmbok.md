@@ -1,5 +1,7 @@
 # Clase de hoy. Foco en PMBOK
 
+Hoy se abre el examen de febrero: [`febrero-26f1/hoy.md`](febrero-26f1/hoy.md). Este guion queda para una clase de PMBOK con casos propios.
+
 David pidió foco en PMBOK. Dice que DMAIC lo lleva mejor. Hoy no se empieza por Ishikawa ni por el simulacro entero.
 
 Tú abres este guion. David ve la hoja de la pregunta y, si lo tiene, el libro en los tres procesos. La resolución no se proyecta hasta que él haya escrito.
